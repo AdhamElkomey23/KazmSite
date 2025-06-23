@@ -1,0 +1,90 @@
+export function ExperiencesSection() {
+  return (
+    <section id="experiences" className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-serif font-bold text-solei-navy mb-6">
+            Curated Experiences
+          </h2>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            Discover Egypt's wonders through carefully crafted experiences that blend luxury, adventure, and cultural immersion
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="group">
+            <div className="relative overflow-hidden rounded-xl mb-4 h-64">
+              {/* Underwater Red Sea diving scene */}
+              <img 
+                src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
+                alt="Red Sea diving experience" 
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-solei-navy/70 to-transparent"></div>
+              <div className="absolute bottom-4 left-4 text-white">
+                <div className="text-2xl font-bold">Red Sea</div>
+                <div className="text-sm">Diving</div>
+              </div>
+            </div>
+            <h4 className="font-semibold text-solei-navy mb-2">Underwater Paradise</h4>
+            <p className="text-gray-600 text-sm">Explore vibrant coral reefs and marine life</p>
+          </div>
+
+          <div className="group">
+            <div className="relative overflow-hidden rounded-xl mb-4 h-64">
+              {/* Great Pyramid of Giza */}
+              <img 
+                src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
+                alt="Great Pyramid of Giza" 
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-solei-teal/70 to-transparent"></div>
+              <div className="absolute bottom-4 left-4 text-white">
+                <div className="text-2xl font-bold">Pyramids</div>
+                <div className="text-sm">Private Tour</div>
+              </div>
+            </div>
+            <h4 className="font-semibold text-solei-navy mb-2">Ancient Wonders</h4>
+            <p className="text-gray-600 text-sm">Exclusive access to Egypt's most iconic monuments</p>
+          </div>
+
+          <div className="group">
+            <div className="relative overflow-hidden rounded-xl mb-4 h-64">
+              {/* Temple of Karnak */}
+              <img 
+                src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
+                alt="Temple of Karnak" 
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-solei-gold/70 to-transparent"></div>
+              <div className="absolute bottom-4 left-4 text-white">
+                <div className="text-2xl font-bold">Temples</div>
+                <div className="text-sm">Historical</div>
+              </div>
+            </div>
+            <h4 className="font-semibold text-solei-navy mb-2">Sacred Temples</h4>
+            <p className="text-gray-600 text-sm">Journey through millennia of Egyptian history</p>
+          </div>
+
+          <div className="group">
+            <div className="relative overflow-hidden rounded-xl mb-4 h-64">
+              {/* Nile River cruise */}
+              <img 
+                src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
+                alt="Nile River cruise" 
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-solei-coral/70 to-transparent"></div>
+              <div className="absolute bottom-4 left-4 text-white">
+                <div className="text-2xl font-bold">Nile</div>
+                <div className="text-sm">Cruise</div>
+              </div>
+            </div>
+            <h4 className="font-semibold text-solei-navy mb-2">Nile Journey</h4>
+            <p className="text-gray-600 text-sm">Luxury cruise along the legendary river</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

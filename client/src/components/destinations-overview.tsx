@@ -43,10 +43,10 @@ export function DestinationsOverview() {
           {/* Siwa Preview */}
           <div className="group cursor-pointer" onClick={() => scrollToSection('siwa')}>
             <div className="relative overflow-hidden rounded-2xl shadow-2xl h-96 mb-6">
-              {/* Siwa oasis with palm trees and traditional architecture */}
+              {/* Siwa oasis dinner experience in the desert */}
               <img 
-                src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
-                alt="Siwa oasis with palm trees" 
+                src="http://travel2egypt.org/wp-content/uploads/2025/06/Siwa-Dinner-.jpg" 
+                alt="Siwa oasis desert dinner experience" 
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-solei-teal/70 to-transparent"></div>

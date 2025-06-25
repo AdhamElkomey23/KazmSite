@@ -68,7 +68,12 @@
     scroll-behavior: smooth;
   }
 
-  /* Custom smooth scrolling for better control */
+  /* Gentler scroll timing for smoother experience */
+  * {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;

@@ -6,6 +6,34 @@ export function HeroSection() {
     }
   };
 
+  const smoothScrollToNext = () => {
+    const currentPosition = window.pageYOffset;
+    const windowHeight = window.innerHeight;
+    const targetPosition = windowHeight;
+    
+    const distance = targetPosition - currentPosition;
+    const duration = 1200; // 1.2 seconds for gentle scroll
+    const startTime = performance.now();
+    
+    const easeInOutQuad = (t: number) => {
+      return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    };
+    
+    const animateScroll = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easeProgress = easeInOutQuad(progress);
+      
+      window.scrollTo(0, currentPosition + distance * easeProgress);
+      
+      if (progress < 1) {
+        requestAnimationFrame(animateScroll);
+      }
+    };
+    
+    requestAnimationFrame(animateScroll);
+  };
+
   return (
     <section id="home" className="relative h-screen overflow-hidden">
       {/* Hero background - using stunning panoramic view of Egyptian coastline */}
@@ -43,14 +71,9 @@ export function HeroSection() {
       </div>
       
       <button 
-        onClick={() => {
-          const nextSection = document.querySelector('#home + section');
-          if (nextSection) {
-            nextSection.scrollIntoView({ behavior: 'smooth' });
-          }
-        }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce hover:text-solei-gold transition-colors duration-300 cursor-pointer"
-        aria-label="Scroll to next section"
+        onClick={smoothScrollToNext}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce hover:text-solei-gold transition-colors duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-solei-gold/50 rounded-full p-2"
+        aria-label="Scroll to destinations section"
       >
         <i className="fas fa-chevron-down text-2xl"></i>
       </button>

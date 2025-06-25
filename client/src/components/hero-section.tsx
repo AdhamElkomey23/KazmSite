@@ -6,20 +6,7 @@ export function HeroSection() {
     }
   };
 
-  const handleArrowClick = () => {
-    console.log('Arrow clicked!'); // Debug log
-    
-    // Get viewport height to scroll exactly one screen down
-    const viewportHeight = window.innerHeight;
-    const currentScroll = window.pageYOffset;
-    const targetScroll = currentScroll + viewportHeight;
-    
-    // Use smooth scroll with gentle timing
-    window.scrollTo({
-      top: targetScroll,
-      behavior: 'smooth'
-    });
-  };
+
 
   return (
     <section id="home" className="relative h-screen overflow-hidden">
@@ -57,13 +44,7 @@ export function HeroSection() {
         </div>
       </div>
       
-      <button 
-        onClick={handleArrowClick}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce hover:text-solei-gold transition-colors duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-solei-gold/50 rounded-full p-2"
-        aria-label="Scroll to destinations section"
-      >
-        <i className="fas fa-chevron-down text-2xl"></i>
-      </button>
+
     </section>
   );
 }

@@ -42,9 +42,18 @@ export function HeroSection() {
         </div>
       </div>
       
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+      <button 
+        onClick={() => {
+          const nextSection = document.querySelector('#home + section');
+          if (nextSection) {
+            nextSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        }}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce hover:text-solei-gold transition-colors duration-300 cursor-pointer"
+        aria-label="Scroll to next section"
+      >
         <i className="fas fa-chevron-down text-2xl"></i>
-      </div>
+      </button>
     </section>
   );
 }

@@ -12,7 +12,18 @@ export function Footer() {
             <a href="#" className="hover:text-white transition-colors duration-300">Contact</a>
           </div>
           <div className="mt-8 pt-8 border-t border-white/10 text-white/40 text-sm">
-            © 2024 Soléi Travel. All rights reserved.
+            <div className="mb-2">© 2024 Soléi Travel. All rights reserved.</div>
+            <div>
+              Powered and Polished by{' '}
+              <a 
+                href="https://traveldigitalera.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-solei-gold hover:text-yellow-400 transition-colors duration-300"
+              >
+                Travel Digital Era
+              </a>
+            </div>
           </div>
         </div>
       </div>

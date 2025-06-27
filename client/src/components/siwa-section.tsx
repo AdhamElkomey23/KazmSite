@@ -1,3 +1,5 @@
+import { VideoBackground } from './video-background';
+
 export function SiwaSection() {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -10,14 +12,14 @@ export function SiwaSection() {
     <section id="siwa" className="relative min-h-screen bg-solei-teal">
       {/* Siwa Hero */}
       <div className="relative h-screen overflow-hidden">
-        {/* Siwa oasis landscape with palm trees and traditional architecture */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center" 
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080')`
-          }}
-        />
-        <div className="absolute inset-0 bg-solei-teal/40"></div>
+        <VideoBackground
+          webmSrc="/attached_assets/siwa_1751042722081.mp4"
+          mp4Src="/attached_assets/siwa_1751042722081.mp4"
+          posterSrc="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080"
+          className="absolute inset-0"
+        >
+          <div className="absolute inset-0 bg-black/30"></div>
+        </VideoBackground>
         
         <div className="relative z-10 h-full flex items-center">
           <div className="max-w-7xl mx-auto px-6 sm:px-8">

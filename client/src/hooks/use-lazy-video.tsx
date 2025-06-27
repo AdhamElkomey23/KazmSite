@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { useIntersectionObserver } from "./use-intersection-observer";
 
 interface UseLazyVideoOptions {
   threshold?: number;
@@ -10,14 +9,23 @@ export function useLazyVideo(options: UseLazyVideoOptions = {}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const { ref: observerRef, isIntersecting } = useIntersectionObserver({
-    threshold: options.threshold || 0.5,
-    rootMargin: options.rootMargin || '0px 0px -50px 0px',
-  });
+  const [isIntersecting, setIsIntersecting] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsIntersecting(entry.isIntersecting);
+      },
+      {
+        threshold: options.threshold || 0.5,
+        rootMargin: options.rootMargin || '0px 0px -50px 0px',
+      }
+    );
+
+    observer.observe(video);
 
     const handleCanPlay = () => {
       setIsVideoReady(true);
@@ -37,41 +45,38 @@ export function useLazyVideo(options: UseLazyVideoOptions = {}) {
     video.addEventListener('loadeddata', handleLoadedData);
     video.addEventListener('error', handleError);
 
-    // Start loading when intersecting
-    if (isIntersecting && !video.src && video.children.length > 0) {
-      video.load();
-    }
-
     return () => {
+      observer.unobserve(video);
       video.removeEventListener('canplay', handleCanPlay);
       video.removeEventListener('loadeddata', handleLoadedData);
       video.removeEventListener('error', handleError);
     };
-  }, [isIntersecting]);
+  }, [options.threshold, options.rootMargin]);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !isVideoReady) return;
+    if (!video) return;
 
     if (isIntersecting) {
-      video.play().catch((error) => {
-        console.error('Video play failed:', error);
-        setHasError(true);
-      });
+      // Start loading video when it comes into view
+      if (video.readyState === 0) {
+        video.load();
+      }
+      
+      // Play video when ready
+      if (isVideoReady) {
+        video.play().catch((error) => {
+          console.error('Video play failed:', error);
+          setHasError(true);
+        });
+      }
     } else {
       video.pause();
     }
   }, [isIntersecting, isVideoReady]);
 
-  // Use callback ref to handle both video and observer refs
-  const combinedRef = (node: HTMLVideoElement | null) => {
-    videoRef.current = node;
-    // Cast to any to avoid TypeScript readonly error
-    (observerRef as any).current = node;
-  };
-
   return { 
-    ref: combinedRef, 
+    ref: videoRef, 
     isIntersecting, 
     isVideoReady,
     hasError 

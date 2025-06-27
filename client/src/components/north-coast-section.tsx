@@ -83,12 +83,7 @@ export function NorthCoastSection() {
                 alt="North Coast pristine beach" 
                 className="w-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300"
               />
-              {/* Water sports and activities on the coast */}
-              <img 
-                src="https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
-                alt="Water sports activities" 
-                className="w-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300"
-              />
+
             </div>
             <div className="space-y-8">
               {/* Sunset view from North Coast resort */}

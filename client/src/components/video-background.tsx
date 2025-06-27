@@ -37,6 +37,7 @@ export function VideoBackground({
         muted
         loop
         playsInline
+        src={mp4Src}
       >
         <source src={mp4Src} type="video/mp4" />
         <source src={webmSrc} type="video/webm" />

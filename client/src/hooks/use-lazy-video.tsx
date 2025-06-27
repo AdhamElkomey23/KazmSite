@@ -17,7 +17,6 @@ export function useLazyVideo(options: UseLazyVideoOptions = {}) {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        console.log('Video intersection:', entry.isIntersecting, video.src);
         setIsIntersecting(entry.isIntersecting);
       },
       {
@@ -29,19 +28,17 @@ export function useLazyVideo(options: UseLazyVideoOptions = {}) {
     observer.observe(video);
 
     const handleCanPlay = () => {
-      console.log('Video can play:', video.src);
       setIsVideoReady(true);
       setHasError(false);
     };
 
     const handleError = (e: any) => {
-      console.error('Video error:', e, video.src);
+      console.error('Video loading error:', e);
       setHasError(true);
       setIsVideoReady(false);
     };
 
     const handleLoadedData = () => {
-      console.log('Video loaded data:', video.src);
       setIsVideoReady(true);
     };
 
@@ -62,8 +59,8 @@ export function useLazyVideo(options: UseLazyVideoOptions = {}) {
     if (!video) return;
 
     if (isIntersecting) {
-      // Start loading video when it comes into view
-      if (video.readyState === 0) {
+      // Force load video when it comes into view
+      if (video.readyState === 0 || !video.src) {
         video.load();
       }
       

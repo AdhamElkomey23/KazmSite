@@ -2,11 +2,26 @@ import { useState, useEffect } from "react";
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isDarkBackground, setIsDarkBackground] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100);
+      const scrollY = window.scrollY;
+      setIsScrolled(scrollY > 100);
+      
+      // Determine if we're over a dark or light background
+      // Hero section (0-800px): dark background
+      // Destinations overview (800-1600px): white background  
+      // North Coast (1600-3200px): dark background
+      // Siwa (3200-4800px): cream background (light)
+      // Experiences (4800-5600px): white background
+      // Contact (5600+): dark background
+      
+      const isDark = scrollY < 700 || 
+                    (scrollY >= 1500 && scrollY < 3100) || 
+                    scrollY >= 5500;
+      setIsDarkBackground(isDark);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -23,12 +38,18 @@ export function Navigation() {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white/20 backdrop-blur-md' : 'bg-white/10 backdrop-blur-md'
-    } border-b border-white/20`}>
+      isScrolled 
+        ? isDarkBackground 
+          ? 'bg-black/30 backdrop-blur-md border-b border-white/20' 
+          : 'bg-white/90 backdrop-blur-md border-b border-gray-200 shadow-sm'
+        : 'bg-white/10 backdrop-blur-md border-b border-white/20'
+    }`}>
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0">
-            <h1 className="text-2xl font-serif font-bold text-white cursor-pointer" 
+            <h1 className={`text-2xl font-serif font-bold cursor-pointer transition-colors duration-300 ${
+              isDarkBackground ? 'text-white' : 'text-solei-navy'
+            }`} 
                 onClick={() => scrollToSection('home')}>
               Soléi
             </h1>
@@ -38,25 +59,33 @@ export function Navigation() {
             <div className="ml-10 flex items-baseline space-x-8">
               <button 
                 onClick={() => scrollToSection('home')}
-                className="text-white hover:text-solei-gold transition-colors duration-300 font-medium"
+                className={`hover:text-solei-gold transition-colors duration-300 font-medium ${
+                  isDarkBackground ? 'text-white' : 'text-solei-navy'
+                }`}
               >
                 Home
               </button>
               <button 
                 onClick={() => scrollToSection('north-coast')}
-                className="text-white hover:text-solei-gold transition-colors duration-300 font-medium"
+                className={`hover:text-solei-gold transition-colors duration-300 font-medium ${
+                  isDarkBackground ? 'text-white' : 'text-solei-navy'
+                }`}
               >
                 North Coast
               </button>
               <button 
                 onClick={() => scrollToSection('siwa')}
-                className="text-white hover:text-solei-gold transition-colors duration-300 font-medium"
+                className={`hover:text-solei-gold transition-colors duration-300 font-medium ${
+                  isDarkBackground ? 'text-white' : 'text-solei-navy'
+                }`}
               >
                 Siwa Oasis
               </button>
               <button 
                 onClick={() => scrollToSection('experiences')}
-                className="text-white hover:text-solei-gold transition-colors duration-300 font-medium"
+                className={`hover:text-solei-gold transition-colors duration-300 font-medium ${
+                  isDarkBackground ? 'text-white' : 'text-solei-navy'
+                }`}
               >
                 Experiences
               </button>
@@ -72,7 +101,9 @@ export function Navigation() {
           <div className="md:hidden">
             <button 
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-white hover:text-solei-gold"
+              className={`transition-colors duration-300 ${
+                isDarkBackground ? 'text-white hover:text-solei-gold' : 'text-solei-navy hover:text-solei-gold'
+              }`}
             >
               <i className="fas fa-bars text-xl"></i>
             </button>
@@ -82,28 +113,38 @@ export function Navigation() {
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-white/10 backdrop-blur-md rounded-lg mt-2">
+            <div className={`px-2 pt-2 pb-3 space-y-1 backdrop-blur-md rounded-lg mt-2 ${
+              isDarkBackground ? 'bg-black/20' : 'bg-white/90 border border-gray-200'
+            }`}>
               <button 
                 onClick={() => scrollToSection('home')}
-                className="block text-white hover:text-solei-gold transition-colors duration-300 font-medium px-3 py-2 w-full text-left"
+                className={`block hover:text-solei-gold transition-colors duration-300 font-medium px-3 py-2 w-full text-left ${
+                  isDarkBackground ? 'text-white' : 'text-solei-navy'
+                }`}
               >
                 Home
               </button>
               <button 
                 onClick={() => scrollToSection('north-coast')}
-                className="block text-white hover:text-solei-gold transition-colors duration-300 font-medium px-3 py-2 w-full text-left"
+                className={`block hover:text-solei-gold transition-colors duration-300 font-medium px-3 py-2 w-full text-left ${
+                  isDarkBackground ? 'text-white' : 'text-solei-navy'
+                }`}
               >
                 North Coast
               </button>
               <button 
                 onClick={() => scrollToSection('siwa')}
-                className="block text-white hover:text-solei-gold transition-colors duration-300 font-medium px-3 py-2 w-full text-left"
+                className={`block hover:text-solei-gold transition-colors duration-300 font-medium px-3 py-2 w-full text-left ${
+                  isDarkBackground ? 'text-white' : 'text-solei-navy'
+                }`}
               >
                 Siwa Oasis
               </button>
               <button 
                 onClick={() => scrollToSection('experiences')}
-                className="block text-white hover:text-solei-gold transition-colors duration-300 font-medium px-3 py-2 w-full text-left"
+                className={`block hover:text-solei-gold transition-colors duration-300 font-medium px-3 py-2 w-full text-left ${
+                  isDarkBackground ? 'text-white' : 'text-solei-navy'
+                }`}
               >
                 Experiences
               </button>

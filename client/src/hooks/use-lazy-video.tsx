@@ -20,14 +20,26 @@ export function useLazyVideo(options: UseLazyVideoOptions = {}) {
         setIsIntersecting(entry.isIntersecting);
       },
       {
-        threshold: options.threshold || 0.5,
-        rootMargin: options.rootMargin || '0px 0px -50px 0px',
+        threshold: options.threshold || 0.1,
+        rootMargin: options.rootMargin || '200px 0px 200px 0px',
       }
     );
 
     observer.observe(video);
 
-    const handleCanPlay = () => {
+    const handleCanPlayThrough = () => {
+      setIsVideoReady(true);
+      setHasError(false);
+    };
+
+    const handleLoadedMetadata = () => {
+      // Video metadata is loaded, start playing
+      if (isIntersecting) {
+        video.play().catch(() => setHasError(true));
+      }
+    };
+
+    const handleLoadedData = () => {
       setIsVideoReady(true);
       setHasError(false);
     };
@@ -38,43 +50,41 @@ export function useLazyVideo(options: UseLazyVideoOptions = {}) {
       setIsVideoReady(false);
     };
 
-    const handleLoadedData = () => {
-      setIsVideoReady(true);
-    };
-
-    video.addEventListener('canplay', handleCanPlay);
+    video.addEventListener('canplaythrough', handleCanPlayThrough);
+    video.addEventListener('loadedmetadata', handleLoadedMetadata);
     video.addEventListener('loadeddata', handleLoadedData);
     video.addEventListener('error', handleError);
 
+    // Start loading immediately
+    if (video.src) {
+      video.load();
+    }
+
     return () => {
       observer.unobserve(video);
-      video.removeEventListener('canplay', handleCanPlay);
+      video.removeEventListener('canplaythrough', handleCanPlayThrough);
+      video.removeEventListener('loadedmetadata', handleLoadedMetadata);
       video.removeEventListener('loadeddata', handleLoadedData);
       video.removeEventListener('error', handleError);
     };
-  }, [options.threshold, options.rootMargin]);
+  }, [options.threshold, options.rootMargin, isIntersecting]);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    if (isIntersecting) {
-      // Force load video when it comes into view
-      if (video.readyState === 0 || !video.src) {
-        video.load();
-      }
-      
-      // Play video when ready
-      if (isVideoReady) {
-        video.play().catch((error) => {
+    if (isIntersecting && isVideoReady && !hasError) {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((error) => {
           console.error('Video play failed:', error);
           setHasError(true);
         });
       }
-    } else {
+    } else if (!isIntersecting) {
       video.pause();
     }
-  }, [isIntersecting, isVideoReady]);
+  }, [isIntersecting, isVideoReady, hasError]);
 
   return { 
     ref: videoRef, 

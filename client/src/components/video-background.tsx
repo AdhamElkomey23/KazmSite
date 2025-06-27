@@ -19,9 +19,9 @@ export function VideoBackground({
 
   return (
     <div className={`relative overflow-hidden ${className}`}>
-      {/* Fallback background image - shown when video fails or before video loads */}
+      {/* Static background that shows until video is ready */}
       <div 
-        className={`absolute inset-0 bg-cover bg-center transition-opacity duration-500 ${
+        className={`absolute inset-0 bg-cover bg-center transition-opacity duration-700 ${
           isVideoReady && !hasError ? 'opacity-0' : 'opacity-100'
         }`}
         style={{ backgroundImage: `url(${posterSrc})` }}
@@ -30,18 +30,19 @@ export function VideoBackground({
       {/* Video element */}
       <video
         ref={ref}
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
           isVideoReady && !hasError ? 'opacity-100' : 'opacity-0'
         }`}
-        preload="metadata"
+        preload="auto"
         muted
         loop
         playsInline
+        autoPlay
+        controls={false}
         src={mp4Src}
       >
         <source src={mp4Src} type="video/mp4" />
         <source src={webmSrc} type="video/webm" />
-        Your browser doesn't support HTML5 video.
       </video>
 
       {children}

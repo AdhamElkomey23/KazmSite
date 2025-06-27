@@ -15,23 +15,34 @@ export function VideoBackground({
   className = "", 
   children 
 }: VideoBackgroundProps) {
-  const { ref } = useLazyVideo();
+  const { ref, isVideoReady, hasError } = useLazyVideo();
 
   return (
     <div className={`relative overflow-hidden ${className}`}>
+      {/* Fallback background image - shown when video fails or before video loads */}
+      <div 
+        className={`absolute inset-0 bg-cover bg-center transition-opacity duration-500 ${
+          isVideoReady && !hasError ? 'opacity-0' : 'opacity-100'
+        }`}
+        style={{ backgroundImage: `url(${posterSrc})` }}
+      />
+      
+      {/* Video element */}
       <video
         ref={ref}
-        className="absolute inset-0 w-full h-full object-cover"
-        preload="none"
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+          isVideoReady && !hasError ? 'opacity-100' : 'opacity-0'
+        }`}
+        preload="metadata"
         muted
         loop
         playsInline
-        poster={posterSrc}
       >
-        <source src={webmSrc} type="video/webm" />
         <source src={mp4Src} type="video/mp4" />
+        <source src={webmSrc} type="video/webm" />
         Your browser doesn't support HTML5 video.
       </video>
+
       {children}
     </div>
   );

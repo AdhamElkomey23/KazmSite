@@ -1,3 +1,5 @@
+import { VideoBackground } from "./video-background";
+
 export function HeroSection() {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -10,15 +12,15 @@ export function HeroSection() {
 
   return (
     <section id="home" className="relative h-screen overflow-hidden">
-      {/* Hero background - using stunning panoramic view of Egyptian coastline */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat" 
-        style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080')`
-        }}
-      />
-      
-      <div className="absolute inset-0 bg-black/40"></div>
+      {/* Hero video background - authentic North Coast footage */}
+      <VideoBackground
+        webmSrc="/attached_assets/northcoast_1751038997736.mp4"
+        mp4Src="/attached_assets/northcoast_1751038997736.mp4"
+        posterSrc="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080"
+        className="absolute inset-0 w-full h-full"
+      >
+        <div className="absolute inset-0 bg-black/40"></div>
+      </VideoBackground>
       
       <div className="relative z-10 h-full flex items-center justify-center text-center">
         <div className="max-w-4xl mx-auto px-6">

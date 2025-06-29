@@ -7,7 +7,7 @@ interface SimpleVideoProps {
 
 export function SimpleVideo({ src, fallbackImage, className = "", children }: SimpleVideoProps) {
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div className={`relative overflow-hidden ${className}`} style={{ zIndex: 1 }}>
       {/* Video element - load immediately with no poster */}
       <video
         className="absolute inset-0 w-full h-full object-cover"
@@ -15,22 +15,40 @@ export function SimpleVideo({ src, fallbackImage, className = "", children }: Si
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
         controls={false}
         src={src}
-        style={{ backgroundColor: '#0d4a4f' }}
-        onLoadedMetadata={(e) => {
-          // Ensure video starts playing as soon as metadata is loaded
-          e.currentTarget.play().catch(() => {
-            console.log('Autoplay failed for:', src);
-          });
+        style={{ 
+          backgroundColor: '#0d4a4f',
+          zIndex: 1
         }}
-        onError={() => {
-          console.log('Video failed to load:', src);
+        onLoadedMetadata={(e) => {
+          console.log('Video metadata loaded:', src);
+          // Ensure video starts playing as soon as metadata is loaded
+          const playPromise = e.currentTarget.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              console.log('Autoplay failed for:', src);
+            });
+          }
+        }}
+        onCanPlay={() => {
+          console.log('Video can play:', src);
+        }}
+        onPlay={() => {
+          console.log('Video started playing:', src);
+        }}
+        onLoadedData={() => {
+          console.log('Video data loaded:', src);
+        }}
+        onError={(e) => {
+          console.log('Video failed to load:', src, e);
         }}
       />
 
-      {children}
+      <div style={{ position: 'relative', zIndex: 10 }}>
+        {children}
+      </div>
     </div>
   );
 }

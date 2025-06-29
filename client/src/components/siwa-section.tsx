@@ -9,7 +9,7 @@ export function SiwaSection() {
   };
 
   return (
-    <section id="siwa" className="relative min-h-screen bg-solei-teal">
+    <section id="siwa" className="relative min-h-screen">
       {/* Siwa Hero */}
       <div className="relative h-screen overflow-hidden">
         <SimpleVideo

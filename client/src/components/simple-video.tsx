@@ -1,5 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
-
 interface SimpleVideoProps {
   src: string;
   fallbackImage: string;
@@ -8,57 +6,40 @@ interface SimpleVideoProps {
 }
 
 export function SimpleVideo({ src, fallbackImage, className = "", children }: SimpleVideoProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [showVideo, setShowVideo] = useState(false);
-  const [hasError, setHasError] = useState(false);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const handleCanPlay = () => {
-      setShowVideo(true);
-      setHasError(false);
-      video.play().catch(() => {
-        setHasError(true);
-        setShowVideo(false);
-      });
-    };
-
-    const handleError = () => {
-      setHasError(true);
-      setShowVideo(false);
-    };
-
-    video.addEventListener('canplay', handleCanPlay);
-    video.addEventListener('error', handleError);
-
-    // Force load the video
-    video.load();
-
-    return () => {
-      video.removeEventListener('canplay', handleCanPlay);
-      video.removeEventListener('error', handleError);
-    };
-  }, []);
-
   return (
     <div className={`relative overflow-hidden ${className}`}>
-      {/* Background image - always visible until video is ready */}
+      {/* Fallback background image - always visible */}
       <div 
-        className={`absolute inset-0 bg-cover bg-center ${showVideo ? 'opacity-0' : 'opacity-100'} transition-opacity duration-1000`}
-        style={{ backgroundImage: `url(${fallbackImage})` }}
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ 
+          backgroundImage: `url(${fallbackImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center'
+        }}
       />
       
-      {/* Video element */}
+      {/* Video element - starts transparent, becomes visible when playing */}
       <video
-        ref={videoRef}
-        className={`absolute inset-0 w-full h-full object-cover ${showVideo ? 'opacity-100' : 'opacity-0'} transition-opacity duration-1000`}
+        className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000"
+        autoPlay
         muted
         loop
         playsInline
         preload="auto"
         src={src}
+        onError={(e) => {
+          console.log('Video failed to load:', src);
+          // Keep video hidden on error
+          e.currentTarget.style.opacity = '0';
+        }}
+        onCanPlay={(e) => {
+          console.log('Video ready to play:', src);
+          e.currentTarget.style.opacity = '1';
+        }}
+        onPlaying={(e) => {
+          console.log('Video is playing:', src);
+          e.currentTarget.style.opacity = '1';
+        }}
       />
 
       {children}

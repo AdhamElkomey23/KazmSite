@@ -9,18 +9,28 @@ export function SiwaSection() {
   };
 
   return (
-    <section id="siwa" className="relative min-h-screen">
+    <section id="siwa" className="relative min-h-screen" style={{ background: 'none' }}>
       {/* Siwa Hero */}
-      <div className="relative h-screen overflow-hidden">
-        <SimpleVideo
+      <div className="relative h-screen overflow-hidden" style={{ background: '#0d4a4f' }}>
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          controls={false}
           src="/attached_assets/siwa_1751042722081.mp4"
-          fallbackImage="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080"
-          className="absolute inset-0"
-        >
-          <div className="absolute inset-0 bg-black/30"></div>
-        </SimpleVideo>
+          style={{ 
+            backgroundColor: '#0d4a4f',
+            zIndex: 1
+          }}
+          onError={() => console.log('Direct video error: siwa')}
+          onPlay={() => console.log('Direct video playing: siwa')}
+        />
+        <div className="absolute inset-0 bg-black/30" style={{ zIndex: 2 }}></div>
         
-        <div className="relative z-10 h-full flex items-center">
+        <div className="relative h-full flex items-center" style={{ zIndex: 10 }}>
           <div className="max-w-7xl mx-auto px-6 sm:px-8">
             <div className="max-w-3xl">
               <h2 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">

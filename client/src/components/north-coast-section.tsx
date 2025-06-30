@@ -22,27 +22,27 @@ export function NorthCoastSection() {
         <div className="relative z-10 h-full flex items-center">
           <div className="max-w-7xl mx-auto px-6 sm:px-8">
             <div className="max-w-3xl">
-              <h2 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">
+              <h2 className="text-5xl md:text-6xl font-serif font-bold text-solei-navy mb-6 drop-shadow-lg">
                 North Coast
               </h2>
-              <p className="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed">
+              <p className="text-xl md:text-2xl text-slate-700 mb-8 leading-relaxed drop-shadow-md">
                 Where the Mediterranean meets Egyptian hospitality. Discover pristine beaches, 
                 luxury resorts, and the perfect blend of relaxation and adventure.
               </p>
               <div className="flex flex-wrap gap-4 mb-8">
-                <span className="bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
+                <span className="bg-white/80 backdrop-blur-sm text-solei-navy px-4 py-2 rounded-full text-sm font-medium shadow-md">
                   <i className="fas fa-umbrella-beach mr-2"></i>Luxury Resorts
                 </span>
-                <span className="bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
+                <span className="bg-white/80 backdrop-blur-sm text-solei-navy px-4 py-2 rounded-full text-sm font-medium shadow-md">
                   <i className="fas fa-water mr-2"></i>Crystal Waters
                 </span>
-                <span className="bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
+                <span className="bg-white/80 backdrop-blur-sm text-solei-navy px-4 py-2 rounded-full text-sm font-medium shadow-md">
                   <i className="fas fa-cocktail mr-2"></i>Beach Clubs
                 </span>
               </div>
               <button 
                 onClick={() => scrollToSection('contact')}
-                className="bg-solei-coral text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-red-500 transition-all duration-300 transform hover:scale-105"
+                className="bg-solei-teal text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-teal-600 transition-all duration-300 transform hover:scale-105 shadow-lg"
               >
                 Explore North Coast
               </button>

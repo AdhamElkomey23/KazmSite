@@ -22,10 +22,10 @@ export function NorthCoastSection() {
         <div className="relative z-10 h-full flex items-center">
           <div className="max-w-7xl mx-auto px-6 sm:px-8">
             <div className="max-w-3xl">
-              <h2 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">
+              <h2 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}>
                 North Coast
               </h2>
-              <p className="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed">
+              <p className="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed" style={{ textShadow: '1px 1px 3px rgba(0,0,0,0.4)' }}>
                 Where the Mediterranean meets Egyptian hospitality. Discover pristine beaches, 
                 luxury resorts, and the perfect blend of relaxation and adventure.
               </p>

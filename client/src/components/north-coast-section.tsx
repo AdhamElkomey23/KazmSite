@@ -21,7 +21,7 @@ export function NorthCoastSection() {
         
         <div className="relative z-10 h-full flex items-center">
           <div className="max-w-7xl mx-auto px-6 sm:px-8">
-            <div className="max-w-3xl bg-black/20 backdrop-blur-sm rounded-2xl p-8">
+            <div className="max-w-3xl">
               <h2 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">
                 North Coast
               </h2>

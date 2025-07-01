@@ -12,6 +12,10 @@ export function Footer() {
             <a href="#" className="hover:text-white transition-colors duration-300">Contact</a>
           </div>
           <div className="mt-8 pt-8 border-t border-white/10 text-white/40 text-sm">
+            <div className="mb-4 space-y-1">
+              <div>Email: <a href="mailto:hello@soléi.com" className="text-solei-gold hover:text-yellow-400 transition-colors duration-300">hello@soléi.com</a></div>
+              <div>Phone: <a href="tel:+201206887575" className="text-solei-gold hover:text-yellow-400 transition-colors duration-300">+20 120 688 7575</a></div>
+            </div>
             <div className="mb-2">© 2024 Soléi Travel. All rights reserved.</div>
             <div>
               Powered and Polished by{' '}

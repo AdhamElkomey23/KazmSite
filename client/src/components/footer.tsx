@@ -7,9 +7,9 @@ export function Footer() {
           <p className="text-white/60 mb-6">Discover Egypt's Hidden Treasures</p>
           <div className="flex justify-center space-x-8 text-white/40 text-sm">
             <a href="#" className="hover:text-white transition-colors duration-300">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors duration-300">Terms of Service</a>
+            <a href="/terms-of-service" className="hover:text-white transition-colors duration-300">Terms of Service</a>
             <a href="#" className="hover:text-white transition-colors duration-300">About Us</a>
-            <a href="#" className="hover:text-white transition-colors duration-300">Contact</a>
+            <a href="#contact" className="hover:text-white transition-colors duration-300">Contact</a>
           </div>
           <div className="mt-8 pt-8 border-t border-white/10 text-white/40 text-sm">
             <div className="mb-4 space-y-1">

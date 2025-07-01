@@ -63,11 +63,11 @@ export function ContactSection() {
             <div className="space-y-4 mb-8">
               <div className="flex items-center">
                 <i className="fas fa-phone text-solei-gold mr-4"></i>
-                <span>+20 (0) 123 456 789</span>
+                <a href="tel:+201206887575" className="hover:text-solei-gold transition-colors duration-300">+20 120 688 7575</a>
               </div>
               <div className="flex items-center">
                 <i className="fas fa-envelope text-solei-gold mr-4"></i>
-                <span>info@solei-egypt.com</span>
+                <a href="mailto:hello@soléi.com" className="hover:text-solei-gold transition-colors duration-300">hello@soléi.com</a>
               </div>
               <div className="flex items-center">
                 <i className="fas fa-map-marker-alt text-solei-gold mr-4"></i>

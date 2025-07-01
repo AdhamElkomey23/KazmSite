@@ -1,3 +1,5 @@
+import { Link } from "wouter";
+
 export function Footer() {
   return (
     <footer className="bg-solei-navy border-t border-white/10 py-12">
@@ -7,7 +9,7 @@ export function Footer() {
           <p className="text-white/60 mb-6">Discover Egypt's Hidden Treasures</p>
           <div className="flex justify-center space-x-8 text-white/40 text-sm">
             <a href="#" className="hover:text-white transition-colors duration-300">Privacy Policy</a>
-            <a href="/terms-of-service" className="hover:text-white transition-colors duration-300">Terms of Service</a>
+            <Link href="/terms-of-service" className="hover:text-white transition-colors duration-300">Terms of Service</Link>
             <a href="#" className="hover:text-white transition-colors duration-300">About Us</a>
             <a href="#contact" className="hover:text-white transition-colors duration-300">Contact</a>
           </div>

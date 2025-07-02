@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Building2, MapPin, Plane, Hotel, Waves, Mountain, Star, Users, Car, Utensils, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Building2, MapPin, Plane, Hotel, Waves, Mountain, Star, Users, Car, Utensils, ChevronLeft, ChevronRight, Anchor, Umbrella, Zap, UtensilsCrossed, Sparkles, Music } from 'lucide-react';
 import { SimpleVideo } from '@/components/simple-video';
 import resortsData from '@/data/resorts.json';
 import experiencesData from '@/data/experiences.json';
@@ -318,6 +318,26 @@ function ResortsCarousel() {
   );
 }
 
+// Helper function to get icon for experience category
+function getExperienceIcon(category: string) {
+  switch (category) {
+    case 'water-sports':
+      return Anchor;
+    case 'relaxation':
+      return Umbrella;
+    case 'adventure':
+      return Zap;
+    case 'dining':
+      return UtensilsCrossed;
+    case 'wellness':
+      return Sparkles;
+    case 'nightlife':
+      return Music;
+    default:
+      return Star;
+  }
+}
+
 // Experiences Grid Component
 function ExperiencesGrid() {
   const [selectedExperience, setSelectedExperience] = useState<any>(null);
@@ -333,35 +353,62 @@ function ExperiencesGrid() {
         </p>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {experiencesData.map((experience, index) => (
-            <div key={experience.name} className="group relative rounded-xl overflow-hidden shadow-lg bg-white cursor-pointer" onClick={() => setSelectedExperience(experience)}>
-              <div className="relative h-64 overflow-hidden">
-                {experience.type === 'video' ? (
-                  <SimpleVideo
-                    src={experience.img}
-                    fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                ) : (
-                  <img 
-                    src={experience.img} 
-                    alt={experience.name} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <h3 className="text-lg font-serif font-bold mb-1">{experience.name}</h3>
-                  <p className="text-sm opacity-90">{experience.blurb}</p>
-                </div>
-                <div className="absolute top-4 right-4">
-                  <span className="bg-solei-coral text-white px-3 py-1 rounded-full text-xs font-medium">
-                    {experience.price}
-                  </span>
+          {experiencesData.map((experience, index) => {
+            const IconComponent = getExperienceIcon(experience.category);
+            return (
+              <div 
+                key={experience.name} 
+                className="group relative rounded-xl overflow-hidden shadow-lg bg-white cursor-pointer transform transition-all duration-300 hover:scale-105 hover:shadow-xl" 
+                onClick={() => setSelectedExperience(experience)}
+              >
+                <div className="relative h-64 overflow-hidden">
+                  {experience.type === 'video' ? (
+                    <SimpleVideo
+                      src={experience.img}
+                      fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <img 
+                      src={experience.img} 
+                      alt={experience.name} 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  
+                  {/* Category Icon Badge */}
+                  <div className="absolute top-4 left-4">
+                    <div className="flex items-center gap-2 bg-white/90 text-solei-navy px-3 py-1 rounded-full text-xs font-medium">
+                      <IconComponent className="w-3 h-3" />
+                      <span className="capitalize">{experience.category.replace('-', ' ')}</span>
+                    </div>
+                  </div>
+                  
+                  {/* Price Badge */}
+                  <div className="absolute top-4 right-4">
+                    <span className="bg-solei-coral text-white px-3 py-1 rounded-full text-xs font-medium">
+                      {experience.price}
+                    </span>
+                  </div>
+                  
+                  {/* Content Overlay */}
+                  <div className="absolute bottom-4 left-4 right-4 text-white">
+                    <div className="flex items-start gap-2 mb-1">
+                      <IconComponent className="w-5 h-5 text-solei-gold mt-0.5 flex-shrink-0" />
+                      <h3 className="text-lg font-serif font-bold">{experience.name}</h3>
+                    </div>
+                    <p className="text-sm opacity-90">{experience.blurb}</p>
+                    <div className="mt-2 flex items-center gap-2 text-xs opacity-75">
+                      <span>{experience.duration}</span>
+                      <span>•</span>
+                      <span>{experience.category.replace('-', ' ')}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -387,14 +434,32 @@ function ExperiencesGrid() {
               </button>
             </div>
             <div className="p-6">
-              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-2">{selectedExperience.name}</h3>
+              <div className="flex items-start gap-3 mb-4">
+                {(() => {
+                  const IconComponent = getExperienceIcon(selectedExperience.category);
+                  return <IconComponent className="w-6 h-6 text-solei-teal mt-1 flex-shrink-0" />;
+                })()}
+                <div className="flex-1">
+                  <h3 className="text-2xl font-serif font-bold text-solei-navy mb-2">{selectedExperience.name}</h3>
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="inline-flex items-center gap-1 bg-solei-teal/10 text-solei-teal px-3 py-1 rounded-full text-sm font-medium capitalize">
+                      {(() => {
+                        const IconComponent = getExperienceIcon(selectedExperience.category);
+                        return <IconComponent className="w-3 h-3" />;
+                      })()}
+                      {selectedExperience.category.replace('-', ' ')}
+                    </span>
+                  </div>
+                </div>
+              </div>
               <div className="flex items-center gap-4 mb-4 text-sm text-gray-600">
                 <span>Duration: {selectedExperience.duration}</span>
                 <span>•</span>
                 <span className="font-semibold text-solei-coral">{selectedExperience.price}</span>
               </div>
               <p className="text-gray-600 mb-6">{selectedExperience.description}</p>
-              <button className="w-full bg-solei-teal text-white py-3 rounded-lg font-semibold hover:bg-teal-600 transition-colors duration-200">
+              <button className="w-full flex items-center justify-center gap-2 bg-solei-teal text-white py-3 rounded-lg font-semibold hover:bg-teal-600 transition-colors duration-200">
+                <Star className="w-4 h-4" />
                 Add to Itinerary
               </button>
             </div>

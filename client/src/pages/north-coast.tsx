@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Building2, MapPin, Plane, Hotel, Waves, Mountain, Star, Users, Car, Utensils, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SimpleVideo } from '@/components/simple-video';
 import resortsData from '@/data/resorts.json';
 import experiencesData from '@/data/experiences.json';
@@ -107,18 +108,29 @@ function Hero() {
 function ResortsCarousel() {
   const [selectedResort, setSelectedResort] = useState<any>(null);
   const [activeCategory, setActiveCategory] = useState('all');
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   const categories = [
-    { id: 'all', label: 'All Resorts' },
-    { id: 'flagship', label: 'Flagship Escapes' },
-    { id: 'boutique', label: 'Boutique Hideaways' },
-    { id: 'marassi', label: 'Marassi Lifestyle' },
-    { id: 'new-icons', label: 'New Icons' }
+    { id: 'all', label: 'All Resorts', icon: Building2 },
+    { id: 'flagship', label: 'Flagship Escapes', icon: Star },
+    { id: 'boutique', label: 'Boutique Hideaways', icon: Mountain },
+    { id: 'marassi', label: 'Marassi Lifestyle', icon: Waves },
+    { id: 'new-icons', label: 'New Icons', icon: Plane }
   ];
 
   const filteredResorts = activeCategory === 'all' 
     ? resortsData 
     : resortsData.filter(resort => resort.category === activeCategory);
+
+  const handleCategoryChange = (categoryId: string) => {
+    if (categoryId === activeCategory) return;
+    
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setActiveCategory(categoryId);
+      setIsTransitioning(false);
+    }, 200);
+  };
 
   const scrollContainer = (direction: 'left' | 'right') => {
     const container = document.getElementById(`resorts-scroll-${activeCategory}`);
@@ -143,19 +155,24 @@ function ResortsCarousel() {
 
         {/* Category Tabs */}
         <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((category) => (
-            <button
-              key={category.id}
-              onClick={() => setActiveCategory(category.id)}
-              className={`px-6 py-3 rounded-full font-medium transition-all duration-300 ${
-                activeCategory === category.id
-                  ? 'bg-solei-teal text-white shadow-lg'
-                  : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
-              }`}
-            >
-              {category.label}
-            </button>
-          ))}
+          {categories.map((category, index) => {
+            const IconComponent = category.icon;
+            return (
+              <button
+                key={category.id}
+                onClick={() => handleCategoryChange(category.id)}
+                className={`flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 animate-fadeInUp ${
+                  activeCategory === category.id
+                    ? 'bg-solei-teal text-white shadow-lg'
+                    : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 hover:border-solei-teal/30'
+                }`}
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <IconComponent className="w-4 h-4" />
+                {category.label}
+              </button>
+            );
+          })}
         </div>
         
         {/* Carousel Container */}
@@ -163,38 +180,43 @@ function ResortsCarousel() {
           {/* Navigation Arrows */}
           <button
             onClick={() => scrollContainer('left')}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-solei-navy p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-solei-navy p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl"
             style={{ marginLeft: '-20px' }}
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
+            <ChevronLeft className="w-6 h-6" />
           </button>
           
           <button
             onClick={() => scrollContainer('right')}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-solei-navy p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-solei-navy p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl"
             style={{ marginRight: '-20px' }}
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
+            <ChevronRight className="w-6 h-6" />
           </button>
 
           {/* Scrollable Resort Cards */}
           <div 
             id={`resorts-scroll-${activeCategory}`}
-            className="flex gap-6 overflow-x-auto scroll-smooth pb-4"
+            className={`flex gap-6 overflow-x-auto scroll-smooth pb-4 ${isTransitioning ? 'opacity-50' : 'opacity-100'} transition-opacity duration-300`}
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            <style jsx>{`
-              div::-webkit-scrollbar {
-                display: none;
-              }
-            `}</style>
+            <style dangerouslySetInnerHTML={{
+              __html: `
+                #resorts-scroll-${activeCategory}::-webkit-scrollbar {
+                  display: none;
+                }
+              `
+            }} />
             
             {filteredResorts.map((resort, index) => (
-              <div key={resort.name} className="flex-none w-80 group relative rounded-xl overflow-hidden shadow-lg bg-white">
+              <div 
+                key={resort.name} 
+                className={`flex-none w-80 group relative rounded-xl overflow-hidden shadow-lg bg-white transform transition-all duration-500 hover:scale-105 hover:shadow-xl animate-slideInFromLeft opacity-0`}
+                style={{ 
+                  animationDelay: `${index * 0.1}s`,
+                  animationFillMode: 'forwards'
+                }}
+              >
                 <div className="relative h-64 overflow-hidden">
                   <img 
                     src={resort.img} 
@@ -202,29 +224,41 @@ function ResortsCarousel() {
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
                     <button
                       onClick={() => setSelectedResort(resort)}
-                      className="bg-solei-coral text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-colors duration-200"
+                      className="flex items-center gap-2 bg-solei-coral text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-all duration-200 hover:scale-105"
                     >
+                      <Hotel className="w-4 h-4" />
                       Explore →
                     </button>
                   </div>
                   
-                  {/* Category Badge */}
+                  {/* Category Badge with Icon */}
                   <div className="absolute top-4 right-4">
-                    <span className="bg-white/90 text-solei-navy px-3 py-1 rounded-full text-xs font-medium capitalize">
+                    <span className="flex items-center gap-1 bg-white/90 text-solei-navy px-3 py-1 rounded-full text-xs font-medium capitalize">
+                      {resort.category === 'flagship' && <Star className="w-3 h-3" />}
+                      {resort.category === 'boutique' && <Mountain className="w-3 h-3" />}
+                      {resort.category === 'marassi' && <Waves className="w-3 h-3" />}
+                      {resort.category === 'new-icons' && <Plane className="w-3 h-3" />}
                       {resort.category.replace('-', ' ')}
                     </span>
                   </div>
                 </div>
                 
                 <div className="p-6">
-                  <h3 className="text-lg font-serif font-bold text-solei-navy mb-2 line-clamp-1">{resort.name}</h3>
+                  <div className="flex items-start gap-2 mb-2">
+                    <MapPin className="w-4 h-4 text-solei-teal mt-1 flex-shrink-0" />
+                    <h3 className="text-lg font-serif font-bold text-solei-navy line-clamp-1">{resort.name}</h3>
+                  </div>
                   <p className="text-gray-600 mb-4 text-sm line-clamp-2">{resort.blurb}</p>
                   <div className="flex flex-wrap gap-2">
                     {resort.amenities?.slice(0, 2).map((amenity) => (
-                      <span key={amenity} className="bg-solei-teal/10 text-solei-teal px-3 py-1 rounded-full text-xs font-medium">
+                      <span key={amenity} className="flex items-center gap-1 bg-solei-teal/10 text-solei-teal px-3 py-1 rounded-full text-xs font-medium">
+                        {amenity.includes('Pool') && <Waves className="w-3 h-3" />}
+                        {amenity.includes('Dining') && <Utensils className="w-3 h-3" />}
+                        {amenity.includes('Family') && <Users className="w-3 h-3" />}
+                        {amenity.includes('Golf') && <Car className="w-3 h-3" />}
                         {amenity}
                       </span>
                     ))}
@@ -242,8 +276,11 @@ function ResortsCarousel() {
 
         {/* Resort Count */}
         <div className="text-center mt-8">
-          <p className="text-gray-500 text-sm">
-            Showing {filteredResorts.length} {activeCategory === 'all' ? 'resort' + (filteredResorts.length !== 1 ? 's' : '') : categories.find(c => c.id === activeCategory)?.label.toLowerCase()}
+          <p className={`text-gray-500 text-sm transition-all duration-300 ${isTransitioning ? 'opacity-50' : 'opacity-100'}`}>
+            <span className="inline-flex items-center gap-1">
+              <Building2 className="w-4 h-4" />
+              Showing {filteredResorts.length} {activeCategory === 'all' ? 'resort' + (filteredResorts.length !== 1 ? 's' : '') : categories.find(c => c.id === activeCategory)?.label.toLowerCase()}
+            </span>
           </p>
         </div>
       </div>

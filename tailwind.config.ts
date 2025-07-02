@@ -11,6 +11,13 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        'solei-teal': '#14B8A6',
+        'solei-coral': '#FF6B6B', 
+        'solei-gold': '#F59E0B',
+        'solei-navy': '#1E3A8A',
+        'datesand': '#F3E9D4',
+        'palmgreen': '#3E533F',
+        'saltlake': '#7FB5B9',
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {
@@ -61,6 +68,10 @@ export default {
           border: "var(--sidebar-border)",
           ring: "var(--sidebar-ring)",
         },
+      },
+      fontFamily: {
+        heading: ['"Cormorant Garamond"', 'serif'],
+        body: ['Inter', 'sans-serif'],
       },
       keyframes: {
         "accordion-down": {

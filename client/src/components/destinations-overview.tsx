@@ -43,25 +43,28 @@ export function DestinationsOverview() {
           </Link>
           
           {/* Siwa Preview */}
-          <div className="group cursor-pointer" onClick={() => scrollToSection('siwa')}>
+          <Link href="/siwa-oasis" className="group cursor-pointer block">
             <div className="relative overflow-hidden rounded-2xl shadow-2xl h-96 mb-6">
-              {/* Siwa oasis dinner experience in the desert */}
-              <img 
-                src="http://travel2egypt.org/wp-content/uploads/2025/06/Siwa-Dinner-.jpg" 
-                alt="Siwa oasis desert dinner experience" 
+              {/* Using your actual Siwa video */}
+              <video 
+                src="/attached_assets/siwa_1751042722081.mp4"
+                autoPlay 
+                muted 
+                loop 
+                playsInline
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-solei-teal/70 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-palmgreen/70 to-transparent"></div>
               <div className="absolute bottom-6 left-6 text-white">
                 <h3 className="text-2xl font-serif font-bold mb-2">Siwa Oasis</h3>
-                <p className="text-white/90">Desert Mystique</p>
+                <p className="text-white/90">Desert Sanctuary</p>
               </div>
             </div>
             <h4 className="text-xl font-semibold text-solei-navy mb-3">Ancient Wonder</h4>
             <p className="text-gray-600 leading-relaxed">
               Journey into the heart of the Western Desert to discover ancient traditions, healing springs, and timeless beauty.
             </p>
-          </div>
+          </Link>
         </div>
       </div>
     </section>

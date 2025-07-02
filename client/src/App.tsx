@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import TermsOfService from "@/pages/terms-of-service";
 import NorthCoast from "@/pages/north-coast";
+import SiwaOasis from "@/pages/siwa-oasis";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -14,6 +15,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/north-coast" component={NorthCoast} />
+      <Route path="/siwa-oasis" component={SiwaOasis} />
       <Route component={NotFound} />
     </Switch>
   );

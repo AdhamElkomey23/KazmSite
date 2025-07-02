@@ -1,3 +1,5 @@
+import { Link } from "wouter";
+
 export function DestinationsOverview() {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -20,11 +22,11 @@ export function DestinationsOverview() {
         
         <div className="grid md:grid-cols-2 gap-12">
           {/* North Coast Preview */}
-          <div className="group cursor-pointer" onClick={() => scrollToSection('north-coast')}>
+          <Link href="/north-coast" className="group block">
             <div className="relative overflow-hidden rounded-2xl shadow-2xl h-96 mb-6">
-              {/* Luxurious beach resort with turquoise waters and white sand */}
+              {/* Use authentic beach image from attachments */}
               <img 
-                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                src="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
                 alt="North Coast luxury beach resort" 
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
@@ -38,7 +40,7 @@ export function DestinationsOverview() {
             <p className="text-gray-600 leading-relaxed">
               Pristine beaches, crystal-clear waters, and world-class resorts await you on Egypt's Mediterranean coastline.
             </p>
-          </div>
+          </Link>
           
           {/* Siwa Preview */}
           <div className="group cursor-pointer" onClick={() => scrollToSection('siwa')}>

@@ -1,0 +1,224 @@
+⛵ North Coast Destination Page – Replit Build Instructions
+0. Project Setup
+Create Repl – Template: React + Vite.
+
+Install deps
+
+bash
+Copy
+Edit
+npm i tailwindcss@latest postcss autoprefixer
+npx tailwindcss init -p
+
+npm i gsap swiper react-leaflet leaflet
+npm i @headlessui/react @heroicons/react  # modal & icons
+Tailwind config – enable JIT, add colour palette:
+
+js
+Copy
+Edit
+theme: {
+   extend: {
+     colors: {
+       sand: '#f6e8d6',
+       medblue: '#00617e',
+       coral: '#ff715b',
+     },
+     fontFamily: {
+       heading: ['"Playfair Display"', 'serif'],
+       body: ['Inter', 'sans-serif'],
+     },
+   },
+},
+postcss.config.js already created by init.
+
+src/index.css – add Tailwind directives plus:
+
+css
+Copy
+Edit
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@600&display=swap');
+1. File / Component Structure
+css
+Copy
+Edit
+src/
+ ├ assets/
+ │   ├ videos/hero.mp4
+ │   ├ images/resorts/{address-beach.jpg, ...}
+ ├ components/
+ │   ├ Hero.jsx
+ │   ├ StickyNav.jsx
+ │   ├ ResortsCarousel.jsx
+ │   ├ ExperiencesGrid.jsx
+ │   ├ MapSection.jsx
+ │   ├ OffersCTA.jsx
+ │   └ PlanTrip.jsx
+ ├ context/ItineraryContext.jsx
+ ├ App.jsx
+ └ main.jsx
+Context (ItineraryContext.jsx)
+jsx
+Copy
+Edit
+export const ItineraryContext = createContext();
+export const ItineraryProvider = ({ children }) => {
+  const [selectedResort, setSelectedResort] = useState(null);
+  const [cart, setCart] = useState([]);
+  return (
+    <ItineraryContext.Provider value={{selectedResort, setSelectedResort, cart, setCart}}>
+      {children}
+    </ItineraryContext.Provider>
+  );
+};
+2. Component Blueprints
+Hero.jsx
+jsx
+Copy
+Edit
+import { useEffect } from 'react';
+import { gsap } from 'gsap';
+
+export default function Hero() {
+  useEffect(() => {
+    gsap.from('.hero-text', { opacity:0, y:50, duration:1 });
+  }, []);
+
+  return (
+    <section className="relative h-screen w-full overflow-hidden">
+      <video
+        src="/assets/videos/hero.mp4"
+        autoPlay muted loop playsInline
+        className="absolute inset-0 object-cover w-full h-full"
+      />
+      <div className="absolute inset-0 bg-black/40" />
+      <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-white px-4">
+        <h1 className="hero-text font-heading text-4xl md:text-6xl mb-2">North Coast, Egypt — Where Summer Lives</h1>
+        <p className="hero-text text-lg md:text-2xl mb-6">Sand-soft mornings, marina nights, endless Mediterranean blue.</p>
+        <a href="#plan" className="hero-text inline-block bg-coral px-6 py-3 rounded-full text-white">Plan Your Escape</a>
+      </div>
+    </section>
+  );
+}
+StickyNav.jsx
+position: sticky; top: 0; backdrop-filter: blur(8px);
+
+Items: Resorts • Experiences • Map • Offers • Plan Trip
+
+Use IntersectionObserver in useEffect to highlight current section.
+
+ResortsCarousel.jsx
+jsx
+Copy
+Edit
+import { Swiper, SwiperSlide } from 'swiper/react';
+import 'swiper/css';
+import resorts from '../data/resorts.json'; // name, img, blurb, category
+
+export default function ResortsCarousel() {
+  return (
+    <section id="resorts" className="py-16 bg-sand">
+      <h2 className="text-center font-heading text-3xl mb-10">Featured Resorts & Retreats</h2>
+      <Swiper spaceBetween={30} slidesPerView={1.25} breakpoints={{1024:{slidesPerView:2.5}}}>
+        {resorts.map(r => (
+          <SwiperSlide key={r.name}>
+            <div className="group relative rounded-xl overflow-hidden shadow-lg">
+              <img src={r.img} alt={r.name} className="w-full h-72 object-cover group-hover:scale-110 duration-500" />
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 duration-300 flex flex-col justify-end p-4">
+                <h3 className="text-white text-xl font-heading">{r.name}</h3>
+                <p className="text-sm text-white">{r.blurb}</p>
+                <button
+                  onClick={()=>{/*setSelectedResort*/}}
+                  className="mt-2 self-start bg-coral text-white px-3 py-1 rounded">Explore →</button>
+              </div>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </section>
+  );
+}
+ExperiencesGrid.jsx
+CSS grid (grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6)
+
+Each card: hover video play, overlay title.
+
+Click → slide-over panel (@headlessui/react Dialog) with details & “Add to Itinerary” (writes to context).
+
+MapSection.jsx
+jsx
+Copy
+Edit
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+const pin = new L.Icon({ iconUrl:'/pin.svg', iconSize:[30,40], iconAnchor:[15,40] });
+
+export default function MapSection() {
+  return (
+    <section id="map" className="h-[70vh]">
+      <MapContainer center={[30.9, 28.7]} zoom={8} scrollWheelZoom={false} className="h-full w-full">
+        <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
+        {resorts.map(r=>(
+          <Marker key={r.name} position={r.coords} icon={pin}>
+            <Popup><strong>{r.name}</strong><br/><a href="#plan">Book Now →</a></Popup>
+          </Marker>
+        ))}
+      </MapContainer>
+    </section>
+  );
+}
+OffersCTA.jsx
+className="relative bg-medblue text-white py-20 px-6"
+
+Background SVG moving shoreline via CSS animation.
+
+Accordion list (Headless UI Disclosure).
+
+Email capture modal (Dialog) using HubSpot embed.
+
+PlanTrip.jsx
+Sticky two-column (lg:flex) section with form & dynamic summary.
+
+Use react-hook-form or plain state.
+
+On submit → fetch('/api/enquiry', {method:'POST', body:JSON.stringify(data)}) then toast.
+
+3. Data Files
+/src/data/resorts.json
+
+json
+Copy
+Edit
+[
+  { "name": "Address Beach Resort", "img": "/assets/images/resorts/address-beach.jpg",
+    "blurb": "Chic, beachfront serenity with panoramic views", "coords": [30.947, 28.461] },
+  ...
+]
+/src/data/experiences.json (similar structure).
+
+4. Global UX & Animation
+jsx
+Copy
+Edit
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
+useEffect(()=>{
+  gsap.utils.toArray('.reveal').forEach(el=>{
+    gsap.from(el, {opacity:0, y:60, duration:0.8,
+      scrollTrigger:{trigger:el, start:'top 85%'}});
+  });
+},[]);
+Add className="reveal" to major section headings.
+
+Respect prefers-reduced-motion.
+
+5. Testing & Deployment
+npm run dev – verify no console errors.
+
+Check Lighthouse (cmd-shift-e) → target LCP < 2.5 s, CLS < 0.1.
+
+Push to GitHub (Replit integration) and enable Replit’s “Deployments → Static”.
+
+Map production domain once DNS ready; add meta: og: tags in index.html for shareability.
+

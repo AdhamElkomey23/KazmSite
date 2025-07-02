@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Address Beach Resort",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Chic, beachfront serenity with panoramic views",
+    "coords": [30.947, 28.461],
+    "category": "luxury",
+    "description": "Experience unparalleled luxury at Address Beach Resort, where contemporary design meets Mediterranean elegance. Our beachfront sanctuary offers pristine white sand beaches, world-class amenities, and breathtaking sunset views.",
+    "amenities": ["Private Beach", "Infinity Pool", "Spa & Wellness", "Multiple Restaurants", "Water Sports"]
+  },
+  {
+    "name": "Stella Di Mare",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "All-inclusive Mediterranean paradise",
+    "coords": [30.952, 28.468],
+    "category": "family",
+    "description": "A family-friendly resort offering endless entertainment, pristine beaches, and exceptional dining experiences in a stunning Mediterranean setting.",
+    "amenities": ["All-Inclusive", "Kids Club", "Multiple Pools", "Beach Activities", "Entertainment"]
+  },
+  {
+    "name": "Marassi North Coast",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Integrated resort destination with marina",
+    "coords": [30.943, 28.455],
+    "category": "resort-town",
+    "description": "A complete destination featuring luxury accommodations, championship golf course, pristine beaches, and a world-class marina.",
+    "amenities": ["Golf Course", "Marina", "Beach Club", "Shopping", "Fine Dining"]
+  },
+  {
+    "name": "Hacienda Bay",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Tranquil bay with crystal clear waters",
+    "coords": [30.938, 28.449],
+    "category": "boutique",
+    "description": "Escape to this serene bay resort where turquoise waters meet pristine shores, offering an intimate and exclusive beach experience.",
+    "amenities": ["Private Bay", "Boutique Spa", "Water Sports", "Beachfront Dining", "Sunset Deck"]
+  }
+]

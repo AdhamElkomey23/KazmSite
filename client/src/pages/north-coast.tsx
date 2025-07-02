@@ -1,0 +1,541 @@
+import { useEffect, useState } from 'react';
+import { SimpleVideo } from '@/components/simple-video';
+import resortsData from '@/data/resorts.json';
+import experiencesData from '@/data/experiences.json';
+
+// Sticky Navigation Component
+function StickyNav() {
+  const [activeSection, setActiveSection] = useState('hero');
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    const sections = ['hero', 'resorts', 'experiences', 'offers', 'plan'];
+    sections.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const navItems = [
+    { id: 'resorts', label: 'Resorts' },
+    { id: 'experiences', label: 'Experiences' },
+    { id: 'offers', label: 'Offers' },
+    { id: 'plan', label: 'Plan Trip' }
+  ];
+
+  return (
+    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-200">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <div className="flex items-center justify-between h-16">
+          <h1 className="text-xl font-serif font-bold text-solei-navy">North Coast</h1>
+          <div className="hidden md:flex space-x-8">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`text-sm font-medium transition-colors duration-200 ${
+                  activeSection === item.id
+                    ? 'text-solei-teal border-b-2 border-solei-teal'
+                    : 'text-gray-600 hover:text-solei-teal'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+// Hero Section Component
+function Hero() {
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <section id="hero" className="relative h-screen w-full overflow-hidden">
+      <SimpleVideo
+        src="/attached_assets/northcoast_1751038997736.mp4"
+        fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <div className="absolute inset-0 bg-black/40" />
+      <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-white px-4">
+        <h1 className="font-serif text-4xl md:text-6xl mb-4 animate-fadeInUp" style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.7)' }}>
+          North Coast, Egypt — Where Summer Lives
+        </h1>
+        <p className="text-lg md:text-2xl mb-8 max-w-3xl animate-fadeInUp animation-delay-300" style={{ textShadow: '1px 1px 3px rgba(0,0,0,0.5)' }}>
+          Sand-soft mornings, marina nights, endless Mediterranean blue.
+        </p>
+        <button 
+          onClick={() => scrollToSection('plan')}
+          className="bg-solei-coral text-white px-8 py-3 rounded-full font-semibold text-lg hover:bg-red-500 transition-all duration-300 transform hover:scale-105 animate-fadeInUp animation-delay-600"
+        >
+          Plan Your Escape
+        </button>
+      </div>
+    </section>
+  );
+}
+
+// Resorts Carousel Component
+function ResortsCarousel() {
+  const [selectedResort, setSelectedResort] = useState<any>(null);
+
+  return (
+    <section id="resorts" className="py-16 bg-gradient-to-b from-white to-gray-50">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <h2 className="text-center font-serif text-3xl md:text-4xl text-solei-navy mb-4">
+          Featured Resorts & Retreats
+        </h2>
+        <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+          Discover our handpicked collection of luxury resorts, each offering unique experiences along Egypt's pristine Mediterranean coastline.
+        </p>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+          {resortsData.map((resort, index) => (
+            <div key={resort.name} className="group relative rounded-xl overflow-hidden shadow-lg bg-white">
+              <div className="relative h-72 overflow-hidden">
+                <img 
+                  src={resort.img} 
+                  alt={resort.name} 
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <h3 className="text-xl font-serif font-bold mb-2">{resort.name}</h3>
+                  <p className="text-sm mb-3">{resort.blurb}</p>
+                  <button
+                    onClick={() => setSelectedResort(resort)}
+                    className="bg-solei-coral text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-colors duration-200"
+                  >
+                    Explore →
+                  </button>
+                </div>
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-serif font-bold text-solei-navy mb-2">{resort.name}</h3>
+                <p className="text-gray-600 mb-4">{resort.blurb}</p>
+                <div className="flex flex-wrap gap-2">
+                  {resort.amenities?.slice(0, 3).map((amenity) => (
+                    <span key={amenity} className="bg-solei-teal/10 text-solei-teal px-3 py-1 rounded-full text-xs font-medium">
+                      {amenity}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Resort Detail Modal */}
+      {selectedResort && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => setSelectedResort(null)}>
+          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="relative">
+              <img src={selectedResort.img} alt={selectedResort.name} className="w-full h-64 object-cover" />
+              <button 
+                onClick={() => setSelectedResort(null)}
+                className="absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full flex items-center justify-center"
+              >
+                ×
+              </button>
+            </div>
+            <div className="p-6">
+              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-2">{selectedResort.name}</h3>
+              <p className="text-gray-600 mb-4">{selectedResort.description}</p>
+              <div className="mb-6">
+                <h4 className="font-semibold text-solei-navy mb-2">Amenities</h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedResort.amenities?.map((amenity: string) => (
+                    <span key={amenity} className="bg-solei-teal/10 text-solei-teal px-3 py-1 rounded-full text-sm">
+                      {amenity}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <button className="w-full bg-solei-teal text-white py-3 rounded-lg font-semibold hover:bg-teal-600 transition-colors duration-200">
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// Experiences Grid Component
+function ExperiencesGrid() {
+  const [selectedExperience, setSelectedExperience] = useState<any>(null);
+
+  return (
+    <section id="experiences" className="py-16 bg-white">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <h2 className="text-center font-serif text-3xl md:text-4xl text-solei-navy mb-4">
+          Curated Experiences
+        </h2>
+        <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+          From sunrise yacht charters to sunset beach dining, discover extraordinary moments along the Mediterranean coast.
+        </p>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {experiencesData.map((experience, index) => (
+            <div key={experience.name} className="group relative rounded-xl overflow-hidden shadow-lg bg-white cursor-pointer" onClick={() => setSelectedExperience(experience)}>
+              <div className="relative h-64 overflow-hidden">
+                {experience.type === 'video' ? (
+                  <SimpleVideo
+                    src={experience.img}
+                    fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                ) : (
+                  <img 
+                    src={experience.img} 
+                    alt={experience.name} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <h3 className="text-lg font-serif font-bold mb-1">{experience.name}</h3>
+                  <p className="text-sm opacity-90">{experience.blurb}</p>
+                </div>
+                <div className="absolute top-4 right-4">
+                  <span className="bg-solei-coral text-white px-3 py-1 rounded-full text-xs font-medium">
+                    {experience.price}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Experience Detail Modal */}
+      {selectedExperience && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => setSelectedExperience(null)}>
+          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="relative">
+              {selectedExperience.type === 'video' ? (
+                <SimpleVideo
+                  src={selectedExperience.img}
+                  fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
+                  className="w-full h-64 object-cover"
+                />
+              ) : (
+                <img src={selectedExperience.img} alt={selectedExperience.name} className="w-full h-64 object-cover" />
+              )}
+              <button 
+                onClick={() => setSelectedExperience(null)}
+                className="absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full flex items-center justify-center"
+              >
+                ×
+              </button>
+            </div>
+            <div className="p-6">
+              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-2">{selectedExperience.name}</h3>
+              <div className="flex items-center gap-4 mb-4 text-sm text-gray-600">
+                <span>Duration: {selectedExperience.duration}</span>
+                <span>•</span>
+                <span className="font-semibold text-solei-coral">{selectedExperience.price}</span>
+              </div>
+              <p className="text-gray-600 mb-6">{selectedExperience.description}</p>
+              <button className="w-full bg-solei-teal text-white py-3 rounded-lg font-semibold hover:bg-teal-600 transition-colors duration-200">
+                Add to Itinerary
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// Offers CTA Component
+function OffersCTA() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  return (
+    <section id="offers" className="relative bg-solei-navy text-white py-20 px-6 overflow-hidden">
+      {/* Animated Background */}
+      <div className="absolute inset-0 opacity-10">
+        <svg className="w-full h-full" viewBox="0 0 100 20" preserveAspectRatio="none">
+          <path d="M0,10 Q25,5 50,10 T100,10 V20 H0 Z" fill="currentColor" className="animate-pulse">
+            <animate attributeName="d" dur="10s" repeatCount="indefinite" 
+              values="M0,10 Q25,5 50,10 T100,10 V20 H0 Z;M0,10 Q25,15 50,10 T100,10 V20 H0 Z;M0,10 Q25,5 50,10 T100,10 V20 H0 Z"/>
+          </path>
+        </svg>
+      </div>
+      
+      <div className="relative z-10 max-w-4xl mx-auto text-center">
+        <h2 className="font-serif text-3xl md:text-4xl mb-6">
+          Exclusive North Coast Offers
+        </h2>
+        <p className="text-xl mb-12 text-white/90">
+          Unlock special packages and early bird discounts for your Mediterranean escape.
+        </p>
+        
+        <div className="grid md:grid-cols-2 gap-8 mb-12">
+          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+            <h3 className="text-xl font-semibold mb-3">Early Bird Special</h3>
+            <p className="text-white/80 mb-4">Book 60 days in advance and save up to 25% on resort packages</p>
+            <span className="text-solei-gold font-bold">Valid until March 2025</span>
+          </div>
+          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+            <h3 className="text-xl font-semibold mb-3">Summer Bundle</h3>
+            <p className="text-white/80 mb-4">Combine 3+ experiences and get the 4th one free</p>
+            <span className="text-solei-gold font-bold">Limited Time</span>
+          </div>
+        </div>
+        
+        <button 
+          onClick={() => setIsModalOpen(true)}
+          className="bg-solei-gold text-solei-navy px-8 py-3 rounded-full font-semibold text-lg hover:bg-yellow-400 transition-all duration-300 transform hover:scale-105"
+        >
+          Get Exclusive Offers
+        </button>
+      </div>
+
+      {/* Email Capture Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => setIsModalOpen(false)}>
+          <div className="bg-white rounded-xl max-w-md w-full p-6" onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Stay Updated</h3>
+            <p className="text-gray-600 mb-6">Get exclusive offers and updates delivered to your inbox.</p>
+            <form className="space-y-4">
+              <input 
+                type="email" 
+                placeholder="Your email address"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
+              />
+              <button 
+                type="submit"
+                className="w-full bg-solei-teal text-white py-3 rounded-lg font-semibold hover:bg-teal-600 transition-colors duration-200"
+              >
+                Subscribe
+              </button>
+            </form>
+            <button 
+              onClick={() => setIsModalOpen(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// Plan Trip Component
+function PlanTrip() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    dates: '',
+    guests: '2',
+    interests: [],
+    budget: '',
+    message: ''
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Handle form submission
+    console.log('Form submitted:', formData);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  return (
+    <section id="plan" className="py-20 bg-gradient-to-b from-gray-50 to-white">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <div className="text-center mb-16">
+          <h2 className="font-serif text-3xl md:text-4xl text-solei-navy mb-4">
+            Plan Your Perfect Trip
+          </h2>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            Let our travel experts create a personalized North Coast experience just for you.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+          {/* Form */}
+          <div className="bg-white rounded-xl shadow-lg p-8">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Name *</label>
+                  <input 
+                    type="text" 
+                    name="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent" 
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                  <input 
+                    type="email" 
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent" 
+                    required
+                  />
+                </div>
+              </div>
+              
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Travel Dates</label>
+                  <input 
+                    type="text" 
+                    name="dates"
+                    value={formData.dates}
+                    onChange={handleInputChange}
+                    placeholder="e.g., July 15-22, 2025"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent" 
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Number of Guests</label>
+                  <select 
+                    name="guests"
+                    value={formData.guests}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
+                  >
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5+">5+ Guests</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Budget Range</label>
+                <select 
+                  name="budget"
+                  value={formData.budget}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
+                >
+                  <option value="">Select budget range</option>
+                  <option value="1000-2500">$1,000 - $2,500</option>
+                  <option value="2500-5000">$2,500 - $5,000</option>
+                  <option value="5000-10000">$5,000 - $10,000</option>
+                  <option value="10000+">$10,000+</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Tell us about your dream trip</label>
+                <textarea 
+                  rows={4} 
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  placeholder="What experiences are you most excited about? Any special occasions or requirements?"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent" 
+                />
+              </div>
+
+              <button 
+                type="submit" 
+                className="w-full bg-solei-teal text-white py-4 rounded-lg font-semibold text-lg hover:bg-teal-600 transition-colors duration-200"
+              >
+                Create My Custom Itinerary
+              </button>
+            </form>
+          </div>
+
+          {/* Summary */}
+          <div className="bg-solei-navy text-white rounded-xl p-8 sticky top-24">
+            <h3 className="text-2xl font-serif font-bold mb-6">Your North Coast Adventure</h3>
+            
+            <div className="space-y-6">
+              <div>
+                <h4 className="font-semibold text-solei-gold mb-2">What's Included</h4>
+                <ul className="space-y-2 text-white/90">
+                  <li>• Personalized itinerary planning</li>
+                  <li>• Luxury resort recommendations</li>
+                  <li>• Curated experience selection</li>
+                  <li>• 24/7 concierge support</li>
+                  <li>• Exclusive access to partner venues</li>
+                </ul>
+              </div>
+              
+              <div>
+                <h4 className="font-semibold text-solei-gold mb-2">Why Choose Soléi</h4>
+                <ul className="space-y-2 text-white/90">
+                  <li>• Local expertise & insider access</li>
+                  <li>• Tailored to your preferences</li>
+                  <li>• Best price guarantee</li>
+                  <li>• Seamless booking process</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-white/20">
+              <p className="text-sm text-white/80">
+                Our travel experts will contact you within 24 hours with a personalized proposal.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Main North Coast Page Component
+export default function NorthCoast() {
+  return (
+    <div className="min-h-screen bg-white">
+      <Hero />
+      <StickyNav />
+      <ResortsCarousel />
+      <ExperiencesGrid />
+      <OffersCTA />
+      <PlanTrip />
+    </div>
+  );
+}

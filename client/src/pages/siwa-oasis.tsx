@@ -86,14 +86,6 @@ function StickyNav() {
 
 // Hero Section with Night Sky
 function Hero() {
-  useEffect(() => {
-    // Simple animation for hero elements
-    const heroHeading = document.querySelector('.hero-heading');
-    if (heroHeading) {
-      heroHeading.classList.add('animate-fadeInUp');
-    }
-  }, []);
-
   return (
     <section id="hero" className="relative h-screen bg-black overflow-hidden">
       {/* Video Background */}
@@ -104,30 +96,38 @@ function Hero() {
       />
       
       {/* Overlay */}
-      <div className="absolute inset-0 bg-black/40" />
+      <div className="absolute inset-0 bg-black/50" />
       
       {/* Night Sky Canvas */}
       <canvas id="night-sky" className="absolute inset-0 w-full h-full pointer-events-none opacity-30" />
       
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center h-full justify-center text-center px-4">
-        <h1 className="hero-heading font-heading text-datesand text-4xl md:text-6xl lg:text-7xl mb-4 opacity-0">
+        <h1 className="font-heading text-datesand text-4xl md:text-6xl lg:text-7xl mb-4 text-shadow-lg">
           Siwa Oasis
         </h1>
-        <p className="hero-heading text-datesand text-lg md:text-xl mb-2 opacity-0" style={{ animationDelay: '0.3s' }}>
+        <p className="text-datesand text-lg md:text-xl mb-2 text-shadow">
           Egypt's Desert Sanctuary
         </p>
-        <p className="hero-heading text-datesand/80 max-w-xl text-sm md:text-base mb-8 opacity-0" style={{ animationDelay: '0.6s' }}>
+        <p className="text-datesand/90 max-w-xl text-sm md:text-base mb-8 text-shadow">
           Salt-lake serenity, ancient oracle legends, and palm-shaded eco-luxury.
         </p>
-        <a 
-          href="#plan" 
-          className="hero-heading inline-flex items-center gap-2 bg-palmgreen text-datesand px-8 py-3 rounded-full font-medium hover:bg-palmgreen/90 transition-colors duration-300 opacity-0"
-          style={{ animationDelay: '0.9s' }}
-        >
-          <TreePine className="w-4 h-4" />
-          Plan Your Retreat
-        </a>
+        <div className="flex flex-col sm:flex-row gap-4">
+          <a 
+            href="#hotels" 
+            className="inline-flex items-center gap-2 bg-palmgreen text-datesand px-8 py-3 rounded-full font-medium hover:bg-palmgreen/90 transition-colors duration-300"
+          >
+            <TreePine className="w-4 h-4" />
+            Explore Sanctuaries
+          </a>
+          <a 
+            href="#plan" 
+            className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm text-white border border-white/30 px-8 py-3 rounded-full font-medium hover:bg-white/30 transition-colors duration-300"
+          >
+            <Star className="w-4 h-4" />
+            Plan Retreat
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -369,6 +369,487 @@ function HotelsCarousel() {
   );
 }
 
+// Experiences Masonry Grid Component
+function ExperiencesMasonry() {
+  const [selectedExperience, setSelectedExperience] = useState<any>(null);
+
+  return (
+    <section id="experiences" className="py-16 bg-white">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <h2 className="text-center font-heading text-3xl md:text-4xl text-palmgreen mb-4">
+          Healing Rituals & Desert Adventures
+        </h2>
+        <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+          From floating in mineral-rich salt lakes to sand therapy treatments, discover transformative experiences that honor ancient Egyptian wellness traditions.
+        </p>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {siwaExperiencesData.map((experience, index) => {
+            const IconComponent = getSiwaExperienceIcon(experience.category);
+            return (
+              <div 
+                key={experience.name} 
+                className="group relative rounded-xl overflow-hidden shadow-lg bg-white cursor-pointer transform transition-all duration-300 hover:scale-105 hover:shadow-xl" 
+                onClick={() => setSelectedExperience(experience)}
+              >
+                <div className="relative h-64 overflow-hidden">
+                  {experience.type === 'video' ? (
+                    <SimpleVideo
+                      src={experience.img}
+                      fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <img 
+                      src={experience.img} 
+                      alt={experience.name} 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-palmgreen/60 via-transparent to-transparent" />
+                  
+                  {/* Category Icon Badge */}
+                  <div className="absolute top-4 left-4">
+                    <div className="flex items-center gap-2 bg-white/90 text-palmgreen px-3 py-1 rounded-full text-xs font-medium">
+                      <IconComponent className="w-3 h-3" />
+                      <span className="capitalize">{experience.category.replace('-', ' ')}</span>
+                    </div>
+                  </div>
+                  
+                  {/* Price Badge */}
+                  <div className="absolute top-4 right-4">
+                    <span className="bg-saltlake text-white px-3 py-1 rounded-full text-xs font-medium">
+                      {experience.price}
+                    </span>
+                  </div>
+                  
+                  {/* Content Overlay */}
+                  <div className="absolute bottom-4 left-4 right-4 text-white">
+                    <div className="flex items-start gap-2 mb-1">
+                      <IconComponent className="w-5 h-5 text-datesand mt-0.5 flex-shrink-0" />
+                      <h3 className="text-lg font-heading font-bold">{experience.name}</h3>
+                    </div>
+                    <p className="text-sm opacity-90">{experience.blurb}</p>
+                    <div className="mt-2 flex items-center gap-2 text-xs opacity-75">
+                      <span>{experience.duration}</span>
+                      <span>•</span>
+                      <span>{experience.category.replace('-', ' ')}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Experience Detail Modal */}
+      {selectedExperience && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => setSelectedExperience(null)}>
+          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="relative">
+              {selectedExperience.type === 'video' ? (
+                <SimpleVideo
+                  src={selectedExperience.img}
+                  fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
+                  className="w-full h-64 object-cover"
+                />
+              ) : (
+                <img src={selectedExperience.img} alt={selectedExperience.name} className="w-full h-64 object-cover" />
+              )}
+              <button 
+                onClick={() => setSelectedExperience(null)}
+                className="absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full flex items-center justify-center"
+              >
+                ×
+              </button>
+            </div>
+            <div className="p-6">
+              <div className="flex items-start gap-3 mb-4">
+                {(() => {
+                  const IconComponent = getSiwaExperienceIcon(selectedExperience.category);
+                  return <IconComponent className="w-6 h-6 text-saltlake mt-1 flex-shrink-0" />;
+                })()}
+                <div className="flex-1">
+                  <h3 className="text-2xl font-heading font-bold text-palmgreen mb-2">{selectedExperience.name}</h3>
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="inline-flex items-center gap-1 bg-palmgreen/10 text-palmgreen px-3 py-1 rounded-full text-sm font-medium capitalize">
+                      {(() => {
+                        const IconComponent = getSiwaExperienceIcon(selectedExperience.category);
+                        return <IconComponent className="w-3 h-3" />;
+                      })()}
+                      {selectedExperience.category.replace('-', ' ')}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center gap-4 mb-4 text-sm text-gray-600">
+                <span>Duration: {selectedExperience.duration}</span>
+                <span>•</span>
+                <span className="font-semibold text-saltlake">{selectedExperience.price}</span>
+              </div>
+              <p className="text-gray-600 mb-6">{selectedExperience.description}</p>
+              <button className="w-full flex items-center justify-center gap-2 bg-palmgreen text-datesand py-3 rounded-lg font-semibold hover:bg-palmgreen/90 transition-colors duration-200">
+                <Star className="w-4 h-4" />
+                Add to Healing Plan
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// Salt Lakes CTA Component
+function SaltLakesCTA() {
+  const [showModal, setShowModal] = useState(false);
+
+  return (
+    <section id="offers" className="py-16 bg-gradient-to-r from-datesand/30 to-datesand/50">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8 text-center">
+        <h2 className="font-heading text-3xl md:text-4xl text-palmgreen mb-6">
+          Heal in the Salt of the Earth
+        </h2>
+        <p className="text-gray-700 text-lg mb-8 max-w-2xl mx-auto">
+          Experience the therapeutic power of Siwa's mineral-rich salt lakes and healing springs. Join our exclusive wellness programs rooted in ancient Egyptian traditions.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div className="bg-white/80 backdrop-blur-sm p-6 rounded-xl">
+            <Waves className="w-8 h-8 text-saltlake mx-auto mb-3" />
+            <h3 className="font-heading text-lg text-palmgreen mb-2">Salt Lake Therapy</h3>
+            <p className="text-gray-600 text-sm">Float effortlessly in mineral-rich waters</p>
+          </div>
+          <div className="bg-white/80 backdrop-blur-sm p-6 rounded-xl">
+            <Sparkles className="w-8 h-8 text-saltlake mx-auto mb-3" />
+            <h3 className="font-heading text-lg text-palmgreen mb-2">Sand Bath Healing</h3>
+            <p className="text-gray-600 text-sm">Ancient therapy using thermal desert sands</p>
+          </div>
+          <div className="bg-white/80 backdrop-blur-sm p-6 rounded-xl">
+            <TreePine className="w-8 h-8 text-saltlake mx-auto mb-3" />
+            <h3 className="font-heading text-lg text-palmgreen mb-2">Palm Grove Retreat</h3>
+            <p className="text-gray-600 text-sm">Meditation and wellness in sacred groves</p>
+          </div>
+        </div>
+        <button 
+          onClick={() => setShowModal(true)}
+          className="bg-palmgreen text-datesand px-8 py-4 rounded-full font-semibold text-lg hover:bg-palmgreen/90 transition-colors duration-300"
+        >
+          Unlock Launch-Year Specials
+        </button>
+      </div>
+
+      {/* Offers Modal */}
+      {showModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => setShowModal(false)}>
+          <div className="bg-white rounded-xl max-w-md w-full p-6" onClick={(e) => e.stopPropagation()}>
+            <h3 className="font-heading text-2xl text-palmgreen mb-4">Exclusive Desert Specials</h3>
+            <div className="space-y-4 mb-6">
+              <div className="border-l-4 border-saltlake pl-4">
+                <h4 className="font-semibold text-palmgreen">7-Day Healing Retreat</h4>
+                <p className="text-gray-600 text-sm">Complete wellness package including all treatments</p>
+                <p className="text-saltlake font-bold">$1,200 per person (Save 30%)</p>
+              </div>
+              <div className="border-l-4 border-saltlake pl-4">
+                <h4 className="font-semibold text-palmgreen">Salt Lake Experience</h4>
+                <p className="text-gray-600 text-sm">3-day therapeutic floating program</p>
+                <p className="text-saltlake font-bold">$450 per person (Save 25%)</p>
+              </div>
+              <div className="border-l-4 border-saltlake pl-4">
+                <h4 className="font-semibold text-palmgreen">Desert Adventure Package</h4>
+                <p className="text-gray-600 text-sm">Sand surfing, stargazing, and cultural tours</p>
+                <p className="text-saltlake font-bold">$320 per person (Save 20%)</p>
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <button 
+                onClick={() => setShowModal(false)}
+                className="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-50"
+              >
+                Maybe Later
+              </button>
+              <button className="flex-1 bg-palmgreen text-datesand py-2 rounded-lg hover:bg-palmgreen/90">
+                Claim Offer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// Plan Retreat Component
+function PlanRetreat() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    checkIn: '',
+    checkOut: '',
+    guests: '2',
+    healingFocus: 'stress-relief',
+    accommodation: '',
+    experiences: [] as string[],
+    wellnessConsultation: true,
+    specialRequests: ''
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value, type } = e.target;
+    if (type === 'checkbox') {
+      const checked = (e.target as HTMLInputElement).checked;
+      setFormData(prev => ({ ...prev, [name]: checked }));
+    } else {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  };
+
+  const handleExperienceChange = (experienceId: string, checked: boolean) => {
+    setFormData(prev => ({
+      ...prev,
+      experiences: checked 
+        ? [...prev.experiences, experienceId]
+        : prev.experiences.filter(id => id !== experienceId)
+    }));
+  };
+
+  const calculateTotal = () => {
+    let total = 0;
+    const nights = formData.checkIn && formData.checkOut ? 
+      Math.ceil((new Date(formData.checkOut).getTime() - new Date(formData.checkIn).getTime()) / (1000 * 60 * 60 * 24)) : 0;
+    total += nights * 250; // Base accommodation per night
+    total += formData.experiences.length * 65; // Average experience cost
+    if (formData.wellnessConsultation) total += 150;
+    return total;
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Handle form submission
+    console.log('Form submitted:', formData);
+  };
+
+  return (
+    <section id="plan" className="py-16 bg-gradient-to-b from-white to-datesand/20">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <div className="text-center mb-12">
+          <h2 className="font-heading text-3xl md:text-4xl text-palmgreen mb-4">
+            Plan Your Desert Retreat
+          </h2>
+          <p className="text-gray-600 max-w-2xl mx-auto">
+            Create your personalized healing journey through Siwa's ancient oasis. Our experts will craft the perfect combination of accommodations, experiences, and wellness treatments.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Form */}
+          <div className="lg:col-span-2">
+            <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-lg p-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-palmgreen focus:border-transparent"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-palmgreen focus:border-transparent"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Check-in Date</label>
+                  <input
+                    type="date"
+                    name="checkIn"
+                    value={formData.checkIn}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-palmgreen focus:border-transparent"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Check-out Date</label>
+                  <input
+                    type="date"
+                    name="checkOut"
+                    value={formData.checkOut}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-palmgreen focus:border-transparent"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Number of Guests</label>
+                  <select
+                    name="guests"
+                    value={formData.guests}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-palmgreen focus:border-transparent"
+                  >
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5+">5+ Guests</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Preferred Healing Focus</label>
+                  <select
+                    name="healingFocus"
+                    value={formData.healingFocus}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-palmgreen focus:border-transparent"
+                  >
+                    <option value="detox">Detox & Cleansing</option>
+                    <option value="stress-relief">Stress Relief</option>
+                    <option value="spiritual">Spiritual Journey</option>
+                    <option value="couples">Couples Retreat</option>
+                    <option value="adventure">Adventure & Wellness</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-sm font-medium text-gray-700 mb-2">Preferred Accommodation</label>
+                <select
+                  name="accommodation"
+                  value={formData.accommodation}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-palmgreen focus:border-transparent"
+                >
+                  <option value="">Select accommodation type</option>
+                  <option value="eco-luxury">Eco-Luxury Lodge</option>
+                  <option value="wellness">Wellness Resort</option>
+                  <option value="heritage">Heritage Lodge</option>
+                  <option value="glamping">Desert Camp</option>
+                </select>
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-sm font-medium text-gray-700 mb-3">Experiences & Activities</label>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {siwaExperiencesData.slice(0, 4).map((experience) => (
+                    <label key={experience.name} className="flex items-center">
+                      <input
+                        type="checkbox"
+                        checked={formData.experiences.includes(experience.name)}
+                        onChange={(e) => handleExperienceChange(experience.name, e.target.checked)}
+                        className="mr-3 text-palmgreen focus:ring-palmgreen"
+                      />
+                      <span className="text-sm text-gray-700">{experience.name}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <label className="flex items-center">
+                  <input
+                    type="checkbox"
+                    name="wellnessConsultation"
+                    checked={formData.wellnessConsultation}
+                    onChange={handleInputChange}
+                    className="mr-3 text-palmgreen focus:ring-palmgreen"
+                  />
+                  <span className="text-sm text-gray-700">Include complimentary wellness consultation (+$150 value)</span>
+                </label>
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-sm font-medium text-gray-700 mb-2">Special Requests or Dietary Requirements</label>
+                <textarea
+                  name="specialRequests"
+                  value={formData.specialRequests}
+                  onChange={handleInputChange}
+                  rows={3}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-palmgreen focus:border-transparent"
+                  placeholder="Any special requirements, dietary restrictions, or requests..."
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-palmgreen text-datesand py-4 rounded-lg font-semibold text-lg hover:bg-palmgreen/90 transition-colors duration-200"
+              >
+                Create My Desert Retreat
+              </button>
+            </form>
+          </div>
+
+          {/* Summary Sidebar */}
+          <div className="lg:col-span-1">
+            <div className="bg-white rounded-xl shadow-lg p-6 sticky top-24">
+              <h3 className="font-heading text-xl text-palmgreen mb-4">Retreat Summary</h3>
+              
+              <div className="space-y-3 mb-6">
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600">Dates:</span>
+                  <span className="font-medium">
+                    {formData.checkIn && formData.checkOut 
+                      ? `${new Date(formData.checkIn).toLocaleDateString()} - ${new Date(formData.checkOut).toLocaleDateString()}`
+                      : 'Not selected'
+                    }
+                  </span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600">Guests:</span>
+                  <span className="font-medium">{formData.guests}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600">Focus:</span>
+                  <span className="font-medium capitalize">{formData.healingFocus.replace('-', ' ')}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-600">Experiences:</span>
+                  <span className="font-medium">{formData.experiences.length} selected</span>
+                </div>
+              </div>
+
+              <div className="border-t pt-4">
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-lg font-semibold text-palmgreen">Estimated Total:</span>
+                  <span className="text-xl font-bold text-saltlake">${calculateTotal().toLocaleString()}</span>
+                </div>
+                <p className="text-xs text-gray-500">*Final pricing will be confirmed after consultation</p>
+              </div>
+
+              <div className="mt-6 p-4 bg-datesand/20 rounded-lg">
+                <h4 className="font-semibold text-palmgreen mb-2">Why Choose Siwa?</h4>
+                <ul className="text-xs text-gray-600 space-y-1">
+                  <li>• Natural healing salt lakes</li>
+                  <li>• Ancient oracle temple site</li>
+                  <li>• World's darkest sky reserve</li>
+                  <li>• Authentic Berber culture</li>
+                  <li>• Sustainable eco-tourism</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function SiwaOasis() {
   useEffect(() => {
     // Initialize night sky canvas animation
@@ -426,10 +907,12 @@ export default function SiwaOasis() {
 
   return (
     <div className="min-h-screen">
-      <StickyNav />
       <Hero />
+      <StickyNav />
       <HotelsCarousel />
-      {/* More sections to be added */}
+      <ExperiencesMasonry />
+      <SaltLakesCTA />
+      <PlanRetreat />
     </div>
   );
 }

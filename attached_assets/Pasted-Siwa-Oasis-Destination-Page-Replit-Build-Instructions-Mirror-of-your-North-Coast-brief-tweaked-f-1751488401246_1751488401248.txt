@@ -1,0 +1,236 @@
+Siwa Oasis Destination Page – Replit Build Instructions
+(Mirror of your North Coast brief, tweaked for desert sanctuary vibes)
+
+0. Project Setup
+New branch / repl – keep the same React + Vite workspace or fork into /destinations/siwa.
+
+Dependencies (most already installed):
+
+bash
+Copy
+Edit
+# if you haven’t yet
+npm i tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+
+# existing shared libs
+npm i gsap swiper react-leaflet leaflet
+
+# Siwa-specific extras
+npm i react-lazy-load-image-component @headlessui/react @heroicons/react
+Tailwind theme – extend colours & fonts:
+
+js
+Copy
+Edit
+// tailwind.config.js
+extend: {
+  colors: {
+    datesand:  '#F3E9D4',
+    palmgreen: '#3E533F',
+    saltlake:  '#7FB5B9',
+  },
+  fontFamily: {
+    heading: ['"Cormorant Garamond"', 'serif'],
+    body:    ['Inter', 'sans-serif'],
+  },
+}
+Fonts – in src/index.css (before Tailwind directives):
+
+css
+Copy
+Edit
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500&display=swap');
+1. File / Component Structure
+bash
+Copy
+Edit
+src/
+ ├ assets/
+ │   ├ images/siwa/{adrere.jpg, taziry.jpg, ...}
+ │   ├ videos/siwa-dunes.mp4
+ │   └ svg/siwa/{palm-frond-left.svg, date-cluster.svg, olive-branch.svg}
+ ├ data/
+ │   ├ siwaHotels.json
+ │   └ siwaExperiences.json
+ ├ context/ItineraryContext.jsx   # shared with North Coast
+ ├ pages/
+ │   └ SiwaOasisPage.jsx
+ ├ components/siwa/
+ │   ├ SiwaHero.jsx
+ │   ├ StickyNav.jsx        # reuse & recolour
+ │   ├ HotelsCarousel.jsx
+ │   ├ ExperiencesMasonry.jsx
+ │   ├ MapSection.jsx       # Leaflet
+ │   ├ SaltLakesCta.jsx
+ │   ├ PlanRetreat.jsx
+ │   ├ PalmEdge.jsx
+ │   └ NightSky.jsx
+ └ main.jsx
+2. Component Blueprints
+PalmEdge.jsx (decorative wrapper)
+jsx
+Copy
+Edit
+export default function PalmEdge({ side = 'left', children }) {
+  const svg = `/assets/svg/siwa/palm-frond-${side}.svg`;
+  return (
+    <div className="relative">
+      <img src={svg}
+           className={`pointer-events-none select-none absolute opacity-40 w-60 lg:w-72
+                       ${side === 'left' ? 'left-0 top-0' : 'right-0 top-0'}`} />
+      {children}
+    </div>
+  );
+}
+SiwaHero.jsx
+jsx
+Copy
+Edit
+import { useEffect } from 'react';
+import { gsap } from 'gsap';
+import NightSky from './NightSky';
+
+export default function SiwaHero() {
+  useEffect(() => {
+    gsap.from('.hero-text', { y: 60, opacity: 0, duration: 1 });
+  }, []);
+
+  return (
+    <section className="relative h-screen">
+      <video src="/assets/videos/siwa-dunes.mp4"
+             className="absolute inset-0 w-full h-full object-cover"
+             autoPlay muted loop playsInline />
+      <div className="absolute inset-0 bg-black/50" />
+      <NightSky />
+      <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
+        <h1 className="hero-text font-heading text-datesand text-5xl md:text-7xl mb-4">
+          Siwa Oasis — Desert Sanctuary of Stillness
+        </h1>
+        <p className="hero-text max-w-xl text-datesand/80">
+          Salt-lake serenity, oracle legends, and palm-shaded eco-luxury.
+        </p>
+        <a href="#plan"
+           className="hero-text mt-8 bg-palmgreen text-datesand px-6 py-3 rounded-full">
+          Plan Your Retreat
+        </a>
+      </div>
+    </section>
+  );
+}
+HotelsCarousel.jsx (Swiper)
+Same logic as North Coast but overlay uses bg-palmgreen/60.
+
+Pulls data from siwaHotels.json.
+
+json
+Copy
+Edit
+[
+  { "name": "Adrère Amellal",
+    "img": "/assets/images/siwa/adrere.jpg",
+    "blurb": "Iconic earth-brick ecolodge on shimmering salt lake",
+    "coords": [29.205, 25.519] },
+  { "name": "Soléi Old Town", "img": "...", "blurb": "...", "coords": [...] },
+  ...
+]
+ExperiencesMasonry.jsx
+Masonry grid (grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6).
+
+Categories: Salt Lakes, Desert & Dunes, Culture & History, Wellbeing.
+
+Click opens Headless UI Dialog drawer with details + “Add to Healing Plan”.
+
+MapSection.jsx
+Leaflet centred on [29.2, 25.5].
+
+Pins from hotels JSON; icon stroke colour palmgreen.
+
+SaltLakesCta.jsx
+php-template
+Copy
+Edit
+<section className="relative bg-datesand py-20 px-6 text-center">
+  <PalmEdge side="right">
+    <h2 className="font-heading text-3xl md:text-5xl text-palmgreen mb-4">
+      Heal in the Salt of the Earth
+    </h2>
+    <p className="max-w-xl mx-auto text-lg md:text-xl mb-8">
+      Launch-year specials on sand-baths, magnesium floats, and eco-wellness stays.
+    </p>
+    <button className="bg-palmgreen text-datesand px-8 py-3 rounded-full">
+      Unlock Exclusive Offers
+    </button>
+  </PalmEdge>
+</section>
+PlanRetreat.jsx
+Fields: Name, Email, Dates, Guests, Preferred Healing Focus (Detox / Stress-Relief / Spiritual / Couples), Preferred Lodge (dropdown auto-filled if user clicked “Explore”).
+
+POST to /api/enquiry.
+
+3. Data Files
+siwaHotels.json – list above.
+siwaExperiences.json – sample:
+
+json
+Copy
+Edit
+[
+  { "title": "Sunset Sand-Surfing",
+    "category": "Desert & Dunes",
+    "img": "/assets/images/siwa/sand-surf.jpg",
+    "video": "/assets/videos/siwa-sand-surf.mp4",
+    "summary": "Ride down golden dunes on custom boards as the sun dips behind the Great Sand Sea.",
+    "duration": "2 hrs" },
+  ...
+]
+Add flags: "eco": true, "luxury": false, "wellness": true for filtering.
+
+4. Global UX & Animation
+Feature	Implementation
+Slow parallax stars	<NightSky/> canvas animating 120 tiny circles with GSAP ticker; hides if prefers-reduced-motion.
+Scroll reveals	.reveal class (opacity 0 → 1, y 60) on section wrappers & H2s.
+SVG décor	pointer-events-none select-none opacity-30 with dynamic Tailwind size classes.
+
+5. Testing & Deployment
+npm run dev – verify build and console.
+
+Lighthouse: aim LCP < 2.5 s, CLS < 0.1, colour-contrast OK.
+
+Replace placeholder media with optimised WebP / MP4 (≤ 2 MB hero).
+
+Deploy via Replit’s “Static” ✚ custom domain.
+
+Add og:title, og:image, and twitter:card in index.html.
+
+6. Replit “Ask” Prompt (copy-paste)
+markdown
+Copy
+Edit
+Build a Siwa Oasis destination page.
+
+1. Create /pages/SiwaOasisPage.jsx assembling:
+   - SiwaHero
+   - StickyNav (reuse, colours swapped to palmgreen)
+   - HotelsCarousel (data/siwaHotels.json, overlay palmgreen/60)
+   - ExperiencesMasonry (data/siwaExperiences.json, side-drawer)
+   - MapSection (Leaflet, centre 29.2,25.5, markers from hotels)
+   - SaltLakesCta (PalmEdge right with SVG)
+   - PlanRetreat form (#plan anchor)
+
+2. Theme:
+   - Colours: datesand #F3E9D4, palmgreen #3E533F, saltlake #7FB5B9
+   - Fonts: headings “Cormorant Garamond”, body “Inter”
+
+3. Decorative SVGs:
+   - palm-frond-left/right on hero & footer
+   - date-cluster & olive-branch for section flourishes
+
+4. NightSky parallax star layer in hero.
+
+5. GSAP .reveal on all headings and major section wrappers.
+
+6. POST PlanRetreat form to /api/enquiry then show toast.
+
+Return fully working code with Tailwind classes and component exports.
+Run, iterate, and Siwa’s page will match the luxury-meets-wellness aura you’re after.

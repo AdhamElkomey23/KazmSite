@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Adrère Amellal",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Iconic earth-brick ecolodge on shimmering salt lake",
+    "coords": [29.205, 25.519],
+    "category": "eco-luxury",
+    "price": "$450/night",
+    "amenities": ["Salt Lake Access", "Organic Cuisine", "Stargazing Deck", "Desert Spa"]
+  },
+  {
+    "name": "Taziry Ecolodge",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Sustainable palm grove retreat with natural pools",
+    "coords": [29.201, 25.515],
+    "category": "wellness",
+    "price": "$320/night",
+    "amenities": ["Natural Pools", "Yoga Studio", "Organic Garden", "Sand Bath Therapy"]
+  },
+  {
+    "name": "Soléi Old Town Heritage",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Traditional Siwan architecture in the heart of ancient ruins",
+    "coords": [29.203, 25.521],
+    "category": "heritage",
+    "price": "$280/night",
+    "amenities": ["Historic Location", "Cultural Tours", "Rooftop Views", "Traditional Crafts"]
+  },
+  {
+    "name": "Desert Winds Glamping",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Luxury desert camp under star-filled skies",
+    "coords": [29.195, 25.505],
+    "category": "glamping",
+    "price": "$380/night",
+    "amenities": ["Luxury Tents", "Campfire Dining", "Desert Excursions", "Astronomy Tours"]
+  },
+  {
+    "name": "Salt Lake Wellness Resort",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Therapeutic mineral spa resort on salt lake shores",
+    "coords": [29.208, 25.525],
+    "category": "wellness",
+    "price": "$520/night",
+    "amenities": ["Mineral Spa", "Float Therapy", "Wellness Programs", "Meditation Gardens"]
+  },
+  {
+    "name": "Palm Grove Sanctuary",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Intimate boutique lodge among ancient date palms",
+    "coords": [29.199, 25.518],
+    "category": "eco-luxury",
+    "price": "$420/night",
+    "amenities": ["Private Gardens", "Date Palm Groves", "Eco-Friendly Design", "Wellness Treatments"]
+  }
+]

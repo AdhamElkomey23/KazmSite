@@ -110,16 +110,6 @@ function NightSky() {
 
 // Hero Section Component
 function SiwaHero() {
-  useEffect(() => {
-    gsap.from('.hero-text', { 
-      y: 60, 
-      opacity: 0, 
-      duration: 1, 
-      stagger: 0.2,
-      ease: "power2.out"
-    });
-  }, []);
-
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -135,16 +125,16 @@ function SiwaHero() {
       <NightSky />
       
       <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
-        <h1 className="hero-text font-heading text-datesand text-4xl md:text-6xl lg:text-7xl mb-4 text-shadow-lg">
+        <h1 className="font-heading text-datesand text-4xl md:text-6xl lg:text-7xl mb-4">
           Siwa Oasis — Desert Sanctuary of Stillness
         </h1>
-        <p className="hero-text max-w-2xl text-datesand/90 text-lg md:text-xl mb-8 text-shadow leading-relaxed">
+        <p className="max-w-2xl text-datesand/90 text-lg md:text-xl mb-8 leading-relaxed">
           Salt-lake serenity, oracle legends, and palm-shaded eco-luxury in Egypt's most mystical oasis.
         </p>
-        <div className="hero-text flex flex-col sm:flex-row gap-4">
+        <div className="flex flex-col sm:flex-row gap-4">
           <button 
             onClick={() => scrollToSection('hotels')}
-            className="bg-palmgreen text-datesand px-8 py-3 rounded-full font-medium hover:bg-palmgreen/90 transition-colors duration-300 flex items-center gap-2"
+            className="bg-palmgreen text-datesand px-8 py-3 rounded-full font-medium hover:bg-palmgreen/90 transition-colors duration-300 flex items-center justify-center gap-2"
           >
             <SparklesIcon className="w-5 h-5" />
             Explore Sanctuaries
@@ -217,18 +207,7 @@ function HotelsCarousel() {
     ? siwaHotelsData 
     : siwaHotelsData.filter(hotel => hotel.category === selectedCategory);
 
-  useEffect(() => {
-    gsap.from('.reveal', {
-      scrollTrigger: {
-        trigger: '.reveal',
-        start: 'top 80%',
-      },
-      y: 60,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.2
-    });
-  }, []);
+  // Removed GSAP effects for testing
 
   return (
     <section id="hotels" className="py-16 bg-gradient-to-b from-white to-datesand/20">
@@ -409,18 +388,7 @@ function ExperiencesMasonry() {
     ? siwaExperiencesData 
     : siwaExperiencesData.filter(exp => exp.category === selectedCategory);
 
-  useEffect(() => {
-    gsap.from('.experiences-reveal', {
-      scrollTrigger: {
-        trigger: '.experiences-reveal',
-        start: 'top 80%',
-      },
-      y: 40,
-      opacity: 0,
-      duration: 0.6,
-      stagger: 0.1
-    });
-  }, [selectedCategory]);
+  // Removed GSAP effects for testing
 
   return (
     <section id="experiences" className="py-16 bg-white">
@@ -963,25 +931,6 @@ function PlanRetreat() {
 
 // Main Siwa Sanctuary Page Component
 export default function SiwaSanctuary() {
-  useEffect(() => {
-    // Initialize GSAP scroll triggers
-    gsap.from('.reveal', {
-      scrollTrigger: {
-        trigger: '.reveal',
-        start: 'top 80%',
-        toggleActions: 'play none none reverse',
-      },
-      y: 60,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.2
-    });
-
-    return () => {
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-    };
-  }, []);
-
   return (
     <div className="min-h-screen">
       <SiwaHero />

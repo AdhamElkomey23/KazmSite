@@ -211,11 +211,7 @@ function ResortsCarousel() {
             {filteredResorts.map((resort, index) => (
               <div 
                 key={resort.name} 
-                className={`flex-none w-80 group relative rounded-xl overflow-hidden shadow-lg bg-white transform transition-all duration-500 hover:scale-105 hover:shadow-xl animate-slideInFromLeft opacity-0`}
-                style={{ 
-                  animationDelay: `${index * 0.1}s`,
-                  animationFillMode: 'forwards'
-                }}
+                className="flex-none w-80 group relative rounded-xl overflow-hidden shadow-lg bg-white transform transition-all duration-500 hover:scale-105 hover:shadow-xl"
               >
                 <div className="relative h-64 overflow-hidden">
                   <img 

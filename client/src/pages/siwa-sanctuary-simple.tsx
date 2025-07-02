@@ -2,6 +2,33 @@ import { useState, useEffect } from 'react';
 import { SimpleVideo } from '../components/simple-video';
 import siwaHotelsData from '../data/siwaHotels.json';
 import siwaExperiencesData from '../data/siwaExperiences.json';
+import { 
+  SparklesIcon, 
+  BuildingOfficeIcon, 
+  HomeModernIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MapPinIcon,
+  StarIcon,
+  BeakerIcon,
+  HomeIcon
+} from '@heroicons/react/24/outline';
+
+// Hotel category icon helper
+function getHotelCategoryIcon(category: string) {
+  switch (category) {
+    case 'eco-luxury':
+      return BeakerIcon;
+    case 'wellness':
+      return SparklesIcon;
+    case 'heritage':
+      return BuildingOfficeIcon;
+    case 'glamping':
+      return HomeModernIcon;
+    default:
+      return HomeModernIcon;
+  }
+}
 
 // Sticky Navigation Component
 function StickyNav() {
@@ -43,6 +70,9 @@ function StickyNav() {
 // Test component to verify basic functionality
 export default function SiwaSanctuarySimple() {
   const [test, setTest] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [currentHotelIndex, setCurrentHotelIndex] = useState(0);
+  const [selectedHotel, setSelectedHotel] = useState<any>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -51,6 +81,29 @@ export default function SiwaSanctuarySimple() {
     guests: '2',
     specialRequests: ''
   });
+
+  // Filter hotels based on selected category
+  const filteredHotels = selectedCategory === 'all' 
+    ? siwaHotelsData 
+    : siwaHotelsData.filter(hotel => hotel.category === selectedCategory);
+
+  // Reset carousel index when category changes
+  useEffect(() => {
+    setCurrentHotelIndex(0);
+  }, [selectedCategory]);
+
+  // Carousel navigation functions
+  const nextHotel = () => {
+    if (currentHotelIndex < filteredHotels.length - 3) {
+      setCurrentHotelIndex(prev => prev + 1);
+    }
+  };
+
+  const previousHotel = () => {
+    if (currentHotelIndex > 0) {
+      setCurrentHotelIndex(prev => prev - 1);
+    }
+  };
 
   return (
     <div className="min-h-screen">
@@ -71,60 +124,186 @@ export default function SiwaSanctuarySimple() {
           <p className="max-w-2xl text-datesand/90 text-lg md:text-xl mb-8 leading-relaxed">
             Desert sanctuary of healing and wellness
           </p>
-          <button 
-            onClick={() => setTest(!test)}
-            className="bg-palmgreen text-datesand px-8 py-3 rounded-full font-medium hover:bg-palmgreen/90 transition-colors duration-300"
-          >
-            Test Button {test ? '✓' : '○'}
-          </button>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <button 
+              onClick={() => document.getElementById('hotels')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-palmgreen text-datesand px-8 py-3 rounded-full font-medium hover:bg-palmgreen/90 transition-colors duration-300 flex items-center justify-center gap-2"
+            >
+              <SparklesIcon className="w-5 h-5" />
+              Explore Sanctuaries
+            </button>
+            <button 
+              onClick={() => document.getElementById('plan')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-white/20 backdrop-blur-sm text-white border border-white/30 px-8 py-3 rounded-full font-medium hover:bg-white/30 transition-colors duration-300"
+            >
+              Plan Your Retreat
+            </button>
+          </div>
         </div>
       </section>
 
       {/* Hotels Section */}
-      <section id="hotels" className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
+      <section id="hotels" className="py-16 bg-gradient-to-b from-white to-datesand/20">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-heading text-3xl text-palmgreen mb-4">
+            <h2 className="font-heading text-3xl md:text-4xl text-palmgreen mb-4">
               Desert Sanctuaries & Eco-Lodges
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
-              From earth-brick ecolodges to luxury desert camps, discover accommodations that honor both comfort and conservation.
+              From earth-brick ecolodges to luxury desert camps, discover accommodations that honor both comfort and conservation in the heart of the Sahara.
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {siwaHotelsData.map((hotel) => (
-              <div key={hotel.name} className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                <div className="relative h-48">
-                  <img 
-                    src={hotel.img} 
-                    alt={hotel.name} 
-                    className="w-full h-full object-cover" 
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-white/90 text-palmgreen px-3 py-1 rounded-full text-xs font-medium capitalize">
-                      {hotel.category.replace('-', ' ')}
-                    </span>
-                  </div>
-                  <div className="absolute top-4 right-4">
-                    <span className="bg-saltlake text-white px-3 py-1 rounded-full text-sm font-bold">
-                      {hotel.price}
-                    </span>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <h3 className="font-heading text-xl text-palmgreen mb-2">{hotel.name}</h3>
-                  <p className="text-gray-600 text-sm mb-4">{hotel.blurb}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {hotel.amenities.slice(0, 2).map((amenity, idx) => (
-                      <span key={idx} className="text-xs bg-datesand/30 text-palmgreen px-2 py-1 rounded-full">
-                        {amenity}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+
+          {/* Category Filters */}
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
+            {[
+              { id: 'all', name: 'All Lodges', count: siwaHotelsData.length },
+              { id: 'eco-luxury', name: 'Eco-Luxury', count: siwaHotelsData.filter(h => h.category === 'eco-luxury').length },
+              { id: 'wellness', name: 'Wellness', count: siwaHotelsData.filter(h => h.category === 'wellness').length },
+              { id: 'heritage', name: 'Heritage', count: siwaHotelsData.filter(h => h.category === 'heritage').length },
+              { id: 'glamping', name: 'Desert Camps', count: siwaHotelsData.filter(h => h.category === 'glamping').length },
+            ].map((category) => {
+              const IconComponent = category.id !== 'all' ? getHotelCategoryIcon(category.id) : HomeIcon;
+              return (
+                <button
+                  key={category.id}
+                  onClick={() => setSelectedCategory(category.id)}
+                  className={`group flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 ${
+                    selectedCategory === category.id
+                      ? 'bg-palmgreen text-datesand shadow-lg scale-105'
+                      : 'bg-white text-gray-700 hover:bg-palmgreen/10 hover:text-palmgreen border border-gray-200 hover:border-palmgreen/30'
+                  }`}
+                >
+                  <IconComponent className={`w-4 h-4 transition-colors duration-300 ${
+                    selectedCategory === category.id ? 'text-datesand' : 'text-saltlake group-hover:text-palmgreen'
+                  }`} />
+                  <span>{category.name}</span>
+                  <span className={`text-xs px-2 py-0.5 rounded-full transition-colors duration-300 ${
+                    selectedCategory === category.id 
+                      ? 'bg-datesand/20 text-datesand' 
+                      : 'bg-gray-100 text-gray-500 group-hover:bg-palmgreen/10 group-hover:text-palmgreen'
+                  }`}>
+                    {category.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Hotels Carousel */}
+          <div className="relative">
+            <div className="overflow-hidden">
+              <div 
+                className="flex transition-transform duration-500 ease-out gap-6"
+                style={{
+                  transform: `translateX(-${currentHotelIndex * (100 / Math.min(filteredHotels.length, 3))}%)`,
+                  width: `${(filteredHotels.length / Math.min(filteredHotels.length, 3)) * 100}%`
+                }}
+              >
+                {filteredHotels.map((hotel, index) => {
+                  const IconComponent = getHotelCategoryIcon(hotel.category);
+                  return (
+                    <div 
+                      key={hotel.name} 
+                      className="flex-none w-full md:w-1/2 lg:w-1/3 group cursor-pointer"
+                      onClick={() => setSelectedHotel(hotel)}
+                    >
+                      <div className="bg-white rounded-2xl overflow-hidden shadow-xl transform transition-all duration-500 hover:scale-105 hover:shadow-2xl">
+                        <div className="relative h-80 overflow-hidden">
+                          <img 
+                            src={hotel.img} 
+                            alt={hotel.name} 
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-palmgreen/60 via-transparent to-transparent" />
+                          
+                          {/* Category Icon Badge */}
+                          <div className="absolute top-4 left-4">
+                            <div className="flex items-center gap-2 bg-white/90 text-palmgreen px-3 py-1.5 rounded-full text-xs font-medium">
+                              <IconComponent className="w-3.5 h-3.5" />
+                              <span className="capitalize">{hotel.category.replace('-', ' ')}</span>
+                            </div>
+                          </div>
+                          
+                          {/* Price Badge */}
+                          <div className="absolute top-4 right-4">
+                            <span className="bg-saltlake text-white px-3 py-1.5 rounded-full text-sm font-bold shadow-lg">
+                              {hotel.price}
+                            </span>
+                          </div>
+                          
+                          {/* Content Overlay */}
+                          <div className="absolute bottom-6 left-6 right-6 text-white">
+                            <div className="flex items-start gap-3 mb-2">
+                              <IconComponent className="w-5 h-5 text-datesand mt-0.5 flex-shrink-0" />
+                              <h3 className="text-xl font-heading font-bold">{hotel.name}</h3>
+                            </div>
+                            <p className="text-sm opacity-90 mb-3">{hotel.blurb}</p>
+                            <div className="flex items-center gap-2 text-xs opacity-75">
+                              <MapPinIcon className="w-3 h-3" />
+                              <span>Siwa Oasis, Egypt</span>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* Hotel Details */}
+                        <div className="p-6">
+                          <div className="flex flex-wrap gap-2 mb-4">
+                            {hotel.amenities.slice(0, 3).map((amenity, idx) => (
+                              <span key={idx} className="text-xs bg-datesand/20 text-palmgreen px-2 py-1 rounded-full flex items-center gap-1">
+                                <StarIcon className="w-3 h-3" />
+                                {amenity}
+                              </span>
+                            ))}
+                          </div>
+                          <button className="w-full bg-gradient-to-r from-palmgreen to-saltlake text-datesand py-3 rounded-lg font-semibold hover:from-palmgreen/90 hover:to-saltlake/90 transition-all duration-300 flex items-center justify-center gap-2">
+                            <SparklesIcon className="w-4 h-4" />
+                            Explore Sanctuary
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            ))}
+            </div>
+
+            {/* Navigation Arrows */}
+            {filteredHotels.length > 3 && (
+              <>
+                <button
+                  onClick={previousHotel}
+                  disabled={currentHotelIndex === 0}
+                  className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white/90 hover:bg-white text-palmgreen p-3 rounded-full shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110"
+                >
+                  <ChevronLeftIcon className="w-5 h-5" />
+                </button>
+                <button
+                  onClick={nextHotel}
+                  disabled={currentHotelIndex >= filteredHotels.length - 3}
+                  className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white/90 hover:bg-white text-palmgreen p-3 rounded-full shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110"
+                >
+                  <ChevronRightIcon className="w-5 h-5" />
+                </button>
+              </>
+            )}
+
+            {/* Dots Indicator */}
+            {filteredHotels.length > 3 && (
+              <div className="flex justify-center mt-8 gap-2">
+                {Array.from({ length: Math.max(0, filteredHotels.length - 2) }).map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentHotelIndex(index)}
+                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                      currentHotelIndex === index 
+                        ? 'bg-palmgreen w-8' 
+                        : 'bg-gray-300 hover:bg-saltlake'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>

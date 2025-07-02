@@ -106,6 +106,30 @@ function Hero() {
 // Resorts Carousel Component
 function ResortsCarousel() {
   const [selectedResort, setSelectedResort] = useState<any>(null);
+  const [activeCategory, setActiveCategory] = useState('all');
+
+  const categories = [
+    { id: 'all', label: 'All Resorts' },
+    { id: 'flagship', label: 'Flagship Escapes' },
+    { id: 'boutique', label: 'Boutique Hideaways' },
+    { id: 'marassi', label: 'Marassi Lifestyle' },
+    { id: 'new-icons', label: 'New Icons' }
+  ];
+
+  const filteredResorts = activeCategory === 'all' 
+    ? resortsData 
+    : resortsData.filter(resort => resort.category === activeCategory);
+
+  const scrollContainer = (direction: 'left' | 'right') => {
+    const container = document.getElementById(`resorts-scroll-${activeCategory}`);
+    if (container) {
+      const scrollAmount = 320; // Card width + gap
+      container.scrollBy({
+        left: direction === 'left' ? -scrollAmount : scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   return (
     <section id="resorts" className="py-16 bg-gradient-to-b from-white to-gray-50">
@@ -113,44 +137,114 @@ function ResortsCarousel() {
         <h2 className="text-center font-serif text-3xl md:text-4xl text-solei-navy mb-4">
           Featured Resorts & Retreats
         </h2>
-        <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-          Discover our handpicked collection of luxury resorts, each offering unique experiences along Egypt's pristine Mediterranean coastline.
+        <p className="text-center text-gray-600 mb-8 max-w-3xl mx-auto">
+          Whether you're seeking barefoot elegance, modern indulgence, or bohemian serenity, the North Coast's diverse stays offer something extraordinary for every kind of traveller.
         </p>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-          {resortsData.map((resort, index) => (
-            <div key={resort.name} className="group relative rounded-xl overflow-hidden shadow-lg bg-white">
-              <div className="relative h-72 overflow-hidden">
-                <img 
-                  src={resort.img} 
-                  alt={resort.name} 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <h3 className="text-xl font-serif font-bold mb-2">{resort.name}</h3>
-                  <p className="text-sm mb-3">{resort.blurb}</p>
-                  <button
-                    onClick={() => setSelectedResort(resort)}
-                    className="bg-solei-coral text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-colors duration-200"
-                  >
-                    Explore →
-                  </button>
-                </div>
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-serif font-bold text-solei-navy mb-2">{resort.name}</h3>
-                <p className="text-gray-600 mb-4">{resort.blurb}</p>
-                <div className="flex flex-wrap gap-2">
-                  {resort.amenities?.slice(0, 3).map((amenity) => (
-                    <span key={amenity} className="bg-solei-teal/10 text-solei-teal px-3 py-1 rounded-full text-xs font-medium">
-                      {amenity}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+
+        {/* Category Tabs */}
+        <div className="flex flex-wrap justify-center gap-4 mb-12">
+          {categories.map((category) => (
+            <button
+              key={category.id}
+              onClick={() => setActiveCategory(category.id)}
+              className={`px-6 py-3 rounded-full font-medium transition-all duration-300 ${
+                activeCategory === category.id
+                  ? 'bg-solei-teal text-white shadow-lg'
+                  : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
+              }`}
+            >
+              {category.label}
+            </button>
           ))}
+        </div>
+        
+        {/* Carousel Container */}
+        <div className="relative">
+          {/* Navigation Arrows */}
+          <button
+            onClick={() => scrollContainer('left')}
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-solei-navy p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
+            style={{ marginLeft: '-20px' }}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          
+          <button
+            onClick={() => scrollContainer('right')}
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-solei-navy p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
+            style={{ marginRight: '-20px' }}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          {/* Scrollable Resort Cards */}
+          <div 
+            id={`resorts-scroll-${activeCategory}`}
+            className="flex gap-6 overflow-x-auto scroll-smooth pb-4"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
+            <style jsx>{`
+              div::-webkit-scrollbar {
+                display: none;
+              }
+            `}</style>
+            
+            {filteredResorts.map((resort, index) => (
+              <div key={resort.name} className="flex-none w-80 group relative rounded-xl overflow-hidden shadow-lg bg-white">
+                <div className="relative h-64 overflow-hidden">
+                  <img 
+                    src={resort.img} 
+                    alt={resort.name} 
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <button
+                      onClick={() => setSelectedResort(resort)}
+                      className="bg-solei-coral text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-colors duration-200"
+                    >
+                      Explore →
+                    </button>
+                  </div>
+                  
+                  {/* Category Badge */}
+                  <div className="absolute top-4 right-4">
+                    <span className="bg-white/90 text-solei-navy px-3 py-1 rounded-full text-xs font-medium capitalize">
+                      {resort.category.replace('-', ' ')}
+                    </span>
+                  </div>
+                </div>
+                
+                <div className="p-6">
+                  <h3 className="text-lg font-serif font-bold text-solei-navy mb-2 line-clamp-1">{resort.name}</h3>
+                  <p className="text-gray-600 mb-4 text-sm line-clamp-2">{resort.blurb}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {resort.amenities?.slice(0, 2).map((amenity) => (
+                      <span key={amenity} className="bg-solei-teal/10 text-solei-teal px-3 py-1 rounded-full text-xs font-medium">
+                        {amenity}
+                      </span>
+                    ))}
+                    {resort.amenities && resort.amenities.length > 2 && (
+                      <span className="text-gray-400 text-xs px-2 py-1">
+                        +{resort.amenities.length - 2} more
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Resort Count */}
+        <div className="text-center mt-8">
+          <p className="text-gray-500 text-sm">
+            Showing {filteredResorts.length} {activeCategory === 'all' ? 'resort' + (filteredResorts.length !== 1 ? 's' : '') : categories.find(c => c.id === activeCategory)?.label.toLowerCase()}
+          </p>
         </div>
       </div>
 

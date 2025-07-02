@@ -2,37 +2,127 @@
   {
     "name": "Address Beach Resort",
     "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "blurb": "Chic, beachfront serenity with panoramic views",
+    "blurb": "Chic, beachfront serenity with panoramic sea views and private pool suites",
     "coords": [30.947, 28.461],
-    "category": "luxury",
+    "category": "flagship",
     "description": "Experience unparalleled luxury at Address Beach Resort, where contemporary design meets Mediterranean elegance. Our beachfront sanctuary offers pristine white sand beaches, world-class amenities, and breathtaking sunset views.",
-    "amenities": ["Private Beach", "Infinity Pool", "Spa & Wellness", "Multiple Restaurants", "Water Sports"]
+    "amenities": ["Private Pool Suites", "Panoramic Sea Views", "Spa & Wellness", "Fine Dining", "Beach Service"]
   },
   {
-    "name": "Stella Di Mare",
+    "name": "Rixos Premium Alamein",
     "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "blurb": "All-inclusive Mediterranean paradise",
+    "blurb": "All-inclusive opulence, gourmet dining, and world-class entertainment",
     "coords": [30.952, 28.468],
-    "category": "family",
-    "description": "A family-friendly resort offering endless entertainment, pristine beaches, and exceptional dining experiences in a stunning Mediterranean setting.",
-    "amenities": ["All-Inclusive", "Kids Club", "Multiple Pools", "Beach Activities", "Entertainment"]
+    "category": "flagship",
+    "description": "A flagship all-inclusive resort offering the pinnacle of luxury with gourmet restaurants, premium entertainment, and exceptional service in an stunning beachfront setting.",
+    "amenities": ["All-Inclusive Luxury", "Gourmet Dining", "World-Class Entertainment", "Premium Suites", "Multiple Pools"]
   },
   {
-    "name": "Marassi North Coast",
+    "name": "Casa Cook North Coast",
     "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "blurb": "Integrated resort destination with marina",
+    "blurb": "Boho-luxe lifestyle haven for design lovers and soulful escapists",
     "coords": [30.943, 28.455],
-    "category": "resort-town",
-    "description": "A complete destination featuring luxury accommodations, championship golf course, pristine beaches, and a world-class marina.",
-    "amenities": ["Golf Course", "Marina", "Beach Club", "Shopping", "Fine Dining"]
+    "category": "flagship",
+    "description": "A design-forward retreat combining bohemian aesthetics with luxury comfort, perfect for travelers seeking authentic style and soulful experiences.",
+    "amenities": ["Boho-Luxe Design", "Adults Only", "Lifestyle Experiences", "Artisan Cuisine", "Wellness Programs"]
   },
   {
-    "name": "Hacienda Bay",
+    "name": "The G Hotel Seashell",
     "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "blurb": "Tranquil bay with crystal clear waters",
+    "blurb": "Glamorous seaside living with a fashion-forward edge",
     "coords": [30.938, 28.449],
+    "category": "flagship",
+    "description": "Sophisticated beachfront glamour meets contemporary design in this fashion-forward resort offering stylish accommodations and trendy seaside living.",
+    "amenities": ["Fashion-Forward Design", "Glamorous Suites", "Trendy Beach Club", "Rooftop Dining", "Designer Shopping"]
+  },
+  {
+    "name": "JAZ Almaza Beach Resort",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Family-friendly comfort on one of the coast's most pristine stretches",
+    "coords": [30.941, 28.453],
+    "category": "flagship",
+    "description": "Exceptional family resort on pristine beachfront, offering comfort, entertainment, and memorable experiences for travelers of all ages.",
+    "amenities": ["Family-Friendly", "Pristine Beach", "Kids Club", "Water Activities", "All-Inclusive Options"]
+  },
+  {
+    "name": "Le Sidi",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Mediterranean romance meets North African flair in an adults-only escape",
+    "coords": [30.945, 28.458],
     "category": "boutique",
-    "description": "Escape to this serene bay resort where turquoise waters meet pristine shores, offering an intimate and exclusive beach experience.",
-    "amenities": ["Private Bay", "Boutique Spa", "Water Sports", "Beachfront Dining", "Sunset Deck"]
+    "description": "An intimate adults-only retreat blending Mediterranean elegance with authentic North African touches, perfect for romantic getaways and peaceful escapes.",
+    "amenities": ["Adults Only", "Mediterranean Design", "North African Flair", "Romantic Dining", "Intimate Setting"]
+  },
+  {
+    "name": "Marmarica Boutique Cabanas",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Desert meets sea in a thoughtfully designed, private retreat",
+    "coords": [30.939, 28.451],
+    "category": "boutique",
+    "description": "Unique boutique experience where desert aesthetics meet coastal luxury in thoughtfully designed cabanas offering privacy and authentic Egyptian charm.",
+    "amenities": ["Private Cabanas", "Desert-Sea Design", "Boutique Experience", "Authentic Charm", "Secluded Setting"]
+  },
+  {
+    "name": "Locanda Cabanas",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Intimate cabana-style stay with beachfront views and barefoot comfort",
+    "coords": [30.936, 28.447],
+    "category": "boutique",
+    "description": "Charming cabana-style accommodations offering intimate beachfront living with casual elegance and barefoot luxury by the sea.",
+    "amenities": ["Cabana-Style Living", "Beachfront Views", "Barefoot Luxury", "Intimate Setting", "Casual Elegance"]
+  },
+  {
+    "name": "Vida Marina Marassi",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Contemporary, connected, and steps from the region's liveliest marina",
+    "coords": [30.944, 28.456],
+    "category": "marassi",
+    "description": "Modern lifestyle hotel in the heart of Marassi, offering contemporary comfort steps away from the vibrant marina, restaurants, and entertainment.",
+    "amenities": ["Marina Location", "Contemporary Design", "Vibrant Nightlife", "Restaurant Access", "Modern Amenities"]
+  },
+  {
+    "name": "Marassi Boutique Hotels",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "A curated village of stylish hotels inside Egypt's flagship coastal town",
+    "coords": [30.942, 28.454],
+    "category": "marassi",
+    "description": "Collection of carefully curated boutique hotels within Marassi's prestigious development, each offering unique style and access to the coastal town's amenities.",
+    "amenities": ["Boutique Collection", "Curated Design", "Town Access", "Golf Course", "Marina Privileges"]
+  },
+  {
+    "name": "Al Alamein Hotel",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "A heritage icon reimagined for modern comfort and timeless style",
+    "coords": [30.948, 28.462],
+    "category": "marassi",
+    "description": "Historic hotel reimagined with modern luxury while preserving its heritage character, offering timeless elegance and contemporary comfort.",
+    "amenities": ["Heritage Character", "Modern Luxury", "Timeless Style", "Historic Significance", "Elegant Design"]
+  },
+  {
+    "name": "Palace Beach Resort",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "Royal retreat nestled in Marassi's calmest, most exclusive bay",
+    "coords": [30.940, 28.452],
+    "category": "marassi",
+    "description": "Exclusive royal-style retreat in Marassi's most tranquil bay, offering unparalleled privacy, luxury, and access to pristine, secluded beaches.",
+    "amenities": ["Exclusive Bay", "Royal Treatment", "Private Beach", "Luxury Suites", "Secluded Setting"]
+  },
+  {
+    "name": "Address Golf Resort",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "For those who pair waves with world-class greens",
+    "coords": [30.946, 28.459],
+    "category": "marassi",
+    "description": "Premier golf resort combining championship greens with beachfront luxury, perfect for golfers seeking the ultimate coastal sporting experience.",
+    "amenities": ["Championship Golf", "Beachfront Location", "Golf Packages", "Pro Shop", "Golfer's Paradise"]
+  },
+  {
+    "name": "Soul Luxury Beach Resort",
+    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "blurb": "The coast's freshest destination for curated summer experiences",
+    "coords": [30.937, 28.448],
+    "category": "new-icons",
+    "description": "The newest addition to North Coast luxury, offering innovative experiences, contemporary design, and curated summer programs for the modern traveler.",
+    "amenities": ["New & Fresh", "Curated Experiences", "Contemporary Design", "Summer Programs", "Modern Luxury"]
   }
 ]

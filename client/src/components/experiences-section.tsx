@@ -1,3 +1,5 @@
+import { SimpleVideo } from './simple-video';
+
 export function ExperiencesSection() {
   return (
     <section id="experiences" className="py-20 bg-white">
@@ -32,10 +34,10 @@ export function ExperiencesSection() {
 
           <div className="group">
             <div className="relative overflow-hidden rounded-xl mb-4 h-64">
-              {/* Great Pyramid of Giza */}
-              <img 
-                src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
-                alt="Great Pyramid of Giza" 
+              {/* Old Town Shali Fortress Video */}
+              <SimpleVideo
+                src="/attached_assets/Old Town- Shali Fortress _1751636630449.mp4"
+                fallbackImage="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400"
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-solei-teal/70 to-transparent"></div>

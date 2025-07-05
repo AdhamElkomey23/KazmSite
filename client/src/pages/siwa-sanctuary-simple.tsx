@@ -226,8 +226,8 @@ export default function SiwaSanctuarySimple() {
                           </div>
                           
                           {/* Price Badge */}
-                          <div className="absolute top-4 right-4">
-                            <span className="bg-saltlake text-white px-3 py-1.5 rounded-full text-sm font-bold shadow-lg">
+                          <div className="absolute top-4 right-4 z-10">
+                            <span className="bg-saltlake text-white px-2.5 py-1.5 rounded-full text-xs font-bold shadow-lg whitespace-nowrap">
                               {hotel.price}
                             </span>
                           </div>

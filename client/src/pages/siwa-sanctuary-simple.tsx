@@ -197,7 +197,7 @@ export default function SiwaSanctuarySimple() {
               <div 
                 className="flex gap-6 transition-transform duration-500 ease-out"
                 style={{
-                  transform: `translateX(-${currentHotelIndex * 320}px)`,
+                  transform: `translateX(-${currentHotelIndex * 368}px)`,
                 }}
               >
                 {filteredHotels.map((hotel) => {

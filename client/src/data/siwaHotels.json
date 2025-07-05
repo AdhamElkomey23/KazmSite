@@ -36,8 +36,8 @@
     "amenities": ["Luxury Tents", "Campfire Dining", "Desert Excursions", "Astronomy Tours"]
   },
   {
-    "name": "Salt Lake Wellness Resort",
-    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "name": "Soléi Royal",
+    "img": "/attached_assets/soliel-royal_1751757316304.png",
     "blurb": "Therapeutic mineral spa resort on salt lake shores",
     "coords": [29.208, 25.525],
     "category": "wellness",

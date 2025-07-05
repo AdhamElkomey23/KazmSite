@@ -94,7 +94,7 @@ export default function SiwaSanctuarySimple() {
 
   // Carousel navigation functions
   const nextHotel = () => {
-    if (currentHotelIndex < filteredHotels.length - 3) {
+    if (currentHotelIndex < filteredHotels.length - 1) {
       setCurrentHotelIndex(prev => prev + 1);
     }
   };
@@ -197,7 +197,7 @@ export default function SiwaSanctuarySimple() {
               <div 
                 className="flex gap-6 transition-transform duration-500 ease-out"
                 style={{
-                  transform: `translateX(-${currentHotelIndex * 33.333}%)`,
+                  transform: `translateX(-${currentHotelIndex * 320}px)`,
                 }}
               >
                 {filteredHotels.map((hotel) => {
@@ -205,7 +205,7 @@ export default function SiwaSanctuarySimple() {
                   return (
                     <div 
                       key={hotel.name} 
-                      className="flex-none w-full md:w-1/2 lg:w-1/3 group cursor-pointer px-2"
+                      className="flex-none w-full md:w-1/2 lg:w-80 xl:w-96 group cursor-pointer px-3"
                       onClick={() => setSelectedHotel(hotel)}
                     >
                       <div className="bg-white rounded-2xl overflow-hidden shadow-xl transform transition-all duration-500 hover:scale-105 hover:shadow-2xl">

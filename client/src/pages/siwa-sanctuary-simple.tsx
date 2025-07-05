@@ -209,7 +209,7 @@ export default function SiwaSanctuarySimple() {
                       onClick={() => setSelectedHotel(hotel)}
                     >
                       <div className="bg-white rounded-2xl overflow-hidden shadow-xl transform transition-all duration-500 hover:scale-105 hover:shadow-2xl">
-                        <div className="relative h-80 overflow-hidden">
+                        <div className="relative h-80 overflow-hidden rounded-t-2xl">
                           <img 
                             src={hotel.img} 
                             alt={hotel.name} 

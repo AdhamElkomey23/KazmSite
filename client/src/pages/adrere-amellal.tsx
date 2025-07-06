@@ -180,30 +180,30 @@ function RestaurantsSection() {
 function NaturalPoolSection() {
   return (
     <div className="mx-4 md:mx-8 mt-12">
-      <div className="bg-gradient-to-r from-saltlake-500 to-palmgreen-600 rounded-2xl overflow-hidden">
+      <div className="bg-gradient-to-r from-datesand-800 to-palmgreen-800 rounded-2xl overflow-hidden shadow-xl">
         <div className="md:flex">
           <div className="md:w-1/2 p-8 text-white">
-            <h2 className="text-2xl md:text-3xl font-semibold mb-4">
+            <h2 className="text-2xl md:text-3xl font-semibold mb-4 text-datesand-100">
               Natural Salt Lake Access
             </h2>
-            <p className="text-lg mb-6 text-white/90">
+            <p className="text-lg mb-6 text-datesand-200">
               Experience the therapeutic benefits of Siwa's ancient salt lake, renowned for its healing properties and buoyant waters.
             </p>
             <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 bg-white rounded-full"></div>
+              <div className="flex items-center gap-3 text-datesand-100">
+                <div className="w-2 h-2 bg-datesand-300 rounded-full"></div>
                 <span>Therapeutic mineral waters</span>
               </div>
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 bg-white rounded-full"></div>
+              <div className="flex items-center gap-3 text-datesand-100">
+                <div className="w-2 h-2 bg-datesand-300 rounded-full"></div>
                 <span>Natural buoyancy experience</span>
               </div>
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 bg-white rounded-full"></div>
+              <div className="flex items-center gap-3 text-datesand-100">
+                <div className="w-2 h-2 bg-datesand-300 rounded-full"></div>
                 <span>Sunset meditation sessions</span>
               </div>
-              <div className="flex items-center gap-3">
-                <div className="w-2 h-2 bg-white rounded-full"></div>
+              <div className="flex items-center gap-3 text-datesand-100">
+                <div className="w-2 h-2 bg-datesand-300 rounded-full"></div>
                 <span>Guided wellness activities</span>
               </div>
             </div>
@@ -238,19 +238,21 @@ function SignatureFacilitiesSection() {
 
   return (
     <div className="mx-4 md:mx-8 mt-12">
-      <h2 className="text-2xl md:text-3xl font-semibold text-datesand-900 mb-8 text-center">
-        Signature Facilities & Experiences
-      </h2>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-        {facilities.map((facility, index) => (
-          <div key={index} className="text-center group cursor-pointer">
-            <div className="w-16 h-16 bg-datesand-100 rounded-full flex items-center justify-center text-3xl mb-3 mx-auto shadow-inner group-hover:shadow-lg group-hover:scale-105 transition-all duration-300">
-              {facility.icon}
+      <div className="bg-white/50 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+        <h2 className="text-2xl md:text-3xl font-semibold text-datesand-900 mb-8 text-center">
+          Signature Facilities & Experiences
+        </h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          {facilities.map((facility, index) => (
+            <div key={index} className="text-center group cursor-pointer">
+              <div className="w-16 h-16 bg-datesand-100 rounded-full flex items-center justify-center text-3xl mb-3 mx-auto shadow-inner group-hover:shadow-lg group-hover:scale-105 transition-all duration-300">
+                {facility.icon}
+              </div>
+              <h3 className="text-sm font-semibold text-datesand-900 mb-2">{facility.label}</h3>
+              <p className="text-xs text-datesand-700 leading-relaxed">{facility.description}</p>
             </div>
-            <h3 className="text-sm font-semibold text-datesand-900 mb-2">{facility.label}</h3>
-            <p className="text-xs text-datesand-600 leading-relaxed">{facility.description}</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );

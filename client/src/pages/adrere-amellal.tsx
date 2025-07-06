@@ -47,33 +47,33 @@ function StatsStrip() {
 
   return (
     <>
-      <div className="stats-strip grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-8 bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg p-6 md:p-8 mx-4 md:mx-8 -mt-16 relative z-10">
+      <div className="stats-strip grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-8 bg-travel-sand/95 backdrop-blur-sm rounded-2xl shadow-lg p-6 md:p-8 mx-4 md:mx-8 -mt-16 relative z-10">
         {stats.map((stat, index) => (
           <div 
             key={index}
-            className={`text-center ${stat.clickable ? 'cursor-pointer hover:bg-sage-50 rounded-lg p-2 transition-colors' : ''}`}
+            className={`text-center ${stat.clickable ? 'cursor-pointer hover:bg-travel-sand rounded-lg p-2 transition-all duration-200 hover:-translate-y-1' : ''}`}
             onClick={stat.clickable ? () => setShowFacilities(!showFacilities) : undefined}
           >
-            <div className="text-3xl md:text-4xl font-semibold text-datesand-900 mb-1">
+            <div className="text-3xl md:text-4xl font-semibold text-travel-navy mb-1">
               {stat.number}
             </div>
-            <div className="text-sm text-datesand-600 font-medium">
+            <div className="text-sm text-travel-navy/70 font-medium">
               {stat.label}
             </div>
             {stat.subtext && (
-              <div className="text-xs text-datesand-500 mt-1">
+              <div className="text-xs text-travel-navy/60 mt-1">
                 {stat.subtext}
               </div>
             )}
             {stat.dots && (
               <div className="flex justify-center gap-1 mt-2">
                 {Array.from({ length: stat.dots }).map((_, i) => (
-                  <div key={i} className="w-2 h-2 rounded-full bg-palmgreen-500"></div>
+                  <div key={i} className="w-2 h-2 rounded-full bg-travel-teal"></div>
                 ))}
               </div>
             )}
             {stat.names && (
-              <div className="text-xs text-datesand-500 mt-1">
+              <div className="text-xs text-travel-navy/60 mt-1">
                 {stat.names.join(" • ")}
               </div>
             )}
@@ -180,30 +180,30 @@ function RestaurantsSection() {
 function NaturalPoolSection() {
   return (
     <div className="mx-4 md:mx-8 mt-12">
-      <div className="bg-gradient-to-r from-emerald-800 to-emerald-700 rounded-2xl overflow-hidden shadow-xl">
+      <div className="bg-gradient-to-r from-travel-teal to-travel-navy rounded-2xl overflow-hidden shadow-xl">
         <div className="md:flex">
           <div className="md:w-1/2 p-8 text-white">
-            <h2 className="text-2xl md:text-3xl font-semibold mb-4 text-amber-100">
+            <h2 className="text-2xl md:text-3xl font-semibold mb-4 text-travel-sand">
               Natural Salt Lake Access
             </h2>
-            <p className="text-lg mb-6 text-amber-200">
+            <p className="text-lg mb-6 text-travel-sand/90">
               Experience the therapeutic benefits of Siwa's ancient salt lake, renowned for its healing properties and buoyant waters.
             </p>
             <div className="space-y-3">
-              <div className="flex items-center gap-3 text-amber-100">
-                <div className="w-2 h-2 bg-amber-300 rounded-full"></div>
+              <div className="flex items-center gap-3 text-travel-sand/90">
+                <div className="w-2 h-2 bg-travel-sand rounded-full"></div>
                 <span>Therapeutic mineral waters</span>
               </div>
-              <div className="flex items-center gap-3 text-amber-100">
-                <div className="w-2 h-2 bg-amber-300 rounded-full"></div>
+              <div className="flex items-center gap-3 text-travel-sand/90">
+                <div className="w-2 h-2 bg-travel-sand rounded-full"></div>
                 <span>Natural buoyancy experience</span>
               </div>
-              <div className="flex items-center gap-3 text-amber-100">
-                <div className="w-2 h-2 bg-amber-300 rounded-full"></div>
+              <div className="flex items-center gap-3 text-travel-sand/90">
+                <div className="w-2 h-2 bg-travel-sand rounded-full"></div>
                 <span>Sunset meditation sessions</span>
               </div>
-              <div className="flex items-center gap-3 text-amber-100">
-                <div className="w-2 h-2 bg-amber-300 rounded-full"></div>
+              <div className="flex items-center gap-3 text-travel-sand/90">
+                <div className="w-2 h-2 bg-travel-sand rounded-full"></div>
                 <span>Guided wellness activities</span>
               </div>
             </div>
@@ -238,18 +238,18 @@ function SignatureFacilitiesSection() {
 
   return (
     <div className="mx-4 md:mx-8 mt-12">
-      <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-amber-200">
-        <h2 className="text-2xl md:text-3xl font-semibold text-slate-800 mb-8 text-center">
+      <div className="bg-travel-sand/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-travel-sand">
+        <h2 className="text-2xl md:text-3xl font-semibold text-travel-navy mb-8 text-center">
           Signature Facilities & Experiences
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
           {facilities.map((facility, index) => (
             <div key={index} className="text-center group cursor-pointer">
-              <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center text-3xl mb-3 mx-auto shadow-inner group-hover:shadow-lg group-hover:scale-105 transition-all duration-300">
+              <div className="w-16 h-16 bg-travel-sand rounded-full flex items-center justify-center text-3xl mb-3 mx-auto shadow-inner group-hover:shadow-lg group-hover:scale-105 transition-all duration-200 hover:-translate-y-1">
                 {facility.icon}
               </div>
-              <h3 className="text-sm font-semibold text-slate-800 mb-2">{facility.label}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">{facility.description}</p>
+              <h3 className="text-sm font-semibold text-travel-navy mb-2">{facility.label}</h3>
+              <p className="text-xs text-travel-navy/70 leading-relaxed">{facility.description}</p>
             </div>
           ))}
         </div>
@@ -387,7 +387,7 @@ export default function AdrereAmellal() {
       {/* Hotel Description */}
       <div className="mx-4 md:mx-8 mt-12 mb-16">
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8 border border-amber-200">
-          <h2 className="text-2xl md:text-3xl font-semibold text-slate-800 mb-6">
+          <h2 className="text-2xl md:text-3xl font-semibold text-travel-navy mb-6">
             About Adrère Amellal
           </h2>
           <div className="prose prose-lg max-w-none text-slate-700">
@@ -406,14 +406,14 @@ export default function AdrereAmellal() {
 
       {/* Booking CTA */}
       <div className="mx-4 md:mx-8 mb-12">
-        <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-2xl text-white p-6 md:p-8 text-center shadow-xl">
+        <div className="bg-travel-teal text-white p-6 md:p-8 text-center rounded-2xl shadow-xl">
           <h3 className="text-2xl font-semibold mb-2">Ready to Experience Adrère Amellal?</h3>
-          <p className="text-emerald-100 mb-6">Book your stay at this iconic desert sanctuary</p>
+          <p className="mb-6">Book your stay at this iconic desert sanctuary</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-emerald-600 px-6 py-3 rounded-lg font-semibold hover:bg-emerald-50 transition-colors shadow-md">
+            <button className="bg-white text-travel-teal px-6 py-3 rounded-lg font-semibold hover:bg-travel-sand transition-all duration-200 shadow-md">
               Check Availability
             </button>
-            <button className="border border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors">
+            <button className="border border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-all duration-200">
               Request Information
             </button>
           </div>

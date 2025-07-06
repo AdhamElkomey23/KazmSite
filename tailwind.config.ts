@@ -18,6 +18,10 @@ export default {
         'datesand': '#F3E9D4',
         'palmgreen': '#3E533F',
         'saltlake': '#7FB5B9',
+        // Travel2Egypt Brand Colors
+        'travel-teal': '#007E8F',
+        'travel-sand': '#F5F0E8',
+        'travel-navy': '#002E47',
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {
@@ -72,6 +76,7 @@ export default {
       fontFamily: {
         heading: ['"Cormorant Garamond"', 'serif'],
         body: ['Inter', 'sans-serif'],
+        sans: ['Poppins', 'sans-serif'],
       },
       keyframes: {
         "accordion-down": {

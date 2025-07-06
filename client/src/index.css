@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -38,6 +38,11 @@
   --sand: hsl(39, 64%, 90%);
   --medblue: hsl(198, 100%, 25%);
   --coral: hsl(14, 100%, 67%);
+  
+  /* Travel2Egypt Brand Colors */
+  --travel-teal: hsl(190, 100%, 28%);
+  --travel-sand: hsl(37, 64%, 93%);
+  --travel-navy: hsl(203, 100%, 14%);
 }
 
 .dark {

@@ -1,0 +1,35 @@
+Quick wins to tighten the design
+Issue	Fix
+Brand palette drift – the build uses default greys/greens.	Swap to Travel2Egypt colours:
+• Teal #007E8F for key accents (CTA band, buttons).
+• Sand #F5F0E8 for icon backgrounds & section fills.
+• Deep Navy #002E47 for headings.
+Tailwind: theme.extend.colors.
+Typography defaulting to system font	Import Poppins via Google Fonts and set font-sans to Poppins in Tailwind config. Use font-semibold text-4xl on stat numbers for more punch.
+Rooms carousel shows only 3 cards	Add all six and enable horizontal scroll-snap or plug in Swiper.js (slidesPerView: 1.2 → 3 → 4) for smooth drag on mobile.
+Icon set is mix of outline & solid	Standardise with Heroicons/Phosphor outline (1.5 px stroke) to match the minimalist vibe.
+Stats strip semantics	Wrap numbers in a <dl> → <dt> (“Rooms”) + <dd> (“12”) for accessibility; add role="list" + aria-label.
+Hero legibility on small screens	Add after: overlay: bg-gradient-to-b from-black/0 via-black/30 to-black/60 so white text never clashes with bright images.
+Micro-interactions	Tailwind transition-all duration-200 on cards & buttons, slight translate-y-1 on hover to indicate clickability.
+Image performance	Serve srcSet & sizes, loading="lazy", and compress hero to WebP – you’ll cut initial payload by ~40 %.
+Navigation	Sticky mini-TOC (Facilities • Rooms • Dining • About) that fades in after 400 px scroll; improves deep-page usability.
+Add social proof	3-column testimonial slider or TripAdvisor badge just above the CTA for trust.
+
+📦 Snippet: converting the CTA bar to brand colours
+jsx
+Copy
+Edit
+<section className="bg-[#007E8F] text-white py-10 px-6 text-center">
+  <h2 className="text-2xl font-semibold mb-4">
+    Ready to Experience Adrère Amellal?
+  </h2>
+  <p className="mb-6">Book your stay at this iconic desert sanctuary</p>
+  <div className="flex flex-col sm:flex-row gap-4 justify-center">
+    <button className="bg-white text-[#007E8F] font-medium py-3 px-6 rounded-lg shadow">
+      Check Availability
+    </button>
+    <button className="border border-white py-3 px-6 rounded-lg">
+      Request Information
+    </button>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+1. Overall Canvas
+Property	Spec
+Canvas width	1440 px (desktop) – scale down fluidly to 360 px mobile
+Grid	12-column, 80 px gutters on desktop → collapses to 1–2 columns on mobile
+Colour palette	Sea-teal #007E8F, Sand-beige #F5F0E8, Deep-navy #002E47, accent Chrome-silver gradient for metallic touches
+Typography	Poppins (600 for numbers / headings, 400 for body)
+Icon style	Thin 1.5 px line icons, 24 × 24 px, monochrome navy
+
+2. Hero “Stats Strip”
+A horizontal band summarising the resort at a glance.
+
+Block	Number	Label	Notes
+A	73	Villas	Split text below: “38 Over-Water, 35 Beachfront” 
+visitredsea.com
+B	6	Accommodation Types	Use small dots under the number – one per room type
+C	5	Restaurants & Bars	Names scroll on hover: Iki.roe / Ariamare / Lunara / Saria / Solera 
+visitredsea.com
+D	2	Swimming Pools	Add sub-caption “Outdoor Vitality & Family” 
+visitredsea.com
+E	+10	Signature Facilities	Click opens the facility grid (see §3)
+
+Styling
+
+css
+Copy
+Edit
+.stats-strip{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  background:#FFFFFFEE;
+  border-radius:16px;
+  box-shadow:0 4px 24px rgba(0,0,0,.08);
+  padding:32px;
+}
+.stats-number{font-size:48px;color:#002E47;margin:0;}
+.stats-label{font-size:14px;color:#445;}
+3. Facilities Grid
+A modular icon grid that pops up or scrolls into view.
+
+Icon	Label
+🧘	Yoga Pavilion
+🏋️	24-hr Fitness Centre
+🛝	Kids Club
+🏊	Outdoor Vitality Pool
+🎾	Tennis Court
+🏓	Paddle Court
+🌊	Water-sports Hub
+🛍️	Retail Boutique
+💆	Spa & Wellness
+👟	Personal Trainer
+(Everything listed appears in the facilities paragraph) 
+visitredsea.com
+
+Layout: responsive 5×2 grid desktop → 2×5 mobile, 24 px spacing, icons sit in 56 px circular Sand-beige backgrounds with a subtle inner shadow.
+
+4. “Rooms & Villas” Carousel
+Provide six identical cards; each slides horizontally on mobile.
+
+| Image ratio | 4 × 3 (use soft-rounded 16 px corners) |
+| Overlay | Top-left badge “Beach” / “Over-Water” (sand background, teal text) |
+| Footer | Room name (16 px bold) <br> Size (12 px) & Occupancy icons |
+
+Card order (same as site):
+1 BR Beach Villa → 1 BR Over-Water → 2 BR Beach → 2 BR Over-Water → 3 BR Crown Villa → 4 BR Royal Villa 
+visitredsea.com
+
+5. Visual Personality
+Why it works: mirrored-chrome forms + turquoise water give a futuristic-organic vibe. Keep backgrounds clean, let photography pop.
+
+Use generous white-space (48–64 px) between sections.
+
+Add a faint wavy SVG divider between hero and facilities to echo the sea.
+
+6. Implementation Tips for Replit
+Framework – A lightweight React + Tailwind setup is quickest.
+
+Stat strip – Map the JSON array of stats and render with a .map().
+
+Icons – Heroicons outline set fits the line-weight; import individually to tree-shake.
+
+Carousel – Use Swiper.js (already React-friendly) or Tailwind’s scroll-snap utilities for a no-JS option.
+
+Lazy-load photos – <img loading="lazy" decoding="async"> for performance.
+
+Accessibility – Each icon gets aria-label, stats use <dl>–<dt>–<dd> semantic structure.
+

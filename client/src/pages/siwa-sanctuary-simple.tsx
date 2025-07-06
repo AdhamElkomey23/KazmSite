@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'wouter';
 import { SimpleVideo } from '../components/simple-video';
 import siwaHotelsData from '../data/siwaHotels.json';
 import siwaExperiencesData from '../data/siwaExperiences.json';
@@ -28,6 +29,22 @@ function getHotelCategoryIcon(category: string) {
     default:
       return HomeModernIcon;
   }
+}
+
+// Convert hotel name to URL slug
+function hotelNameToSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[àáäâ]/g, 'a')
+    .replace(/[èéëê]/g, 'e')
+    .replace(/[ìíïî]/g, 'i')
+    .replace(/[òóöô]/g, 'o')
+    .replace(/[ùúüû]/g, 'u')
+    .replace(/é/g, 'e')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .trim();
 }
 
 // Sticky Navigation Component
@@ -202,11 +219,12 @@ export default function SiwaSanctuarySimple() {
               >
                 {filteredHotels.map((hotel) => {
                   const IconComponent = getHotelCategoryIcon(hotel.category);
+                  const hotelSlug = hotelNameToSlug(hotel.name);
                   return (
-                    <div 
+                    <Link 
                       key={hotel.name} 
-                      className="flex-none w-full md:w-1/2 lg:w-80 xl:w-96 group cursor-pointer px-3"
-                      onClick={() => setSelectedHotel(hotel)}
+                      href={`/hotel/${hotelSlug}`}
+                      className="flex-none w-full md:w-1/2 lg:w-80 xl:w-96 group cursor-pointer px-3 block"
                     >
                       <div className="bg-white rounded-2xl overflow-hidden shadow-xl transform transition-all duration-500 hover:scale-105 hover:shadow-2xl">
                         <div className="relative h-80 overflow-hidden rounded-t-2xl">
@@ -262,7 +280,7 @@ export default function SiwaSanctuarySimple() {
                           </button>
                         </div>
                       </div>
-                    </div>
+                    </Link>
                   );
                 })}
               </div>

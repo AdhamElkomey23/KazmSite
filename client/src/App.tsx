@@ -7,6 +7,7 @@ import Home from "@/pages/home";
 import TermsOfService from "@/pages/terms-of-service";
 import NorthCoast from "@/pages/north-coast";
 import SiwaSanctuarySimple from "@/pages/siwa-sanctuary-simple";
+import AdrereAmellal from "@/pages/adrere-amellal";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/north-coast" component={NorthCoast} />
       <Route path="/siwa-sanctuary" component={SiwaSanctuarySimple} />
+      <Route path="/hotel/adrere-amellal" component={AdrereAmellal} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -134,6 +134,128 @@ function RoomCard({ room }: { room: any }) {
   );
 }
 
+// Restaurants & Bars Component
+function RestaurantsSection() {
+  const restaurants = [
+    {
+      name: "Desert Cuisine",
+      type: "Main Restaurant",
+      description: "Authentic Siwan dishes prepared with organic ingredients from our gardens",
+      features: ["Organic Ingredients", "Traditional Recipes", "Garden-to-Table", "Sunset Dining"]
+    },
+    {
+      name: "Oasis Lounge",
+      type: "Bar & Lounge",
+      description: "Relaxing evening atmosphere with traditional teas and refreshments",
+      features: ["Herbal Teas", "Local Beverages", "Stargazing Terrace", "Cultural Music"]
+    }
+  ];
+
+  return (
+    <div className="mx-4 md:mx-8 mt-12">
+      <h2 className="text-2xl md:text-3xl font-semibold text-datesand-900 mb-6">
+        Restaurants & Bars
+      </h2>
+      <div className="grid md:grid-cols-2 gap-6">
+        {restaurants.map((restaurant, index) => (
+          <div key={index} className="bg-white rounded-2xl shadow-lg p-6">
+            <h3 className="text-xl font-semibold text-datesand-900 mb-2">{restaurant.name}</h3>
+            <div className="text-sm text-palmgreen-600 font-medium mb-3">{restaurant.type}</div>
+            <p className="text-datesand-700 mb-4">{restaurant.description}</p>
+            <div className="flex flex-wrap gap-2">
+              {restaurant.features.map((feature, idx) => (
+                <span key={idx} className="text-xs bg-palmgreen-100 text-palmgreen-700 px-3 py-1 rounded-full">
+                  {feature}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Natural Pool Section
+function NaturalPoolSection() {
+  return (
+    <div className="mx-4 md:mx-8 mt-12">
+      <div className="bg-gradient-to-r from-saltlake-500 to-palmgreen-600 rounded-2xl overflow-hidden">
+        <div className="md:flex">
+          <div className="md:w-1/2 p-8 text-white">
+            <h2 className="text-2xl md:text-3xl font-semibold mb-4">
+              Natural Salt Lake Access
+            </h2>
+            <p className="text-lg mb-6 text-white/90">
+              Experience the therapeutic benefits of Siwa's ancient salt lake, renowned for its healing properties and buoyant waters.
+            </p>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 bg-white rounded-full"></div>
+                <span>Therapeutic mineral waters</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 bg-white rounded-full"></div>
+                <span>Natural buoyancy experience</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 bg-white rounded-full"></div>
+                <span>Sunset meditation sessions</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 bg-white rounded-full"></div>
+                <span>Guided wellness activities</span>
+              </div>
+            </div>
+          </div>
+          <div className="md:w-1/2 h-64 md:h-auto">
+            <img 
+              src="/attached_assets/soliel-royal_1751757316304.png" 
+              alt="Salt Lake" 
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Signature Facilities Expanded
+function SignatureFacilitiesSection() {
+  const facilities = [
+    { icon: "🧘", label: "Yoga Pavilion", description: "Morning and evening sessions overlooking the salt lake" },
+    { icon: "🌊", label: "Salt Lake Access", description: "Direct access to therapeutic mineral waters" },
+    { icon: "🍽️", label: "Organic Cuisine", description: "Farm-to-table dining with locally sourced ingredients" },
+    { icon: "⭐", label: "Stargazing Deck", description: "Astronomy sessions under pristine desert skies" },
+    { icon: "🏛️", label: "Desert Spa", description: "Traditional treatments using local herbs and minerals" },
+    { icon: "🚶", label: "Desert Walks", description: "Guided exploration of ancient oasis trails" },
+    { icon: "🏺", label: "Cultural Tours", description: "Visits to historic sites and local Berber communities" },
+    { icon: "🌅", label: "Sunrise Meditation", description: "Dawn wellness sessions in serene natural settings" },
+    { icon: "🏊", label: "Natural Swimming", description: "Swimming in crystal-clear freshwater springs" },
+    { icon: "🎨", label: "Craft Workshops", description: "Learn traditional Siwan handicrafts and pottery" }
+  ];
+
+  return (
+    <div className="mx-4 md:mx-8 mt-12">
+      <h2 className="text-2xl md:text-3xl font-semibold text-datesand-900 mb-8 text-center">
+        Signature Facilities & Experiences
+      </h2>
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        {facilities.map((facility, index) => (
+          <div key={index} className="text-center group cursor-pointer">
+            <div className="w-16 h-16 bg-datesand-100 rounded-full flex items-center justify-center text-3xl mb-3 mx-auto shadow-inner group-hover:shadow-lg group-hover:scale-105 transition-all duration-300">
+              {facility.icon}
+            </div>
+            <h3 className="text-sm font-semibold text-datesand-900 mb-2">{facility.label}</h3>
+            <p className="text-xs text-datesand-600 leading-relaxed">{facility.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // Rooms Carousel Component
 function RoomsCarousel() {
   const rooms = [
@@ -227,8 +349,38 @@ export default function AdrereAmellal() {
         </svg>
       </div>
 
+      {/* Signature Facilities */}
+      <SignatureFacilitiesSection />
+
+      {/* Wavy Divider */}
+      <div className="my-12 px-4 md:px-8">
+        <svg viewBox="0 0 1200 120" className="w-full h-6 text-datesand-200">
+          <path d="M0,60 C300,0 900,120 1200,60 L1200,120 L0,120 Z" fill="currentColor" fillOpacity="0.5"/>
+        </svg>
+      </div>
+
       {/* Rooms Carousel */}
       <RoomsCarousel />
+
+      {/* Wavy Divider */}
+      <div className="my-12 px-4 md:px-8">
+        <svg viewBox="0 0 1200 120" className="w-full h-6 text-saltlake-200">
+          <path d="M0,60 C300,120 900,0 1200,60 L1200,0 L0,0 Z" fill="currentColor" fillOpacity="0.4"/>
+        </svg>
+      </div>
+
+      {/* Restaurants & Bars */}
+      <RestaurantsSection />
+
+      {/* Wavy Divider */}
+      <div className="my-12 px-4 md:px-8">
+        <svg viewBox="0 0 1200 120" className="w-full h-6 text-palmgreen-200">
+          <path d="M0,60 C300,0 900,120 1200,60 L1200,120 L0,120 Z" fill="currentColor" fillOpacity="0.3"/>
+        </svg>
+      </div>
+
+      {/* Natural Pool Section */}
+      <NaturalPoolSection />
 
       {/* Hotel Description */}
       <div className="mx-4 md:mx-8 mt-12 mb-16">

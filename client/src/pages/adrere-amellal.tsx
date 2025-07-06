@@ -180,7 +180,7 @@ function RestaurantsSection() {
 function NaturalPoolSection() {
   return (
     <div className="mx-4 md:mx-8 mt-12">
-      <div className="bg-gradient-to-r from-slate-800 to-emerald-800 rounded-2xl overflow-hidden shadow-xl">
+      <div className="bg-gradient-to-r from-emerald-800 to-emerald-700 rounded-2xl overflow-hidden shadow-xl">
         <div className="md:flex">
           <div className="md:w-1/2 p-8 text-white">
             <h2 className="text-2xl md:text-3xl font-semibold mb-4 text-amber-100">

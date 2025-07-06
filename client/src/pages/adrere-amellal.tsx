@@ -386,11 +386,11 @@ export default function AdrereAmellal() {
 
       {/* Hotel Description */}
       <div className="mx-4 md:mx-8 mt-12 mb-16">
-        <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
-          <h2 className="text-2xl md:text-3xl font-semibold text-datesand-900 mb-6">
+        <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8 border border-amber-200">
+          <h2 className="text-2xl md:text-3xl font-semibold text-slate-800 mb-6">
             About Adrère Amellal
           </h2>
-          <div className="prose prose-lg max-w-none text-datesand-700">
+          <div className="prose prose-lg max-w-none text-slate-700">
             <p className="mb-4">
               Nestled on the shores of Siwa's ancient salt lake, Adrère Amellal stands as a testament to sustainable luxury and authentic desert hospitality. This remarkable ecolodge, built entirely from traditional earth-brick construction, offers an unparalleled connection to the natural rhythms of the oasis.
             </p>
@@ -406,11 +406,11 @@ export default function AdrereAmellal() {
 
       {/* Booking CTA */}
       <div className="mx-4 md:mx-8 mb-12">
-        <div className="bg-gradient-to-r from-palmgreen-600 to-palmgreen-700 rounded-2xl text-white p-6 md:p-8 text-center">
+        <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-2xl text-white p-6 md:p-8 text-center shadow-xl">
           <h3 className="text-2xl font-semibold mb-2">Ready to Experience Adrère Amellal?</h3>
-          <p className="text-palmgreen-100 mb-6">Book your stay at this iconic desert sanctuary</p>
+          <p className="text-emerald-100 mb-6">Book your stay at this iconic desert sanctuary</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-palmgreen-600 px-6 py-3 rounded-lg font-semibold hover:bg-palmgreen-50 transition-colors">
+            <button className="bg-white text-emerald-600 px-6 py-3 rounded-lg font-semibold hover:bg-emerald-50 transition-colors shadow-md">
               Check Availability
             </button>
             <button className="border border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors">

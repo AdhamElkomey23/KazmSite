@@ -112,23 +112,23 @@ function RoomCard({ room, onClick }: { room: any; onClick: () => void }) {
         <img 
           src={room.image} 
           alt={room.name}
-          className="w-full h-96 object-cover"
+          className="w-full h-64 md:h-96 object-cover"
           loading="lazy"
           decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/30 to-black/60"></div>
-        <div className="absolute bottom-6 left-6 text-white">
-          <h3 className="text-3xl font-semibold mb-2">{room.name}</h3>
-          <div className="text-base text-white/90 mb-2">
+        <div className="absolute bottom-3 left-3 md:bottom-6 md:left-6 text-white">
+          <h3 className="text-xl md:text-3xl font-semibold mb-1 md:mb-2">{room.name}</h3>
+          <div className="text-sm md:text-base text-white/90 mb-1 md:mb-2">
             {room.description}
           </div>
-          <div className="text-base text-white/90 mb-3">
+          <div className="text-sm md:text-base text-white/90 mb-2 md:mb-3">
             Size: {room.size} • Max: {room.occupancy}
           </div>
-          <div className="text-2xl font-bold text-white mb-3">
-            {room.price} <span className="text-sm font-normal">per night</span>
+          <div className="text-lg md:text-2xl font-bold text-white mb-2 md:mb-3">
+            {room.price} <span className="text-xs md:text-sm font-normal">per night</span>
           </div>
-          <button className="bg-travel-teal text-white px-8 py-3 rounded-lg font-medium hover:bg-travel-navy transition-colors text-lg">
+          <button className="bg-travel-teal text-white px-4 py-2 md:px-8 md:py-3 rounded-lg font-medium hover:bg-travel-navy transition-colors text-sm md:text-lg">
             View Details
           </button>
         </div>
@@ -139,7 +139,173 @@ function RoomCard({ room, onClick }: { room: any; onClick: () => void }) {
 
 // Room Modal Component
 function RoomModal({ room, isOpen, onClose }: { room: any; isOpen: boolean; onClose: () => void }) {
+  const [showBookingForm, setShowBookingForm] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
   if (!isOpen) return null;
+
+  const handleBookingRequest = () => {
+    setShowBookingForm(true);
+  };
+
+  const handleSubmitBooking = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitted(true);
+    setTimeout(() => {
+      setIsSubmitted(false);
+      setShowBookingForm(false);
+      onClose();
+    }, 3000);
+  };
+
+  if (isSubmitted) {
+    return (
+      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div className="bg-white rounded-2xl max-w-md w-full p-8 text-center">
+          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <h3 className="text-xl font-semibold text-travel-navy mb-2">Booking Request Sent!</h3>
+          <p className="text-travel-navy/80 mb-4">
+            Thank you for your interest in {room.name}. Our team will contact you within 24 hours to confirm your booking and arrange payment.
+          </p>
+          <p className="text-sm text-travel-navy/60">
+            You'll receive a confirmation email shortly.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (showBookingForm) {
+    return (
+      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto">
+          <div className="p-6">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-semibold text-travel-navy">Book {room.name}</h2>
+              <button 
+                onClick={onClose}
+                className="text-gray-400 hover:text-gray-600"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+            
+            <form onSubmit={handleSubmitBooking} className="space-y-4">
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-travel-navy mb-2">First Name</label>
+                  <input 
+                    type="text" 
+                    required 
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-travel-navy mb-2">Last Name</label>
+                  <input 
+                    type="text" 
+                    required 
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                  />
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-travel-navy mb-2">Email</label>
+                <input 
+                  type="email" 
+                  required 
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-travel-navy mb-2">Phone</label>
+                <input 
+                  type="tel" 
+                  required 
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                />
+              </div>
+              
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-travel-navy mb-2">Check-in Date</label>
+                  <input 
+                    type="date" 
+                    required 
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-travel-navy mb-2">Check-out Date</label>
+                  <input 
+                    type="date" 
+                    required 
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                  />
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-travel-navy mb-2">Number of Guests</label>
+                <select 
+                  required 
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                >
+                  <option value="">Select guests</option>
+                  <option value="1">1 Guest</option>
+                  <option value="2">2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5+ Guests</option>
+                </select>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-travel-navy mb-2">Special Requests (Optional)</label>
+                <textarea 
+                  rows={3}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                  placeholder="Any special requirements or requests..."
+                />
+              </div>
+              
+              <div className="bg-travel-sand/20 p-4 rounded-lg">
+                <div className="flex justify-between items-center">
+                  <span className="font-medium text-travel-navy">Room Rate:</span>
+                  <span className="text-xl font-bold text-travel-navy">{room.price}/night</span>
+                </div>
+                <p className="text-sm text-travel-navy/70 mt-2">
+                  Final pricing and payment will be confirmed by our team
+                </p>
+              </div>
+              
+              <div className="flex gap-3">
+                <button 
+                  type="button"
+                  onClick={() => setShowBookingForm(false)}
+                  className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                  Back
+                </button>
+                <button 
+                  type="submit"
+                  className="flex-1 bg-travel-teal text-white px-6 py-3 rounded-lg font-semibold hover:bg-travel-navy transition-colors"
+                >
+                  Send Booking Request
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
@@ -157,21 +323,24 @@ function RoomModal({ room, isOpen, onClose }: { room: any; isOpen: boolean; onCl
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-8">
-          <h2 className="text-3xl font-semibold text-travel-navy mb-4">{room.name}</h2>
-          <div className="space-y-3 mb-6">
-            <p className="text-travel-navy/80 text-lg">
+        <div className="p-4 md:p-8">
+          <h2 className="text-2xl md:text-3xl font-semibold text-travel-navy mb-3 md:mb-4">{room.name}</h2>
+          <div className="space-y-2 md:space-y-3 mb-4 md:mb-6">
+            <p className="text-travel-navy/80 text-base md:text-lg">
               {room.description}
             </p>
-            <p className="text-travel-navy/80">
+            <p className="text-travel-navy/80 text-sm md:text-base">
               <span className="font-medium">Size:</span> {room.size} • <span className="font-medium">Max:</span> {room.occupancy}
             </p>
-            <div className="text-3xl font-bold text-travel-navy">
-              {room.price} <span className="text-lg font-normal text-travel-navy/80">per night</span>
+            <div className="text-2xl md:text-3xl font-bold text-travel-navy">
+              {room.price} <span className="text-base md:text-lg font-normal text-travel-navy/80">per night</span>
             </div>
           </div>
-          <button className="bg-travel-teal text-white px-8 py-3 rounded-lg font-semibold hover:bg-travel-navy transition-colors text-lg w-full">
-            BOOK NOW
+          <button 
+            onClick={handleBookingRequest}
+            className="bg-travel-teal text-white px-6 py-3 md:px-8 md:py-3 rounded-lg font-semibold hover:bg-travel-navy transition-colors text-base md:text-lg w-full"
+          >
+            REQUEST BOOKING
           </button>
         </div>
       </div>
@@ -197,19 +366,19 @@ function RestaurantsSection() {
   ];
 
   return (
-    <div className="mx-4 md:mx-8 mt-12">
-      <h2 className="text-2xl md:text-3xl font-semibold text-datesand-900 mb-6">
+    <div className="mx-4 md:mx-8 mt-8 md:mt-12">
+      <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold text-datesand-900 mb-4 md:mb-6">
         Restaurants & Bars
       </h2>
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid md:grid-cols-2 gap-4 md:gap-6">
         {restaurants.map((restaurant, index) => (
-          <div key={index} className="bg-white rounded-2xl shadow-lg p-6">
-            <h3 className="text-xl font-semibold text-datesand-900 mb-2">{restaurant.name}</h3>
-            <div className="text-sm text-palmgreen-600 font-medium mb-3">{restaurant.type}</div>
-            <p className="text-datesand-700 mb-4">{restaurant.description}</p>
+          <div key={index} className="bg-white rounded-2xl shadow-lg p-4 md:p-6">
+            <h3 className="text-lg md:text-xl font-semibold text-datesand-900 mb-2">{restaurant.name}</h3>
+            <div className="text-xs md:text-sm text-palmgreen-600 font-medium mb-2 md:mb-3">{restaurant.type}</div>
+            <p className="text-datesand-700 mb-3 md:mb-4 text-sm md:text-base">{restaurant.description}</p>
             <div className="flex flex-wrap gap-2">
               {restaurant.features.map((feature, idx) => (
-                <span key={idx} className="text-xs bg-palmgreen-100 text-palmgreen-700 px-3 py-1 rounded-full">
+                <span key={idx} className="text-xs bg-palmgreen-100 text-palmgreen-700 px-2 py-1 md:px-3 md:py-1 rounded-full">
                   {feature}
                 </span>
               ))}
@@ -224,36 +393,36 @@ function RestaurantsSection() {
 // Natural Pool Section
 function NaturalPoolSection() {
   return (
-    <div className="mx-4 md:mx-8 mt-12">
+    <div className="mx-4 md:mx-8 mt-8 md:mt-12">
       <div className="bg-gradient-to-r from-travel-teal to-travel-navy rounded-2xl overflow-hidden shadow-xl">
         <div className="md:flex">
-          <div className="md:w-1/2 p-8 text-white">
-            <h2 className="text-2xl md:text-3xl font-semibold mb-4 text-travel-sand">
+          <div className="md:w-1/2 p-4 md:p-8 text-white">
+            <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold mb-3 md:mb-4 text-travel-sand">
               Natural Salt Lake Access
             </h2>
-            <p className="text-lg mb-6 text-travel-sand/90">
+            <p className="text-base md:text-lg mb-4 md:mb-6 text-travel-sand/90">
               Experience the therapeutic benefits of Siwa's ancient salt lake, renowned for its healing properties and buoyant waters.
             </p>
-            <div className="space-y-3">
+            <div className="space-y-2 md:space-y-3">
               <div className="flex items-center gap-3 text-travel-sand/90">
                 <div className="w-2 h-2 bg-travel-sand rounded-full"></div>
-                <span>Therapeutic mineral waters</span>
+                <span className="text-sm md:text-base">Therapeutic mineral waters</span>
               </div>
               <div className="flex items-center gap-3 text-travel-sand/90">
                 <div className="w-2 h-2 bg-travel-sand rounded-full"></div>
-                <span>Natural buoyancy experience</span>
+                <span className="text-sm md:text-base">Natural buoyancy experience</span>
               </div>
               <div className="flex items-center gap-3 text-travel-sand/90">
                 <div className="w-2 h-2 bg-travel-sand rounded-full"></div>
-                <span>Sunset meditation sessions</span>
+                <span className="text-sm md:text-base">Sunset meditation sessions</span>
               </div>
               <div className="flex items-center gap-3 text-travel-sand/90">
                 <div className="w-2 h-2 bg-travel-sand rounded-full"></div>
-                <span>Guided wellness activities</span>
+                <span className="text-sm md:text-base">Guided wellness activities</span>
               </div>
             </div>
           </div>
-          <div className="md:w-1/2 h-64 md:h-auto">
+          <div className="md:w-1/2 h-48 md:h-64 lg:h-auto">
             <img 
               src="/attached_assets/soliel-royal_1751757316304.png" 
               alt="Salt Lake" 
@@ -358,11 +527,11 @@ function RoomsGrid() {
   };
 
   return (
-    <div className="mx-4 md:mx-8 mt-12">
-      <h2 className="text-2xl md:text-3xl font-semibold text-travel-navy mb-8">
+    <div className="mx-4 md:mx-8 mt-8 md:mt-12">
+      <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold text-travel-navy mb-4 md:mb-8">
         Rooms & Accommodations
       </h2>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8">
         {rooms.map((room, index) => (
           <RoomCard 
             key={index} 

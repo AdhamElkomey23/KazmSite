@@ -104,30 +104,24 @@ function StatsStrip() {
 // Room Card Component
 function RoomCard({ room }: { room: any }) {
   return (
-    <div className="bg-white rounded-2xl shadow-lg overflow-hidden min-w-[280px] md:min-w-[320px]">
+    <div className="bg-white rounded-2xl shadow-lg overflow-hidden min-w-[420px] md:min-w-[480px] group cursor-pointer transition-all duration-200 hover:-translate-y-1">
       <div className="relative">
         <img 
           src={room.image} 
           alt={room.name}
-          className="w-full h-48 object-cover"
+          className="w-full h-72 object-cover"
           loading="lazy"
           decoding="async"
         />
-        <div className="absolute top-4 left-4 bg-datesand-100 text-palmgreen-700 px-3 py-1 rounded-full text-sm font-medium">
-          {room.type}
-        </div>
-      </div>
-      <div className="p-4">
-        <h3 className="text-lg font-semibold text-datesand-900 mb-2">{room.name}</h3>
-        <div className="flex items-center justify-between text-sm text-datesand-600">
-          <div className="flex items-center gap-1">
-            <Maximize2 className="w-4 h-4" />
-            <span>{room.size}</span>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/30 to-black/60"></div>
+        <div className="absolute bottom-6 left-6 text-white">
+          <h3 className="text-2xl font-semibold mb-2">{room.name}</h3>
+          <div className="text-sm text-white/90 mb-3">
+            Size: {room.size} • Maximum Occupancy: {room.occupancy}
           </div>
-          <div className="flex items-center gap-1">
-            <Users className="w-4 h-4" />
-            <span>{room.occupancy}</span>
-          </div>
+          <button className="bg-travel-teal text-white px-6 py-2 rounded-lg font-medium hover:bg-travel-navy transition-colors">
+            BOOK
+          </button>
         </div>
       </div>
     </div>
@@ -265,31 +259,38 @@ function RoomsCarousel() {
       name: "Traditional Suite",
       type: "Lake View",
       size: "45 m²",
-      occupancy: "2 guests",
+      occupancy: "2 Adults",
       image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
     },
     {
       name: "Desert Villa",
-      type: "Desert View",
+      type: "Desert View", 
       size: "60 m²",
-      occupancy: "2-3 guests",
+      occupancy: "2 Adults, 1 Child",
       image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
     },
     {
       name: "Salt Lake Sanctuary",
       type: "Lake View",
       size: "55 m²",
-      occupancy: "2-4 guests",
+      occupancy: "2 Adults, 1 Child",
+      image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
+    },
+    {
+      name: "Oasis Retreat",
+      type: "Garden View",
+      size: "50 m²",
+      occupancy: "2 Adults, 1 Child and 1 Infant",
       image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
     }
   ];
 
   return (
     <div className="mx-4 md:mx-8 mt-12">
-      <h2 className="text-2xl md:text-3xl font-semibold text-datesand-900 mb-6">
+      <h2 className="text-2xl md:text-3xl font-semibold text-travel-navy mb-6">
         Rooms & Accommodations
       </h2>
-      <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+      <div className="flex gap-6 overflow-x-auto pb-4 scrollbar-hide">
         {rooms.map((room, index) => (
           <RoomCard key={index} room={room} />
         ))}

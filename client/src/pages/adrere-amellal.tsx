@@ -119,8 +119,14 @@ function RoomCard({ room, onClick }: { room: any; onClick: () => void }) {
         <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/30 to-black/60"></div>
         <div className="absolute bottom-6 left-6 text-white">
           <h3 className="text-3xl font-semibold mb-2">{room.name}</h3>
+          <div className="text-base text-white/90 mb-2">
+            {room.description}
+          </div>
           <div className="text-base text-white/90 mb-3">
-            Size: {room.size} • Maximum Occupancy: {room.occupancy}
+            Size: {room.size} • Max: {room.occupancy}
+          </div>
+          <div className="text-2xl font-bold text-white mb-3">
+            {room.price} <span className="text-sm font-normal">per night</span>
           </div>
           <button className="bg-travel-teal text-white px-8 py-3 rounded-lg font-medium hover:bg-travel-navy transition-colors text-lg">
             View Details
@@ -153,10 +159,16 @@ function RoomModal({ room, isOpen, onClose }: { room: any; isOpen: boolean; onCl
         </div>
         <div className="p-8">
           <h2 className="text-3xl font-semibold text-travel-navy mb-4">{room.name}</h2>
-          <div className="space-y-2 mb-6">
-            <p className="text-travel-navy/80">
-              <span className="font-medium">Size:</span> {room.size} • <span className="font-medium">Maximum Occupancy:</span> {room.occupancy}
+          <div className="space-y-3 mb-6">
+            <p className="text-travel-navy/80 text-lg">
+              {room.description}
             </p>
+            <p className="text-travel-navy/80">
+              <span className="font-medium">Size:</span> {room.size} • <span className="font-medium">Max:</span> {room.occupancy}
+            </p>
+            <div className="text-3xl font-bold text-travel-navy">
+              {room.price} <span className="text-lg font-normal text-travel-navy/80">per night</span>
+            </div>
           </div>
           <button className="bg-travel-teal text-white px-8 py-3 rounded-lg font-semibold hover:bg-travel-navy transition-colors text-lg w-full">
             BOOK NOW
@@ -298,31 +310,39 @@ function RoomsGrid() {
 
   const rooms = [
     {
-      name: "Traditional Suite",
-      type: "Lake View",
-      size: "248 sqm (1,103 sqm, E: 145 sqm)",
-      occupancy: "2 Adults, 1 Child and 1 Infant",
+      name: "Single Desert Rooms",
+      type: "Desert View",
+      size: "30 m²",
+      occupancy: "1 Adult",
+      price: "$640",
+      description: "A quiet 30 m² sanctuary for 1 adult",
       image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
     },
     {
-      name: "Desert Villa",
+      name: "Double Desert Rooms",
       type: "Desert View", 
-      size: "268 sqm (1,203 sqm, E: 165 sqm)",
-      occupancy: "2 Adults, 1 Child and 1 Infant",
+      size: "60 m²",
+      occupancy: "2 Adults",
+      price: "$840",
+      description: "A 60 m² handcrafted retreat for 2 adults",
       image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
     },
     {
-      name: "Salt Lake Sanctuary",
+      name: "Special Desert Rooms",
+      type: "Desert View",
+      size: "150 m²",
+      occupancy: "2 Adults, 2 Children",
+      price: "$1045",
+      description: "Spacious at 150 m²",
+      image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
+    },
+    {
+      name: "Salt Suites",
       type: "Lake View",
-      size: "255 sqm (1,153 sqm, E: 155 sqm)",
-      occupancy: "2 Adults, 1 Child and 1 Infant",
-      image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
-    },
-    {
-      name: "Oasis Retreat",
-      type: "Garden View",
-      size: "250 sqm (1,103 sqm, E: 150 sqm)",
-      occupancy: "2 Adults, 1 Child and 1 Infant",
+      size: "100 m²",
+      occupancy: "4 Adults & 2 Children",
+      price: "$1845",
+      description: "A 100 m² suite",
       image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
     }
   ];

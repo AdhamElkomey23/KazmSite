@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, MapPin, Star, Users, Maximize2 } from 'lucide-react';
+import { ArrowLeft, MapPin, Star, Users, Maximize2, X } from 'lucide-react';
 
 // Hero Stats Strip Component
 function StatsStrip() {
@@ -102,25 +102,64 @@ function StatsStrip() {
 }
 
 // Room Card Component
-function RoomCard({ room }: { room: any }) {
+function RoomCard({ room, onClick }: { room: any; onClick: () => void }) {
   return (
-    <div className="bg-white rounded-2xl shadow-lg overflow-hidden min-w-[420px] md:min-w-[480px] group cursor-pointer transition-all duration-200 hover:-translate-y-1">
+    <div 
+      onClick={onClick}
+      className="bg-white rounded-2xl shadow-lg overflow-hidden group cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
+    >
       <div className="relative">
         <img 
           src={room.image} 
           alt={room.name}
-          className="w-full h-72 object-cover"
+          className="w-full h-96 object-cover"
           loading="lazy"
           decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/30 to-black/60"></div>
         <div className="absolute bottom-6 left-6 text-white">
-          <h3 className="text-2xl font-semibold mb-2">{room.name}</h3>
-          <div className="text-sm text-white/90 mb-3">
+          <h3 className="text-3xl font-semibold mb-2">{room.name}</h3>
+          <div className="text-base text-white/90 mb-3">
             Size: {room.size} • Maximum Occupancy: {room.occupancy}
           </div>
-          <button className="bg-travel-teal text-white px-6 py-2 rounded-lg font-medium hover:bg-travel-navy transition-colors">
-            BOOK
+          <button className="bg-travel-teal text-white px-8 py-3 rounded-lg font-medium hover:bg-travel-navy transition-colors text-lg">
+            View Details
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Room Modal Component
+function RoomModal({ room, isOpen, onClose }: { room: any; isOpen: boolean; onClose: () => void }) {
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
+        <div className="relative">
+          <img 
+            src={room.image} 
+            alt={room.name}
+            className="w-full h-80 object-cover"
+          />
+          <button 
+            onClick={onClose}
+            className="absolute top-4 right-4 bg-black/50 text-white rounded-full p-2 hover:bg-black/70 transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+        <div className="p-8">
+          <h2 className="text-3xl font-semibold text-travel-navy mb-4">{room.name}</h2>
+          <div className="space-y-2 mb-6">
+            <p className="text-travel-navy/80">
+              <span className="font-medium">Size:</span> {room.size} • <span className="font-medium">Maximum Occupancy:</span> {room.occupancy}
+            </p>
+          </div>
+          <button className="bg-travel-teal text-white px-8 py-3 rounded-lg font-semibold hover:bg-travel-navy transition-colors text-lg w-full">
+            BOOK NOW
           </button>
         </div>
       </div>
@@ -252,49 +291,74 @@ function SignatureFacilitiesSection() {
   );
 }
 
-// Rooms Carousel Component
-function RoomsCarousel() {
+// Rooms Grid Component
+function RoomsGrid() {
+  const [selectedRoom, setSelectedRoom] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const rooms = [
     {
       name: "Traditional Suite",
       type: "Lake View",
-      size: "45 m²",
-      occupancy: "2 Adults",
+      size: "248 sqm (1,103 sqm, E: 145 sqm)",
+      occupancy: "2 Adults, 1 Child and 1 Infant",
       image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
     },
     {
       name: "Desert Villa",
       type: "Desert View", 
-      size: "60 m²",
-      occupancy: "2 Adults, 1 Child",
+      size: "268 sqm (1,203 sqm, E: 165 sqm)",
+      occupancy: "2 Adults, 1 Child and 1 Infant",
       image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
     },
     {
       name: "Salt Lake Sanctuary",
       type: "Lake View",
-      size: "55 m²",
-      occupancy: "2 Adults, 1 Child",
+      size: "255 sqm (1,153 sqm, E: 155 sqm)",
+      occupancy: "2 Adults, 1 Child and 1 Infant",
       image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
     },
     {
       name: "Oasis Retreat",
       type: "Garden View",
-      size: "50 m²",
+      size: "250 sqm (1,103 sqm, E: 150 sqm)",
       occupancy: "2 Adults, 1 Child and 1 Infant",
       image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
     }
   ];
 
+  const handleRoomClick = (room: any) => {
+    setSelectedRoom(room);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedRoom(null);
+  };
+
   return (
     <div className="mx-4 md:mx-8 mt-12">
-      <h2 className="text-2xl md:text-3xl font-semibold text-travel-navy mb-6">
+      <h2 className="text-2xl md:text-3xl font-semibold text-travel-navy mb-8">
         Rooms & Accommodations
       </h2>
-      <div className="flex gap-6 overflow-x-auto pb-4 scrollbar-hide">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {rooms.map((room, index) => (
-          <RoomCard key={index} room={room} />
+          <RoomCard 
+            key={index} 
+            room={room} 
+            onClick={() => handleRoomClick(room)}
+          />
         ))}
       </div>
+      
+      {selectedRoom && (
+        <RoomModal 
+          room={selectedRoom}
+          isOpen={isModalOpen}
+          onClose={closeModal}
+        />
+      )}
     </div>
   );
 }
@@ -362,8 +426,8 @@ export default function AdrereAmellal() {
         </svg>
       </div>
 
-      {/* Rooms Carousel */}
-      <RoomsCarousel />
+      {/* Rooms Grid */}
+      <RoomsGrid />
 
       {/* Wavy Divider */}
       <div className="my-12 px-4 md:px-8">

@@ -409,6 +409,9 @@ export default function AdrereAmellal() {
       {/* Stats Strip */}
       <StatsStrip />
 
+      {/* Rooms Grid */}
+      <RoomsGrid />
+
       {/* Wavy Divider */}
       <div className="my-12 px-4 md:px-8">
         <svg viewBox="0 0 1200 120" className="w-full h-8 text-palmgreen-200">
@@ -418,16 +421,6 @@ export default function AdrereAmellal() {
 
       {/* Signature Facilities */}
       <SignatureFacilitiesSection />
-
-      {/* Wavy Divider */}
-      <div className="my-12 px-4 md:px-8">
-        <svg viewBox="0 0 1200 120" className="w-full h-6 text-datesand-200">
-          <path d="M0,60 C300,0 900,120 1200,60 L1200,120 L0,120 Z" fill="currentColor" fillOpacity="0.5"/>
-        </svg>
-      </div>
-
-      {/* Rooms Grid */}
-      <RoomsGrid />
 
       {/* Wavy Divider */}
       <div className="my-12 px-4 md:px-8">

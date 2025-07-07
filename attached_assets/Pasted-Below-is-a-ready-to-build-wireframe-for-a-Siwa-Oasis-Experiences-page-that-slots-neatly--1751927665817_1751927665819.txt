@@ -1,0 +1,170 @@
+Below is a **ready-to-build wireframe** for a “**Siwa Oasis | Experiences**” page that slots neatly into the system you just shipped.
+It re-uses your existing design language (colours, typography, wavy dividers, rounded cards) so the site feels like one coherent product, while adding components that make sense for *activities* rather than *accommodation*.
+
+---
+
+## 0. Page Goals (so every element has a job)
+
+| Priority      | Why it matters                                               | UX element that solves it                     |
+| ------------- | ------------------------------------------------------------ | --------------------------------------------- |
+| 1. Inspire    | Show Siwa’s range at a glance & ignite wanderlust            | Cinematic hero + “Top 6 Experiences” carousel |
+| 2. Educate    | Give practical info (duration, difficulty, best time of day) | Tag-rich experience cards, FAQ accordion      |
+| 3. Convert    | Capture enquiries for each experience or bundles             | Sticky “Plan My Trip” drawer + CTA bar        |
+| 4. Cross-sell | Encourage multi-experience itineraries                       | Dynamic suggestion chips (“Pair with…”)       |
+
+---
+
+## 1. Hero Section (Full-bleed)
+
+| Property | Spec                                                                                                                                    |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Media    | 16 : 9 video loop (desert dune boarding ➜ salt-lake float ➜ date-palm dinner) with silent autoplay & `playsInline`, fallback hero image |
+| Overlay  | Teal `#007E8F` gradient 0→60 % opacity for text legibility                                                                              |
+| Heading  | `text-5xl font-semibold text-white` – “Experiences in Siwa Oasis”                                                                       |
+| Sub-copy | 2-line “From salt-lake yoga to stargazing in the Great Sand Sea…”                                                                       |
+| CTA      | Primary button → “Plan My Siwa Day” (`smooth-scroll` to planner section)                                                                |
+
+---
+
+## 2. Experience Category Tabs (Sticky)
+
+```
+[ All ]  Adventure   Wellness   Culture   Culinary   Family-friendly
+```
+
+* Sticky to top after 120 px scroll (`top-0 backdrop-blur`), fades to 90 % opacity on idle.
+* Flow IDs anchor to grid rows for instant jump.
+
+---
+
+## 3. “Top 6 Must-Try” Carousel
+
+| Feature        | Details                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Framework      | Swiper.js `slidesPerView:{1.2->3}` with `snap` on touch                                                             |
+| Card           | 300 × 340 px, 16 px radius, hero image, category badge, title, 60-char teaser                                       |
+| Example slides | • “Salt-Lake Sunrise Float” • “Dune Boarding & Sand-Surf” • “Desert Stargazing” • “Traditional Siwan Cooking Class” |
+
+*Purpose:* immediate *inspiration hit* before the long list.
+
+---
+
+## 4. Experiences Grid (Main content)
+
+\| Column behaviour | Desktop: 3 cards   | Tablet: 2 | Mobile: 1 |
+\| Card anatomy | |
+|—|—|
+\| Ratio & Style | 4 : 3 photo, light Sand background `#F5F0E8`, gentle shadow |
+\| Corner badge | Category colour-coded dot + label |
+\| Title | `text-lg font-medium` |
+\| Meta bar | • ⏱ Duration • 💪 Activity Level • 👪 Min Age • 💲 Price |
+\| Chip row | Up to 3 tags ⇒ “Sunset”, “Guided”, “Wheel-friendly”… |
+\| CTA | “View Details” → dedicated modal or page |
+
+### Micro-interaction
+
+```css
+.card:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+```
+
+---
+
+## 5. Experience Detail Modal / Drawer
+
+* Lazy-loaded when a card is clicked.
+* 2-column layout: gallery slider left, copy + itinerary bullets right.
+* “Add to My Planner” toggle → persists selections in localStorage for multi-booking flow.
+
+---
+
+## 6. “Build Your Siwa Day” Planner (Conversion Engine)
+
+\| UI | Horizontal stepper (`Experiences` ➜ `Dates` ➜ `Guests` ➜ `Contact`) fixed to bottom on ≥ md screens |
+\| Output | Generates summary card + email/WhatsApp deep-link with pre-filled itinerary |
+\| Visual | Uses the same Teal accent, but darker navy buttons (`#002E47`) for hierarchy |
+
+---
+
+## 7. Map Strip (Optional but powerful)
+
+* Mini Mapbox instance at 100 % width, 50 vh height.
+* Pins light up when corresponding cards are in viewport (`IntersectionObserver`).
+* Toggle satellite / illustrated desert style.
+
+---
+
+## 8. Trust & Social Proof
+
+| Component                   | Style                                                  |
+| --------------------------- | ------------------------------------------------------ |
+| 3-column testimonial slider | Beige background, circular reviewer photos, star icons |
+| “Featured in” logos         | Inline SVGs in low-saturation navy                     |
+
+---
+
+## 9. FAQ Accordion
+
+Reuse your collapsible component:
+
+* Best season to visit?
+* What should I pack?
+* Is salt-lake water safe?…
+
+---
+
+## 10. CTA Footer (Brand-coloured)
+
+Same pattern as hotel page but text tweaks:
+
+> **“Ready for a Siwa Adventure?”**
+> *Craft a day that’s 100 % you—our team will handle the rest.*
+
+\[ Create My Plan ]   \[ Ask a Question ]
+
+---
+
+## 11. Visual & Code Guidelines Recap
+
+| Element       | Guideline                                                                                         |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| Colours       | Teal `#007E8F`, Sand `#F5F0E8`, Deep Navy `#002E47`, Accent Gold `#E0B562` (for hover highlights) |
+| Fonts         | Continue **Poppins** – weight 600 for headings, 400 for body                                      |
+| Icons         | Heroicons outline 1.5 px (for meta), Phosphor Duotone for badges                                  |
+| Dividers      | Keep the subtle grey wavy SVG (`h-6 w-40 mx-auto`)                                                |
+| Performance   | `<img loading="lazy" decoding="async" srcSet="...webp">`; tree-shake Swiper                       |
+| Accessibility | All interactive elements labelled; colour contrast AA tested; logical heading order               |
+
+---
+
+### One-file starter scaffold (React + Tailwind)
+
+```jsx
+export default function SiwaExperiences() {
+  return (
+    <>
+      <Hero />          {/* §1 */}
+      <CategoryTabs />  {/* §2 */}
+      <TopSixCarousel />{/* §3 */}
+      <DividerWave />
+      <ExperienceGrid />{/* §4 */}
+      <PlannerDrawer /> {/* §6 */}
+      <MapStrip />      {/* §7 */}
+      <Testimonials />  {/* §8 */}
+      <FAQ />           {/* §9 */}
+      <CTAFooter />     {/* §10 */}
+    </>
+  );
+}
+```
+
+Each component lives in `/components/siwa-experiences/`, inheriting global styles so maintenance stays painless.
+
+---
+
+### Final thoughts
+
+*By mirroring the **modular rhythm**—hero ➜ quick-win carousel ➜ grid ➜ narrative blocks—you keep visual consistency with the hotel pages, while the new planner & category filters speak directly to the “bookable experience” use-case.*
+Plug it into your existing Tailwind/React setup and you’ll have a page that looks on-brand, guides the eye, and, most importantly, **converts curious readers into booked adventurers**.

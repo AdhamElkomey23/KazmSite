@@ -339,47 +339,65 @@ export default function SiwaSanctuarySimple() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {siwaExperiencesData.slice(0, 6).map((experience) => (
-              <div key={experience.title} className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                <div className="relative h-48">
-                  {experience.type === 'video' ? (
-                    <SimpleVideo
-                      src={experience.img}
-                      fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <img 
-                      src={experience.img} 
-                      alt={experience.title} 
-                      className="w-full h-full object-cover" 
-                    />
-                  )}
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-white/90 text-palmgreen px-3 py-1 rounded-full text-xs font-medium">
-                      {experience.category}
-                    </span>
-                  </div>
-                  <div className="absolute top-4 right-4">
-                    <span className="bg-saltlake text-white px-3 py-1 rounded-full text-sm font-bold">
-                      {experience.price}
-                    </span>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <h3 className="font-heading text-lg text-palmgreen mb-2">{experience.title}</h3>
-                  <p className="text-gray-600 text-sm mb-3">{experience.summary}</p>
-                  <div className="flex items-center gap-2 text-xs text-gray-500 mb-3">
-                    <span>{experience.duration}</span>
-                    <div className="flex gap-1">
-                      {experience.eco && <span className="bg-green-100 text-green-800 px-2 py-0.5 rounded-full">Eco</span>}
-                      {experience.wellness && <span className="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">Wellness</span>}
-                      {experience.luxury && <span className="bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full">Luxury</span>}
+            {siwaExperiencesData.slice(0, 6).map((experience) => {
+              // Generate URL slug for the experience
+              const experienceSlug = experience.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+              const experienceLink = experience.title === 'Salt Lake Float Therapy' 
+                ? `/experience/salt-lake-float-therapy`
+                : `#${experienceSlug}`;
+              
+              return (
+                <Link 
+                  key={experience.title} 
+                  href={experienceLink}
+                  className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:scale-105 cursor-pointer block"
+                >
+                  <div className="relative h-48">
+                    {experience.type === 'video' ? (
+                      <SimpleVideo
+                        src={experience.img}
+                        fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <img 
+                        src={experience.img} 
+                        alt={experience.title} 
+                        className="w-full h-full object-cover" 
+                      />
+                    )}
+                    <div className="absolute top-4 left-4">
+                      <span className="bg-white/90 text-palmgreen px-3 py-1 rounded-full text-xs font-medium">
+                        {experience.category}
+                      </span>
+                    </div>
+                    <div className="absolute top-4 right-4">
+                      <span className="bg-saltlake text-white px-3 py-1 rounded-full text-sm font-bold">
+                        {experience.price}
+                      </span>
                     </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                  <div className="p-6">
+                    <h3 className="font-heading text-lg text-palmgreen mb-2">{experience.title}</h3>
+                    <p className="text-gray-600 text-sm mb-3">{experience.summary}</p>
+                    <div className="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                      <span>{experience.duration}</span>
+                      <div className="flex gap-1">
+                        {experience.eco && <span className="bg-green-100 text-green-800 px-2 py-0.5 rounded-full">Eco</span>}
+                        {experience.wellness && <span className="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">Wellness</span>}
+                        {experience.luxury && <span className="bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full">Luxury</span>}
+                      </div>
+                    </div>
+                    {experience.title === 'Salt Lake Float Therapy' && (
+                      <div className="mt-4 flex items-center gap-2 text-teal-600 font-medium text-sm">
+                        <span>View Details</span>
+                        <ChevronRightIcon className="w-4 h-4" />
+                      </div>
+                    )}
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

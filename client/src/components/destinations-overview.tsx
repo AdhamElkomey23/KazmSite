@@ -43,7 +43,7 @@ export function DestinationsOverview() {
           </Link>
           
           {/* Siwa Preview */}
-          <Link href="/siwa-oasis" className="group cursor-pointer block">
+          <Link href="/siwa-sanctuary" className="group cursor-pointer block">
             <div className="relative overflow-hidden rounded-2xl shadow-2xl h-96 mb-6">
               {/* Using your actual Siwa video */}
               <video 

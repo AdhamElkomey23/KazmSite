@@ -245,7 +245,7 @@ function SignatureFacilitiesSection() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
           {facilities.map((facility, index) => (
             <div key={index} className="text-center group cursor-pointer">
-              <div className="w-16 h-16 bg-travel-sand rounded-full flex items-center justify-center text-3xl mb-3 mx-auto shadow-inner group-hover:shadow-lg group-hover:scale-105 transition-all duration-200 hover:-translate-y-1">
+              <div className="w-12 h-12 bg-travel-sand rounded-full flex items-center justify-center text-xl mb-3 mx-auto shadow-inner group-hover:shadow-lg group-hover:scale-105 transition-all duration-200 hover:-translate-y-1">
                 {facility.icon}
               </div>
               <h3 className="text-sm font-semibold text-travel-navy mb-2">{facility.label}</h3>

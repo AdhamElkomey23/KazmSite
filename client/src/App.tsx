@@ -9,6 +9,8 @@ import NorthCoast from "@/pages/north-coast";
 import SiwaSanctuarySimple from "@/pages/siwa-sanctuary-simple";
 import AdrereAmellal from "@/pages/adrere-amellal";
 import SaltLakeFloatTherapy from "@/pages/salt-lake-float-therapy";
+import AdminLogin from "@/pages/admin-login";
+import AdminDashboard from "@/pages/admin-dashboard";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +22,8 @@ function Router() {
       <Route path="/siwa-sanctuary" component={SiwaSanctuarySimple} />
       <Route path="/hotel/adrere-amellal" component={AdrereAmellal} />
       <Route path="/experience/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
+      <Route path="/admin/login" component={AdminLogin} />
+      <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -1,0 +1,570 @@
+import { useState, useEffect } from 'react';
+import { useLocation } from 'wouter';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { useToast } from '@/hooks/use-toast';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
+import { 
+  Upload, 
+  Image, 
+  DollarSign, 
+  Edit3, 
+  Trash2, 
+  Plus, 
+  LogOut, 
+  Settings,
+  Save,
+  X,
+  FileImage,
+  Video,
+  MapPin,
+  Clock,
+  Users,
+  Star
+} from 'lucide-react';
+
+interface Experience {
+  id: number;
+  title: string;
+  category: string;
+  pricePerPerson: string;
+  duration: string;
+  maxGuests: number;
+  minAge: number;
+  difficulty: string;
+  summary: string;
+  description: string;
+  imageUrl?: string;
+  videoUrl?: string;
+  mediaType: string;
+  eco: boolean;
+  luxury: boolean;
+  wellness: boolean;
+  isActive: boolean;
+  updatedAt: Date;
+}
+
+interface UploadedImage {
+  id: number;
+  filename: string;
+  originalName: string;
+  path: string;
+  size: number;
+  mimeType: string;
+  category: string;
+  pageId?: string;
+  description?: string;
+  uploadedAt: Date;
+}
+
+export default function AdminDashboard() {
+  const [, setLocation] = useLocation();
+  const [editingExperience, setEditingExperience] = useState<Experience | null>(null);
+  const [uploadDialogOpen, setUploadDialogOpen] = useState(false);
+  const [selectedFiles, setSelectedFiles] = useState<FileList | null>(null);
+  const [uploadCategory, setUploadCategory] = useState('general');
+  const [uploadPageId, setUploadPageId] = useState('');
+  const [uploadDescription, setUploadDescription] = useState('');
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  // Check authentication
+  useEffect(() => {
+    const token = localStorage.getItem('adminToken');
+    if (!token) {
+      setLocation('/admin/login');
+    }
+  }, [setLocation]);
+
+  // Fetch experiences
+  const { data: experiences = [], isLoading: experiencesLoading } = useQuery({
+    queryKey: ['/api/admin/experiences'],
+    retry: false,
+  });
+
+  // Fetch images
+  const { data: images = [], isLoading: imagesLoading } = useQuery({
+    queryKey: ['/api/admin/images'],
+    retry: false,
+  });
+
+  // Update experience mutation
+  const updateExperienceMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: number; data: Partial<Experience> }) => {
+      const response = await apiRequest('PUT', `/api/admin/experiences/${id}`, data);
+      if (!response.ok) throw new Error('Failed to update experience');
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/experiences'] });
+      setEditingExperience(null);
+      toast({
+        title: "Experience Updated",
+        description: "Experience has been successfully updated",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Update Failed",
+        description: "Failed to update experience",
+        variant: "destructive"
+      });
+    }
+  });
+
+  // Upload images mutation
+  const uploadImagesMutation = useMutation({
+    mutationFn: async (formData: FormData) => {
+      const response = await fetch('/api/admin/upload', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+        },
+        body: formData
+      });
+      if (!response.ok) throw new Error('Upload failed');
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/images'] });
+      setUploadDialogOpen(false);
+      setSelectedFiles(null);
+      setUploadDescription('');
+      toast({
+        title: "Upload Successful",
+        description: "Images have been uploaded successfully",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Upload Failed",
+        description: "Failed to upload images",
+        variant: "destructive"
+      });
+    }
+  });
+
+  // Delete image mutation
+  const deleteImageMutation = useMutation({
+    mutationFn: async (id: number) => {
+      const response = await apiRequest('DELETE', `/api/admin/images/${id}`);
+      if (!response.ok) throw new Error('Failed to delete image');
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/images'] });
+      toast({
+        title: "Image Deleted",
+        description: "Image has been successfully deleted",
+      });
+    },
+  });
+
+  const handleLogout = () => {
+    localStorage.removeItem('adminToken');
+    setLocation('/admin/login');
+  };
+
+  const handleUpdateExperience = (data: Partial<Experience>) => {
+    if (!editingExperience) return;
+    updateExperienceMutation.mutate({
+      id: editingExperience.id,
+      data
+    });
+  };
+
+  const handleFileUpload = () => {
+    if (!selectedFiles) return;
+
+    const formData = new FormData();
+    Array.from(selectedFiles).forEach(file => {
+      formData.append('images', file);
+    });
+    formData.append('category', uploadCategory);
+    formData.append('pageId', uploadPageId);
+    formData.append('description', uploadDescription);
+
+    uploadImagesMutation.mutate(formData);
+  };
+
+  const formatFileSize = (bytes: number) => {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  };
+
+  if (experiencesLoading) {
+    return <div className="flex items-center justify-center min-h-screen">Loading...</div>;
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900">Soléi Admin Dashboard</h1>
+              <p className="text-gray-600">Manage images and experience pricing</p>
+            </div>
+            <Button onClick={handleLogout} variant="outline" className="flex items-center gap-2">
+              <LogOut className="w-4 h-4" />
+              Logout
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        <Tabs defaultValue="experiences" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="experiences" className="flex items-center gap-2">
+              <DollarSign className="w-4 h-4" />
+              Experience Pricing
+            </TabsTrigger>
+            <TabsTrigger value="images" className="flex items-center gap-2">
+              <Image className="w-4 h-4" />
+              Image Management
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Experience Management */}
+          <TabsContent value="experiences" className="space-y-6">
+            <div className="grid gap-6">
+              {experiences.map((experience: Experience) => (
+                <Card key={experience.id}>
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <CardTitle className="flex items-center gap-3">
+                          {experience.mediaType === 'video' ? 
+                            <Video className="w-5 h-5 text-teal-600" /> : 
+                            <FileImage className="w-5 h-5 text-teal-600" />
+                          }
+                          {experience.title}
+                        </CardTitle>
+                        <div className="flex items-center gap-4 mt-2 text-sm text-gray-600">
+                          <span className="flex items-center gap-1">
+                            <MapPin className="w-3 h-3" />
+                            {experience.category}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Clock className="w-3 h-3" />
+                            {experience.duration}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Users className="w-3 h-3" />
+                            Max {experience.maxGuests}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="text-right">
+                          <div className="text-2xl font-bold text-teal-600">
+                            ${experience.pricePerPerson}
+                          </div>
+                          <div className="text-sm text-gray-500">per person</div>
+                        </div>
+                        <Button
+                          onClick={() => setEditingExperience(experience)}
+                          variant="outline"
+                          size="sm"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600 mb-4">{experience.summary}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {experience.eco && (
+                        <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">
+                          Eco-Friendly
+                        </span>
+                      )}
+                      {experience.luxury && (
+                        <span className="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">
+                          Luxury
+                        </span>
+                      )}
+                      {experience.wellness && (
+                        <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">
+                          Wellness
+                        </span>
+                      )}
+                      <span className="bg-gray-100 text-gray-800 px-2 py-1 rounded-full text-xs">
+                        {experience.difficulty}
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+
+          {/* Image Management */}
+          <TabsContent value="images" className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-xl font-semibold">Uploaded Images</h2>
+              <Dialog open={uploadDialogOpen} onOpenChange={setUploadDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button className="flex items-center gap-2 bg-teal-600 hover:bg-teal-700">
+                    <Upload className="w-4 h-4" />
+                    Upload Images
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-md">
+                  <DialogHeader>
+                    <DialogTitle>Upload New Images</DialogTitle>
+                  </DialogHeader>
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="images">Select Images</Label>
+                      <Input
+                        id="images"
+                        type="file"
+                        multiple
+                        accept="image/*,video/*"
+                        onChange={(e) => setSelectedFiles(e.target.files)}
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="category">Category</Label>
+                      <Select value={uploadCategory} onValueChange={setUploadCategory}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="general">General</SelectItem>
+                          <SelectItem value="hotel">Hotel</SelectItem>
+                          <SelectItem value="experience">Experience</SelectItem>
+                          <SelectItem value="destination">Destination</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label htmlFor="pageId">Page/Item ID (Optional)</Label>
+                      <Input
+                        id="pageId"
+                        value={uploadPageId}
+                        onChange={(e) => setUploadPageId(e.target.value)}
+                        placeholder="e.g., salt-lake-float-therapy"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="description">Description (Optional)</Label>
+                      <Textarea
+                        id="description"
+                        value={uploadDescription}
+                        onChange={(e) => setUploadDescription(e.target.value)}
+                        placeholder="Describe the images..."
+                        rows={3}
+                      />
+                    </div>
+                    <div className="flex justify-end gap-2">
+                      <Button
+                        variant="outline"
+                        onClick={() => setUploadDialogOpen(false)}
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        onClick={handleFileUpload}
+                        disabled={!selectedFiles || uploadImagesMutation.isPending}
+                      >
+                        {uploadImagesMutation.isPending ? 'Uploading...' : 'Upload'}
+                      </Button>
+                    </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </div>
+
+            {imagesLoading ? (
+              <div className="text-center py-8">Loading images...</div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {images.map((image: UploadedImage) => (
+                  <Card key={image.id}>
+                    <CardContent className="p-4">
+                      <div className="relative mb-3">
+                        {image.mimeType.startsWith('video/') ? (
+                          <video
+                            src={image.path}
+                            className="w-full h-32 object-cover rounded"
+                            controls
+                          />
+                        ) : (
+                          <img
+                            src={image.path}
+                            alt={image.originalName}
+                            className="w-full h-32 object-cover rounded"
+                          />
+                        )}
+                        <Button
+                          onClick={() => deleteImageMutation.mutate(image.id)}
+                          variant="destructive"
+                          size="sm"
+                          className="absolute top-2 right-2"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </Button>
+                      </div>
+                      <div className="space-y-2">
+                        <p className="font-medium text-sm truncate" title={image.originalName}>
+                          {image.originalName}
+                        </p>
+                        <div className="flex items-center justify-between text-xs text-gray-500">
+                          <span>{image.category}</span>
+                          <span>{formatFileSize(image.size)}</span>
+                        </div>
+                        {image.pageId && (
+                          <p className="text-xs text-blue-600">Page: {image.pageId}</p>
+                        )}
+                        {image.description && (
+                          <p className="text-xs text-gray-600 line-clamp-2">
+                            {image.description}
+                          </p>
+                        )}
+                        <div className="text-xs text-gray-400">
+                          {new Date(image.uploadedAt).toLocaleDateString()}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
+          </TabsContent>
+        </Tabs>
+      </div>
+
+      {/* Edit Experience Dialog */}
+      {editingExperience && (
+        <Dialog open={!!editingExperience} onOpenChange={() => setEditingExperience(null)}>
+          <DialogContent className="max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>Edit Experience</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>Price Per Person ($)</Label>
+                  <Input
+                    type="number"
+                    step="0.01"
+                    value={editingExperience.pricePerPerson}
+                    onChange={(e) => setEditingExperience({
+                      ...editingExperience,
+                      pricePerPerson: e.target.value
+                    })}
+                  />
+                </div>
+                <div>
+                  <Label>Duration</Label>
+                  <Input
+                    value={editingExperience.duration}
+                    onChange={(e) => setEditingExperience({
+                      ...editingExperience,
+                      duration: e.target.value
+                    })}
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-4">
+                <div>
+                  <Label>Max Guests</Label>
+                  <Input
+                    type="number"
+                    value={editingExperience.maxGuests}
+                    onChange={(e) => setEditingExperience({
+                      ...editingExperience,
+                      maxGuests: parseInt(e.target.value)
+                    })}
+                  />
+                </div>
+                <div>
+                  <Label>Min Age</Label>
+                  <Input
+                    type="number"
+                    value={editingExperience.minAge}
+                    onChange={(e) => setEditingExperience({
+                      ...editingExperience,
+                      minAge: parseInt(e.target.value)
+                    })}
+                  />
+                </div>
+                <div>
+                  <Label>Difficulty</Label>
+                  <Select
+                    value={editingExperience.difficulty}
+                    onValueChange={(value) => setEditingExperience({
+                      ...editingExperience,
+                      difficulty: value
+                    })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Easy">Easy</SelectItem>
+                      <SelectItem value="Moderate">Moderate</SelectItem>
+                      <SelectItem value="Challenging">Challenging</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <div>
+                <Label>Summary</Label>
+                <Textarea
+                  value={editingExperience.summary}
+                  onChange={(e) => setEditingExperience({
+                    ...editingExperience,
+                    summary: e.target.value
+                  })}
+                  rows={2}
+                />
+              </div>
+              <div>
+                <Label>Description</Label>
+                <Textarea
+                  value={editingExperience.description}
+                  onChange={(e) => setEditingExperience({
+                    ...editingExperience,
+                    description: e.target.value
+                  })}
+                  rows={4}
+                />
+              </div>
+              <div className="flex justify-end gap-2">
+                <Button
+                  variant="outline"
+                  onClick={() => setEditingExperience(null)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  onClick={() => handleUpdateExperience(editingExperience)}
+                  disabled={updateExperienceMutation.isPending}
+                >
+                  {updateExperienceMutation.isPending ? 'Saving...' : 'Save Changes'}
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+    </div>
+  );
+}

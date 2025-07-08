@@ -39,7 +39,8 @@ import {
 const experienceData = {
   title: "Salt Lake Float Therapy",
   category: "Salt Lakes",
-  price: "$65",
+  basePrice: 65,
+  pricePerPerson: 65,
   duration: "90 mins",
   maxGuests: 8,
   minAge: 12,
@@ -117,6 +118,13 @@ export default function SaltLakeFloatTherapy() {
   });
   const { toast } = useToast();
 
+  // Calculate total price based on number of guests
+  const calculateTotalPrice = (numberOfGuests: number) => {
+    return numberOfGuests * experienceData.pricePerPerson;
+  };
+
+  const totalPrice = calculateTotalPrice(guests);
+
   const handleBooking = () => {
     if (!bookingData.name || !bookingData.email || !bookingData.date || !selectedTime) {
       toast({
@@ -127,10 +135,12 @@ export default function SaltLakeFloatTherapy() {
       return;
     }
 
+    const totalCost = calculateTotalPrice(bookingData.guests);
+    
     // Simulate booking submission
     toast({
       title: "Booking Request Sent!",
-      description: "We'll contact you within 24 hours to confirm your Salt Lake Float Therapy session.",
+      description: `We'll contact you within 24 hours to confirm your Salt Lake Float Therapy session for ${bookingData.guests} ${bookingData.guests === 1 ? 'traveler' : 'travelers'} (Total: $${totalCost}).`,
     });
     
     setBookingOpen(false);
@@ -144,6 +154,7 @@ export default function SaltLakeFloatTherapy() {
       message: ''
     });
     setSelectedTime('');
+    setGuests(1);
   };
 
   return (
@@ -350,8 +361,18 @@ export default function SaltLakeFloatTherapy() {
               <Card className="sticky top-8 border-2 border-teal-100">
                 <CardContent className="p-6">
                   <div className="text-center mb-6">
-                    <div className="text-3xl font-bold text-teal-600 mb-2">{experienceData.price}</div>
+                    <div className="text-3xl font-bold text-teal-600 mb-2">${experienceData.pricePerPerson}</div>
                     <div className="text-gray-600">per person</div>
+                    {guests > 1 && (
+                      <div className="mt-2 p-3 bg-teal-50 rounded-lg">
+                        <div className="text-lg font-semibold text-teal-800">
+                          Total: ${totalPrice}
+                        </div>
+                        <div className="text-sm text-teal-600">
+                          {guests} guests × ${experienceData.pricePerPerson}
+                        </div>
+                      </div>
+                    )}
                   </div>
                   
                   <div className="space-y-4 mb-6">
@@ -385,12 +406,44 @@ export default function SaltLakeFloatTherapy() {
                     </div>
                   </div>
 
+                  <div className="mb-4">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Number of Travelers
+                    </label>
+                    <div className="flex items-center justify-center gap-3">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setGuests(Math.max(1, guests - 1))}
+                        disabled={guests <= 1}
+                      >
+                        <Minus className="w-4 h-4" />
+                      </Button>
+                      <span className="font-medium px-4 py-2 bg-gray-50 rounded-lg min-w-[60px] text-center">
+                        {guests} {guests === 1 ? 'guest' : 'guests'}
+                      </span>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setGuests(Math.min(experienceData.maxGuests, guests + 1))}
+                        disabled={guests >= experienceData.maxGuests}
+                      >
+                        <Plus className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+
                   <Button 
-                    onClick={() => setBookingOpen(true)}
+                    onClick={() => {
+                      setBookingData({...bookingData, guests});
+                      setBookingOpen(true);
+                    }}
                     className="w-full bg-teal-600 hover:bg-teal-700 text-white py-6 text-lg font-semibold"
                   >
                     <Calendar className="w-5 h-5 mr-2" />
-                    Book Experience
+                    Book for ${totalPrice}
                   </Button>
                   
                   <div className="mt-4 text-center text-sm text-gray-600">
@@ -412,6 +465,16 @@ export default function SaltLakeFloatTherapy() {
             <DialogDescription>
               Fill out the details below and we'll contact you to confirm your experience.
             </DialogDescription>
+            <div className="bg-teal-50 p-4 rounded-lg mt-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-teal-700">
+                  ${calculateTotalPrice(bookingData.guests)}
+                </div>
+                <div className="text-sm text-teal-600">
+                  {bookingData.guests} {bookingData.guests === 1 ? 'traveler' : 'travelers'} × ${experienceData.pricePerPerson} per person
+                </div>
+              </div>
+            </div>
           </DialogHeader>
           
           <div className="space-y-6">
@@ -484,33 +547,38 @@ export default function SaltLakeFloatTherapy() {
                 </div>
               </div>
               <div>
-                <Label>Number of Guests</Label>
+                <Label>Number of Travelers</Label>
                 <div className="flex items-center gap-3 mt-2">
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     onClick={() => {
-                      const newGuests = Math.max(1, guests - 1);
-                      setGuests(newGuests);
+                      const newGuests = Math.max(1, bookingData.guests - 1);
                       setBookingData({...bookingData, guests: newGuests});
                     }}
+                    disabled={bookingData.guests <= 1}
                   >
                     <Minus className="w-4 h-4" />
                   </Button>
-                  <span className="font-medium px-4">{guests}</span>
+                  <span className="font-medium px-4 py-2 bg-gray-50 rounded min-w-[80px] text-center">
+                    {bookingData.guests} {bookingData.guests === 1 ? 'traveler' : 'travelers'}
+                  </span>
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     onClick={() => {
-                      const newGuests = Math.min(experienceData.maxGuests, guests + 1);
-                      setGuests(newGuests);
+                      const newGuests = Math.min(experienceData.maxGuests, bookingData.guests + 1);
                       setBookingData({...bookingData, guests: newGuests});
                     }}
+                    disabled={bookingData.guests >= experienceData.maxGuests}
                   >
                     <Plus className="w-4 h-4" />
                   </Button>
+                </div>
+                <div className="text-xs text-gray-500 mt-1">
+                  Maximum {experienceData.maxGuests} travelers per booking
                 </div>
               </div>
             </div>

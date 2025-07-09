@@ -395,7 +395,9 @@ export default function SaltLakeFloatTherapy() {
                           Total: ${totalPrice}
                         </div>
                         <div className="text-sm text-teal-600">
-                          {guests} guests × ${experienceData.pricePerPerson}
+                          {guests} guests × ${apiExperience && guests >= 2 && apiExperience[`priceFor${guests}`] ? 
+                            `$${apiExperience[`priceFor${guests}`]}` : 
+                            `$${experienceData.pricePerPerson}`}
                         </div>
                       </div>
                     )}
@@ -498,9 +500,9 @@ export default function SaltLakeFloatTherapy() {
                 </div>
                 <div className="text-sm text-teal-600">
                   {apiExperience && bookingData.guests >= 2 && apiExperience[`priceFor${bookingData.guests}`] ? (
-                    `${bookingData.guests} ${bookingData.guests === 1 ? 'traveler' : 'travelers'} (Custom group rate)`
+                    `${bookingData.guests} ${bookingData.guests === 1 ? 'traveler' : 'travelers'} × $${Math.round(calculateTotalPrice(bookingData.guests) / bookingData.guests)}`
                   ) : (
-                    `${bookingData.guests} ${bookingData.guests === 1 ? 'traveler' : 'travelers'} × $${apiExperience?.pricePerPerson || experienceData.pricePerPerson} per person`
+                    `${bookingData.guests} ${bookingData.guests === 1 ? 'traveler' : 'travelers'} × $${apiExperience?.pricePerPerson || experienceData.pricePerPerson}`
                   )}
                 </div>
               </div>

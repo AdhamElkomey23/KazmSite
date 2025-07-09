@@ -45,7 +45,8 @@ function calculatePrice(experience: any, guestCount: number): number {
   const tierKey = tierKeys[guestCount - 2]; // Adjust for array indexing
   
   if (guestCount >= 2 && guestCount <= 8 && tierKey && experience[tierKey]) {
-    return parseFloat(experience[tierKey]);
+    // Tiered pricing is per-person price, multiply by guest count for total
+    return parseFloat(experience[tierKey]) * guestCount;
   }
   
   // Fall back to base price per person
@@ -396,8 +397,8 @@ export default function SaltLakeFloatTherapy() {
                         </div>
                         <div className="text-sm text-teal-600">
                           {guests} guests × ${apiExperience && guests >= 2 && apiExperience[`priceFor${guests}`] ? 
-                            `$${apiExperience[`priceFor${guests}`]}` : 
-                            `$${experienceData.pricePerPerson}`}
+                            apiExperience[`priceFor${guests}`] : 
+                            experienceData.pricePerPerson}
                         </div>
                       </div>
                     )}
@@ -500,7 +501,7 @@ export default function SaltLakeFloatTherapy() {
                 </div>
                 <div className="text-sm text-teal-600">
                   {apiExperience && bookingData.guests >= 2 && apiExperience[`priceFor${bookingData.guests}`] ? (
-                    `${bookingData.guests} ${bookingData.guests === 1 ? 'traveler' : 'travelers'} × $${Math.round(calculateTotalPrice(bookingData.guests) / bookingData.guests)}`
+                    `${bookingData.guests} ${bookingData.guests === 1 ? 'traveler' : 'travelers'} × $${apiExperience[`priceFor${bookingData.guests}`]}`
                   ) : (
                     `${bookingData.guests} ${bookingData.guests === 1 ? 'traveler' : 'travelers'} × $${apiExperience?.pricePerPerson || experienceData.pricePerPerson}`
                   )}

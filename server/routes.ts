@@ -77,14 +77,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
     next();
   }, express.static(uploadDir));
 
+  // Public API: Get all experiences
+  app.get('/api/experiences', async (req, res) => {
+    try {
+      const experiences = await storage.getExperiences();
+      res.json(experiences);
+    } catch (error) {
+      console.error('Error fetching experiences:', error);
+      res.status(500).json({ message: 'Failed to fetch experiences' });
+    }
+  });
+
   // Public API: Get experience by title
   app.get('/api/experiences/:title', async (req, res) => {
     try {
-      const title = req.params.title.replace(/-/g, ' ');
-      const experience = await storage.getExperienceByTitle(title);
+      const urlTitle = req.params.title;
+      let experience;
+      
+      // First try exact match with URL format
+      const titleFromUrl = urlTitle.replace(/-/g, ' ');
+      console.log('Looking for experience with title:', titleFromUrl);
+      
+      experience = await storage.getExperienceByTitle(titleFromUrl);
+      
+      // If not found, try case-insensitive search
+      if (!experience) {
+        const experiences = await storage.getExperiences();
+        console.log('Available experiences:', experiences.map(exp => exp.title));
+        experience = experiences.find(exp => 
+          exp.title.toLowerCase() === titleFromUrl.toLowerCase()
+        );
+      }
+      
       if (!experience) {
         return res.status(404).json({ message: 'Experience not found' });
       }
+      
       res.json(experience);
     } catch (error) {
       console.error('Error fetching experience:', error);

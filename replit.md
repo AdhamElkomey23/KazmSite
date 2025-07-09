@@ -123,7 +123,23 @@ users {
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes
+
+✓ July 9, 2025 - Fixed critical admin dashboard issues:
+  - Resolved Select component validation errors by replacing empty string values with "all"
+  - Fixed Zod validation error in experience updates by handling updatedAt field properly
+  - Implemented tiered pricing system with custom rates for 2-8 guests
+  - Added comprehensive pricing fields to admin experience editor
+  - Created public API endpoint for experience data retrieval
+  - Updated booking pages to display dynamic pricing based on guest count
+
+✓ July 9, 2025 - Enhanced admin content management:
+  - Improved image upload and filtering system
+  - Added page-specific image organization
+  - Fixed authentication token handling in API requests
+
 ## Changelog
 
 Changelog:
 - June 23, 2025. Initial setup
+- July 9, 2025. Admin dashboard improvements and tiered pricing system

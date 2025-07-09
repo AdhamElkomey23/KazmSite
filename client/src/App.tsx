@@ -22,6 +22,7 @@ function Router() {
       <Route path="/siwa-sanctuary" component={SiwaSanctuarySimple} />
       <Route path="/hotel/adrere-amellal" component={AdrereAmellal} />
       <Route path="/experience/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
+      <Route path="/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route component={NotFound} />

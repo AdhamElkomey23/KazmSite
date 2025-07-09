@@ -388,7 +388,7 @@ export default function SaltLakeFloatTherapy() {
               <Card className="sticky top-8 border-2 border-teal-100">
                 <CardContent className="p-6">
                   <div className="text-center mb-6">
-                    <div className="text-3xl font-bold text-teal-600 mb-2">${experienceData.pricePerPerson}</div>
+                    <div className="text-3xl font-bold text-teal-600 mb-2">${apiExperience?.pricePerPerson || experienceData.pricePerPerson}</div>
                     <div className="text-gray-600">per person</div>
                     {guests > 1 && (
                       <div className="mt-2 p-3 bg-teal-50 rounded-lg">
@@ -398,7 +398,7 @@ export default function SaltLakeFloatTherapy() {
                         <div className="text-sm text-teal-600">
                           {guests} guests × ${apiExperience && guests >= 2 && apiExperience[`priceFor${guests}`] ? 
                             apiExperience[`priceFor${guests}`] : 
-                            experienceData.pricePerPerson}
+                            (apiExperience?.pricePerPerson || experienceData.pricePerPerson)}
                         </div>
                       </div>
                     )}

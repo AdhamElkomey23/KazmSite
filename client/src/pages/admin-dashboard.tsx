@@ -375,22 +375,23 @@ export default function AdminDashboard() {
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="pageId">Page/Item ID (Optional)</Label>
+                      <Label htmlFor="pageId">Assign to Page (Optional)</Label>
+                      <p className="text-sm text-gray-600 mb-2">Choose which page these images should appear on</p>
                       <Select value={uploadPageId} onValueChange={setUploadPageId}>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a page or enter custom ID" />
+                          <SelectValue placeholder="Select a page to assign these images to" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="none">No specific page</SelectItem>
-                          <SelectItem value="home">Home Page</SelectItem>
-                          <SelectItem value="north-coast">North Coast</SelectItem>
-                          <SelectItem value="siwa-sanctuary">Siwa Sanctuary</SelectItem>
-                          <SelectItem value="adrere-amellal">Adrere Amellal Hotel</SelectItem>
-                          <SelectItem value="salt-lake-float-therapy">Salt Lake Float Therapy</SelectItem>
-                          <SelectItem value="shali-fortress">Shali Fortress</SelectItem>
-                          <SelectItem value="oracle-temple">Oracle Temple</SelectItem>
-                          <SelectItem value="mountain-biking">Mountain Biking</SelectItem>
-                          <SelectItem value="desert-safari">Desert Safari</SelectItem>
+                          <SelectItem value="none">No specific page (general use)</SelectItem>
+                          <SelectItem value="home">🏠 Home Page</SelectItem>
+                          <SelectItem value="north-coast">🏖️ North Coast Destination</SelectItem>
+                          <SelectItem value="siwa-sanctuary">🏜️ Siwa Sanctuary</SelectItem>
+                          <SelectItem value="adrere-amellal">🏨 Adrere Amellal Hotel</SelectItem>
+                          <SelectItem value="salt-lake-float-therapy">💧 Salt Lake Float Therapy</SelectItem>
+                          <SelectItem value="shali-fortress">🏛️ Shali Fortress</SelectItem>
+                          <SelectItem value="oracle-temple">⛩️ Oracle Temple</SelectItem>
+                          <SelectItem value="mountain-biking">🚴 Mountain Biking</SelectItem>
+                          <SelectItem value="desert-safari">🐪 Desert Safari</SelectItem>
                         </SelectContent>
                       </Select>
                       <Input
@@ -431,12 +432,16 @@ export default function AdminDashboard() {
 
             {/* Helper Section */}
             <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-              <h3 className="font-medium text-blue-900 mb-2">How to Manage Page Images</h3>
-              <div className="text-sm text-blue-800 space-y-1">
-                <p>• <strong>Upload:</strong> Select images, choose a category, and assign to specific pages</p>
-                <p>• <strong>Page IDs:</strong> Use identifiers like "salt-lake-float-therapy" for experience pages</p>
-                <p>• <strong>Categories:</strong> Organize by type (hotel, experience, destination, general)</p>
-                <p>• <strong>Filter:</strong> Use the filters below to find images for specific pages</p>
+              <h3 className="font-medium text-blue-900 mb-2">How to Assign Images to Pages</h3>
+              <div className="text-sm text-blue-800 space-y-2">
+                <p>• <strong>Step 1:</strong> Click "Upload Images" and select your files</p>
+                <p>• <strong>Step 2:</strong> Choose a category (hotel, experience, destination, general)</p>
+                <p>• <strong>Step 3:</strong> Select which page to assign the images to from the dropdown</p>
+                <p>• <strong>Step 4:</strong> Add a description (optional) and upload</p>
+                <div className="bg-blue-100 p-2 rounded mt-2">
+                  <p className="font-medium">💡 Pro Tip:</p>
+                  <p>Images assigned to "North Coast" will only appear when you filter by that page. This helps organize images for specific destinations and experiences.</p>
+                </div>
               </div>
             </div>
 

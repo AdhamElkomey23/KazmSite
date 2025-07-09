@@ -36,12 +36,22 @@ export function PageBuilder({ pageId }: PageBuilderProps) {
   // Fetch page data
   const { data: page, isLoading: pageLoading } = useQuery({
     queryKey: ['/api/admin/pages', pageId],
+    queryFn: async () => {
+      const response = await apiRequest('GET', `/api/admin/pages/${pageId}`);
+      return response.json();
+    },
     enabled: !!pageId,
   });
 
   // Fetch page blocks
   const { data: blocks = [], isLoading: blocksLoading } = useQuery({
     queryKey: ['/api/admin/page-blocks', pageId],
+    queryFn: async () => {
+      const response = await apiRequest('GET', `/api/admin/page-blocks/${pageId}`);
+      const data = await response.json();
+      console.log('Fetched blocks:', data);
+      return data;
+    },
     enabled: !!pageId,
   });
 
@@ -305,43 +315,49 @@ export function PageBuilder({ pageId }: PageBuilderProps) {
               
               <ScrollArea className="flex-1 p-4">
                 <div className="space-y-2">
-                  {blocks.map((block) => (
-                    <Card
-                      key={block.id}
-                      className={`cursor-pointer transition-colors ${
-                        selectedBlock?.id === block.id ? 'ring-2 ring-primary' : ''
-                      }`}
-                      onClick={() => setSelectedBlock(block)}
-                    >
-                      <CardContent className="p-3">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <GripVertical className="w-4 h-4 text-gray-400" />
-                            <span className="font-medium capitalize">{block.blockType}</span>
+                  {blocks.length === 0 ? (
+                    <div className="text-center py-8 text-gray-500">
+                      No blocks added yet. Click "Add Block" to get started.
+                    </div>
+                  ) : (
+                    blocks.map((block) => (
+                      <Card
+                        key={block.id}
+                        className={`cursor-pointer transition-colors ${
+                          selectedBlock?.id === block.id ? 'ring-2 ring-primary' : ''
+                        }`}
+                        onClick={() => setSelectedBlock(block)}
+                      >
+                        <CardContent className="p-3">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <GripVertical className="w-4 h-4 text-gray-400" />
+                              <span className="font-medium capitalize">{block.blockType}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Switch
+                                checked={block.isVisible}
+                                onCheckedChange={(checked) => 
+                                  handleUpdateBlock(block.id, { isVisible: checked })
+                                }
+                                size="sm"
+                              />
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleDeleteBlock(block.id);
+                                }}
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-1">
-                            <Switch
-                              checked={block.isVisible}
-                              onCheckedChange={(checked) => 
-                                handleUpdateBlock(block.id, { isVisible: checked })
-                              }
-                              size="sm"
-                            />
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleDeleteBlock(block.id);
-                              }}
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </Button>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
+                        </CardContent>
+                      </Card>
+                    ))
+                  )}
                 </div>
               </ScrollArea>
             </TabsContent>

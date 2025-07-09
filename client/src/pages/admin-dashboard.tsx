@@ -212,7 +212,7 @@ export default function AdminDashboard() {
     });
     formData.append('category', uploadCategory);
     formData.append('pageId', uploadPageId);
-    formData.append('sectionId', uploadSectionId);
+    formData.append('sectionId', uploadSectionId === 'none' ? '' : uploadSectionId);
     formData.append('description', uploadDescription);
 
     uploadImagesMutation.mutate(formData);
@@ -415,7 +415,7 @@ export default function AdminDashboard() {
                             <SelectValue placeholder="Select a section on the page" />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="">No specific section</SelectItem>
+                            <SelectItem value="none">No specific section</SelectItem>
                             {uploadPageId === 'north-coast' && (
                               <>
                                 <SelectItem value="hero">🎬 Hero Section (Main video/image)</SelectItem>

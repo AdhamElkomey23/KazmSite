@@ -205,7 +205,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: 'No files uploaded' });
       }
 
-      const { category = 'general', pageId = '', description = '' } = req.body;
+      const { category = 'general', pageId = '', sectionId = '', description = '' } = req.body;
       const uploadedImages = [];
 
       for (const file of req.files) {
@@ -217,6 +217,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           mimeType: file.mimetype,
           category,
           pageId: pageId || null,
+          sectionId: sectionId || null,
           description: description || null,
           uploadedBy: req.admin.id,
         };

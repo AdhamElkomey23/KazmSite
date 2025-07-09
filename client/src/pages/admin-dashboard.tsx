@@ -60,6 +60,7 @@ interface UploadedImage {
   mimeType: string;
   category: string;
   pageId?: string;
+  sectionId?: string;
   description?: string;
   uploadedAt: Date;
 }
@@ -71,6 +72,7 @@ export default function AdminDashboard() {
   const [selectedFiles, setSelectedFiles] = useState<FileList | null>(null);
   const [uploadCategory, setUploadCategory] = useState('general');
   const [uploadPageId, setUploadPageId] = useState('');
+  const [uploadSectionId, setUploadSectionId] = useState('');
   const [uploadDescription, setUploadDescription] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
   const [filterPageId, setFilterPageId] = useState('all');
@@ -210,6 +212,7 @@ export default function AdminDashboard() {
     });
     formData.append('category', uploadCategory);
     formData.append('pageId', uploadPageId);
+    formData.append('sectionId', uploadSectionId);
     formData.append('description', uploadDescription);
 
     uploadImagesMutation.mutate(formData);
@@ -401,6 +404,65 @@ export default function AdminDashboard() {
                         placeholder="Or enter custom page ID"
                       />
                     </div>
+                    
+                    {/* Section Assignment */}
+                    {uploadPageId && uploadPageId !== 'none' && (
+                      <div>
+                        <Label htmlFor="sectionId">Assign to Section (Optional)</Label>
+                        <p className="text-sm text-gray-600 mb-2">Choose exactly where on the page this image should appear</p>
+                        <Select value={uploadSectionId} onValueChange={setUploadSectionId}>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select a section on the page" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="">No specific section</SelectItem>
+                            {uploadPageId === 'north-coast' && (
+                              <>
+                                <SelectItem value="hero">🎬 Hero Section (Main video/image)</SelectItem>
+                                <SelectItem value="resorts">🏨 Resorts Carousel</SelectItem>
+                                <SelectItem value="experiences">🏄 Experiences Gallery</SelectItem>
+                                <SelectItem value="offers">💰 Offers Section</SelectItem>
+                                <SelectItem value="plan">📅 Plan Trip Section</SelectItem>
+                              </>
+                            )}
+                            {uploadPageId === 'siwa-sanctuary' && (
+                              <>
+                                <SelectItem value="hero">🎬 Hero Section</SelectItem>
+                                <SelectItem value="experiences">🏜️ Desert Experiences</SelectItem>
+                                <SelectItem value="hotels">🏨 Hotels Section</SelectItem>
+                                <SelectItem value="culture">🏛️ Culture & History</SelectItem>
+                              </>
+                            )}
+                            {uploadPageId === 'adrere-amellal' && (
+                              <>
+                                <SelectItem value="hero">🎬 Hero Section</SelectItem>
+                                <SelectItem value="rooms">🛏️ Rooms Gallery</SelectItem>
+                                <SelectItem value="amenities">🏊 Amenities Section</SelectItem>
+                                <SelectItem value="dining">🍽️ Dining Section</SelectItem>
+                                <SelectItem value="activities">🏄 Activities Section</SelectItem>
+                              </>
+                            )}
+                            {uploadPageId === 'salt-lake-float-therapy' && (
+                              <>
+                                <SelectItem value="hero">🎬 Hero Section</SelectItem>
+                                <SelectItem value="gallery">📸 Photo Gallery</SelectItem>
+                                <SelectItem value="details">ℹ️ Experience Details</SelectItem>
+                                <SelectItem value="pricing">💰 Pricing Section</SelectItem>
+                              </>
+                            )}
+                            {uploadPageId === 'home' && (
+                              <>
+                                <SelectItem value="hero">🎬 Hero Section</SelectItem>
+                                <SelectItem value="destinations">🗺️ Destinations Overview</SelectItem>
+                                <SelectItem value="north-coast">🏖️ North Coast Section</SelectItem>
+                                <SelectItem value="siwa">🏜️ Siwa Section</SelectItem>
+                                <SelectItem value="experiences">🎯 Experiences Section</SelectItem>
+                              </>
+                            )}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
                     <div>
                       <Label htmlFor="description">Description (Optional)</Label>
                       <Textarea
@@ -436,11 +498,12 @@ export default function AdminDashboard() {
               <div className="text-sm text-blue-800 space-y-2">
                 <p>• <strong>Step 1:</strong> Click "Upload Images" and select your files</p>
                 <p>• <strong>Step 2:</strong> Choose a category (hotel, experience, destination, general)</p>
-                <p>• <strong>Step 3:</strong> Select which page to assign the images to from the dropdown</p>
-                <p>• <strong>Step 4:</strong> Add a description (optional) and upload</p>
+                <p>• <strong>Step 3:</strong> Select which page to assign the images to</p>
+                <p>• <strong>Step 4:</strong> Choose the specific section on that page (optional)</p>
+                <p>• <strong>Step 5:</strong> Add a description (optional) and upload</p>
                 <div className="bg-blue-100 p-2 rounded mt-2">
                   <p className="font-medium">💡 Pro Tip:</p>
-                  <p>Images assigned to "North Coast" will only appear when you filter by that page. This helps organize images for specific destinations and experiences.</p>
+                  <p>Now you can assign images to specific sections! For example, assign to "North Coast" → "Hero Section" to specify exactly where the image should appear on that page.</p>
                 </div>
               </div>
             </div>
@@ -563,6 +626,9 @@ export default function AdminDashboard() {
                         </div>
                         {image.pageId && (
                           <p className="text-xs text-blue-600">Page: {image.pageId}</p>
+                        )}
+                        {image.sectionId && (
+                          <p className="text-xs text-purple-600">Section: {image.sectionId}</p>
                         )}
                         {image.description && (
                           <p className="text-xs text-gray-600 line-clamp-2">

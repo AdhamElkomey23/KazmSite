@@ -27,6 +27,7 @@ export const uploadedImages = pgTable("uploaded_images", {
   mimeType: text("mime_type").notNull(),
   category: text("category").notNull(), // 'hotel', 'experience', 'destination', 'general'
   pageId: text("page_id"), // specific page/item this image belongs to
+  sectionId: text("section_id"), // specific section within the page (hero, gallery, amenities, etc.)
   description: text("description"),
   uploadedBy: integer("uploaded_by").references(() => admins.id),
   uploadedAt: timestamp("uploaded_at").defaultNow(),

@@ -183,6 +183,7 @@ export class MemStorage implements IStorage {
     const image: UploadedImage = {
       ...insertImage,
       pageId: insertImage.pageId || null,
+      sectionId: insertImage.sectionId || null,
       description: insertImage.description || null,
       uploadedBy: insertImage.uploadedBy || null,
       id,

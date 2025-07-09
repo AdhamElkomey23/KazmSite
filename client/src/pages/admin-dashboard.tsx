@@ -72,6 +72,8 @@ export default function AdminDashboard() {
   const [uploadCategory, setUploadCategory] = useState('general');
   const [uploadPageId, setUploadPageId] = useState('');
   const [uploadDescription, setUploadDescription] = useState('');
+  const [filterCategory, setFilterCategory] = useState('');
+  const [filterPageId, setFilterPageId] = useState('');
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -91,7 +93,26 @@ export default function AdminDashboard() {
 
   // Fetch images
   const { data: images = [], isLoading: imagesLoading } = useQuery({
-    queryKey: ['/api/admin/images'],
+    queryKey: ['/api/admin/images', filterCategory, filterPageId],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (filterCategory) params.append('category', filterCategory);
+      if (filterPageId) params.append('pageId', filterPageId);
+      
+      const url = `/api/admin/images?${params.toString()}`;
+      const token = localStorage.getItem('adminToken');
+      const response = await fetch(url, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to fetch images');
+      }
+      
+      return response.json();
+    },
     retry: false,
   });
 
@@ -355,11 +376,28 @@ export default function AdminDashboard() {
                     </div>
                     <div>
                       <Label htmlFor="pageId">Page/Item ID (Optional)</Label>
+                      <Select value={uploadPageId} onValueChange={setUploadPageId}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a page or enter custom ID" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="">No specific page</SelectItem>
+                          <SelectItem value="home">Home Page</SelectItem>
+                          <SelectItem value="north-coast">North Coast</SelectItem>
+                          <SelectItem value="siwa-sanctuary">Siwa Sanctuary</SelectItem>
+                          <SelectItem value="adrere-amellal">Adrere Amellal Hotel</SelectItem>
+                          <SelectItem value="salt-lake-float-therapy">Salt Lake Float Therapy</SelectItem>
+                          <SelectItem value="shali-fortress">Shali Fortress</SelectItem>
+                          <SelectItem value="oracle-temple">Oracle Temple</SelectItem>
+                          <SelectItem value="mountain-biking">Mountain Biking</SelectItem>
+                          <SelectItem value="desert-safari">Desert Safari</SelectItem>
+                        </SelectContent>
+                      </Select>
                       <Input
-                        id="pageId"
+                        className="mt-2"
                         value={uploadPageId}
                         onChange={(e) => setUploadPageId(e.target.value)}
-                        placeholder="e.g., salt-lake-float-therapy"
+                        placeholder="Or enter custom page ID"
                       />
                     </div>
                     <div>
@@ -389,6 +427,69 @@ export default function AdminDashboard() {
                   </div>
                 </DialogContent>
               </Dialog>
+            </div>
+
+            {/* Helper Section */}
+            <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+              <h3 className="font-medium text-blue-900 mb-2">How to Manage Page Images</h3>
+              <div className="text-sm text-blue-800 space-y-1">
+                <p>• <strong>Upload:</strong> Select images, choose a category, and assign to specific pages</p>
+                <p>• <strong>Page IDs:</strong> Use identifiers like "salt-lake-float-therapy" for experience pages</p>
+                <p>• <strong>Categories:</strong> Organize by type (hotel, experience, destination, general)</p>
+                <p>• <strong>Filter:</strong> Use the filters below to find images for specific pages</p>
+              </div>
+            </div>
+
+            {/* Filter Controls */}
+            <div className="bg-white p-4 rounded-lg border">
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <Label className="text-sm font-medium">Filter by Category:</Label>
+                  <Select value={filterCategory} onValueChange={setFilterCategory}>
+                    <SelectTrigger className="w-40">
+                      <SelectValue placeholder="All Categories" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="">All Categories</SelectItem>
+                      <SelectItem value="general">General</SelectItem>
+                      <SelectItem value="hotel">Hotel</SelectItem>
+                      <SelectItem value="experience">Experience</SelectItem>
+                      <SelectItem value="destination">Destination</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Label className="text-sm font-medium">Filter by Page:</Label>
+                  <Select value={filterPageId} onValueChange={setFilterPageId}>
+                    <SelectTrigger className="w-48">
+                      <SelectValue placeholder="All Pages" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="">All Pages</SelectItem>
+                      <SelectItem value="home">Home Page</SelectItem>
+                      <SelectItem value="north-coast">North Coast</SelectItem>
+                      <SelectItem value="siwa-sanctuary">Siwa Sanctuary</SelectItem>
+                      <SelectItem value="adrere-amellal">Adrere Amellal Hotel</SelectItem>
+                      <SelectItem value="salt-lake-float-therapy">Salt Lake Float Therapy</SelectItem>
+                      <SelectItem value="shali-fortress">Shali Fortress</SelectItem>
+                      <SelectItem value="oracle-temple">Oracle Temple</SelectItem>
+                      <SelectItem value="mountain-biking">Mountain Biking</SelectItem>
+                      <SelectItem value="desert-safari">Desert Safari</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setFilterCategory('');
+                    setFilterPageId('');
+                  }}
+                  className="flex items-center gap-2"
+                >
+                  <X className="w-4 h-4" />
+                  Clear Filters
+                </Button>
+              </div>
             </div>
 
             {imagesLoading ? (

@@ -27,7 +27,9 @@ import {
   MapPin,
   Clock,
   Users,
-  Star
+  Star,
+  Layout,
+  ExternalLink
 } from 'lucide-react';
 
 interface Experience {
@@ -63,6 +65,274 @@ interface UploadedImage {
   sectionId?: string;
   description?: string;
   uploadedAt: Date;
+}
+
+interface Page {
+  id: number;
+  title: string;
+  slug: string;
+  metaDescription?: string;
+  isPublished: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+// Page Builder Management Component
+function PageBuilderManagement() {
+  const [location, setLocation] = useLocation();
+  const [newPageDialogOpen, setNewPageDialogOpen] = useState(false);
+  const [newPageTitle, setNewPageTitle] = useState('');
+  const [newPageSlug, setNewPageSlug] = useState('');
+  const [newPageMeta, setNewPageMeta] = useState('');
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  // Fetch pages
+  const { data: pages = [], isLoading } = useQuery({
+    queryKey: ['/api/admin/pages'],
+    retry: false,
+  });
+
+  // Create page mutation
+  const createPageMutation = useMutation({
+    mutationFn: async (pageData: { title: string; slug: string; metaDescription?: string }) => {
+      const response = await apiRequest('POST', '/api/admin/pages', pageData);
+      return response.json();
+    },
+    onSuccess: (newPage) => {
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/pages'] });
+      toast({
+        title: "Page created",
+        description: `Page "${newPage.title}" has been created successfully.`,
+      });
+      setNewPageDialogOpen(false);
+      setNewPageTitle('');
+      setNewPageSlug('');
+      setNewPageMeta('');
+    },
+    onError: (error) => {
+      toast({
+        title: "Error creating page",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Delete page mutation
+  const deletePageMutation = useMutation({
+    mutationFn: async (pageId: number) => {
+      await apiRequest('DELETE', `/api/admin/pages/${pageId}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/pages'] });
+      toast({
+        title: "Page deleted",
+        description: "Page has been deleted successfully.",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Error deleting page",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Toggle publish mutation
+  const togglePublishMutation = useMutation({
+    mutationFn: async ({ pageId, isPublished }: { pageId: number; isPublished: boolean }) => {
+      const response = await apiRequest('PUT', `/api/admin/pages/${pageId}`, { isPublished });
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/pages'] });
+      toast({
+        title: "Page updated",
+        description: "Page publish status has been updated.",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Error updating page",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleCreatePage = () => {
+    if (!newPageTitle.trim()) return;
+    
+    const slug = newPageSlug.trim() || newPageTitle.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+    
+    createPageMutation.mutate({
+      title: newPageTitle.trim(),
+      slug,
+      metaDescription: newPageMeta.trim() || undefined,
+    });
+  };
+
+  const handleEditPage = (pageId: number) => {
+    setLocation(`/admin/page-builder/${pageId}`);
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center py-12">
+        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-xl font-semibold">Page Builder</h2>
+          <p className="text-gray-600">Create and manage dynamic pages with drag-and-drop content blocks</p>
+        </div>
+        <Dialog open={newPageDialogOpen} onOpenChange={setNewPageDialogOpen}>
+          <DialogTrigger asChild>
+            <Button className="flex items-center gap-2">
+              <Plus className="w-4 h-4" />
+              Create New Page
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Create New Page</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="page-title">Page Title</Label>
+                <Input
+                  id="page-title"
+                  value={newPageTitle}
+                  onChange={(e) => setNewPageTitle(e.target.value)}
+                  placeholder="Enter page title"
+                />
+              </div>
+              <div>
+                <Label htmlFor="page-slug">Page Slug</Label>
+                <Input
+                  id="page-slug"
+                  value={newPageSlug}
+                  onChange={(e) => setNewPageSlug(e.target.value)}
+                  placeholder="page-slug (auto-generated if empty)"
+                />
+              </div>
+              <div>
+                <Label htmlFor="page-meta">Meta Description</Label>
+                <Textarea
+                  id="page-meta"
+                  value={newPageMeta}
+                  onChange={(e) => setNewPageMeta(e.target.value)}
+                  placeholder="Enter meta description for SEO"
+                  rows={3}
+                />
+              </div>
+              <Button 
+                onClick={handleCreatePage}
+                disabled={!newPageTitle.trim() || createPageMutation.isPending}
+                className="w-full"
+              >
+                {createPageMutation.isPending ? 'Creating...' : 'Create Page'}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      <div className="grid gap-4">
+        {pages.map((page: Page) => (
+          <Card key={page.id}>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <Layout className="w-5 h-5" />
+                    {page.title}
+                  </CardTitle>
+                  <p className="text-sm text-gray-600 mt-1">
+                    /{page.slug}
+                  </p>
+                  {page.metaDescription && (
+                    <p className="text-sm text-gray-500 mt-1 line-clamp-2">
+                      {page.metaDescription}
+                    </p>
+                  )}
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handleEditPage(page.id)}
+                  >
+                    <Edit3 className="w-4 h-4 mr-2" />
+                    Edit
+                  </Button>
+                  <Button
+                    variant={page.isPublished ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => togglePublishMutation.mutate({ 
+                      pageId: page.id, 
+                      isPublished: !page.isPublished 
+                    })}
+                  >
+                    {page.isPublished ? 'Published' : 'Draft'}
+                  </Button>
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    onClick={() => deletePageMutation.mutate(page.id)}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="flex items-center justify-between text-sm text-gray-500">
+                <span>
+                  Created: {new Date(page.createdAt).toLocaleDateString()}
+                </span>
+                <span>
+                  Updated: {new Date(page.updatedAt).toLocaleDateString()}
+                </span>
+                {page.isPublished && (
+                  <a 
+                    href={`/pages/${page.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1 text-blue-600 hover:text-blue-800"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    View Live
+                  </a>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+        
+        {pages.length === 0 && (
+          <div className="text-center py-12">
+            <Layout className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+            <h3 className="text-lg font-medium text-gray-900 mb-2">No pages yet</h3>
+            <p className="text-gray-600 mb-4">
+              Create your first page to get started with the page builder
+            </p>
+            <Button onClick={() => setNewPageDialogOpen(true)}>
+              <Plus className="w-4 h-4 mr-2" />
+              Create New Page
+            </Button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 }
 
 export default function AdminDashboard() {
@@ -251,7 +521,7 @@ export default function AdminDashboard() {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-6 py-8">
         <Tabs defaultValue="experiences" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="experiences" className="flex items-center gap-2">
               <DollarSign className="w-4 h-4" />
               Experience Pricing
@@ -259,6 +529,10 @@ export default function AdminDashboard() {
             <TabsTrigger value="images" className="flex items-center gap-2">
               <Image className="w-4 h-4" />
               Image Management
+            </TabsTrigger>
+            <TabsTrigger value="pages" className="flex items-center gap-2">
+              <Settings className="w-4 h-4" />
+              Page Builder
             </TabsTrigger>
           </TabsList>
 
@@ -644,6 +918,11 @@ export default function AdminDashboard() {
                 ))}
               </div>
             )}
+          </TabsContent>
+
+          {/* Page Builder Management */}
+          <TabsContent value="pages" className="space-y-6">
+            <PageBuilderManagement />
           </TabsContent>
         </Tabs>
       </div>

@@ -7,7 +7,14 @@ import jwt from "jsonwebtoken";
 import path from "path";
 import fs from "fs";
 import { storage } from "./storage";
-import { insertExperienceSchema, updateExperienceSchema, insertImageSchema } from "@shared/schema";
+import { 
+  insertExperienceSchema, 
+  updateExperienceSchema, 
+  insertImageSchema,
+  insertPageSchema,
+  insertPageBlockSchema,
+  insertBlockTemplateSchema
+} from "@shared/schema";
 
 // JWT Secret (in production, this should be an environment variable)
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
@@ -286,6 +293,229 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error fetching experience:', error);
       res.status(500).json({ message: 'Failed to fetch experience' });
+    }
+  });
+
+  // PAGE BUILDER API ROUTES
+
+  // Pages
+  app.get('/api/admin/pages', authenticateAdmin, async (req, res) => {
+    try {
+      const pages = await storage.getPages();
+      res.json(pages);
+    } catch (error) {
+      console.error('Error fetching pages:', error);
+      res.status(500).json({ message: 'Failed to fetch pages' });
+    }
+  });
+
+  app.get('/api/admin/pages/:id', authenticateAdmin, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const page = await storage.getPage(id);
+      
+      if (!page) {
+        return res.status(404).json({ message: 'Page not found' });
+      }
+      
+      res.json(page);
+    } catch (error) {
+      console.error('Error fetching page:', error);
+      res.status(500).json({ message: 'Failed to fetch page' });
+    }
+  });
+
+  app.post('/api/admin/pages', authenticateAdmin, async (req, res) => {
+    try {
+      const validatedData = insertPageSchema.parse(req.body);
+      const page = await storage.createPage(validatedData);
+      res.json(page);
+    } catch (error) {
+      console.error('Error creating page:', error);
+      res.status(500).json({ message: 'Failed to create page' });
+    }
+  });
+
+  app.put('/api/admin/pages/:id', authenticateAdmin, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const page = await storage.updatePage(id, req.body);
+      
+      if (!page) {
+        return res.status(404).json({ message: 'Page not found' });
+      }
+      
+      res.json(page);
+    } catch (error) {
+      console.error('Error updating page:', error);
+      res.status(500).json({ message: 'Failed to update page' });
+    }
+  });
+
+  app.delete('/api/admin/pages/:id', authenticateAdmin, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const deleted = await storage.deletePage(id);
+      
+      if (!deleted) {
+        return res.status(404).json({ message: 'Page not found' });
+      }
+      
+      res.json({ message: 'Page deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting page:', error);
+      res.status(500).json({ message: 'Failed to delete page' });
+    }
+  });
+
+  // Page Blocks
+  app.get('/api/admin/page-blocks/:pageId', authenticateAdmin, async (req, res) => {
+    try {
+      const pageId = parseInt(req.params.pageId);
+      const blocks = await storage.getPageBlocks(pageId);
+      res.json(blocks);
+    } catch (error) {
+      console.error('Error fetching page blocks:', error);
+      res.status(500).json({ message: 'Failed to fetch page blocks' });
+    }
+  });
+
+  app.post('/api/admin/page-blocks', authenticateAdmin, async (req, res) => {
+    try {
+      const validatedData = insertPageBlockSchema.parse(req.body);
+      const block = await storage.createPageBlock(validatedData);
+      res.json(block);
+    } catch (error) {
+      console.error('Error creating page block:', error);
+      res.status(500).json({ message: 'Failed to create page block' });
+    }
+  });
+
+  app.put('/api/admin/page-blocks/:id', authenticateAdmin, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const block = await storage.updatePageBlock(id, req.body);
+      
+      if (!block) {
+        return res.status(404).json({ message: 'Page block not found' });
+      }
+      
+      res.json(block);
+    } catch (error) {
+      console.error('Error updating page block:', error);
+      res.status(500).json({ message: 'Failed to update page block' });
+    }
+  });
+
+  app.delete('/api/admin/page-blocks/:id', authenticateAdmin, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const deleted = await storage.deletePageBlock(id);
+      
+      if (!deleted) {
+        return res.status(404).json({ message: 'Page block not found' });
+      }
+      
+      res.json({ message: 'Page block deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting page block:', error);
+      res.status(500).json({ message: 'Failed to delete page block' });
+    }
+  });
+
+  app.post('/api/admin/page-blocks/reorder', authenticateAdmin, async (req, res) => {
+    try {
+      const { pageId, blockIds } = req.body;
+      await storage.reorderPageBlocks(pageId, blockIds);
+      res.json({ message: 'Page blocks reordered successfully' });
+    } catch (error) {
+      console.error('Error reordering page blocks:', error);
+      res.status(500).json({ message: 'Failed to reorder page blocks' });
+    }
+  });
+
+  // Block Templates
+  app.get('/api/admin/block-templates', authenticateAdmin, async (req, res) => {
+    try {
+      const templates = await storage.getBlockTemplates();
+      res.json(templates);
+    } catch (error) {
+      console.error('Error fetching block templates:', error);
+      res.status(500).json({ message: 'Failed to fetch block templates' });
+    }
+  });
+
+  app.post('/api/admin/block-templates', authenticateAdmin, async (req, res) => {
+    try {
+      const validatedData = insertBlockTemplateSchema.parse(req.body);
+      const template = await storage.createBlockTemplate(validatedData);
+      res.json(template);
+    } catch (error) {
+      console.error('Error creating block template:', error);
+      res.status(500).json({ message: 'Failed to create block template' });
+    }
+  });
+
+  app.put('/api/admin/block-templates/:id', authenticateAdmin, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const template = await storage.updateBlockTemplate(id, req.body);
+      
+      if (!template) {
+        return res.status(404).json({ message: 'Block template not found' });
+      }
+      
+      res.json(template);
+    } catch (error) {
+      console.error('Error updating block template:', error);
+      res.status(500).json({ message: 'Failed to update block template' });
+    }
+  });
+
+  app.delete('/api/admin/block-templates/:id', authenticateAdmin, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const deleted = await storage.deleteBlockTemplate(id);
+      
+      if (!deleted) {
+        return res.status(404).json({ message: 'Block template not found' });
+      }
+      
+      res.json({ message: 'Block template deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting block template:', error);
+      res.status(500).json({ message: 'Failed to delete block template' });
+    }
+  });
+
+  // Public API to get published pages
+  app.get('/api/pages', async (req, res) => {
+    try {
+      const pages = await storage.getPages();
+      const publishedPages = pages.filter(page => page.isPublished);
+      res.json(publishedPages);
+    } catch (error) {
+      console.error('Error fetching published pages:', error);
+      res.status(500).json({ message: 'Failed to fetch published pages' });
+    }
+  });
+
+  app.get('/api/pages/:slug', async (req, res) => {
+    try {
+      const slug = req.params.slug;
+      const page = await storage.getPageBySlug(slug);
+      
+      if (!page || !page.isPublished) {
+        return res.status(404).json({ message: 'Page not found' });
+      }
+      
+      const blocks = await storage.getPageBlocks(page.id);
+      const visibleBlocks = blocks.filter(block => block.isVisible);
+      
+      res.json({ page, blocks: visibleBlocks });
+    } catch (error) {
+      console.error('Error fetching published page:', error);
+      res.status(500).json({ message: 'Failed to fetch published page' });
     }
   });
 

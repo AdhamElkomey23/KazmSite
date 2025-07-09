@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, timestamp, decimal } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, decimal, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -62,6 +62,38 @@ export const experiences = pgTable("experiences", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Page Builder Schema
+export const pages = pgTable("pages", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  metaDescription: text("meta_description"),
+  isPublished: boolean("is_published").notNull().default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const pageBlocks = pgTable("page_blocks", {
+  id: serial("id").primaryKey(),
+  pageId: integer("page_id").notNull().references(() => pages.id, { onDelete: "cascade" }),
+  blockType: text("block_type").notNull(), // hero, text, image, gallery, video, etc.
+  content: jsonb("content").notNull(), // block-specific content/settings
+  position: integer("position").notNull().default(0),
+  isVisible: boolean("is_visible").notNull().default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const blockTemplates = pgTable("block_templates", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  blockType: text("block_type").notNull(),
+  preview: text("preview"), // preview image URL
+  defaultContent: jsonb("default_content").notNull(),
+  category: text("category").notNull().default("general"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Schema definitions
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
@@ -88,6 +120,23 @@ export const updateExperienceSchema = createInsertSchema(experiences).omit({
   id: true,
 }).partial();
 
+export const insertPageSchema = createInsertSchema(pages).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertPageBlockSchema = createInsertSchema(pageBlocks).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertBlockTemplateSchema = createInsertSchema(blockTemplates).omit({
+  id: true,
+  createdAt: true,
+});
+
 // Types
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -98,3 +147,10 @@ export type UploadedImage = typeof uploadedImages.$inferSelect;
 export type InsertExperience = z.infer<typeof insertExperienceSchema>;
 export type UpdateExperience = z.infer<typeof updateExperienceSchema>;
 export type Experience = typeof experiences.$inferSelect;
+
+export type InsertPage = z.infer<typeof insertPageSchema>;
+export type Page = typeof pages.$inferSelect;
+export type InsertPageBlock = z.infer<typeof insertPageBlockSchema>;
+export type PageBlock = typeof pageBlocks.$inferSelect;
+export type InsertBlockTemplate = z.infer<typeof insertBlockTemplateSchema>;
+export type BlockTemplate = typeof blockTemplates.$inferSelect;

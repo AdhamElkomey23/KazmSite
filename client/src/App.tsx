@@ -11,6 +11,7 @@ import AdrereAmellal from "@/pages/adrere-amellal";
 import SaltLakeFloatTherapy from "@/pages/salt-lake-float-therapy";
 import AdminLogin from "@/pages/admin-login";
 import AdminDashboard from "@/pages/admin-dashboard";
+import PageBuilderPage from "@/pages/page-builder";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -25,6 +26,7 @@ function Router() {
       <Route path="/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
+      <Route path="/admin/page-builder/:pageId" component={PageBuilderPage} />
       <Route path="/admin" component={AdminDashboard} />
       <Route component={NotFound} />
     </Switch>

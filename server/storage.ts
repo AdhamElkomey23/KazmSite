@@ -3,6 +3,9 @@ import {
   admins,
   uploadedImages,
   experiences,
+  pages,
+  pageBlocks,
+  blockTemplates,
   type User,
   type InsertUser,
   type Admin,
@@ -12,6 +15,12 @@ import {
   type Experience,
   type InsertExperience,
   type UpdateExperience,
+  type Page,
+  type InsertPage,
+  type PageBlock,
+  type InsertPageBlock,
+  type BlockTemplate,
+  type InsertBlockTemplate,
 } from "@shared/schema";
 
 export interface IStorage {
@@ -38,6 +47,29 @@ export interface IStorage {
   createExperience(experience: InsertExperience): Promise<Experience>;
   updateExperience(id: number, updates: UpdateExperience): Promise<Experience | undefined>;
   deleteExperience(id: number): Promise<boolean>;
+  
+  // Page Builder operations
+  getPages(): Promise<Page[]>;
+  getPage(id: number): Promise<Page | undefined>;
+  getPageBySlug(slug: string): Promise<Page | undefined>;
+  createPage(page: InsertPage): Promise<Page>;
+  updatePage(id: number, updates: Partial<InsertPage>): Promise<Page | undefined>;
+  deletePage(id: number): Promise<boolean>;
+  
+  // Page Block operations
+  getPageBlocks(pageId: number): Promise<PageBlock[]>;
+  getPageBlock(id: number): Promise<PageBlock | undefined>;
+  createPageBlock(block: InsertPageBlock): Promise<PageBlock>;
+  updatePageBlock(id: number, updates: Partial<InsertPageBlock>): Promise<PageBlock | undefined>;
+  deletePageBlock(id: number): Promise<boolean>;
+  reorderPageBlocks(pageId: number, blockIds: number[]): Promise<void>;
+  
+  // Block Template operations
+  getBlockTemplates(): Promise<BlockTemplate[]>;
+  getBlockTemplate(id: number): Promise<BlockTemplate | undefined>;
+  createBlockTemplate(template: InsertBlockTemplate): Promise<BlockTemplate>;
+  updateBlockTemplate(id: number, updates: Partial<InsertBlockTemplate>): Promise<BlockTemplate | undefined>;
+  deleteBlockTemplate(id: number): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -45,26 +77,41 @@ export class MemStorage implements IStorage {
   private admins: Map<number, Admin>;
   private images: Map<number, UploadedImage>;
   private experiencesMap: Map<number, Experience>;
+  private pagesMap: Map<number, Page>;
+  private pageBlocksMap: Map<number, PageBlock>;
+  private blockTemplatesMap: Map<number, BlockTemplate>;
   private currentUserId: number;
   private currentAdminId: number;
   private currentImageId: number;
   private currentExperienceId: number;
+  private currentPageId: number;
+  private currentPageBlockId: number;
+  private currentBlockTemplateId: number;
 
   constructor() {
     this.users = new Map();
     this.admins = new Map();
     this.images = new Map();
     this.experiencesMap = new Map();
+    this.pagesMap = new Map();
+    this.pageBlocksMap = new Map();
+    this.blockTemplatesMap = new Map();
     this.currentUserId = 1;
     this.currentAdminId = 1;
     this.currentImageId = 1;
     this.currentExperienceId = 1;
+    this.currentPageId = 1;
+    this.currentPageBlockId = 1;
+    this.currentBlockTemplateId = 1;
     
     // Create default admin user
     this.createDefaultAdmin();
     
     // Initialize with default experiences
     this.initializeDefaultExperiences();
+    
+    // Initialize page builder templates
+    this.initializeBlockTemplates();
   }
 
   private async createDefaultAdmin() {
@@ -281,6 +328,239 @@ export class MemStorage implements IStorage {
     
     this.experiencesMap.set(id, updated);
     return true;
+  }
+
+  // Initialize default block templates
+  private async initializeBlockTemplates() {
+    const templates = [
+      {
+        name: "Hero Section",
+        blockType: "hero",
+        preview: null,
+        defaultContent: {
+          title: "Welcome to Our Site",
+          subtitle: "Discover amazing experiences",
+          backgroundImage: "",
+          backgroundVideo: "",
+          buttonText: "Get Started",
+          buttonLink: "#",
+          textColor: "#ffffff",
+          overlayOpacity: 0.5
+        },
+        category: "layout"
+      },
+      {
+        name: "Text Block",
+        blockType: "text",
+        preview: null,
+        defaultContent: {
+          content: "<p>Your content here...</p>",
+          textAlign: "left",
+          fontSize: "16px",
+          textColor: "#333333",
+          backgroundColor: "transparent"
+        },
+        category: "content"
+      },
+      {
+        name: "Image Block",
+        blockType: "image",
+        preview: null,
+        defaultContent: {
+          imageUrl: "",
+          alt: "",
+          caption: "",
+          alignment: "center",
+          width: "100%",
+          height: "auto"
+        },
+        category: "media"
+      },
+      {
+        name: "Gallery Block",
+        blockType: "gallery",
+        preview: null,
+        defaultContent: {
+          images: [],
+          layout: "grid",
+          columns: 3,
+          spacing: "10px",
+          showCaptions: true
+        },
+        category: "media"
+      },
+      {
+        name: "Video Block",
+        blockType: "video",
+        preview: null,
+        defaultContent: {
+          videoUrl: "",
+          poster: "",
+          autoplay: false,
+          controls: true,
+          loop: false,
+          muted: false
+        },
+        category: "media"
+      }
+    ];
+
+    for (const template of templates) {
+      const id = this.currentBlockTemplateId++;
+      const blockTemplate: BlockTemplate = {
+        ...template,
+        id,
+        createdAt: new Date(),
+      };
+      this.blockTemplatesMap.set(id, blockTemplate);
+    }
+  }
+
+  // Page operations
+  async getPages(): Promise<Page[]> {
+    return Array.from(this.pagesMap.values());
+  }
+
+  async getPage(id: number): Promise<Page | undefined> {
+    return this.pagesMap.get(id);
+  }
+
+  async getPageBySlug(slug: string): Promise<Page | undefined> {
+    return Array.from(this.pagesMap.values()).find(page => page.slug === slug);
+  }
+
+  async createPage(insertPage: InsertPage): Promise<Page> {
+    const id = this.currentPageId++;
+    const page: Page = {
+      ...insertPage,
+      id,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.pagesMap.set(id, page);
+    return page;
+  }
+
+  async updatePage(id: number, updates: Partial<InsertPage>): Promise<Page | undefined> {
+    const existing = this.pagesMap.get(id);
+    if (!existing) return undefined;
+
+    const updated: Page = {
+      ...existing,
+      ...updates,
+      id,
+      updatedAt: new Date(),
+    };
+    
+    this.pagesMap.set(id, updated);
+    return updated;
+  }
+
+  async deletePage(id: number): Promise<boolean> {
+    const deleted = this.pagesMap.delete(id);
+    if (deleted) {
+      // Also delete all blocks for this page
+      for (const [blockId, block] of this.pageBlocksMap.entries()) {
+        if (block.pageId === id) {
+          this.pageBlocksMap.delete(blockId);
+        }
+      }
+    }
+    return deleted;
+  }
+
+  // Page Block operations
+  async getPageBlocks(pageId: number): Promise<PageBlock[]> {
+    return Array.from(this.pageBlocksMap.values())
+      .filter(block => block.pageId === pageId)
+      .sort((a, b) => a.position - b.position);
+  }
+
+  async getPageBlock(id: number): Promise<PageBlock | undefined> {
+    return this.pageBlocksMap.get(id);
+  }
+
+  async createPageBlock(insertBlock: InsertPageBlock): Promise<PageBlock> {
+    const id = this.currentPageBlockId++;
+    const block: PageBlock = {
+      ...insertBlock,
+      id,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.pageBlocksMap.set(id, block);
+    return block;
+  }
+
+  async updatePageBlock(id: number, updates: Partial<InsertPageBlock>): Promise<PageBlock | undefined> {
+    const existing = this.pageBlocksMap.get(id);
+    if (!existing) return undefined;
+
+    const updated: PageBlock = {
+      ...existing,
+      ...updates,
+      id,
+      updatedAt: new Date(),
+    };
+    
+    this.pageBlocksMap.set(id, updated);
+    return updated;
+  }
+
+  async deletePageBlock(id: number): Promise<boolean> {
+    return this.pageBlocksMap.delete(id);
+  }
+
+  async reorderPageBlocks(pageId: number, blockIds: number[]): Promise<void> {
+    blockIds.forEach((blockId, index) => {
+      const block = this.pageBlocksMap.get(blockId);
+      if (block && block.pageId === pageId) {
+        const updated = {
+          ...block,
+          position: index,
+          updatedAt: new Date(),
+        };
+        this.pageBlocksMap.set(blockId, updated);
+      }
+    });
+  }
+
+  // Block Template operations
+  async getBlockTemplates(): Promise<BlockTemplate[]> {
+    return Array.from(this.blockTemplatesMap.values());
+  }
+
+  async getBlockTemplate(id: number): Promise<BlockTemplate | undefined> {
+    return this.blockTemplatesMap.get(id);
+  }
+
+  async createBlockTemplate(insertTemplate: InsertBlockTemplate): Promise<BlockTemplate> {
+    const id = this.currentBlockTemplateId++;
+    const template: BlockTemplate = {
+      ...insertTemplate,
+      id,
+      createdAt: new Date(),
+    };
+    this.blockTemplatesMap.set(id, template);
+    return template;
+  }
+
+  async updateBlockTemplate(id: number, updates: Partial<InsertBlockTemplate>): Promise<BlockTemplate | undefined> {
+    const existing = this.blockTemplatesMap.get(id);
+    if (!existing) return undefined;
+
+    const updated: BlockTemplate = {
+      ...existing,
+      ...updates,
+      id,
+    };
+    
+    this.blockTemplatesMap.set(id, updated);
+    return updated;
+  }
+
+  async deleteBlockTemplate(id: number): Promise<boolean> {
+    return this.blockTemplatesMap.delete(id);
   }
 }
 

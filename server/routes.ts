@@ -77,6 +77,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     next();
   }, express.static(uploadDir));
 
+  // Public API: Get experience by title
+  app.get('/api/experiences/:title', async (req, res) => {
+    try {
+      const title = req.params.title.replace(/-/g, ' ');
+      const experience = await storage.getExperienceByTitle(title);
+      if (!experience) {
+        return res.status(404).json({ message: 'Experience not found' });
+      }
+      res.json(experience);
+    } catch (error) {
+      console.error('Error fetching experience:', error);
+      res.status(500).json({ message: 'Failed to fetch experience' });
+    }
+  });
+
   // Admin login
   app.post('/api/admin/login', async (req, res) => {
     try {
@@ -123,9 +138,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put('/api/admin/experiences/:id', authenticateAdmin, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
-      const updateData = updateExperienceSchema.parse(req.body);
       
-      const updatedExperience = await storage.updateExperience(id, updateData);
+      // Remove updatedAt from the request body as it will be set automatically
+      const { updatedAt, ...updateData } = req.body;
+      const validatedData = updateExperienceSchema.parse(updateData);
+      
+      const updatedExperience = await storage.updateExperience(id, validatedData);
       if (!updatedExperience) {
         return res.status(404).json({ message: 'Experience not found' });
       }

@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import { useQuery } from '@tanstack/react-query';
 import { 
   Clock, 
   Users, 
@@ -34,6 +35,22 @@ import {
   Waves,
   Leaf
 } from 'lucide-react';
+
+// Helper function to calculate pricing based on guest count
+function calculatePrice(experience: any, guestCount: number): number {
+  if (!experience) return 0;
+  
+  // Check for tiered pricing first
+  const tierKeys = ['priceFor2', 'priceFor3', 'priceFor4', 'priceFor5', 'priceFor6', 'priceFor7', 'priceFor8'];
+  const tierKey = tierKeys[guestCount - 2]; // Adjust for array indexing
+  
+  if (guestCount >= 2 && guestCount <= 8 && tierKey && experience[tierKey]) {
+    return parseFloat(experience[tierKey]);
+  }
+  
+  // Fall back to base price per person
+  return parseFloat(experience.pricePerPerson || 0) * guestCount;
+}
 
 // Experience data
 const experienceData = {
@@ -118,8 +135,17 @@ export default function SaltLakeFloatTherapy() {
   });
   const { toast } = useToast();
 
-  // Calculate total price based on number of guests
+  // Fetch current experience data from API
+  const { data: apiExperience, isLoading: experienceLoading } = useQuery({
+    queryKey: ['/api/experiences/salt-lake-float-therapy'],
+    retry: false,
+  });
+
+  // Calculate total price based on number of guests and API data
   const calculateTotalPrice = (numberOfGuests: number) => {
+    if (apiExperience) {
+      return calculatePrice(apiExperience, numberOfGuests);
+    }
     return numberOfGuests * experienceData.pricePerPerson;
   };
 
@@ -471,7 +497,11 @@ export default function SaltLakeFloatTherapy() {
                   ${calculateTotalPrice(bookingData.guests)}
                 </div>
                 <div className="text-sm text-teal-600">
-                  {bookingData.guests} {bookingData.guests === 1 ? 'traveler' : 'travelers'} × ${experienceData.pricePerPerson} per person
+                  {apiExperience && bookingData.guests >= 2 && apiExperience[`priceFor${bookingData.guests}`] ? (
+                    `${bookingData.guests} ${bookingData.guests === 1 ? 'traveler' : 'travelers'} (Custom group rate)`
+                  ) : (
+                    `${bookingData.guests} ${bookingData.guests === 1 ? 'traveler' : 'travelers'} × $${apiExperience?.pricePerPerson || experienceData.pricePerPerson} per person`
+                  )}
                 </div>
               </div>
             </div>

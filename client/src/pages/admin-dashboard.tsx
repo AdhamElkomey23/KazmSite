@@ -72,8 +72,8 @@ export default function AdminDashboard() {
   const [uploadCategory, setUploadCategory] = useState('general');
   const [uploadPageId, setUploadPageId] = useState('');
   const [uploadDescription, setUploadDescription] = useState('');
-  const [filterCategory, setFilterCategory] = useState('');
-  const [filterPageId, setFilterPageId] = useState('');
+  const [filterCategory, setFilterCategory] = useState('all');
+  const [filterPageId, setFilterPageId] = useState('all');
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -96,8 +96,8 @@ export default function AdminDashboard() {
     queryKey: ['/api/admin/images', filterCategory, filterPageId],
     queryFn: async () => {
       const params = new URLSearchParams();
-      if (filterCategory) params.append('category', filterCategory);
-      if (filterPageId) params.append('pageId', filterPageId);
+      if (filterCategory && filterCategory !== 'all') params.append('category', filterCategory);
+      if (filterPageId && filterPageId !== 'all') params.append('pageId', filterPageId);
       
       const url = `/api/admin/images?${params.toString()}`;
       const token = localStorage.getItem('adminToken');
@@ -381,7 +381,7 @@ export default function AdminDashboard() {
                           <SelectValue placeholder="Select a page or enter custom ID" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="">No specific page</SelectItem>
+                          <SelectItem value="none">No specific page</SelectItem>
                           <SelectItem value="home">Home Page</SelectItem>
                           <SelectItem value="north-coast">North Coast</SelectItem>
                           <SelectItem value="siwa-sanctuary">Siwa Sanctuary</SelectItem>
@@ -450,7 +450,7 @@ export default function AdminDashboard() {
                       <SelectValue placeholder="All Categories" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All Categories</SelectItem>
+                      <SelectItem value="all">All Categories</SelectItem>
                       <SelectItem value="general">General</SelectItem>
                       <SelectItem value="hotel">Hotel</SelectItem>
                       <SelectItem value="experience">Experience</SelectItem>
@@ -465,7 +465,7 @@ export default function AdminDashboard() {
                       <SelectValue placeholder="All Pages" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All Pages</SelectItem>
+                      <SelectItem value="all">All Pages</SelectItem>
                       <SelectItem value="home">Home Page</SelectItem>
                       <SelectItem value="north-coast">North Coast</SelectItem>
                       <SelectItem value="siwa-sanctuary">Siwa Sanctuary</SelectItem>
@@ -481,8 +481,8 @@ export default function AdminDashboard() {
                 <Button
                   variant="outline"
                   onClick={() => {
-                    setFilterCategory('');
-                    setFilterPageId('');
+                    setFilterCategory('all');
+                    setFilterPageId('all');
                   }}
                   className="flex items-center gap-2"
                 >
@@ -561,7 +561,7 @@ export default function AdminDashboard() {
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label>Price Per Person ($)</Label>
+                  <Label>Base Price Per Person ($)</Label>
                   <Input
                     type="number"
                     step="0.01"
@@ -581,6 +581,112 @@ export default function AdminDashboard() {
                       duration: e.target.value
                     })}
                   />
+                </div>
+              </div>
+              
+              {/* Tiered Pricing Section */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <Label className="text-lg font-medium">Tiered Pricing (Optional)</Label>
+                  <p className="text-sm text-gray-600">Set custom prices for different group sizes</p>
+                </div>
+                <div className="grid grid-cols-4 gap-4">
+                  <div>
+                    <Label>2 Guests Total ($)</Label>
+                    <Input
+                      type="number"
+                      step="0.01"
+                      value={editingExperience.priceFor2 || ''}
+                      onChange={(e) => setEditingExperience({
+                        ...editingExperience,
+                        priceFor2: e.target.value
+                      })}
+                      placeholder="Auto-calculate"
+                    />
+                  </div>
+                  <div>
+                    <Label>3 Guests Total ($)</Label>
+                    <Input
+                      type="number"
+                      step="0.01"
+                      value={editingExperience.priceFor3 || ''}
+                      onChange={(e) => setEditingExperience({
+                        ...editingExperience,
+                        priceFor3: e.target.value
+                      })}
+                      placeholder="Auto-calculate"
+                    />
+                  </div>
+                  <div>
+                    <Label>4 Guests Total ($)</Label>
+                    <Input
+                      type="number"
+                      step="0.01"
+                      value={editingExperience.priceFor4 || ''}
+                      onChange={(e) => setEditingExperience({
+                        ...editingExperience,
+                        priceFor4: e.target.value
+                      })}
+                      placeholder="Auto-calculate"
+                    />
+                  </div>
+                  <div>
+                    <Label>5 Guests Total ($)</Label>
+                    <Input
+                      type="number"
+                      step="0.01"
+                      value={editingExperience.priceFor5 || ''}
+                      onChange={(e) => setEditingExperience({
+                        ...editingExperience,
+                        priceFor5: e.target.value
+                      })}
+                      placeholder="Auto-calculate"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-4">
+                  <div>
+                    <Label>6 Guests Total ($)</Label>
+                    <Input
+                      type="number"
+                      step="0.01"
+                      value={editingExperience.priceFor6 || ''}
+                      onChange={(e) => setEditingExperience({
+                        ...editingExperience,
+                        priceFor6: e.target.value
+                      })}
+                      placeholder="Auto-calculate"
+                    />
+                  </div>
+                  <div>
+                    <Label>7 Guests Total ($)</Label>
+                    <Input
+                      type="number"
+                      step="0.01"
+                      value={editingExperience.priceFor7 || ''}
+                      onChange={(e) => setEditingExperience({
+                        ...editingExperience,
+                        priceFor7: e.target.value
+                      })}
+                      placeholder="Auto-calculate"
+                    />
+                  </div>
+                  <div>
+                    <Label>8 Guests Total ($)</Label>
+                    <Input
+                      type="number"
+                      step="0.01"
+                      value={editingExperience.priceFor8 || ''}
+                      onChange={(e) => setEditingExperience({
+                        ...editingExperience,
+                        priceFor8: e.target.value
+                      })}
+                      placeholder="Auto-calculate"
+                    />
+                  </div>
+                </div>
+                <div className="text-sm text-gray-600 bg-gray-50 p-3 rounded">
+                  <strong>Note:</strong> Leave fields empty to use base price × guest count. Custom prices override automatic calculation.
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-4">

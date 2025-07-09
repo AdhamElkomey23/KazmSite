@@ -494,6 +494,32 @@ export default function AdminDashboard() {
 
             {imagesLoading ? (
               <div className="text-center py-8">Loading images...</div>
+            ) : images.length === 0 ? (
+              <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+                <div className="space-y-3">
+                  <div className="mx-auto w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center">
+                    <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-lg font-medium text-gray-900">No images found</h3>
+                  <div className="text-sm text-gray-500 space-y-1">
+                    {filterPageId !== 'all' && (
+                      <p>No images have been uploaded for the "{filterPageId}" page.</p>
+                    )}
+                    {filterCategory !== 'all' && (
+                      <p>No images found in the "{filterCategory}" category.</p>
+                    )}
+                    <p>Try uploading some images or changing your filter settings.</p>
+                  </div>
+                  <Button
+                    onClick={() => setUploadDialogOpen(true)}
+                    className="mt-4"
+                  >
+                    Upload Images
+                  </Button>
+                </div>
+              </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {images.map((image: UploadedImage) => (

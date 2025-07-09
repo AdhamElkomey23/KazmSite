@@ -25,6 +25,7 @@ function Router() {
       <Route path="/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
+      <Route path="/admin" component={AdminDashboard} />
       <Route component={NotFound} />
     </Switch>
   );

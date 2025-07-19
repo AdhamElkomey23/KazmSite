@@ -20,11 +20,11 @@ const galleryImages = [
   },
   {
     id: '2',
-    src: '/attached_assets/azad-siwa-hotel_1751832908544.jpg',
-    alt: 'Earth-brick courtyard',
+    src: '/attached_assets/hotel-day-light_1752957969441.jpg',
+    alt: 'Earth-brick lodge in daylight',
     mood: 'day' as const,
-    location: 'Courtyard',
-    caption: 'Traditional earth-brick architecture in natural light',
+    location: 'Salt Lake',
+    caption: 'Traditional earth-brick architecture reflected in the salt lake',
     experience: {
       title: 'Architecture Tour',
       action: 'Select room type'
@@ -85,14 +85,14 @@ const galleryImages = [
   },
   {
     id: '7',
-    src: '/attached_assets/taziry-room-_1751754795479.jpg',
-    alt: 'Desert spa treatment',
+    src: '/attached_assets/hotel-day-light_1752957969441.jpg',
+    alt: 'Desert lodge panorama',
     mood: 'day' as const,
-    location: 'Spa',
-    caption: 'Therapeutic treatments using local salt and minerals',
+    location: 'Lake View',
+    caption: 'Panoramic view of the lodge complex in perfect daylight',
     experience: {
-      title: 'Spa Treatment',
-      action: 'Book spa session'
+      title: 'Lake View Experience',
+      action: 'Book lake access'
     },
     size: 'small' as const
   }

@@ -691,7 +691,7 @@ function RoomsGrid() {
       occupancy: "2 Adults, 2 Children",
       price: "$1045",
       description: "Spacious at 150 m²",
-      image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
+      image: "/attached_assets/desert-room_1752964588962.png"
     },
     {
       name: "Salt Suites",

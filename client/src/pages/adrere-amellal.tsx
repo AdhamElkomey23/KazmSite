@@ -177,7 +177,7 @@ const galleryImages = [
   },
   {
     id: '15',
-    src: '/attached_assets/breakfast-in-open-air_1752963969078.png',
+    src: '/attached_assets/breakfast-in-open-air_1752965065508.png',
     alt: 'Open-air breakfast terrace',
     mood: 'day' as const,
     location: 'Breakfast Terrace',

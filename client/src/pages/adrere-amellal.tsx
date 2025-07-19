@@ -59,14 +59,40 @@ const galleryImages = [
   },
   {
     id: '5',
-    src: '/attached_assets/talist-siwa_1751833699938.jpg',
-    alt: 'Candlelit dinner',
+    src: '/attached_assets/candlelit-dinner-indoor_1752959631119.jpg',
+    alt: 'Indoor candlelit dining',
     mood: 'firelight' as const,
-    location: 'Dining Area',
-    caption: 'Candlelit organic dinners under the desert stars',
+    location: 'Restaurant',
+    caption: 'Intimate earth-brick dining hall illuminated by candlelight',
+    experience: {
+      title: 'Candlelit Dinner',
+      action: 'Reserve indoor dining'
+    },
+    size: 'medium' as const
+  },
+  {
+    id: '10',
+    src: '/attached_assets/candlelit-dinner-outdoor_1752959631145.jpg',
+    alt: 'Desert candlelit dinner',
+    mood: 'firelight' as const,
+    location: 'Desert Cliffs',
+    caption: 'Romantic dinner under stars among ancient limestone formations',
     experience: {
       title: 'Desert Dinner',
-      action: 'Private desert dinner experience'
+      action: 'Book outdoor experience'
+    },
+    size: 'medium' as const
+  },
+  {
+    id: '11',
+    src: '/attached_assets/private-dinner_1752959631145.jpg',
+    alt: 'Private candlelit sanctuary',
+    mood: 'firelight' as const,
+    location: 'Private Cave',
+    caption: 'Exclusive private dining in carved limestone sanctuary',
+    experience: {
+      title: 'Private Cave Dinner',
+      action: 'Reserve private dining'
     },
     size: 'small' as const
   },

@@ -65,7 +65,6 @@ export function VisualJourneyGallery({ images, onBookExperience }: VisualJourney
   const [lightboxImage, setLightboxImage] = useState<GalleryImage | null>(null);
   const [savedImages, setSavedImages] = useState<string[]>([]);
   const [showFullGallery, setShowFullGallery] = useState(false);
-  const [dayNightSlider, setDayNightSlider] = useState(50);
   const galleryRef = useRef<HTMLDivElement>(null);
 
   const filteredImages = selectedMood === 'all' 
@@ -92,54 +91,9 @@ export function VisualJourneyGallery({ images, onBookExperience }: VisualJourney
 
   const moods = Object.keys(MOOD_CONFIGS) as (keyof typeof MOOD_CONFIGS)[];
 
-  // Group images for masonry layout
-  const layoutImages = () => {
-    const sorted = [...filteredImages].sort((a, b) => {
-      const sizeOrder = { large: 0, medium: 1, small: 2 };
-      return sizeOrder[a.size] - sizeOrder[b.size];
-    });
-    
-    return {
-      featured: sorted.find(img => img.size === 'large'),
-      supporting: sorted.filter(img => img.size === 'medium').slice(0, 2),
-      masonry: sorted.filter(img => img.size === 'small').slice(0, 4)
-    };
-  };
 
-  const { featured, supporting, masonry } = layoutImages();
 
-  const DayNightSlider = () => (
-    <div className="relative w-full h-64 md:h-80 overflow-hidden rounded-2xl">
-      <img 
-        src="/attached_assets/adrerre-amelal_1751755031600.jpg" 
-        alt="Sunset at Adrère Amellal"
-        className="absolute inset-0 w-full h-full object-cover"
-      />
-      <div 
-        className="absolute inset-0 bg-gradient-to-r from-black via-black to-transparent transition-opacity duration-300"
-        style={{ opacity: (100 - dayNightSlider) / 100 }}
-      />
-      <div className="absolute bottom-4 left-4 right-4">
-        <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-white text-sm">Day</span>
-            <span className="text-white text-sm">Night</span>
-          </div>
-          <input
-            type="range"
-            min="0"
-            max="100"
-            value={dayNightSlider}
-            onChange={(e) => setDayNightSlider(Number(e.target.value))}
-            className="w-full h-2 bg-white/30 rounded-lg appearance-none cursor-pointer slider"
-          />
-          <p className="text-white text-xs mt-2 text-center">
-            Experience the magic of candlelit evenings
-          </p>
-        </div>
-      </div>
-    </div>
-  );
+
 
   const ImageCard = ({ image, className = "" }: { image: GalleryImage; className?: string }) => (
     <div 
@@ -297,52 +251,57 @@ export function VisualJourneyGallery({ images, onBookExperience }: VisualJourney
         ))}
       </div>
 
-      {/* Day-Night Slider Feature */}
-      <div className="mb-8">
-        <h3 className="text-xl font-semibold text-travel-navy mb-4 text-center">
-          Day to Night Experience
-        </h3>
-        <DayNightSlider />
-      </div>
 
-      {/* Main Gallery Layout */}
+
+      {/* Main Gallery Layout - Following Wireframe */}
       <div ref={galleryRef} className="space-y-6">
-        {/* Featured Layout */}
-        {featured && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-80 md:h-96">
-            <div className="md:col-span-2">
-              <ImageCard image={featured} className="h-full" />
-            </div>
-            <div className="flex flex-col gap-4">
-              {supporting.map((image, index) => (
-                <ImageCard key={image.id} image={image} className="flex-1" />
-              ))}
-            </div>
+        {/* Hero Layout: 2/3 Salt Lake Sunset + 2 Vertical Images */}
+        <div className="grid grid-cols-3 gap-4 h-80 md:h-96">
+          {/* Hero Image: Salt Lake Sunset (2/3) */}
+          <div className="col-span-2">
+            <ImageCard 
+              image={filteredImages.find(img => img.mood === 'sunset') || filteredImages[0]} 
+              className="h-full" 
+            />
           </div>
-        )}
-
-        {/* Masonry Row */}
-        {masonry.length > 0 && (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {masonry.map((image) => (
-              <ImageCard key={image.id} image={image} className="h-48 md:h-56" />
+          
+          {/* 2 Vertical Images (1/3) */}
+          <div className="flex flex-col gap-4">
+            {filteredImages.filter(img => img.size === 'medium').slice(0, 2).map((image, index) => (
+              <ImageCard key={image.id} image={image} className="flex-1" />
             ))}
           </div>
-        )}
+        </div>
 
-        {/* Salt Lake Panorama */}
+        {/* Row of 4 Small Images */}
+        <div className="grid grid-cols-4 gap-4">
+          {filteredImages.filter(img => img.size === 'small').slice(0, 4).map((image) => (
+            <ImageCard key={image.id} image={image} className="h-32 md:h-40" />
+          ))}
+        </div>
+
+        {/* Wide Scroll Panorama: Candlelit Village at Night */}
         <div className="relative overflow-hidden rounded-2xl h-48 md:h-64">
           <img 
             src="/attached_assets/adrerre-amelal_1751755031600.jpg" 
-            alt="Salt Lake Panorama"
+            alt="Candlelit Village at Night"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40">
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60">
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center text-white">
-                <h3 className="text-2xl md:text-3xl font-bold mb-2">Therapeutic Salt Lake</h3>
-                <p className="text-lg">Ancient healing waters await</p>
+                <h3 className="text-2xl md:text-3xl font-bold mb-2">Candlelit Village at Night</h3>
+                <p className="text-lg">Earth-brick walls glowing under starlight</p>
               </div>
+            </div>
+          </div>
+          
+          {/* Subtle scroll indicator */}
+          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2">
+            <div className="flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full">
+              <div className="w-1 h-1 bg-white rounded-full animate-pulse"></div>
+              <span className="text-white text-xs">Scroll to explore</span>
+              <div className="w-1 h-1 bg-white rounded-full animate-pulse delay-500"></div>
             </div>
           </div>
         </div>

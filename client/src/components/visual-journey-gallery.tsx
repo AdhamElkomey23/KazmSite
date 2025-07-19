@@ -350,6 +350,83 @@ export function VisualJourneyGallery({ images, onBookExperience }: VisualJourney
 
       {/* Lightbox */}
       <Lightbox />
+
+      {/* Full Gallery Modal */}
+      {showFullGallery && (
+        <div className="fixed inset-0 z-50 bg-black/95 flex flex-col">
+          {/* Header */}
+          <div className="flex items-center justify-between p-6 bg-black/50 backdrop-blur-sm">
+            <h2 className="text-2xl font-bold text-white">Full Gallery - Adrère Amellal</h2>
+            <button
+              onClick={() => setShowFullGallery(false)}
+              className="text-white hover:text-gray-300 transition-colors text-3xl"
+            >
+              ×
+            </button>
+          </div>
+          
+          {/* Gallery Grid */}
+          <div className="flex-1 overflow-auto p-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-7xl mx-auto">
+              {images.map((image) => (
+                <div 
+                  key={image.id} 
+                  className="group relative aspect-square overflow-hidden rounded-lg cursor-pointer"
+                  onClick={() => {
+                    setLightboxImage(image);
+                    setShowFullGallery(false);
+                  }}
+                >
+                  <img 
+                    src={image.src} 
+                    alt={image.alt}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                  />
+                  
+                  {/* Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <div className="flex items-center justify-between text-white text-sm">
+                        <span className="bg-black/50 px-2 py-1 rounded-full text-xs">
+                          {MOOD_CONFIGS[image.mood].label}
+                        </span>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleSaveImage(image.id);
+                          }}
+                          className="p-1"
+                        >
+                          <Heart className={`w-4 h-4 ${savedImages.includes(image.id) ? 'fill-red-500 text-red-500' : ''}`} />
+                        </button>
+                      </div>
+                      <p className="text-white text-xs mt-1 line-clamp-2">{image.caption}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          
+          {/* Footer */}
+          <div className="p-6 bg-black/50 backdrop-blur-sm">
+            <div className="flex items-center justify-between max-w-7xl mx-auto">
+              <div className="text-white">
+                <p className="text-sm">{images.length} images total</p>
+                {savedImages.length > 0 && (
+                  <p className="text-xs text-gray-300">{savedImages.length} saved to favourites</p>
+                )}
+              </div>
+              <button
+                onClick={() => setShowFullGallery(false)}
+                className="bg-travel-teal hover:bg-travel-navy px-6 py-2 rounded-lg text-white font-medium transition-colors"
+              >
+                Close Gallery
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

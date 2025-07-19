@@ -647,7 +647,7 @@ function RoomsGrid() {
       occupancy: "1 Adult",
       price: "$640",
       description: "A quiet 30 m² sanctuary for 1 adult",
-      image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
+      image: "/attached_assets/single-suite_1752960996143.JPG"
     },
     {
       name: "Double Desert Rooms",

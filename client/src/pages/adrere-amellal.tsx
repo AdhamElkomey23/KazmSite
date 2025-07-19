@@ -33,14 +33,14 @@ const galleryImages = [
   },
   {
     id: '3',
-    src: '/attached_assets/galit-lodge-siwa_1751833109925.jpg',
-    alt: 'Desert room interior',
+    src: '/attached_assets/exteriors-of-the-lodge_1752958525748.jpeg',
+    alt: 'Lodge exterior views',
     mood: 'day' as const,
-    location: 'Interior',
-    caption: 'Spacious desert rooms with traditional furnishings',
+    location: 'Exterior',
+    caption: 'Stunning exterior views of the traditional desert lodge',
     experience: {
-      title: 'Room Selection',
-      action: 'View room details'
+      title: 'Architecture Tour',
+      action: 'Explore exteriors'
     },
     size: 'medium' as const
   },
@@ -85,14 +85,40 @@ const galleryImages = [
   },
   {
     id: '7',
-    src: '/attached_assets/hotel-day-light_1752957969441.jpg',
-    alt: 'Desert lodge panorama',
+    src: '/attached_assets/lodge-buiilding_1752958525768.jpg',
+    alt: 'Traditional lodge building',
     mood: 'day' as const,
-    location: 'Lake View',
-    caption: 'Panoramic view of the lodge complex in perfect daylight',
+    location: 'Architecture',
+    caption: 'Authentic earth-brick architecture against limestone cliffs',
     experience: {
-      title: 'Lake View Experience',
-      action: 'Book lake access'
+      title: 'Architecture Heritage',
+      action: 'Explore buildings'
+    },
+    size: 'small' as const
+  },
+  {
+    id: '8',
+    src: '/attached_assets/lodge-pool_1752958525769.jpg',
+    alt: 'Lodge pool sanctuary',
+    mood: 'day' as const,
+    location: 'Pool Area',
+    caption: 'Tranquil pool area surrounded by ancient palms',
+    experience: {
+      title: 'Pool Relaxation',
+      action: 'Book pool access'
+    },
+    size: 'small' as const
+  },
+  {
+    id: '9',
+    src: '/attached_assets/morning-arond-the-pool_1752958525770.jpg',
+    alt: 'Morning pool activities',
+    mood: 'day' as const,
+    location: 'Pool Activities',
+    caption: 'Guests enjoying the therapeutic salt waters',
+    experience: {
+      title: 'Salt Pool Therapy',
+      action: 'Join wellness program'
     },
     size: 'small' as const
   }

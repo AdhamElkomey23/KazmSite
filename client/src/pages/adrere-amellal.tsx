@@ -1,6 +1,102 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import { ArrowLeft, MapPin, Star, Users, Maximize2, X } from 'lucide-react';
+import { VisualJourneyGallery } from '@/components/visual-journey-gallery';
+
+// Sample gallery images data
+const galleryImages = [
+  {
+    id: '1',
+    src: '/attached_assets/adrerre-amelal_1751755031600.jpg',
+    alt: 'Adrère Amellal at sunset',
+    mood: 'sunset' as const,
+    location: 'Salt Lake',
+    caption: 'Golden hour over the therapeutic salt waters',
+    experience: {
+      title: 'Sunset Lake Experience',
+      action: 'Book sunset session'
+    },
+    size: 'large' as const
+  },
+  {
+    id: '2',
+    src: '/attached_assets/azad-siwa-hotel_1751832908544.jpg',
+    alt: 'Earth-brick courtyard',
+    mood: 'day' as const,
+    location: 'Courtyard',
+    caption: 'Traditional earth-brick architecture in natural light',
+    experience: {
+      title: 'Architecture Tour',
+      action: 'Select room type'
+    },
+    size: 'medium' as const
+  },
+  {
+    id: '3',
+    src: '/attached_assets/galit-lodge-siwa_1751833109925.jpg',
+    alt: 'Desert room interior',
+    mood: 'day' as const,
+    location: 'Interior',
+    caption: 'Spacious desert rooms with traditional furnishings',
+    experience: {
+      title: 'Room Selection',
+      action: 'View room details'
+    },
+    size: 'medium' as const
+  },
+  {
+    id: '4',
+    src: '/attached_assets/siwa-shali-resort-_1751832607933.jpg',
+    alt: 'Dawn meditation',
+    mood: 'dawn' as const,
+    location: 'Salt Lake',
+    caption: 'Sunrise meditation sessions by the healing waters',
+    experience: {
+      title: 'Sunrise Meditation',
+      action: 'Book sunrise meditation add-on'
+    },
+    size: 'small' as const
+  },
+  {
+    id: '5',
+    src: '/attached_assets/talist-siwa_1751833699938.jpg',
+    alt: 'Candlelit dinner',
+    mood: 'firelight' as const,
+    location: 'Dining Area',
+    caption: 'Candlelit organic dinners under the desert stars',
+    experience: {
+      title: 'Desert Dinner',
+      action: 'Private desert dinner experience'
+    },
+    size: 'small' as const
+  },
+  {
+    id: '6',
+    src: '/attached_assets/grand-siwa-hotel_1751833361086.png',
+    alt: 'Stargazing deck',
+    mood: 'stars' as const,
+    location: 'Night Sky',
+    caption: 'Clear desert skies perfect for stargazing',
+    experience: {
+      title: 'Stargazing Experience',
+      action: 'Add stargazing pack'
+    },
+    size: 'small' as const
+  },
+  {
+    id: '7',
+    src: '/attached_assets/taziry-room-_1751754795479.jpg',
+    alt: 'Desert spa treatment',
+    mood: 'day' as const,
+    location: 'Spa',
+    caption: 'Therapeutic treatments using local salt and minerals',
+    experience: {
+      title: 'Spa Treatment',
+      action: 'Book spa session'
+    },
+    size: 'small' as const
+  }
+];
 
 // Hero Stats Strip Component
 function StatsStrip() {
@@ -553,6 +649,12 @@ function RoomsGrid() {
 }
 
 export default function AdrereAmellal() {
+  const handleBookExperience = (experienceTitle: string) => {
+    // Handle booking experience - could integrate with booking system
+    console.log('Booking experience:', experienceTitle);
+    // For now, just show an alert or redirect to booking form
+    alert(`Booking request for: ${experienceTitle}`);
+  };
   return (
     <div className="min-h-screen bg-gradient-to-b from-datesand-50 to-white">
       {/* Navigation */}
@@ -630,6 +732,12 @@ export default function AdrereAmellal() {
 
       {/* Natural Pool Section */}
       <NaturalPoolSection />
+
+      {/* Visual Journey Gallery */}
+      <VisualJourneyGallery 
+        images={galleryImages} 
+        onBookExperience={handleBookExperience}
+      />
 
       {/* Hotel Description */}
       <div className="mx-4 md:mx-8 mt-12 mb-16">

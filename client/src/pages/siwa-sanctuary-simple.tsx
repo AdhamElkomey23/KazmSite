@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { SimpleVideo } from '../components/simple-video';
 import siwaHotelsData from '../data/siwaHotels.json';
 import siwaExperiencesData from '../data/siwaExperiences.json';
+import Layout from "@/components/layout/layout";
 import { 
   SparklesIcon, 
   BuildingOfficeIcon, 
@@ -85,7 +86,7 @@ function StickyNav() {
 }
 
 // Test component to verify basic functionality
-export default function SiwaSanctuarySimple() {
+function SiwaSanctuarySimple() {
   const [test, setTest] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [currentHotelIndex, setCurrentHotelIndex] = useState(0);
@@ -741,3 +742,17 @@ export default function SiwaSanctuarySimple() {
     </div>
   );
 }
+
+// Wrap the main component with Layout  
+function SiwaSanctuaryWithLayout() {
+  return (
+    <Layout>
+      <SiwaSanctuarySimple />
+    </Layout>
+  );
+}
+
+export default SiwaSanctuaryWithLayout;
+
+// Keep the original export name for backward compatibility
+export { SiwaSanctuarySimple };

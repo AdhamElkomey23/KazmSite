@@ -3,6 +3,7 @@ import { Building2, MapPin, Plane, Hotel, Waves, Mountain, Star, Users, Car, Ute
 import { SimpleVideo } from '@/components/simple-video';
 import resortsData from '@/data/resorts.json';
 import experiencesData from '@/data/experiences.json';
+import Layout from "@/components/layout/layout";
 
 // Sticky Navigation Component
 function StickyNav() {
@@ -721,13 +722,15 @@ function PlanTrip() {
 // Main North Coast Page Component
 export default function NorthCoast() {
   return (
-    <div className="min-h-screen bg-white">
-      <Hero />
-      <StickyNav />
-      <ResortsCarousel />
-      <ExperiencesGrid />
-      <OffersCTA />
-      <PlanTrip />
-    </div>
+    <Layout>
+      <div className="min-h-screen bg-white">
+        <Hero />
+        <StickyNav />
+        <ResortsCarousel />
+        <ExperiencesGrid />
+        <OffersCTA />
+        <PlanTrip />
+      </div>
+    </Layout>
   );
 }

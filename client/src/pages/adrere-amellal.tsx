@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'wouter';
 import { ArrowLeft, MapPin, Star, Users, Maximize2, X } from 'lucide-react';
 import { VisualJourneyGallery } from '@/components/visual-journey-gallery';
+import Layout from "@/components/layout/layout";
 
 // Sample gallery images data
 const galleryImages = [
@@ -708,7 +709,8 @@ export default function AdrereAmellal() {
     alert(`Booking request for: ${experienceTitle}`);
   };
   return (
-    <div className="min-h-screen bg-gradient-to-b from-datesand-50 to-white">
+    <Layout>
+      <div className="min-h-screen bg-gradient-to-b from-datesand-50 to-white">
       {/* Navigation */}
       <nav className="relative z-20 p-4 md:p-6">
         <Link 
@@ -827,5 +829,6 @@ export default function AdrereAmellal() {
         </div>
       </div>
     </div>
+    </Layout>
   );
 }

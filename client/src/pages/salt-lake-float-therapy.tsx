@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Navigation } from '@/components/navigation';
-import { Footer } from '@/components/footer';
+import Layout from "@/components/layout/layout";
 import { SimpleVideo } from '@/components/simple-video';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -185,8 +184,8 @@ export default function SaltLakeFloatTherapy() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navigation />
+    <Layout>
+      <div className="min-h-screen bg-white">
       
       {/* Hero Section */}
       <section className="relative h-[70vh] overflow-hidden">
@@ -638,8 +637,7 @@ export default function SaltLakeFloatTherapy() {
           </div>
         </DialogContent>
       </Dialog>
-
-      <Footer />
-    </div>
+      </div>
+    </Layout>
   );
 }

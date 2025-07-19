@@ -1,6 +1,9 @@
+import Layout from "@/components/layout/layout";
+
 export default function TermsOfService() {
   return (
-    <div className="min-h-screen bg-white">
+    <Layout>
+      <div className="min-h-screen bg-white">
       {/* Header */}
       <div className="bg-solei-navy text-white py-16">
         <div className="max-w-4xl mx-auto px-6 sm:px-8">
@@ -209,5 +212,6 @@ export default function TermsOfService() {
         </div>
       </div>
     </div>
+    </Layout>
   );
 }

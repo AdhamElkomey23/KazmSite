@@ -111,17 +111,30 @@ const galleryImages = [
     size: 'large' as const
   },
   {
-    id: '6',
-    src: '/attached_assets/grand-siwa-hotel_1751833361086.png',
-    alt: 'Stargazing deck',
+    id: '13',
+    src: '/attached_assets/siwa-desert-at-night_1752963245791.jpg',
+    alt: 'Milky Way over desert arch',
+    mood: 'stars' as const,
+    location: 'Desert Arch',
+    caption: 'Spectacular Milky Way galaxy visible through natural stone arch in pristine desert skies',
+    experience: {
+      title: 'Night Sky Photography',
+      action: 'Book stargazing tour'
+    },
+    size: 'large' as const
+  },
+  {
+    id: '14',
+    src: '/attached_assets/stargazing_1752963245806.jpg',
+    alt: 'Desert stargazing experience',
     mood: 'stars' as const,
     location: 'Night Sky',
-    caption: 'Clear desert skies perfect for stargazing',
+    caption: 'Immersive stargazing experience under the brilliant desert sky',
     experience: {
       title: 'Stargazing Experience',
       action: 'Add stargazing pack'
     },
-    size: 'small' as const
+    size: 'medium' as const
   },
   {
     id: '7',

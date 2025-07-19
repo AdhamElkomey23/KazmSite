@@ -174,6 +174,19 @@ const galleryImages = [
       action: 'Join wellness program'
     },
     size: 'small' as const
+  },
+  {
+    id: '15',
+    src: '/attached_assets/breakfast-in-open-air_1752963969078.png',
+    alt: 'Open-air breakfast terrace',
+    mood: 'day' as const,
+    location: 'Breakfast Terrace',
+    caption: 'Morning breakfast on the terrace with panoramic salt lake views',
+    experience: {
+      title: 'Terrace Dining',
+      action: 'Reserve breakfast table'
+    },
+    size: 'large' as const
   }
 ];
 

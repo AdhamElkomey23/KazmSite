@@ -674,7 +674,7 @@ function RoomsGrid() {
       occupancy: "4 Adults & 2 Children",
       price: "$1845",
       description: "A 100 m² suite",
-      image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
+      image: "/attached_assets/eco-lodge-egypt-adrere-amellal-salt-suite_1752961654512.png"
     }
   ];
 

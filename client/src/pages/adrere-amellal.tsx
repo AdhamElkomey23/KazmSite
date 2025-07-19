@@ -98,6 +98,19 @@ const galleryImages = [
     size: 'small' as const
   },
   {
+    id: '12',
+    src: '/attached_assets/firelight_1752960643641.jpg',
+    alt: 'Desert campfire with Shali Fortress',
+    mood: 'firelight' as const,
+    location: 'Shali Fortress View',
+    caption: 'Magical evening campfire with the ancient Shali Fortress glowing in the distance',
+    experience: {
+      title: 'Desert Campfire Evening',
+      action: 'Book campfire experience'
+    },
+    size: 'large' as const
+  },
+  {
     id: '6',
     src: '/attached_assets/grand-siwa-hotel_1751833361086.png',
     alt: 'Stargazing deck',

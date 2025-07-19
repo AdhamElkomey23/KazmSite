@@ -103,7 +103,7 @@ export function VisualJourneyGallery({ images, onBookExperience }: VisualJourney
       <img 
         src={image.src} 
         alt={image.alt}
-        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
       
       {/* Mood indicator */}
@@ -258,35 +258,41 @@ export function VisualJourneyGallery({ images, onBookExperience }: VisualJourney
         {/* Hero Layout: 2/3 Salt Lake Sunset + 2 Vertical Images */}
         <div className="grid grid-cols-3 gap-4 h-80 md:h-96">
           {/* Hero Image: Salt Lake Sunset (2/3) */}
-          <div className="col-span-2">
+          <div className="col-span-2 h-full">
             <ImageCard 
               image={filteredImages.find(img => img.mood === 'sunset') || filteredImages[0]} 
-              className="h-full" 
+              className="w-full h-full" 
             />
           </div>
           
           {/* 2 Vertical Images (1/3) */}
-          <div className="flex flex-col gap-4">
+          <div className="col-span-1 h-full flex flex-col gap-4">
             {filteredImages.filter(img => img.size === 'medium').slice(0, 2).map((image, index) => (
-              <ImageCard key={image.id} image={image} className="flex-1" />
+              <div key={image.id} className="flex-1 h-full">
+                <ImageCard image={image} className="w-full h-full" />
+              </div>
             ))}
           </div>
         </div>
 
         {/* Row of 4 Small Images */}
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {filteredImages.filter(img => img.size === 'small').slice(0, 4).map((image) => (
-            <ImageCard key={image.id} image={image} className="h-32 md:h-40" />
+            <div key={image.id} className="aspect-square">
+              <ImageCard image={image} className="w-full h-full" />
+            </div>
           ))}
         </div>
 
         {/* Wide Scroll Panorama: Candlelit Village at Night */}
-        <div className="relative overflow-hidden rounded-2xl h-48 md:h-64">
-          <img 
-            src="/attached_assets/adrerre-amelal_1751755031600.jpg" 
-            alt="Candlelit Village at Night"
-            className="w-full h-full object-cover object-center"
-          />
+        <div className="relative w-full overflow-hidden rounded-2xl h-48 md:h-64">
+          <div className="absolute inset-0">
+            <img 
+              src="/attached_assets/adrerre-amelal_1751755031600.jpg" 
+              alt="Candlelit Village at Night"
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60">
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center text-white">

@@ -682,7 +682,7 @@ function RoomsGrid() {
       occupancy: "2 Adults",
       price: "$840",
       description: "A 60 m² handcrafted retreat for 2 adults",
-      image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
+      image: "/attached_assets/Double Desert Rooms_1752964271502.png"
     },
     {
       name: "Special Desert Rooms",

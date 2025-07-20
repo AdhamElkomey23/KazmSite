@@ -21,14 +21,14 @@ const galleryImages = [
   },
   {
     id: '2',
-    src: '/attached_assets/hotel-day-light_1752957969441.jpg',
-    alt: 'Earth-brick lodge in daylight',
+    src: '/attached_assets/salt-lake_1752975614632.jpg',
+    alt: 'Natural salt lake with guests floating',
     mood: 'day' as const,
     location: 'Salt Lake',
-    caption: 'Traditional earth-brick architecture reflected in the salt lake',
+    caption: 'Guests enjoying the therapeutic turquoise salt waters in the pristine desert',
     experience: {
-      title: 'Architecture Tour',
-      action: 'Select room type'
+      title: 'Salt Lake Float Therapy',
+      action: 'Book float session'
     },
     size: 'medium' as const
   },

@@ -122,7 +122,7 @@ export function NorthCoastSection() {
                 <i className="fas fa-utensils text-solei-gold text-2xl"></i>
               </div>
               <h4 className="text-xl font-semibold text-solei-navy mb-3">Gourmet Dining</h4>
-              <p className="text-gray-600">Exquisite cuisine featuring fresh seafood and international flavors.</p>
+              <p className="text-gray-600">Flavours as Memorable as the Sunsets</p>
             </div>
           </div>
         </div>

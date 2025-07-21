@@ -108,7 +108,7 @@ export function NorthCoastSection() {
                 <i className="fas fa-star text-solei-turquoise text-2xl"></i>
               </div>
               <h4 className="text-xl font-semibold text-solei-navy mb-3">5-Star Resorts</h4>
-              <p className="text-gray-600">Exclusive accommodations with world-class amenities and personalized service.</p>
+              <p className="text-gray-600">Wake Up in a Suite Steps from the Shoreline</p>
             </div>
             <div className="text-center">
               <div className="bg-solei-coral/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">

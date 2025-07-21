@@ -55,7 +55,7 @@ export function SiwaSection() {
                 onClick={() => scrollToSection('contact')}
                 className="bg-solei-gold text-solei-navy px-8 py-4 rounded-full font-semibold text-lg hover:bg-yellow-400 transition-all duration-300 transform hover:scale-105"
               >
-                Journey to Siwa
+                Uncover Egypt's Best-Kept Secret
               </button>
             </div>
           </div>

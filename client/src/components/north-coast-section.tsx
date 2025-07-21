@@ -44,7 +44,7 @@ export function NorthCoastSection() {
                 onClick={() => scrollToSection('contact')}
                 className="bg-solei-coral text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-red-500 transition-all duration-300 transform hover:scale-105"
               >
-                Explore North Coast
+                Plan Your Escape to the Sea
               </button>
             </div>
           </div>

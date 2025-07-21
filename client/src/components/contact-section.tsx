@@ -147,7 +147,7 @@ export function ContactSection() {
                 type="submit" 
                 className="w-full bg-solei-gold text-solei-navy py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-colors duration-300"
               >
-                Send Inquiry
+                Check Availability Now
               </button>
             </form>
           </div>

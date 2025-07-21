@@ -55,7 +55,7 @@ export function NorthCoastSection() {
       <div className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="text-center mb-16">
-            <h3 className="text-4xl font-serif font-bold text-solei-navy mb-6">Mediterranean Luxury</h3>
+            <h3 className="text-4xl font-serif font-bold text-solei-navy mb-6">Where Egypt's Sea Meets Serenity</h3>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Experience world-class amenities and stunning natural beauty along Egypt's premier coastline
             </p>

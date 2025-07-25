@@ -95,16 +95,21 @@ export function VisualJourneyGallery({ images, onBookExperience }: VisualJourney
 
 
 
-  const ImageCard = ({ image, className = "" }: { image: GalleryImage; className?: string }) => (
-    <div 
-      className={`group relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 ${className}`}
-      onClick={() => setLightboxImage(image)}
-    >
-      <img 
-        src={image.src} 
-        alt={image.alt}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-      />
+  const ImageCard = ({ image, className = "" }: { image: GalleryImage; className?: string }) => {
+    if (!image || !image.src) {
+      return null;
+    }
+    
+    return (
+      <div 
+        className={`group relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 ${className}`}
+        onClick={() => setLightboxImage(image)}
+      >
+        <img 
+          src={image.src} 
+          alt={image.alt}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
       
       {/* Mood indicator */}
       <div className="absolute top-3 left-3">
@@ -145,7 +150,8 @@ export function VisualJourneyGallery({ images, onBookExperience }: VisualJourney
       {/* Candlelight glow effect */}
       <div className="absolute inset-0 bg-gradient-to-br from-orange-200/20 via-transparent to-amber-200/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
     </div>
-  );
+    );
+  };
 
   const Lightbox = () => {
     if (!lightboxImage) return null;

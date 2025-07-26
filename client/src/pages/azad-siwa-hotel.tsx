@@ -1,4 +1,5 @@
-import { Star, Wifi, Car, Coffee, Utensils, MapPin, Clock, Users, Bed, Mountain, Bath, Tv, Wind, Phone, Globe, Waves, Sunset, TreePine } from 'lucide-react';
+import { useState } from 'react';
+import { Star, Wifi, Car, Coffee, Utensils, MapPin, Clock, Users, Bed, Mountain, Bath, Tv, Wind, Phone, Globe, Waves, Sunset, TreePine, X } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import Layout from '@/components/layout/layout';
@@ -123,16 +124,231 @@ const roomTypes = [
   }
 ];
 
-export default function AzadSiwaHotel() {
+// Booking Modal Component
+function BookingModal({ room, isOpen, onClose }: { room: any; isOpen: boolean; onClose: () => void }) {
+  const [showBookingForm, setShowBookingForm] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const { toast } = useToast();
 
-  const handleBookRoom = (roomType: string, price: string) => {
+  if (!isOpen) return null;
+
+  const handleBookingRequest = () => {
+    setShowBookingForm(true);
+  };
+
+  const handleSubmitBooking = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitted(true);
     toast({
-      title: "Booking Request",
-      description: `Redirecting to booking for ${roomType} at ${price}/night at Azad Siwa Hotel`,
+      title: "Booking Request Sent!",
+      description: `We'll contact you within 24 hours to confirm your ${room.name} reservation at Azad Siwa Hotel.`,
     });
-    // In a real app, this would redirect to a booking system
-    console.log(`Booking ${roomType} at ${price}`);
+    setTimeout(() => {
+      setIsSubmitted(false);
+      setShowBookingForm(false);
+      onClose();
+    }, 2000);
+  };
+
+  if (isSubmitted) {
+    return (
+      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div className="bg-white rounded-2xl max-w-md w-full p-8 text-center">
+          <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 className="text-xl font-semibold text-gray-900 mb-2">Booking Request Sent!</h3>
+          <p className="text-gray-600">We'll contact you within 24 hours to confirm your reservation.</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (showBookingForm) {
+    return (
+      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto">
+          <div className="p-6">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-semibold text-travel-navy">Book {room.name}</h2>
+              <button 
+                onClick={onClose}
+                className="text-gray-400 hover:text-gray-600"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+            
+            <form onSubmit={handleSubmitBooking} className="space-y-4">
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-travel-navy mb-2">First Name</label>
+                  <input 
+                    type="text" 
+                    required 
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-travel-navy mb-2">Last Name</label>
+                  <input 
+                    type="text" 
+                    required 
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                  />
+                </div>
+              </div>
+              
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-travel-navy mb-2">Email</label>
+                  <input 
+                    type="email" 
+                    required 
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-travel-navy mb-2">Phone</label>
+                  <input 
+                    type="tel" 
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                  />
+                </div>
+              </div>
+              
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-travel-navy mb-2">Check-in Date</label>
+                  <input 
+                    type="date" 
+                    required 
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-travel-navy mb-2">Check-out Date</label>
+                  <input 
+                    type="date" 
+                    required 
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                  />
+                </div>
+              </div>
+              
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-travel-navy mb-2">Number of Guests</label>
+                  <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent">
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-travel-navy mb-2">Special Dietary Requirements</label>
+                  <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent">
+                    <option value="">None</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="gluten-free">Gluten-free</option>
+                    <option value="other">Other (specify in comments)</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-travel-navy mb-2">Special Requests or Comments</label>
+                <textarea 
+                  rows={3}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-travel-teal focus:border-transparent"
+                  placeholder="Any special requirements or requests..."
+                />
+              </div>
+              
+              <div className="bg-travel-sand/20 p-4 rounded-lg">
+                <div className="flex justify-between items-center">
+                  <span className="font-medium text-travel-navy">Room Rate:</span>
+                  <span className="text-xl font-bold text-travel-navy">{room.priceFrom}/night</span>
+                </div>
+                <p className="text-sm text-travel-navy/70 mt-2">
+                  Final pricing and payment will be confirmed by our team
+                </p>
+              </div>
+              
+              <div className="flex gap-3">
+                <button 
+                  type="button"
+                  onClick={() => setShowBookingForm(false)}
+                  className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                  Back
+                </button>
+                <button 
+                  type="submit"
+                  className="flex-1 bg-travel-teal text-white px-6 py-3 rounded-lg font-semibold hover:bg-travel-navy transition-colors"
+                >
+                  Send Booking Request
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
+        <div className="relative">
+          <img 
+            src={room.image} 
+            alt={room.name}
+            className="w-full h-80 object-cover"
+          />
+          <button 
+            onClick={onClose}
+            className="absolute top-4 right-4 bg-black/50 text-white rounded-full p-2 hover:bg-black/70 transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+        <div className="p-4 md:p-8">
+          <h2 className="text-2xl md:text-3xl font-semibold text-travel-navy mb-3 md:mb-4">{room.name}</h2>
+          <div className="space-y-2 md:space-y-3 mb-4 md:mb-6">
+            <p className="text-travel-navy/80 text-base md:text-lg">
+              {room.description}
+            </p>
+            <p className="text-travel-navy/80 text-sm md:text-base">
+              <span className="font-medium">Size:</span> {room.size} • <span className="font-medium">Max:</span> {room.capacity}
+            </p>
+            <div className="text-2xl md:text-3xl font-bold text-travel-navy">
+              {room.priceFrom} <span className="text-base md:text-lg font-normal text-travel-navy/80">per night</span>
+            </div>
+          </div>
+          <button 
+            onClick={handleBookingRequest}
+            className="w-full bg-travel-teal text-white py-3 px-6 rounded-lg font-semibold hover:bg-travel-navy transition-colors"
+          >
+            Book This Room
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function AzadSiwaHotel() {
+  const { toast } = useToast();
+  const [selectedRoom, setSelectedRoom] = useState<any>(null);
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
+
+  const handleBookRoom = (room: any) => {
+    setSelectedRoom(room);
+    setBookingModalOpen(true);
   };
 
   const handleBookExperience = (experienceTitle: string) => {
@@ -180,7 +396,7 @@ export default function AzadSiwaHotel() {
               <Button 
                 size="lg" 
                 className="bg-travel-teal hover:bg-travel-navy text-white px-8 py-4 text-lg"
-                onClick={() => handleBookRoom("Any Available Room", "From $45")}
+                onClick={() => handleBookRoom({ name: "Any Available Room", priceFrom: "From $45", capacity: "2 guests", size: "Various", description: "Choose from our selection of comfortable rooms", image: coverImage })}
               >
                 Book Your Stay
               </Button>
@@ -335,7 +551,7 @@ export default function AzadSiwaHotel() {
                     
                     <Button 
                       className="w-full bg-travel-teal hover:bg-travel-navy text-white"
-                      onClick={() => handleBookRoom(room.name, room.priceFrom)}
+                      onClick={() => handleBookRoom(room)}
                     >
                       Book {room.name}
                     </Button>
@@ -437,7 +653,7 @@ export default function AzadSiwaHotel() {
               <Button 
                 size="lg" 
                 className="bg-white text-travel-teal hover:bg-gray-100 px-8 py-4 text-lg"
-                onClick={() => handleBookRoom("Any Available Room", "From $45")}
+                onClick={() => handleBookRoom({ name: "Any Available Room", priceFrom: "From $45", capacity: "2 guests", size: "Various", description: "Choose from our selection of comfortable rooms", image: coverImage })}
               >
                 Book Now
               </Button>
@@ -452,6 +668,13 @@ export default function AzadSiwaHotel() {
             </div>
           </div>
         </section>
+
+        {/* Booking Modal */}
+        <BookingModal 
+          room={selectedRoom}
+          isOpen={bookingModalOpen}
+          onClose={() => setBookingModalOpen(false)}
+        />
       </div>
     </Layout>
   );

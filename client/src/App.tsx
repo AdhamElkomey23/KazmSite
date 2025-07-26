@@ -13,6 +13,7 @@ import SiwaShaliResort from "@/pages/siwa-shali-resort";
 import SoleiOldTown from "@/pages/solei-old-town";
 import SoleiRoyal from "@/pages/solei-royal";
 import TalistSiwa from "@/pages/talist-siwa";
+import AzadSiwaHotel from "@/pages/azad-siwa-hotel";
 import SaltLakeFloatTherapy from "@/pages/salt-lake-float-therapy";
 import AdminLogin from "@/pages/admin-login";
 import AdminDashboard from "@/pages/admin-dashboard";
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/hotel/solei-old-town" component={SoleiOldTown} />
       <Route path="/hotel/solei-royal" component={SoleiRoyal} />
       <Route path="/hotel/talist-siwa" component={TalistSiwa} />
+      <Route path="/hotel/azad-siwa-hotel" component={AzadSiwaHotel} />
       <Route path="/experience/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
       <Route path="/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
       <Route path="/admin/login" component={AdminLogin} />

@@ -10,6 +10,7 @@ import SiwaSanctuarySimple from "@/pages/siwa-sanctuary-simple";
 import AdrereAmellal from "@/pages/adrere-amellal";
 import TaziryEcolodge from "@/pages/taziry-ecolodge";
 import SiwaShaliResort from "@/pages/siwa-shali-resort";
+import SoleiOldTown from "@/pages/solei-old-town";
 import SaltLakeFloatTherapy from "@/pages/salt-lake-float-therapy";
 import AdminLogin from "@/pages/admin-login";
 import AdminDashboard from "@/pages/admin-dashboard";
@@ -26,6 +27,7 @@ function Router() {
       <Route path="/hotel/adrere-amellal" component={AdrereAmellal} />
       <Route path="/hotel/taziry-ecolodge" component={TaziryEcolodge} />
       <Route path="/hotel/siwa-shali-resort" component={SiwaShaliResort} />
+      <Route path="/hotel/solei-old-town" component={SoleiOldTown} />
       <Route path="/experience/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
       <Route path="/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
       <Route path="/admin/login" component={AdminLogin} />

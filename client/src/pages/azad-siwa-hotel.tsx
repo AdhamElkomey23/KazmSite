@@ -1,5 +1,6 @@
 import { Star, Wifi, Car, Coffee, Utensils, MapPin, Clock, Users, Bed, Mountain, Bath, Tv, Wind, Phone, Globe, Waves, Sunset, TreePine } from 'lucide-react';
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 import Layout from '@/components/layout/layout';
 import { VisualJourneyGallery } from '@/components/visual-journey-gallery';
 
@@ -123,6 +124,33 @@ const roomTypes = [
 ];
 
 export default function AzadSiwaHotel() {
+  const { toast } = useToast();
+
+  const handleBookRoom = (roomType: string, price: string) => {
+    toast({
+      title: "Booking Request",
+      description: `Redirecting to booking for ${roomType} at ${price}/night at Azad Siwa Hotel`,
+    });
+    // In a real app, this would redirect to a booking system
+    console.log(`Booking ${roomType} at ${price}`);
+  };
+
+  const handleBookExperience = (experienceTitle: string) => {
+    toast({
+      title: "Experience Booking",
+      description: `Booking ${experienceTitle} at Azad Siwa Hotel`,
+    });
+    console.log(`Booking experience: ${experienceTitle}`);
+  };
+
+  const handleContactHotel = () => {
+    toast({
+      title: "Contact Information",
+      description: "Opening contact details for Azad Siwa Hotel",
+    });
+    // In a real app, this would open contact form or phone dialer
+  };
+
   return (
     <Layout>
       <div className="min-h-screen bg-gray-50">
@@ -149,13 +177,20 @@ export default function AzadSiwaHotel() {
               Boutique Oasis Comfort in Siwa — Where personalized service meets authentic Siwan hospitality with spotless cleanliness and warm local charm
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-travel-teal hover:bg-travel-navy text-white px-8 py-4 text-lg">
+              <Button 
+                size="lg" 
+                className="bg-travel-teal hover:bg-travel-navy text-white px-8 py-4 text-lg"
+                onClick={() => handleBookRoom("Any Available Room", "From $45")}
+              >
                 Book Your Stay
               </Button>
               <Button 
                 size="lg" 
                 variant="outline" 
                 className="border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 text-lg"
+                onClick={() => {
+                  document.getElementById('rooms-section')?.scrollIntoView({ behavior: 'smooth' });
+                }}
               >
                 View Rooms
               </Button>
@@ -185,7 +220,10 @@ export default function AzadSiwaHotel() {
                 traditional Siwan architecture, peaceful dining spaces, and comfortable accommodations.
               </p>
             </div>
-            <VisualJourneyGallery images={visualJourneyImages} />
+            <VisualJourneyGallery 
+              images={visualJourneyImages} 
+              onBookExperience={handleBookExperience}
+            />
           </div>
         </section>
 
@@ -237,7 +275,7 @@ export default function AzadSiwaHotel() {
         </section>
 
         {/* Room Types */}
-        <section className="py-20 bg-white">
+        <section id="rooms-section" className="py-20 bg-white">
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold text-gray-900 mb-6">Choose Your Perfect Room</h2>
@@ -295,7 +333,10 @@ export default function AzadSiwaHotel() {
                       </div>
                     </div>
                     
-                    <Button className="w-full bg-travel-teal hover:bg-travel-navy text-white">
+                    <Button 
+                      className="w-full bg-travel-teal hover:bg-travel-navy text-white"
+                      onClick={() => handleBookRoom(room.name, room.priceFrom)}
+                    >
                       Book {room.name}
                     </Button>
                   </div>
@@ -393,13 +434,18 @@ export default function AzadSiwaHotel() {
               Book your stay at Azad Siwa Hotel today.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-white text-travel-teal hover:bg-gray-100 px-8 py-4 text-lg">
+              <Button 
+                size="lg" 
+                className="bg-white text-travel-teal hover:bg-gray-100 px-8 py-4 text-lg"
+                onClick={() => handleBookRoom("Any Available Room", "From $45")}
+              >
                 Book Now
               </Button>
               <Button 
                 size="lg" 
                 variant="outline" 
                 className="border-white text-white hover:bg-white hover:text-travel-teal px-8 py-4 text-lg"
+                onClick={handleContactHotel}
               >
                 Contact Hotel
               </Button>

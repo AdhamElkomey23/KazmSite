@@ -18,6 +18,7 @@ import GhalietEcolodgeSpa from "@/pages/ghaliet-ecolodge-spa";
 import SaltLakeFloatTherapy from "@/pages/salt-lake-float-therapy";
 import SunsetSandSurfing from "@/pages/sunset-sand-surfing";
 import CleopatraSpringRSoak from "@/pages/cleopatra-spring-soak";
+import DesertBreathworkMeditation from "@/pages/desert-breathwork-meditation";
 import AdminLogin from "@/pages/admin-login";
 import AdminDashboard from "@/pages/admin-dashboard";
 import PageBuilderPage from "@/pages/page-builder";
@@ -42,6 +43,7 @@ function Router() {
       <Route path="/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
       <Route path="/experience/sunset-sand-surfing" component={SunsetSandSurfing} />
       <Route path="/experience/cleopatra-spring-soak" component={CleopatraSpringRSoak} />
+      <Route path="/experience/desert-breathwork-meditation" component={DesertBreathworkMeditation} />
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route path="/admin/page-builder/:pageId" component={PageBuilderPage} />

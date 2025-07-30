@@ -99,6 +99,9 @@ function SiwaSanctuarySimple() {
     guests: '2',
     specialRequests: ''
   });
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
 
   // Filter hotels based on selected category
   const filteredHotels = selectedCategory === 'all' 
@@ -110,9 +113,22 @@ function SiwaSanctuarySimple() {
     setCurrentHotelIndex(0);
   }, [selectedCategory]);
 
-  // Carousel navigation functions
+  // Handle window resize for responsive behavior
+  useEffect(() => {
+    const handleResize = () => {
+      // Force re-render to update responsive calculations
+      setCurrentHotelIndex(prev => Math.min(prev, Math.max(0, filteredHotels.length - (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1))));
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [filteredHotels.length]);
+
+  // Enhanced carousel navigation with smooth transitions
   const nextHotel = () => {
-    if (currentHotelIndex < filteredHotels.length - 1) {
+    const visibleCards = getVisibleCards();
+    const maxIndex = Math.max(0, filteredHotels.length - visibleCards);
+    if (currentHotelIndex < maxIndex) {
       setCurrentHotelIndex(prev => prev + 1);
     }
   };
@@ -121,6 +137,72 @@ function SiwaSanctuarySimple() {
     if (currentHotelIndex > 0) {
       setCurrentHotelIndex(prev => prev - 1);
     }
+  };
+
+  // Touch/mouse handlers for swipe functionality
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setIsDragging(true);
+    setStartX(e.pageX);
+    setScrollLeft(currentHotelIndex);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsDragging(true);
+    setStartX(e.touches[0].pageX);
+    setScrollLeft(currentHotelIndex);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX;
+    const walk = (startX - x) / 300; // Adjust sensitivity
+    const newIndex = Math.round(scrollLeft + walk);
+    const visibleCards = getVisibleCards();
+    const maxIndex = Math.max(0, filteredHotels.length - visibleCards);
+    const clampedIndex = Math.max(0, Math.min(newIndex, maxIndex));
+    setCurrentHotelIndex(clampedIndex);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isDragging) return;
+    const x = e.touches[0].pageX;
+    const walk = (startX - x) / 300; // Adjust sensitivity
+    const newIndex = Math.round(scrollLeft + walk);
+    const visibleCards = getVisibleCards();
+    const maxIndex = Math.max(0, filteredHotels.length - visibleCards);
+    const clampedIndex = Math.max(0, Math.min(newIndex, maxIndex));
+    setCurrentHotelIndex(clampedIndex);
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+  };
+
+  // Calculate responsive card width and transform
+  const getCardWidth = () => {
+    if (typeof window === 'undefined') return 384;
+    if (window.innerWidth >= 1280) return 384; // xl: w-96
+    if (window.innerWidth >= 1024) return 320; // lg: w-80  
+    if (window.innerWidth >= 768) return 320; // md: w-80 (adjusted for consistency)
+    return Math.min(320, window.innerWidth - 48); // mobile: max width 320px or screen width minus padding
+  };
+
+  const getTransformValue = () => {
+    const cardWidth = getCardWidth();
+    const gap = 24; // gap-6
+    return -(currentHotelIndex * (cardWidth + gap));
+  };
+
+  const getVisibleCards = () => {
+    if (typeof window === 'undefined') return 3;
+    if (window.innerWidth >= 1024) return 3; // desktop: 3 cards
+    if (window.innerWidth >= 768) return 2; // tablet: 2 cards
+    return 1; // mobile: 1 card
   };
 
   return (
@@ -211,11 +293,20 @@ function SiwaSanctuarySimple() {
           {/* Hotels Horizontal Carousel */}
           <div className="relative">
             {/* Carousel Container */}
-            <div className="overflow-hidden">
+            <div 
+              className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={handleMouseUp}
+              onMouseLeave={handleMouseUp}
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+            >
               <div 
-                className="flex gap-6 transition-transform duration-500 ease-out"
+                className={`flex gap-6 transition-transform duration-700 ease-out ${isDragging ? 'duration-0' : ''}`}
                 style={{
-                  transform: `translateX(-${currentHotelIndex * 384}px)`,
+                  transform: `translateX(${getTransformValue()}px)`,
                 }}
               >
                 {filteredHotels.map((hotel) => {
@@ -288,19 +379,19 @@ function SiwaSanctuarySimple() {
             </div>
 
             {/* Navigation Arrows */}
-            {filteredHotels.length > 3 && (
+            {filteredHotels.length > getVisibleCards() && (
               <>
                 <button
                   onClick={previousHotel}
                   disabled={currentHotelIndex === 0}
-                  className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white/90 hover:bg-white text-palmgreen p-3 rounded-full shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110"
+                  className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white/90 hover:bg-white text-palmgreen p-3 rounded-full shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110 z-10"
                 >
                   <ChevronLeftIcon className="w-5 h-5" />
                 </button>
                 <button
                   onClick={nextHotel}
-                  disabled={currentHotelIndex >= filteredHotels.length - 3}
-                  className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white/90 hover:bg-white text-palmgreen p-3 rounded-full shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110"
+                  disabled={currentHotelIndex >= Math.max(0, filteredHotels.length - getVisibleCards())}
+                  className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white/90 hover:bg-white text-palmgreen p-3 rounded-full shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110 z-10"
                 >
                   <ChevronRightIcon className="w-5 h-5" />
                 </button>
@@ -308,9 +399,9 @@ function SiwaSanctuarySimple() {
             )}
 
             {/* Dots Indicator */}
-            {filteredHotels.length > 3 && (
+            {filteredHotels.length > getVisibleCards() && (
               <div className="flex justify-center mt-8 gap-2">
-                {Array.from({ length: Math.max(0, filteredHotels.length - 2) }).map((_, index) => (
+                {Array.from({ length: Math.max(0, filteredHotels.length - getVisibleCards() + 1) }).map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setCurrentHotelIndex(index)}

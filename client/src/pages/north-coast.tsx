@@ -110,6 +110,9 @@ function ResortsCarousel() {
   const [selectedResort, setSelectedResort] = useState<any>(null);
   const [activeCategory, setActiveCategory] = useState('all');
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
 
   const categories = [
     { id: 'all', label: 'All Resorts', icon: Building2 },
@@ -136,12 +139,65 @@ function ResortsCarousel() {
   const scrollContainer = (direction: 'left' | 'right') => {
     const container = document.getElementById(`resorts-scroll-${activeCategory}`);
     if (container) {
-      const scrollAmount = 320; // Card width + gap
+      const scrollAmount = 336; // Card width (320) + gap (24) - increased for smoother movement
       container.scrollBy({
         left: direction === 'left' ? -scrollAmount : scrollAmount,
         behavior: 'smooth'
       });
     }
+  };
+
+  // Enhanced touch/swipe handlers
+  const handleMouseDown = (e: React.MouseEvent) => {
+    const container = document.getElementById(`resorts-scroll-${activeCategory}`);
+    if (container) {
+      setIsDragging(true);
+      setStartX(e.pageX - container.offsetLeft);
+      setScrollLeft(container.scrollLeft);
+      container.style.cursor = 'grabbing';
+    }
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const container = document.getElementById(`resorts-scroll-${activeCategory}`);
+    if (container) {
+      setIsDragging(true);
+      setStartX(e.touches[0].pageX - container.offsetLeft);
+      setScrollLeft(container.scrollLeft);
+    }
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const container = document.getElementById(`resorts-scroll-${activeCategory}`);
+    if (container) {
+      const x = e.pageX - container.offsetLeft;
+      const walk = (x - startX) * 2; // Scroll speed multiplier
+      container.scrollLeft = scrollLeft - walk;
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isDragging) return;
+    const container = document.getElementById(`resorts-scroll-${activeCategory}`);
+    if (container) {
+      const x = e.touches[0].pageX - container.offsetLeft;
+      const walk = (x - startX) * 2; // Scroll speed multiplier
+      container.scrollLeft = scrollLeft - walk;
+    }
+  };
+
+  const handleMouseUp = () => {
+    const container = document.getElementById(`resorts-scroll-${activeCategory}`);
+    if (container) {
+      container.style.cursor = 'grab';
+    }
+    setIsDragging(false);
+  };
+
+  const handleTouchEnd = () => {
+    setIsDragging(false);
   };
 
   return (
@@ -198,8 +254,19 @@ function ResortsCarousel() {
           {/* Scrollable Resort Cards */}
           <div 
             id={`resorts-scroll-${activeCategory}`}
-            className={`flex gap-6 overflow-x-auto scroll-smooth pb-4 ${isTransitioning ? 'opacity-50' : 'opacity-100'} transition-opacity duration-300`}
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            className={`flex gap-6 overflow-x-auto scroll-smooth pb-4 cursor-grab active:cursor-grabbing select-none ${isTransitioning ? 'opacity-50' : 'opacity-100'} ${isDragging ? 'cursor-grabbing' : 'cursor-grab'} transition-opacity duration-300`}
+            style={{ 
+              scrollbarWidth: 'none', 
+              msOverflowStyle: 'none',
+              scrollBehavior: isDragging ? 'auto' : 'smooth'
+            }}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onMouseLeave={handleMouseUp}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
           >
             <style dangerouslySetInnerHTML={{
               __html: `

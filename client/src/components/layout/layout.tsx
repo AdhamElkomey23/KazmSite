@@ -11,7 +11,7 @@ export default function Layout({ children, showHeader = true, showFooter = true 
   return (
     <div className="min-h-screen flex flex-col">
       {showHeader && <Header />}
-      <main className={`flex-1 ${showHeader ? 'pt-20' : ''}`}>
+      <main className={`flex-1 ${showHeader ? '' : ''}`}>
         {children}
       </main>
       {showFooter && <Footer />}

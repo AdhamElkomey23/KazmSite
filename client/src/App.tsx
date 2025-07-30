@@ -55,6 +55,7 @@ function Router() {
         <Route path="/hotel/taziry-ecolodge" component={TaziryEcolodge} />
         <Route path="/hotel/siwa-shali-resort" component={SiwaShaliResort} />
         <Route path="/hotel/solei-old-town" component={SoleiOldTown} />
+        <Route path="/hotel/solei-old-town-heritage" component={SoleiOldTown} />
         <Route path="/hotel/solei-royal" component={SoleiRoyal} />
         <Route path="/hotel/talist-siwa" component={TalistSiwa} />
         <Route path="/hotel/azad-siwa-hotel" component={AzadSiwaHotel} />

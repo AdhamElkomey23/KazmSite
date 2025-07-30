@@ -1,8 +1,9 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useEffect } from "react";
 import Home from "@/pages/home";
 import TermsOfService from "@/pages/terms-of-service";
 import NorthCoast from "@/pages/north-coast";
@@ -15,6 +16,7 @@ import SoleiRoyal from "@/pages/solei-royal";
 import TalistSiwa from "@/pages/talist-siwa";
 import AzadSiwaHotel from "@/pages/azad-siwa-hotel";
 import GhalietEcolodgeSpa from "@/pages/ghaliet-ecolodge-spa";
+
 import SaltLakeFloatTherapy from "@/pages/salt-lake-float-therapy";
 import SunsetSandSurfing from "@/pages/sunset-sand-surfing";
 import CleopatraSpringRSoak from "@/pages/cleopatra-spring-soak";
@@ -24,32 +26,51 @@ import AdminDashboard from "@/pages/admin-dashboard";
 import PageBuilderPage from "@/pages/page-builder";
 import NotFound from "@/pages/not-found";
 
+// Scroll Restoration Component
+function ScrollRestoration() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    // Scroll to top whenever the location changes
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant' // Use instant for immediate scroll, 'smooth' for animated
+    });
+  }, [location]);
+
+  return null;
+}
+
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/terms-of-service" component={TermsOfService} />
-      <Route path="/north-coast" component={NorthCoast} />
-      <Route path="/siwa-sanctuary" component={SiwaSanctuarySimple} />
-      <Route path="/hotel/adrere-amellal" component={AdrereAmellal} />
-      <Route path="/hotel/taziry-ecolodge" component={TaziryEcolodge} />
-      <Route path="/hotel/siwa-shali-resort" component={SiwaShaliResort} />
-      <Route path="/hotel/solei-old-town" component={SoleiOldTown} />
-      <Route path="/hotel/solei-royal" component={SoleiRoyal} />
-      <Route path="/hotel/talist-siwa" component={TalistSiwa} />
-      <Route path="/hotel/azad-siwa-hotel" component={AzadSiwaHotel} />
-      <Route path="/hotel/ghaliet-ecolodge-spa" component={GhalietEcolodgeSpa} />
-      <Route path="/experience/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
-      <Route path="/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
-      <Route path="/experience/sunset-sand-surfing" component={SunsetSandSurfing} />
-      <Route path="/experience/cleopatra-spring-soak" component={CleopatraSpringRSoak} />
-      <Route path="/experience/desert-breathwork-meditation" component={DesertBreathworkMeditation} />
-      <Route path="/admin/login" component={AdminLogin} />
-      <Route path="/admin/dashboard" component={AdminDashboard} />
-      <Route path="/admin/page-builder/:pageId" component={PageBuilderPage} />
-      <Route path="/admin" component={AdminDashboard} />
-      <Route component={NotFound} />
-    </Switch>
+    <>
+      <ScrollRestoration />
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/terms-of-service" component={TermsOfService} />
+        <Route path="/north-coast" component={NorthCoast} />
+        <Route path="/siwa-sanctuary" component={SiwaSanctuarySimple} />
+        <Route path="/hotel/adrere-amellal" component={AdrereAmellal} />
+        <Route path="/hotel/taziry-ecolodge" component={TaziryEcolodge} />
+        <Route path="/hotel/siwa-shali-resort" component={SiwaShaliResort} />
+        <Route path="/hotel/solei-old-town" component={SoleiOldTown} />
+        <Route path="/hotel/solei-royal" component={SoleiRoyal} />
+        <Route path="/hotel/talist-siwa" component={TalistSiwa} />
+        <Route path="/hotel/azad-siwa-hotel" component={AzadSiwaHotel} />
+        <Route path="/hotel/ghaliet-ecolodge-spa" component={GhalietEcolodgeSpa} />
+        <Route path="/experience/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
+        <Route path="/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
+        <Route path="/experience/sunset-sand-surfing" component={SunsetSandSurfing} />
+        <Route path="/experience/cleopatra-spring-soak" component={CleopatraSpringRSoak} />
+        <Route path="/experience/desert-breathwork-meditation" component={DesertBreathworkMeditation} />
+        <Route path="/admin/login" component={AdminLogin} />
+        <Route path="/admin/dashboard" component={AdminDashboard} />
+        <Route path="/admin/page-builder/:pageId" component={PageBuilderPage} />
+        <Route path="/admin" component={AdminDashboard} />
+        <Route component={NotFound} />
+      </Switch>
+    </>
   );
 }
 

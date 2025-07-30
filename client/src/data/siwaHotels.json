@@ -79,23 +79,5 @@
     "category": "eco-luxury",
     "price": "$340/night",
     "amenities": ["Modern Amenities", "Traditional Hospitality", "Oasis Views", "Local Experiences"]
-  },
-  {
-    "name": "Salt Ecolodge",
-    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "blurb": "Eco-friendly retreat by the therapeutic salt lakes",
-    "coords": [29.206, 25.520],
-    "category": "wellness",
-    "price": "$390/night",
-    "amenities": ["Salt Lake Access", "Therapeutic Treatments", "Sustainable Design", "Wellness Programs"]
-  },
-  {
-    "name": "Soléi Siwa Relax Retreat",
-    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "blurb": "Tranquil luxury retreat for ultimate relaxation",
-    "coords": [29.197, 25.514],
-    "category": "wellness",
-    "price": "$450/night",
-    "amenities": ["Luxury Spa", "Relaxation Therapy", "Private Pools", "Gourmet Dining"]
   }
 ]

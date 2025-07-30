@@ -188,8 +188,8 @@ function SiwaSanctuarySimple() {
     if (typeof window === 'undefined') return 384;
     if (window.innerWidth >= 1280) return 384; // xl: w-96
     if (window.innerWidth >= 1024) return 320; // lg: w-80  
-    if (window.innerWidth >= 768) return 320; // md: w-80 (adjusted for consistency)
-    return Math.min(320, window.innerWidth - 48); // mobile: max width 320px or screen width minus padding
+    if (window.innerWidth >= 768) return 320; // md: w-80 
+    return window.innerWidth - 32; // mobile: full width minus small padding for edges
   };
 
   const getTransformValue = () => {
@@ -243,8 +243,8 @@ function SiwaSanctuarySimple() {
       </section>
 
       {/* Hotels Section */}
-      <section id="hotels" className="py-16 bg-gradient-to-b from-white to-datesand/20">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
+      <section id="hotels" className="py-12 md:py-16 bg-gradient-to-b from-white to-datesand/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl text-palmgreen mb-4">
               Desert Sanctuaries & Eco-Lodges
@@ -255,7 +255,7 @@ function SiwaSanctuarySimple() {
           </div>
 
           {/* Category Filters */}
-          <div className="flex flex-wrap justify-center gap-3 mb-8">
+          <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-6 md:mb-8 px-2">
             {[
               { id: 'all', name: 'All Lodges', count: siwaHotelsData.length },
               { id: 'eco-luxury', name: 'Eco-Luxury', count: siwaHotelsData.filter(h => h.category === 'eco-luxury').length },
@@ -268,7 +268,7 @@ function SiwaSanctuarySimple() {
                 <button
                   key={category.id}
                   onClick={() => setSelectedCategory(category.id)}
-                  className={`group flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 ${
+                  className={`group flex items-center gap-1.5 md:gap-2 px-3 md:px-6 py-2 md:py-3 rounded-full font-medium text-sm md:text-base transition-all duration-300 transform hover:scale-105 ${
                     selectedCategory === category.id
                       ? 'bg-palmgreen text-datesand shadow-lg scale-105'
                       : 'bg-white text-gray-700 hover:bg-palmgreen/10 hover:text-palmgreen border border-gray-200 hover:border-palmgreen/30'
@@ -316,10 +316,15 @@ function SiwaSanctuarySimple() {
                     <Link 
                       key={hotel.name} 
                       href={`/hotel/${hotelSlug}`}
-                      className="flex-none w-full md:w-1/2 lg:w-80 xl:w-96 group cursor-pointer px-3 block"
+                      className="flex-none w-full md:w-80 lg:w-80 xl:w-96 group cursor-pointer px-2 md:px-3 block"
+                      style={{
+                        width: typeof window !== 'undefined' && window.innerWidth < 768 
+                          ? `${window.innerWidth - 32}px` 
+                          : undefined
+                      }}
                     >
                       <div className="bg-white rounded-2xl overflow-hidden shadow-xl transform transition-all duration-500 hover:scale-105 hover:shadow-2xl">
-                        <div className="relative h-80 overflow-hidden rounded-t-2xl">
+                        <div className="relative h-64 md:h-80 overflow-hidden rounded-t-2xl">
                           <img 
                             src={hotel.img} 
                             alt={hotel.name} 
@@ -343,13 +348,13 @@ function SiwaSanctuarySimple() {
                           </div>
                           
                           {/* Content Overlay */}
-                          <div className="absolute bottom-6 left-6 right-6 text-white">
-                            <div className="flex items-start gap-3 mb-2">
-                              <IconComponent className="w-5 h-5 text-datesand mt-0.5 flex-shrink-0" />
-                              <h3 className="text-xl font-heading font-bold">{hotel.name}</h3>
+                          <div className="absolute bottom-4 md:bottom-6 left-4 md:left-6 right-4 md:right-6 text-white">
+                            <div className="flex items-start gap-2 md:gap-3 mb-2">
+                              <IconComponent className="w-4 h-4 md:w-5 md:h-5 text-datesand mt-0.5 flex-shrink-0" />
+                              <h3 className="text-lg md:text-xl font-heading font-bold leading-tight">{hotel.name}</h3>
                             </div>
-                            <p className="text-sm opacity-90 mb-3">{hotel.blurb}</p>
-                            <div className="flex items-center gap-2 text-xs opacity-75">
+                            <p className="text-xs md:text-sm opacity-90 mb-2 md:mb-3 line-clamp-2">{hotel.blurb}</p>
+                            <div className="flex items-center gap-1 md:gap-2 text-xs opacity-75">
                               <MapPinIcon className="w-3 h-3" />
                               <span>Siwa Oasis, Egypt</span>
                             </div>
@@ -357,8 +362,8 @@ function SiwaSanctuarySimple() {
                         </div>
                         
                         {/* Hotel Details */}
-                        <div className="p-6">
-                          <div className="flex flex-wrap gap-2 mb-4">
+                        <div className="p-4 md:p-6">
+                          <div className="flex flex-wrap gap-1.5 md:gap-2 mb-3 md:mb-4">
                             {hotel.amenities.slice(0, 3).map((amenity, idx) => (
                               <span key={idx} className="text-xs bg-datesand/20 text-palmgreen px-2 py-1 rounded-full flex items-center gap-1">
                                 <StarIcon className="w-3 h-3" />
@@ -366,7 +371,7 @@ function SiwaSanctuarySimple() {
                               </span>
                             ))}
                           </div>
-                          <button className="w-full bg-gradient-to-r from-palmgreen to-saltlake text-datesand py-3 rounded-lg font-semibold hover:from-palmgreen/90 hover:to-saltlake/90 transition-all duration-300 flex items-center justify-center gap-2">
+                          <button className="w-full bg-gradient-to-r from-palmgreen to-saltlake text-datesand py-2.5 md:py-3 rounded-lg font-semibold hover:from-palmgreen/90 hover:to-saltlake/90 transition-all duration-300 flex items-center justify-center gap-2 text-sm md:text-base">
                             <SparklesIcon className="w-4 h-4" />
                             Explore Sanctuary
                           </button>
@@ -378,38 +383,39 @@ function SiwaSanctuarySimple() {
               </div>
             </div>
 
-            {/* Navigation Arrows */}
+            {/* Navigation Arrows - Hidden on Mobile */}
             {filteredHotels.length > getVisibleCards() && (
               <>
                 <button
                   onClick={previousHotel}
                   disabled={currentHotelIndex === 0}
-                  className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white/90 hover:bg-white text-palmgreen p-3 rounded-full shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110 z-10"
+                  className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white/90 hover:bg-white text-palmgreen p-3 rounded-full shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110 z-10 hidden md:flex"
                 >
                   <ChevronLeftIcon className="w-5 h-5" />
                 </button>
                 <button
                   onClick={nextHotel}
                   disabled={currentHotelIndex >= Math.max(0, filteredHotels.length - getVisibleCards())}
-                  className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white/90 hover:bg-white text-palmgreen p-3 rounded-full shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110 z-10"
+                  className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white/90 hover:bg-white text-palmgreen p-3 rounded-full shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-110 z-10 hidden md:flex"
                 >
                   <ChevronRightIcon className="w-5 h-5" />
                 </button>
               </>
             )}
 
-            {/* Dots Indicator */}
+            {/* Dots Indicator - Enhanced for Mobile */}
             {filteredHotels.length > getVisibleCards() && (
-              <div className="flex justify-center mt-8 gap-2">
+              <div className="flex justify-center mt-6 md:mt-8 gap-2 md:gap-3">
                 {Array.from({ length: Math.max(0, filteredHotels.length - getVisibleCards() + 1) }).map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setCurrentHotelIndex(index)}
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                    className={`rounded-full transition-all duration-300 touch-manipulation ${
                       currentHotelIndex === index 
-                        ? 'bg-palmgreen w-8' 
-                        : 'bg-gray-300 hover:bg-saltlake'
+                        ? 'bg-palmgreen w-6 md:w-8 h-2 md:h-2' 
+                        : 'bg-gray-300 hover:bg-saltlake w-2 h-2 md:w-2 md:h-2'
                     }`}
+                    style={{ minWidth: '16px', minHeight: '16px' }} // Better touch targets on mobile
                   />
                 ))}
               </div>

@@ -438,11 +438,21 @@ function SiwaSanctuarySimple() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {siwaExperiencesData.slice(0, 6).map((experience) => {
-              // Generate URL slug for the experience
+              // Generate URL slug and proper links for experience pages
               const experienceSlug = experience.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-              const experienceLink = experience.title === 'Salt Lake Float Therapy' 
-                ? `/experience/salt-lake-float-therapy`
-                : `#${experienceSlug}`;
+              
+              // Map experiences to their actual page routes
+              let experienceLink = `#${experienceSlug}`;
+              
+              if (experience.title === 'Salt Lake Float Therapy') {
+                experienceLink = `/experience/salt-lake-float-therapy`;
+              } else if (experience.title === 'Sunset Sand-Surfing') {
+                experienceLink = `/experience/sunset-sand-surfing`;
+              } else if (experience.title.includes('Cleopatra') || experience.title.includes('Oracle')) {
+                experienceLink = `/experience/cleopatra-spring-soak`;
+              } else if (experience.title.includes('Desert') && (experience.title.includes('Meditation') || experience.title.includes('Stargazing'))) {
+                experienceLink = `/experience/desert-breathwork-meditation`;
+              }
               
               return (
                 <Link 
@@ -486,7 +496,11 @@ function SiwaSanctuarySimple() {
                         {experience.luxury && <span className="bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full">Luxury</span>}
                       </div>
                     </div>
-                    {experience.title === 'Salt Lake Float Therapy' && (
+                    {(experience.title === 'Salt Lake Float Therapy' || 
+                      experience.title === 'Sunset Sand-Surfing' ||
+                      experience.title.includes('Cleopatra') ||
+                      experience.title.includes('Oracle') ||
+                      (experience.title.includes('Desert') && (experience.title.includes('Meditation') || experience.title.includes('Stargazing')))) && (
                       <div className="mt-4 flex items-center gap-2 text-teal-600 font-medium text-sm">
                         <span>View Details</span>
                         <ChevronRightIcon className="w-4 h-4" />

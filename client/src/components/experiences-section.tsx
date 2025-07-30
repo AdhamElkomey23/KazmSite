@@ -2,20 +2,20 @@ import { SimpleVideo } from './simple-video';
 
 export function ExperiencesSection() {
   return (
-    <section id="experiences" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-serif font-bold text-solei-navy mb-6">
+    <section id="experiences" className="py-12 sm:py-16 lg:py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-solei-navy mb-4 sm:mb-6">
             Curated Experiences
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto px-4">
             Discover Egypt's wonders through carefully crafted experiences that blend luxury, adventure, and cultural immersion
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           <div className="group">
-            <div className="relative overflow-hidden rounded-xl mb-4 h-64">
+            <div className="relative overflow-hidden rounded-xl mb-3 sm:mb-4 h-48 sm:h-56 lg:h-64">
               {/* Underwater Red Sea diving scene */}
               <img 
                 src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
@@ -23,17 +23,17 @@ export function ExperiencesSection() {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-solei-navy/70 to-transparent"></div>
-              <div className="absolute bottom-4 left-4 text-white">
-                <div className="text-2xl font-bold">Red Sea</div>
-                <div className="text-sm">Diving</div>
+              <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 text-white">
+                <div className="text-lg sm:text-xl lg:text-2xl font-bold">Red Sea</div>
+                <div className="text-xs sm:text-sm">Diving</div>
               </div>
             </div>
-            <h4 className="font-semibold text-solei-navy mb-2">Underwater Paradise</h4>
-            <p className="text-gray-600 text-sm">Explore vibrant coral reefs and marine life</p>
+            <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Underwater Paradise</h4>
+            <p className="text-gray-600 text-xs sm:text-sm">Explore vibrant coral reefs and marine life</p>
           </div>
 
           <div className="group">
-            <div className="relative overflow-hidden rounded-xl mb-4 h-64">
+            <div className="relative overflow-hidden rounded-xl mb-3 sm:mb-4 h-48 sm:h-56 lg:h-64">
               {/* Old Town Shali Fortress Video */}
               <SimpleVideo
                 src="/attached_assets/Old Town- Shali Fortress _1751636630449.mp4"
@@ -41,17 +41,17 @@ export function ExperiencesSection() {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-solei-teal/70 to-transparent"></div>
-              <div className="absolute bottom-4 left-4 text-white">
-                <div className="text-2xl font-bold">Pyramids</div>
-                <div className="text-sm">Private Tour</div>
+              <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 text-white">
+                <div className="text-lg sm:text-xl lg:text-2xl font-bold">Pyramids</div>
+                <div className="text-xs sm:text-sm">Private Tour</div>
               </div>
             </div>
-            <h4 className="font-semibold text-solei-navy mb-2">Ancient Wonders</h4>
-            <p className="text-gray-600 text-sm">Exclusive access to Egypt's most iconic monuments</p>
+            <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Ancient Wonders</h4>
+            <p className="text-gray-600 text-xs sm:text-sm">Exclusive access to Egypt's most iconic monuments</p>
           </div>
 
           <div className="group">
-            <div className="relative overflow-hidden rounded-xl mb-4 h-64">
+            <div className="relative overflow-hidden rounded-xl mb-3 sm:mb-4 h-48 sm:h-56 lg:h-64">
               {/* Temple of Karnak */}
               <img 
                 src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
@@ -59,17 +59,17 @@ export function ExperiencesSection() {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-solei-gold/70 to-transparent"></div>
-              <div className="absolute bottom-4 left-4 text-white">
-                <div className="text-2xl font-bold">Temples</div>
-                <div className="text-sm">Historical</div>
+              <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 text-white">
+                <div className="text-lg sm:text-xl lg:text-2xl font-bold">Temples</div>
+                <div className="text-xs sm:text-sm">Historical</div>
               </div>
             </div>
-            <h4 className="font-semibold text-solei-navy mb-2">Sacred Temples</h4>
-            <p className="text-gray-600 text-sm">Journey through millennia of Egyptian history</p>
+            <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Sacred Temples</h4>
+            <p className="text-gray-600 text-xs sm:text-sm">Journey through millennia of Egyptian history</p>
           </div>
 
           <div className="group">
-            <div className="relative overflow-hidden rounded-xl mb-4 h-64">
+            <div className="relative overflow-hidden rounded-xl mb-3 sm:mb-4 h-48 sm:h-56 lg:h-64">
               {/* Nile River cruise */}
               <img 
                 src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
@@ -77,13 +77,13 @@ export function ExperiencesSection() {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-solei-coral/70 to-transparent"></div>
-              <div className="absolute bottom-4 left-4 text-white">
-                <div className="text-2xl font-bold">Nile</div>
-                <div className="text-sm">Cruise</div>
+              <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 text-white">
+                <div className="text-lg sm:text-xl lg:text-2xl font-bold">Nile</div>
+                <div className="text-xs sm:text-sm">Cruise</div>
               </div>
             </div>
-            <h4 className="font-semibold text-solei-navy mb-2">Nile Journey</h4>
-            <p className="text-gray-600 text-sm">Luxury cruise along the legendary river</p>
+            <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Nile Journey</h4>
+            <p className="text-gray-600 text-xs sm:text-sm">Luxury cruise along the legendary river</p>
           </div>
         </div>
       </div>

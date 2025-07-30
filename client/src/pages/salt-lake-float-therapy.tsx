@@ -141,12 +141,16 @@ export default function SaltLakeFloatTherapy() {
     retry: false,
   });
 
+  // Helper function to safely get experience data
+  const getExperienceData = () => apiExperience || experienceData;
+
   // Calculate total price based on number of guests and API data
   const calculateTotalPrice = (numberOfGuests: number) => {
+    const experience = getExperienceData();
     if (apiExperience) {
       return calculatePrice(apiExperience, numberOfGuests);
     }
-    return numberOfGuests * experienceData.pricePerPerson;
+    return numberOfGuests * experience.pricePerPerson;
   };
 
   const totalPrice = calculateTotalPrice(guests);
@@ -188,7 +192,7 @@ export default function SaltLakeFloatTherapy() {
       <div className="min-h-screen bg-white">
       
       {/* Hero Section */}
-      <section className="relative h-[70vh] overflow-hidden">
+      <section className="relative h-[60vh] sm:h-[70vh] overflow-hidden">
         <SimpleVideo
           src="/attached_assets/Salt Lake Float Therapy_1751926016176.mp4"
           fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
@@ -197,21 +201,21 @@ export default function SaltLakeFloatTherapy() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/30" />
         <div className="absolute inset-0 bg-teal-600/20" />
         
-        <div className="absolute bottom-0 left-0 right-0 p-8">
+        <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 lg:p-8">
           <div className="max-w-4xl mx-auto text-white">
-            <div className="flex items-center gap-2 mb-4">
-              <Badge variant="secondary" className="bg-white/20 text-white border-white/30">
+            <div className="flex flex-wrap items-center gap-2 mb-3 sm:mb-4">
+              <Badge variant="secondary" className="bg-white/20 text-white border-white/30 text-xs sm:text-sm">
                 <Droplets className="w-3 h-3 mr-1" />
                 Salt Lakes
               </Badge>
-              <Badge variant="secondary" className="bg-white/20 text-white border-white/30">
+              <Badge variant="secondary" className="bg-white/20 text-white border-white/30 text-xs sm:text-sm">
                 <Leaf className="w-3 h-3 mr-1" />
                 Wellness
               </Badge>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">{experienceData.title}</h1>
-            <p className="text-xl text-white/90 mb-6 max-w-2xl">{experienceData.summary}</p>
-            <div className="flex items-center gap-6 text-white/90">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4">{experienceData.title}</h1>
+            <p className="text-base sm:text-lg lg:text-xl text-white/90 mb-4 sm:mb-6 max-w-2xl">{experienceData.summary}</p>
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 lg:gap-6 text-white/90 text-sm sm:text-base">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4" />
                 <span>{experienceData.duration}</span>
@@ -230,30 +234,30 @@ export default function SaltLakeFloatTherapy() {
       </section>
 
       {/* Content Section */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <section className="py-8 sm:py-12 lg:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
             
             {/* Main Content */}
-            <div className="lg:col-span-2 space-y-12">
+            <div className="lg:col-span-2 space-y-8 lg:space-y-12">
               
               {/* Gallery */}
-              <div className="space-y-4">
-                <h2 className="text-2xl font-bold text-gray-900">Experience Gallery</h2>
-                <div className="grid grid-cols-1 gap-4">
+              <div className="space-y-3 sm:space-y-4">
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Experience Gallery</h2>
+                <div className="grid grid-cols-1 gap-3 sm:gap-4">
                   {galleryMedia.map((media, index) => (
                     <div key={index} className="relative rounded-xl overflow-hidden">
                       {media.type === 'video' ? (
                         <SimpleVideo
                           src={media.src}
                           fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
-                          className="w-full h-64 object-cover"
+                          className="w-full h-48 sm:h-56 lg:h-64 object-cover"
                         />
                       ) : (
                         <img 
                           src={media.src} 
                           alt={media.title}
-                          className="w-full h-64 object-cover"
+                          className="w-full h-48 sm:h-56 lg:h-64 object-cover"
                         />
                       )}
                     </div>
@@ -384,53 +388,51 @@ export default function SaltLakeFloatTherapy() {
 
             {/* Booking Sidebar */}
             <div className="lg:col-span-1">
-              <Card className="sticky top-8 border-2 border-teal-100">
-                <CardContent className="p-6">
-                  <div className="text-center mb-6">
-                    <div className="text-3xl font-bold text-teal-600 mb-2">${apiExperience?.pricePerPerson || experienceData.pricePerPerson}</div>
-                    <div className="text-gray-600">per person</div>
+              <Card className="lg:sticky lg:top-8 border-2 border-teal-100">
+                <CardContent className="p-4 sm:p-6">
+                  <div className="text-center mb-4 sm:mb-6">
+                    <div className="text-2xl sm:text-3xl font-bold text-teal-600 mb-2">${getExperienceData().pricePerPerson}</div>
+                    <div className="text-gray-600 text-sm sm:text-base">per person</div>
                     {guests > 1 && (
                       <div className="mt-2 p-3 bg-teal-50 rounded-lg">
                         <div className="text-lg font-semibold text-teal-800">
                           Total: ${totalPrice}
                         </div>
                         <div className="text-sm text-teal-600">
-                          {guests} guests × ${apiExperience && guests >= 2 && apiExperience[`priceFor${guests}`] ? 
-                            apiExperience[`priceFor${guests}`] : 
-                            (apiExperience?.pricePerPerson || experienceData.pricePerPerson)}
+                          {guests} guests × ${getExperienceData().pricePerPerson}
                         </div>
                       </div>
                     )}
                   </div>
                   
-                  <div className="space-y-4 mb-6">
-                    <div className="flex items-center justify-between py-3 border-b">
+                  <div className="space-y-3 sm:space-y-4 mb-4 sm:mb-6">
+                    <div className="flex items-center justify-between py-2 sm:py-3 border-b">
                       <div className="flex items-center gap-2">
                         <Clock className="w-4 h-4 text-gray-500" />
-                        <span className="text-gray-600">Duration</span>
+                        <span className="text-gray-600 text-sm sm:text-base">Duration</span>
                       </div>
-                      <span className="font-medium">{experienceData.duration}</span>
+                      <span className="font-medium text-sm sm:text-base">{experienceData.duration}</span>
                     </div>
-                    <div className="flex items-center justify-between py-3 border-b">
+                    <div className="flex items-center justify-between py-2 sm:py-3 border-b">
                       <div className="flex items-center gap-2">
                         <Users className="w-4 h-4 text-gray-500" />
-                        <span className="text-gray-600">Max Guests</span>
+                        <span className="text-gray-600 text-sm sm:text-base">Max Guests</span>
                       </div>
-                      <span className="font-medium">{experienceData.maxGuests}</span>
+                      <span className="font-medium text-sm sm:text-base">{experienceData.maxGuests}</span>
                     </div>
-                    <div className="flex items-center justify-between py-3 border-b">
+                    <div className="flex items-center justify-between py-2 sm:py-3 border-b">
                       <div className="flex items-center gap-2">
                         <Star className="w-4 h-4 text-gray-500" />
-                        <span className="text-gray-600">Difficulty</span>
+                        <span className="text-gray-600 text-sm sm:text-base">Difficulty</span>
                       </div>
-                      <span className="font-medium">{experienceData.difficulty}</span>
+                      <span className="font-medium text-sm sm:text-base">{experienceData.difficulty}</span>
                     </div>
-                    <div className="flex items-center justify-between py-3">
+                    <div className="flex items-center justify-between py-2 sm:py-3">
                       <div className="flex items-center gap-2">
                         <Thermometer className="w-4 h-4 text-gray-500" />
-                        <span className="text-gray-600">Min Age</span>
+                        <span className="text-gray-600 text-sm sm:text-base">Min Age</span>
                       </div>
-                      <span className="font-medium">{experienceData.minAge}+</span>
+                      <span className="font-medium text-sm sm:text-base">{experienceData.minAge}+</span>
                     </div>
                   </div>
 
@@ -468,13 +470,13 @@ export default function SaltLakeFloatTherapy() {
                       setBookingData({...bookingData, guests});
                       setBookingOpen(true);
                     }}
-                    className="w-full bg-teal-600 hover:bg-teal-700 text-white py-6 text-lg font-semibold"
+                    className="w-full bg-teal-600 hover:bg-teal-700 text-white py-4 sm:py-6 text-base sm:text-lg font-semibold"
                   >
-                    <Calendar className="w-5 h-5 mr-2" />
+                    <Calendar className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                     Book for ${totalPrice}
                   </Button>
                   
-                  <div className="mt-4 text-center text-sm text-gray-600">
+                  <div className="mt-3 sm:mt-4 text-center text-xs sm:text-sm text-gray-600 space-y-1">
                     <p>✓ Free cancellation up to 24 hours</p>
                     <p>✓ Confirmation within 2 hours</p>
                   </div>
@@ -487,23 +489,19 @@ export default function SaltLakeFloatTherapy() {
 
       {/* Booking Modal */}
       <Dialog open={bookingOpen} onOpenChange={setBookingOpen}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Book Salt Lake Float Therapy</DialogTitle>
-            <DialogDescription>
+            <DialogTitle className="text-lg sm:text-xl">Book Salt Lake Float Therapy</DialogTitle>
+            <DialogDescription className="text-sm sm:text-base">
               Fill out the details below and we'll contact you to confirm your experience.
             </DialogDescription>
-            <div className="bg-teal-50 p-4 rounded-lg mt-4">
+            <div className="bg-teal-50 p-3 sm:p-4 rounded-lg mt-3 sm:mt-4">
               <div className="text-center">
-                <div className="text-2xl font-bold text-teal-700">
+                <div className="text-xl sm:text-2xl font-bold text-teal-700">
                   ${calculateTotalPrice(bookingData.guests)}
                 </div>
-                <div className="text-sm text-teal-600">
-                  {apiExperience && bookingData.guests >= 2 && apiExperience[`priceFor${bookingData.guests}`] ? (
-                    `${bookingData.guests} ${bookingData.guests === 1 ? 'traveler' : 'travelers'} × $${apiExperience[`priceFor${bookingData.guests}`]}`
-                  ) : (
-                    `${bookingData.guests} ${bookingData.guests === 1 ? 'traveler' : 'travelers'} × $${apiExperience?.pricePerPerson || experienceData.pricePerPerson}`
-                  )}
+                <div className="text-xs sm:text-sm text-teal-600">
+                  {bookingData.guests} {bookingData.guests === 1 ? 'traveler' : 'travelers'} × ${getExperienceData().pricePerPerson}
                 </div>
               </div>
             </div>

@@ -49,37 +49,23 @@ export default function ExperienceCard({ experience, onAddToCart, onMapView }: E
     >
       {/* Media Container */}
       <div className="relative aspect-[4/3] overflow-hidden bg-gray-200">
-        {experience.type === 'video' && experience.video && isHovered ? (
+        {experience.type === 'video' && experience.video ? (
           <video
             autoPlay
             muted
             loop
-            className="w-full h-full object-cover"
+            playsInline
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             onLoadedData={() => setIsVideoLoaded(true)}
           >
             <source src={experience.video} type="video/mp4" />
           </video>
         ) : (
-          <video
-            muted
-            preload="metadata"
+          <img
+            src={experience.img}
+            alt={experience.title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            onLoadedMetadata={(e) => {
-              // Seek to a frame that shows content (1 second in)
-              e.currentTarget.currentTime = 1;
-            }}
-          >
-            <source src={experience.video || experience.img} type="video/mp4" />
-          </video>
-        )}
-
-        {/* Video Play Indicator */}
-        {experience.type === 'video' && experience.video && !isHovered && (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="bg-black/50 rounded-full p-3">
-              <Play className="w-6 h-6 text-white" fill="white" />
-            </div>
-          </div>
+          />
         )}
 
         {/* Destination Badge */}

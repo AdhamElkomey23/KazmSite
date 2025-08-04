@@ -1,0 +1,217 @@
+Below is a **high-level UX concept + Replit build brief** for an **“All Experiences” archive page** that stitches your two destinations together but still lets each keep its personality.
+Think of it as a *visual marketplace* where visitors can browse, filter, and add activities to their itinerary in one flow.
+
+---
+
+## 🎨 Core Design Idea
+
+> **Split-tone canvas + dynamic filtering**
+
+1. **Split Hero** – Left half fades from North-Coast turquoise → Right half from Siwa desert-sand.
+2. **Unified Filter Bar** – One line of pill filters (*Destination, Category, Mood, Price*), plus a fuzzy search.
+3. **Masonry Card Stream** – Edge-to-edge variable-height cards with auto-playing hover video for hero items.
+4. **Live Map Drawer** – Floating button opens a side panel map; clicking a card highlights its pin.
+5. **Sticky Mini-Cart** – Selected experiences stay in view at the bottom.
+6. **Seasonality Toggle** – Top-right switch (“Show best months”); dims cards that aren’t ideal in the selected season.
+
+---
+
+## 0. Project Prep
+
+All libraries you need (React, Tailwind, GSAP, Swiper, Leaflet, Headless UI) are already in your stack.
+Add one helper for fuzzy search:
+
+```bash
+npm i fuse.js
+```
+
+---
+
+## 1. Folder / File Map
+
+```
+src/
+ ├ data/experiencesAll.json   # merged & normalised
+ ├ pages/ExperiencesArchive.jsx
+ ├ components/archive/
+ │   ├ SplitHero.jsx
+ │   ├ FilterBar.jsx
+ │   ├ ExperienceCard.jsx
+ │   ├ MasonryGrid.jsx
+ │   ├ MapDrawer.jsx
+ │   ├ SeasonToggle.jsx
+ │   └ CartBar.jsx
+ └ context/ItineraryContext.jsx   # already exists
+```
+
+---
+
+## 2. SplitHero.jsx
+
+```jsx
+export default function SplitHero() {
+  return (
+    <section className="relative h-72 md:h-96 overflow-hidden">
+      {/* background gradients */}
+      <div className="absolute inset-0 bg-gradient-to-r
+                      from-medblue via-medblue/50 to-datesand" />
+      {/* silhouetted wave & dune SVG overlays */}
+      <img src="/assets/svg/wave-top.svg"
+           className="absolute left-0 bottom-0 w-full opacity-20" />
+      <img src="/assets/svg/dune-bottom.svg"
+           className="absolute right-0 bottom-0 w-full opacity-20" />
+      {/* heading */}
+      <div className="relative z-10 h-full flex flex-col items-center
+                      justify-center text-center px-4">
+        <h1 className="font-heading text-datesand text-4xl md:text-6xl drop-shadow">
+          Curated Experiences of Egypt
+        </h1>
+        <p className="text-datesand/80 max-w-2xl">
+          Browse every activity, ritual, and adventure across our coastal and desert sanctuaries.
+        </p>
+      </div>
+    </section>
+  );
+}
+```
+
+---
+
+## 3. FilterBar.jsx
+
+*Fixed to top once scrolled past hero.*
+
+* **Destination**: *All • North Coast • Siwa Oasis*
+* **Category**: Water, Wellness, Culture, Desert & Dunes, Nightlife, etc.
+* **Mood**: Luxury, Eco, Family-friendly, Adrenaline, Relaxation.
+* **Price Slider** (Headless UI Range).
+* **Search** (Fuse.js fuzzy).
+
+Each pill toggles `active` state via Tailwind colour swap (`bg-palmgreen` vs. `bg-sand/30`).
+`onChange` filters the grid list in real time.
+
+---
+
+## 4. MasonryGrid.jsx
+
+* CSS Grid: `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6`.
+* Infinite scroll (`IntersectionObserver`) loads 12 more on demand.
+* **ExperienceCard** highlights North-Coast items with a thin *med-blue* top border, Siwa items with a *palm-green* border.
+* On hover desktop → video autoplay with `react-lazy-load-image-component` fallback to image.
+
+```jsx
+<ExperienceCard
+   key={item.id}
+   data={item}
+   onAdd={()=> addToCart(item)}
+   onMap={()=> flyTo(item.coords)}
+/>
+```
+
+---
+
+## 5. MapDrawer.jsx
+
+```jsx
+<Drawer open={mapOpen} onClose={()=>setMapOpen(false)} size="md">
+  <MapContainer center={[27.5, 28]} zoom={6} ... >
+    {experiences.map(e=> <Marker key={e.id} position={e.coords} ... />)}
+  </MapContainer>
+</Drawer>
+```
+
+* Clicking a grid card: opens drawer (if closed) and bounces the corresponding marker.
+* Drawer width 400 px on desktop, full-width slide-up on mobile.
+
+---
+
+## 6. SeasonToggle.jsx
+
+Sits top-right of FilterBar.
+
+* Monthly pill list (Jan-Dec) horizontally scrollable.
+* Selected month writes to `season` state → MasonryGrid dims (opacity-40) cards whose `bestMonths` array does *not* include it.
+* Default: “Anytime”.
+
+---
+
+## 7. CartBar.jsx
+
+Appears when `cart.length > 0`.
+
+```jsx
+<div className="fixed bottom-0 inset-x-0 bg-palmgreen
+                text-datesand flex justify-between items-center
+                px-4 py-2 shadow-lg">
+  <span>{cart.length} items in itinerary</span>
+  <button onClick={()=>navigate('/plan')} className="underline">View / Edit →</button>
+</div>
+```
+
+---
+
+## 8. Data Normalisation (experiencesAll.json)
+
+```json
+{
+  "id": "north-sailing-01",
+  "title": "Red Horizons: Sailing at Sunset",
+  "destination": "north",
+  "category": "Water",
+  "mood": ["Luxury", "Family"],
+  "price": 120,
+  "img": "/assets/images/experiences/red-horizons.jpg",
+  "video": "/assets/videos/experiences/red-horizons.mp4",
+  "bestMonths": ["May","Jun","Sep","Oct"],
+  "coords": [30.95, 28.46]
+}
+```
+
+Load both destination JSONs, merge in `ExperiencesArchive.jsx` with `import ...`.
+
+---
+
+## 9. ExperiencesArchive.jsx (Page Scaffold)
+
+```jsx
+export default function ExperiencesArchive() {
+  const { filtered, setFilters } = useExperienceFilter(); // custom hook
+  return (
+    <>
+      <SplitHero />
+      <FilterBar onChange={setFilters}/>
+      <SeasonToggle />
+      <PalmEdge side="left">
+        <MasonryGrid experiences={filtered}/>
+      </PalmEdge>
+      <MapDrawer />
+      <CartBar />
+    </>
+  );
+}
+```
+
+Route: `/experiences`.
+
+---
+
+## 10. Animation & Accessibility
+
+| Element           | Motion                                                        | A11y Note                                  |
+| ----------------- | ------------------------------------------------------------- | ------------------------------------------ |
+| Card reveal       | GSAP fade-up 0.4 s on initial load; stagger in groups of six. | Respects `prefers-reduced-motion`.         |
+| Map marker bounce | `L.IconBounce` plugin or GSAP scale yoyo.                     | Alt attributes on markers via popup label. |
+| Season pills      | Subtle background-colour slide; use `aria-pressed`.           | –                                          |
+
+---
+
+### Launch Checklist
+
+1. **Lighthouse** – ensure CLS < 0.1 with masonry layout.
+2. **SEO** – add `<title>Experiences | Travel2Egypt</title>` + OG tags.
+3. **Analytics** – GA4 events on filter click, card view, add-to-cart.
+4. **Testing** – keyboard nav for filter bar and drawer.
+
+Plug this blueprint into Replit AI and you’ll have an **immersive, filterable experience archive** that perfectly bridges your coastal and desert product lines while nudging visitors toward conversion.
+
+Need icons, additional SVG flourishes, or code snippets for the custom hook? Just shout.

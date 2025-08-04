@@ -21,6 +21,7 @@ import SaltLakeFloatTherapy from "@/pages/salt-lake-float-therapy";
 import SunsetSandSurfing from "@/pages/sunset-sand-surfing";
 import CleopatraSpringRSoak from "@/pages/cleopatra-spring-soak";
 import DesertBreathworkMeditation from "@/pages/desert-breathwork-meditation";
+import ExperiencesArchive from "@/pages/ExperiencesArchive";
 import AdminLogin from "@/pages/admin-login";
 import AdminDashboard from "@/pages/admin-dashboard";
 import PageBuilderPage from "@/pages/page-builder";
@@ -60,6 +61,7 @@ function Router() {
         <Route path="/hotel/talist-siwa" component={TalistSiwa} />
         <Route path="/hotel/azad-siwa-hotel" component={AzadSiwaHotel} />
         <Route path="/hotel/ghaliet-ecolodge-spa" component={GhalietEcolodgeSpa} />
+        <Route path="/experiences" component={ExperiencesArchive} />
         <Route path="/experience/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
         <Route path="/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />
         <Route path="/experience/sunset-sand-surfing" component={SunsetSandSurfing} />

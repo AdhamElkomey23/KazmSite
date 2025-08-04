@@ -1,0 +1,101 @@
+import { useState, useMemo } from "react";
+import Fuse from "fuse.js";
+import experiencesData from "@/data/experiencesAll.json";
+
+interface FilterState {
+  destination: string;
+  category: string;
+  mood: string;
+  priceRange: [number, number];
+  search: string;
+}
+
+interface Experience {
+  id: string;
+  title: string;
+  destination: string;
+  category: string;
+  mood: string[];
+  price: number;
+  img: string;
+  video?: string;
+  type: string;
+  summary: string;
+  description: string;
+  duration: string;
+  bestMonths: string[];
+  coords: [number, number];
+  slug: string;
+}
+
+export function useExperienceFilter() {
+  const [filters, setFilters] = useState<FilterState>({
+    destination: 'all',
+    category: 'all',
+    mood: 'all',
+    priceRange: [0, 500],
+    search: ''
+  });
+
+  const [selectedSeason, setSelectedSeason] = useState<string | null>(null);
+
+  // Setup Fuse.js for fuzzy search
+  const fuse = useMemo(() => {
+    return new Fuse(experiencesData as Experience[], {
+      keys: ['title', 'summary', 'description', 'category'],
+      threshold: 0.3,
+      includeScore: true
+    });
+  }, []);
+
+  const filtered = useMemo(() => {
+    let results = experiencesData as Experience[];
+
+    // Apply search filter first
+    if (filters.search.trim()) {
+      const searchResults = fuse.search(filters.search);
+      results = searchResults.map(result => result.item);
+    }
+
+    // Apply other filters
+    results = results.filter((experience) => {
+      // Destination filter
+      if (filters.destination !== 'all' && experience.destination !== filters.destination) {
+        return false;
+      }
+
+      // Category filter
+      if (filters.category !== 'all' && experience.category !== filters.category) {
+        return false;
+      }
+
+      // Mood filter
+      if (filters.mood !== 'all' && !experience.mood.includes(filters.mood)) {
+        return false;
+      }
+
+      // Price filter
+      if (experience.price < filters.priceRange[0] || experience.price > filters.priceRange[1]) {
+        return false;
+      }
+
+      // Season filter
+      if (selectedSeason && !experience.bestMonths.includes(selectedSeason)) {
+        return false;
+      }
+
+      return true;
+    });
+
+    return results;
+  }, [filters, selectedSeason, fuse]);
+
+  return {
+    experiences: experiencesData as Experience[],
+    filtered,
+    filters,
+    setFilters,
+    selectedSeason,
+    setSelectedSeason
+  };
+}

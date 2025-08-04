@@ -25,7 +25,7 @@ export default function Header() {
             <Link href="/siwa-sanctuary" className="text-white hover:text-travel-teal transition-colors">
               Siwa Oasis
             </Link>
-            <Link href="/experience/salt-lake-float-therapy" className="text-white hover:text-travel-teal transition-colors">
+            <Link href="/experiences" className="text-white hover:text-travel-teal transition-colors">
               Experiences
             </Link>
             <Link 
@@ -71,7 +71,7 @@ export default function Header() {
                 Siwa Oasis
               </Link>
               <Link 
-                href="/experience/salt-lake-float-therapy" 
+                href="/experiences" 
                 className="text-white hover:text-travel-teal transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >

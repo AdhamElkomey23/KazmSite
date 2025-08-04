@@ -41,7 +41,7 @@ export default function ExperienceCard({ experience, onClick, onAddToCart, onMap
 
   return (
     <div 
-      className={`group relative bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border-t-4 ${destinationColor} h-full flex flex-col cursor-pointer`}
+      className={`group relative bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 border-t-4 ${destinationColor} h-full flex flex-col cursor-pointer hover:scale-[1.02]`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
         setIsHovered(false);

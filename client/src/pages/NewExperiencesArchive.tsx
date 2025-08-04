@@ -4,22 +4,31 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ExperienceCluster } from "@/components/archive/ExperienceCluster";
 import { FloatingMapToggle } from "@/components/archive/FloatingMapToggle";
+import { TestimonialCard } from "@/components/archive/TestimonialCard";
+import { StickyNavBar } from "@/components/archive/StickyNavBar";
 import { Experience } from "@/types/experience";
 import experiencesData from "@/data/experiencesAll.json";
 
 export default function NewExperiencesArchive() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedExperiences, setSelectedExperiences] = useState<string[]>([]);
+  const [selectedMoods, setSelectedMoods] = useState<string[]>([]);
   
   const experiences = experiencesData as Experience[];
   
-  // Filter experiences based on search
-  const filteredExperiences = experiences.filter(exp =>
-    exp.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    exp.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    exp.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    exp.mood.some(mood => mood.toLowerCase().includes(searchQuery.toLowerCase()))
-  );
+  // Filter experiences based on search and mood
+  const filteredExperiences = experiences.filter(exp => {
+    const matchesSearch = searchQuery === "" || 
+      exp.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      exp.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      exp.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      exp.mood.some(mood => mood.toLowerCase().includes(searchQuery.toLowerCase()));
+    
+    const matchesMood = selectedMoods.length === 0 || 
+      selectedMoods.some(mood => exp.mood.includes(mood));
+    
+    return matchesSearch && matchesMood;
+  });
 
   // Group by destination
   const northCoastExperiences = filteredExperiences.filter(exp => exp.destination === 'north-coast');
@@ -34,8 +43,12 @@ export default function NewExperiencesArchive() {
     console.log('Experience clicked:', experience);
   };
 
-  const handleMoodClick = (mood: string) => {
-    setSearchQuery(mood.toLowerCase());
+  const handleMoodToggle = (mood: string) => {
+    setSelectedMoods(prev => 
+      prev.includes(mood) 
+        ? prev.filter(m => m !== mood)
+        : [...prev, mood]
+    );
   };
 
   const totalSelectedPrice = selectedExperiences.reduce((sum, id) => {
@@ -45,6 +58,14 @@ export default function NewExperiencesArchive() {
 
   return (
     <div className="min-h-screen">
+      {/* Sticky Navigation */}
+      <StickyNavBar
+        selectedMoods={selectedMoods}
+        onMoodToggle={handleMoodToggle}
+        popularMoods={popularMoods}
+        searchTerm={searchQuery}
+        onSearchChange={setSearchQuery}
+      />
       {/* Dynamic Hero Section */}
       <section className="relative min-h-[90vh] bg-gradient-to-br from-slate-900 via-blue-900 to-cyan-900 overflow-hidden">
         {/* Background Video/Animation Area */}
@@ -119,7 +140,7 @@ export default function NewExperiencesArchive() {
                   {popularMoods.map((mood, index) => (
                     <button
                       key={mood}
-                      onClick={() => handleMoodClick(mood)}
+                      onClick={() => handleMoodToggle(mood)}
                       className={`px-6 py-3 rounded-2xl backdrop-blur-md border transition-all duration-500 hover:scale-105 hover:-translate-y-1 ${
                         index % 3 === 0 
                           ? 'bg-blue-500/20 border-blue-400/50 text-blue-200 hover:bg-blue-500/30' 
@@ -152,11 +173,25 @@ export default function NewExperiencesArchive() {
       <div className="relative">
         {/* North Coast Cluster */}
         {northCoastExperiences.length > 0 && (
-          <ExperienceCluster
-            destination="north-coast"
-            experiences={northCoastExperiences}
-            onExperienceClick={handleExperienceClick}
-          />
+          <div id="north-coast" className="relative bg-gradient-to-br from-blue-50 to-cyan-50">
+            <ExperienceCluster
+              destination="north-coast"
+              experiences={northCoastExperiences}
+              onExperienceClick={handleExperienceClick}
+            />
+            
+            {/* Testimonial after first 6 North Coast experiences */}
+            {northCoastExperiences.length > 6 && (
+              <div className="container mx-auto px-6 py-8">
+                <TestimonialCard
+                  quote="The sunset yacht charter was absolutely magical. Watching the Egyptian coast transform in golden light while sipping wine on deck - it was pure luxury."
+                  author="Sarah Mitchell"
+                  location="London, UK"
+                  rating={5}
+                />
+              </div>
+            )}
+          </div>
         )}
 
         {/* Wavy Divider Transition */}
@@ -183,12 +218,38 @@ export default function NewExperiencesArchive() {
 
         {/* Siwa Oasis Cluster */}
         {siwaExperiences.length > 0 && (
-          <div className="pt-16">
+          <div id="siwa-oasis" className="pt-16 relative bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50">
+            {/* Subtle texture overlay */}
+            <div className="absolute inset-0 opacity-5 bg-gradient-to-br from-amber-200 via-transparent to-orange-200 pointer-events-none"></div>
+            
             <ExperienceCluster
               destination="siwa-oasis"
               experiences={siwaExperiences}
               onExperienceClick={handleExperienceClick}
             />
+            
+            {/* Testimonial after first 6 Siwa experiences */}
+            {siwaExperiences.length > 6 && (
+              <div className="container mx-auto px-6 py-8">
+                <TestimonialCard
+                  quote="This was the most healing experience I've had in Egypt. The salt lake soak changed me. The silence of the desert, the ancient springs - pure magic."
+                  author="Michael Chen"
+                  location="California, USA"
+                  rating={5}
+                />
+              </div>
+            )}
+            
+            {/* Journey Builder CTA */}
+            <div className="container mx-auto px-6 py-16">
+              <div className="bg-gradient-to-r from-amber-600 to-orange-600 rounded-2xl p-8 text-center text-white">
+                <h3 className="text-3xl font-serif font-bold mb-4">Loved what you see?</h3>
+                <p className="text-lg mb-6 opacity-90">Build your dream journey with Soléi's curated experiences</p>
+                <button className="px-8 py-4 bg-white text-amber-600 rounded-full font-semibold hover:bg-gray-100 transition-colors text-lg">
+                  Build My Itinerary →
+                </button>
+              </div>
+            </div>
           </div>
         )}
       </div>

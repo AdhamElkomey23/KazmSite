@@ -1,0 +1,214 @@
+import { useState } from "react";
+import { Search, Play, Star, Sparkles } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { ExperienceCluster } from "@/components/archive/ExperienceCluster";
+import { FloatingMapToggle } from "@/components/archive/FloatingMapToggle";
+import { Experience } from "@/types/experience";
+import experiencesData from "@/data/experiencesAll.json";
+
+export default function NewExperiencesArchive() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedExperiences, setSelectedExperiences] = useState<string[]>([]);
+  
+  const experiences = experiencesData as Experience[];
+  
+  // Filter experiences based on search
+  const filteredExperiences = experiences.filter(exp =>
+    exp.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    exp.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    exp.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    exp.mood.some(mood => mood.toLowerCase().includes(searchQuery.toLowerCase()))
+  );
+
+  // Group by destination
+  const northCoastExperiences = filteredExperiences.filter(exp => exp.destination === 'north-coast');
+  const siwaExperiences = filteredExperiences.filter(exp => exp.destination === 'siwa-oasis');
+
+  // Get mood tags for the animated cloud
+  const allMoods = [...new Set(experiences.flatMap(exp => exp.mood))];
+  const popularMoods = allMoods.slice(0, 8);
+
+  const handleExperienceClick = (experience: Experience) => {
+    // Handle experience detail view
+    console.log('Experience clicked:', experience);
+  };
+
+  const handleMoodClick = (mood: string) => {
+    setSearchQuery(mood.toLowerCase());
+  };
+
+  const totalSelectedPrice = selectedExperiences.reduce((sum, id) => {
+    const experience = experiences.find(exp => exp.id === id);
+    return sum + (experience?.price || 0);
+  }, 0);
+
+  return (
+    <div className="min-h-screen">
+      {/* Dynamic Hero Section */}
+      <section className="relative min-h-[90vh] bg-gradient-to-br from-slate-900 via-blue-900 to-cyan-900 overflow-hidden">
+        {/* Background Video/Animation Area */}
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-black/60 z-10"></div>
+          
+          {/* Animated Background Elements */}
+          <div className="absolute inset-0 opacity-20">
+            <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-500/30 rounded-full blur-3xl animate-pulse"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl animate-pulse delay-2000"></div>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="relative z-20 container mx-auto px-6 py-20 flex items-center min-h-[90vh]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+            
+            {/* Left Side - Content */}
+            <div className="text-white space-y-8">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 mb-4">
+                  <Sparkles className="w-8 h-8 text-cyan-400" />
+                  <span className="text-cyan-300 font-medium text-lg">Destination Stories in Motion</span>
+                </div>
+                
+                <h1 className="text-6xl md:text-7xl font-bold leading-tight font-serif">
+                  All <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">Experiences</span>
+                </h1>
+                
+                <p className="text-xl text-gray-300 leading-relaxed max-w-lg">
+                  Immerse yourself in luxury adventures across Egypt's most breathtaking destinations. From Mediterranean coastlines to ancient desert oases.
+                </p>
+              </div>
+
+              {/* Search Bar */}
+              <div className="relative max-w-md">
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Input
+                  type="text"
+                  placeholder="Search experiences..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-12 pr-4 py-4 w-full text-lg rounded-2xl border-0 bg-white/10 backdrop-blur-md text-white placeholder-white/60 focus:bg-white/20 transition-all duration-300 border border-white/20"
+                />
+              </div>
+
+              {/* Experience Stats */}
+              <div className="flex gap-8 pt-4">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-cyan-400">{experiences.length}</div>
+                  <div className="text-gray-400 text-sm">Unique Experiences</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-blue-400">2</div>
+                  <div className="text-gray-400 text-sm">Premium Destinations</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-teal-400">${Math.min(...experiences.map(e => e.price))}</div>
+                  <div className="text-gray-400 text-sm">Starting Price</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Side - Animated Tag Cloud */}
+            <div className="relative">
+              <div className="relative p-8">
+                <h3 className="text-2xl font-semibold text-white mb-6 text-center">Discover by Mood</h3>
+                
+                {/* Animated Mood Tags */}
+                <div className="grid grid-cols-2 gap-4">
+                  {popularMoods.map((mood, index) => (
+                    <button
+                      key={mood}
+                      onClick={() => handleMoodClick(mood)}
+                      className={`px-6 py-3 rounded-2xl backdrop-blur-md border transition-all duration-500 hover:scale-105 hover:-translate-y-1 ${
+                        index % 3 === 0 
+                          ? 'bg-blue-500/20 border-blue-400/50 text-blue-200 hover:bg-blue-500/30' 
+                          : index % 3 === 1
+                          ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-200 hover:bg-cyan-500/30'
+                          : 'bg-teal-500/20 border-teal-400/50 text-teal-200 hover:bg-teal-500/30'
+                      }`}
+                      style={{
+                        animationDelay: `${index * 0.2}s`,
+                        animation: 'fadeInUp 0.8s ease-out forwards'
+                      }}
+                    >
+                      <div className="flex items-center gap-2 justify-center">
+                        <Star className="w-4 h-4" />
+                        <span className="font-medium">{mood}</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+
+                {/* Central Play Button */}
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 -mt-8">
+                  <button className="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full border border-white/30 flex items-center justify-center hover:bg-white/30 transition-all duration-300 hover:scale-110">
+                    <Play className="w-8 h-8 text-white ml-1" fill="white" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Clusters */}
+      <div className="relative">
+        {/* North Coast Cluster */}
+        {northCoastExperiences.length > 0 && (
+          <ExperienceCluster
+            destination="north-coast"
+            experiences={northCoastExperiences}
+            onExperienceClick={handleExperienceClick}
+          />
+        )}
+
+        {/* Siwa Oasis Cluster */}
+        {siwaExperiences.length > 0 && (
+          <ExperienceCluster
+            destination="siwa-oasis"
+            experiences={siwaExperiences}
+            onExperienceClick={handleExperienceClick}
+          />
+        )}
+      </div>
+
+      {/* Floating Components */}
+      <FloatingMapToggle 
+        experiences={experiences}
+        onExperienceSelect={handleExperienceClick}
+      />
+
+      {/* Sticky Journey Builder Bar */}
+      {selectedExperiences.length > 0 && (
+        <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-gray-200 p-4 z-40">
+          <div className="container mx-auto flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <Badge variant="default" className="bg-blue-600">
+                {selectedExperiences.length} Selected
+              </Badge>
+              <span className="font-semibold text-gray-900">Total: ${totalSelectedPrice}</span>
+            </div>
+            <button className="px-8 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-full font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105">
+              Build My Journey
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Custom Animations */}
+      <style jsx>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
+    </div>
+  );
+}

@@ -112,13 +112,9 @@ export default function Footer() {
                 href="https://traveldigitalera.com/" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-travel-teal via-cyan-400 to-blue-500 text-white font-bold text-sm hover:scale-105 transform transition-all duration-300 hover:shadow-lg hover:shadow-travel-teal/30"
+                className="text-gray-400 hover:text-travel-teal transition-colors text-sm"
               >
-                <span className="relative z-10 bg-gradient-to-r from-yellow-300 to-orange-400 bg-clip-text text-transparent font-extrabold tracking-wide">
-                  Travel Digital Era
-                </span>
-                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-travel-teal via-cyan-400 to-blue-500 opacity-75 group-hover:opacity-100 transition-opacity duration-300 animate-pulse"></div>
-                <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-travel-teal to-blue-500 opacity-30 group-hover:opacity-50 blur-sm transition-all duration-300"></div>
+                Travel Digital Era
               </a>
             </div>
           </div>

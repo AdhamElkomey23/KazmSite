@@ -26,7 +26,7 @@ export default function NewExperiencesArchive() {
   const siwaExperiences = filteredExperiences.filter(exp => exp.destination === 'siwa-oasis');
 
   // Get mood tags for the animated cloud
-  const allMoods = [...new Set(experiences.flatMap(exp => exp.mood))];
+  const allMoods = Array.from(new Set(experiences.flatMap(exp => exp.mood)));
   const popularMoods = allMoods.slice(0, 8);
 
   const handleExperienceClick = (experience: Experience) => {
@@ -127,10 +127,6 @@ export default function NewExperiencesArchive() {
                           ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-200 hover:bg-cyan-500/30'
                           : 'bg-teal-500/20 border-teal-400/50 text-teal-200 hover:bg-teal-500/30'
                       }`}
-                      style={{
-                        animationDelay: `${index * 0.2}s`,
-                        animation: 'fadeInUp 0.8s ease-out forwards'
-                      }}
                     >
                       <div className="flex items-center gap-2 justify-center">
                         <Star className="w-4 h-4" />
@@ -163,13 +159,37 @@ export default function NewExperiencesArchive() {
           />
         )}
 
+        {/* Wavy Divider Transition */}
+        {northCoastExperiences.length > 0 && siwaExperiences.length > 0 && (
+          <div className="relative h-24 bg-gradient-to-r from-blue-100 via-cyan-100 to-amber-100 overflow-hidden">
+            <svg 
+              className="absolute inset-0 w-full h-full" 
+              viewBox="0 0 1200 120" 
+              preserveAspectRatio="none"
+            >
+              <path 
+                d="M0,60 C300,20 600,100 900,60 C1050,40 1150,80 1200,60 L1200,120 L0,120 Z" 
+                fill="currentColor" 
+                className="text-blue-100"
+              />
+              <path 
+                d="M0,80 C300,40 600,120 900,80 C1050,60 1150,100 1200,80 L1200,120 L0,120 Z" 
+                fill="currentColor" 
+                className="text-amber-100 opacity-70"
+              />
+            </svg>
+          </div>
+        )}
+
         {/* Siwa Oasis Cluster */}
         {siwaExperiences.length > 0 && (
-          <ExperienceCluster
-            destination="siwa-oasis"
-            experiences={siwaExperiences}
-            onExperienceClick={handleExperienceClick}
-          />
+          <div className="pt-16">
+            <ExperienceCluster
+              destination="siwa-oasis"
+              experiences={siwaExperiences}
+              onExperienceClick={handleExperienceClick}
+            />
+          </div>
         )}
       </div>
 
@@ -196,19 +216,7 @@ export default function NewExperiencesArchive() {
         </div>
       )}
 
-      {/* Custom Animations */}
-      <style jsx>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
+
     </div>
   );
 }

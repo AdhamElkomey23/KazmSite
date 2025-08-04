@@ -18,7 +18,7 @@ export function FloatingMapToggle({ experiences, onExperienceSelect }: FloatingM
       {/* Floating Toggle Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-blue-600 to-cyan-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+        className="fixed bottom-6 right-6 z-50 bg-white/90 backdrop-blur-md text-gray-700 p-4 rounded-full shadow-xl hover:shadow-2xl transform hover:scale-110 transition-all duration-300 border border-gray-200 hover:bg-white"
       >
         <MapPin className="w-6 h-6" />
       </button>

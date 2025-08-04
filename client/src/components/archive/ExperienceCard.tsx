@@ -22,11 +22,12 @@ interface Experience {
 
 interface ExperienceCardProps {
   experience: Experience;
-  onAddToCart: (experience: Experience) => void;
-  onMapView: (coords: [number, number]) => void;
+  onClick?: (experience: Experience) => void;
+  onAddToCart?: (experience: Experience) => void;
+  onMapView?: (coords: [number, number]) => void;
 }
 
-export default function ExperienceCard({ experience, onAddToCart, onMapView }: ExperienceCardProps) {
+export default function ExperienceCard({ experience, onClick, onAddToCart, onMapView }: ExperienceCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
@@ -40,12 +41,13 @@ export default function ExperienceCard({ experience, onAddToCart, onMapView }: E
 
   return (
     <div 
-      className={`group relative bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border-t-4 ${destinationColor}`}
+      className={`group relative bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border-t-4 ${destinationColor} h-full flex flex-col cursor-pointer`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
         setIsHovered(false);
         setIsVideoLoaded(false);
       }}
+      onClick={() => onClick?.(experience)}
     >
       {/* Media Container */}
       <div className="relative aspect-[4/3] overflow-hidden bg-gray-200">
@@ -88,7 +90,7 @@ export default function ExperienceCard({ experience, onAddToCart, onMapView }: E
       </div>
 
       {/* Content */}
-      <div className="p-6">
+      <div className="p-6 flex-1 flex flex-col justify-between">
         <h3 className="text-xl font-serif font-bold text-gray-900 mb-2 group-hover:text-travel-teal transition-colors">
           {experience.title}
         </h3>
@@ -130,7 +132,7 @@ export default function ExperienceCard({ experience, onAddToCart, onMapView }: E
             View Details
           </Link>
           <button
-            onClick={() => onMapView(experience.coords)}
+            onClick={() => onMapView?.(experience.coords)}
             className="p-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
             title="View on Map"
           >

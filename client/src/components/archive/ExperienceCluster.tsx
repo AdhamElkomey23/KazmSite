@@ -94,15 +94,15 @@ export function ExperienceCluster({ destination, experiences, onExperienceClick 
           </div>
         </div>
 
-        {/* Additional Experiences - Horizontal Scroll */}
+        {/* Additional Experiences - Proper Grid */}
         {regularExperiences.length > 2 && (
-          <div className="mt-12">
-            <h3 className={`text-2xl font-semibold ${config.textAccent} mb-6 font-serif`}>
+          <div className="mt-16">
+            <h3 className={`text-2xl font-semibold ${config.textAccent} mb-8 font-serif`}>
               More {config.title} Experiences
             </h3>
-            <div className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
               {regularExperiences.slice(2).map((experience) => (
-                <div key={experience.id} className="flex-none w-80 snap-start">
+                <div key={experience.id} className="min-h-[360px]">
                   <ExperienceCard 
                     experience={experience}
                     onClick={() => onExperienceClick?.(experience)}

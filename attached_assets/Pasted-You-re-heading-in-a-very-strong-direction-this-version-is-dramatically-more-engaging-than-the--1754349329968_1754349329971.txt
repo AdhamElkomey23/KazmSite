@@ -1,0 +1,120 @@
+You're heading in a very strong direction — this version is **dramatically more engaging** than the previous one. The hero is bold, the destination sections are visually separated, and the storytelling is starting to emerge. That said, there are a few **critical layout and UX problems** that need refinement.
+
+---
+
+## ✅ What’s Working Well
+
+| Element                  | What’s Good                                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| **Hero Section**         | Visually striking gradient, destination story tone is strong, mood filter UI is clean and clickable     |
+| **Split by Destination** | Clear narrative structure: North Coast (blue tones) vs Siwa (sand tones) works emotionally and visually |
+| **Large Feature Card**   | Great hierarchy — immediately draws attention to a key experience in each destination                   |
+| **Typography**           | Heading font choices are elegant and appropriate; you’re successfully blending editorial + travel vibes |
+| **Mood Filter Tags**     | Round buttons with icons and hierarchy are clear — this is UX you should keep                           |
+
+---
+
+## ❌ What Needs Fixing
+
+### 1. **Overlapping Cards (Siwa Grid)**
+
+**Issue**: Card overlap occurs in the Siwa section due to improper use of grid columns or a broken flex-wrap.
+
+**Fix**:
+
+* In the `More Siwa Oasis Experiences` section, make sure to wrap the cards in a `grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3` container.
+* Add `gap-6` and ensure `min-width: 0` on children if you're using flexbox inside the cards.
+
+```html
+<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+  {siwaExperiences.map(...)}
+</div>
+```
+
+---
+
+### 2. **Card Height Inconsistencies**
+
+**Issue**: Cards with short text are shrinking, causing misalignment and awkward whitespace.
+
+**Fix**:
+
+* Apply a consistent `min-h-[360px]` or `aspect-[3/4]` on cards.
+* Use `line-clamp-3` for titles/descriptions to equalize card depth.
+
+```css
+.card-body {
+  min-height: 360px;
+}
+```
+
+Or use Tailwind:
+
+```jsx
+<div className="h-full flex flex-col justify-between">
+  <p className="line-clamp-3 text-sm text-gray-600">description</p>
+</div>
+```
+
+---
+
+### 3. **Insufficient Padding Between Destination Blocks**
+
+**Issue**: The Siwa block begins immediately after the North Coast without breathing room, making the scroll feel abrupt.
+
+**Fix**:
+
+* Add `mt-24` or `pt-32` on the Siwa section.
+* Consider a **subtle wavy SVG divider** between the two — perhaps a wave → dune gradient transition.
+
+---
+
+### 4. **Mobile Overflow**
+
+**Issue**: Some card text and filters are likely overflowing or causing horizontal scroll on smaller viewports.
+
+**Fix**:
+
+* Ensure your parent containers use `overflow-x-hidden` on mobile.
+* Avoid fixed widths inside cards (`w-[350px]`) in favour of `w-full max-w-sm`.
+
+---
+
+### 5. **Map Toggle Button (Bottom Right)**
+
+**Issue**: The bottom-right map toggle overlaps with cards and floats awkwardly without context.
+
+**Fix**:
+
+* Make the map toggle **stick to the right edge of the screen with margin**, not hover over content:
+
+  ```jsx
+  <button className="fixed bottom-6 right-6 z-50 shadow-xl bg-white/80 backdrop-blur-md rounded-full p-3 hover:bg-saltlake transition">
+    🗺️ Map View
+  </button>
+  ```
+
+---
+
+## ✍️ Bonus Suggestions
+
+| Enhancement                                    | Why                                                                                                                     |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Animated reveal on scroll**                  | Use `gsap.from()` or `framer-motion` to fade cards in as they enter view — creates polish and reduces perceived clutter |
+| **Add hover shadows on cards**                 | Helps reinforce interactivity. `hover:shadow-xl` + `hover:-translate-y-1` adds depth                                    |
+| **Lazy-load images + preload videos on hover** | Optimizes performance. Use `react-lazy-load-image-component` or native `loading="lazy"`                                 |
+| **Add 'Curated by Soléi' badge**               | For signature experiences (e.g., Adrère Amellal, Spa Retreat) — adds prestige and UX anchor                             |
+
+---
+
+## 🧩 Final Take
+
+You’ve nailed the **direction**, but layout inconsistencies are killing the **execution polish**. Fix the spacing, align the cards, and refine the responsive grid — and this page will feel like it belongs in a top-tier luxury travel platform.
+
+Let me know if you want:
+
+* Tailwind layout code for the experience clusters
+* A Figma-style layout sketch
+* GSAP reveal animation setup
+
+I’d be happy to help refine this to premium-level finish.

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Calendar, Clock, Users, MapPin, Star, Play, Heart, Share2, Camera, Droplets, Leaf, Sparkles } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -11,14 +12,85 @@ import floatingSpringImage from '@assets/floating-in-spring_1753576589836.jpeg';
 export default function PremiumExperienceSingle() {
   const [selectedDate, setSelectedDate] = useState('');
   const [guests, setGuests] = useState(2);
+  const [selectedTime, setSelectedTime] = useState('morning');
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [scrollY, setScrollY] = useState(0);
+  const [isBooking, setIsBooking] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleBooking = async () => {
+    if (!selectedDate) {
+      toast({
+        title: "Please select a date",
+        description: "Choose your preferred date for the sacred experience.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsBooking(true);
+    
+    // Simulate booking process
+    try {
+      // Here you would normally make an API call to book the experience
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      toast({
+        title: "Booking Confirmed! ✨",
+        description: `Your Cleopatra Sacred Soak is confirmed for ${selectedDate} with ${guests} guest${guests > 1 ? 's' : ''}.`,
+      });
+      
+      // Reset form
+      setSelectedDate('');
+      setGuests(2);
+      setSelectedTime('morning');
+      
+    } catch (error) {
+      toast({
+        title: "Booking Failed",
+        description: "Something went wrong. Please try again or contact us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsBooking(false);
+    }
+  };
+
+  const handleAddToWishlist = () => {
+    toast({
+      title: "Added to Wishlist ❤️",
+      description: "Cleopatra Sacred Soak has been saved to your travel wishlist.",
+    });
+  };
+
+  const handleShare = () => {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Cleopatra Spring Sacred Soak - Soléi',
+        text: 'Discover this amazing sacred spring experience in Siwa Oasis',
+        url: window.location.href,
+      });
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+      toast({
+        title: "Link Copied",
+        description: "Experience link copied to clipboard for sharing.",
+      });
+    }
+  };
+
+  const handleAddToJourney = (experienceTitle: string) => {
+    toast({
+      title: "Added to Journey ✨",
+      description: `${experienceTitle} has been added to your travel itinerary.`,
+    });
+  };
 
   const experience = {
     title: "Cleopatra Spring Sacred Soak",
@@ -339,7 +411,12 @@ export default function PremiumExperienceSingle() {
                         <CardContent className="p-4">
                           <h3 className="font-semibold mb-2">{pairing.title}</h3>
                           <p className="text-gray-600 text-sm mb-3">{pairing.description}</p>
-                          <Button variant="outline" size="sm" className="w-full">
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="w-full"
+                            onClick={() => handleAddToJourney(pairing.title)}
+                          >
                             Add to Journey
                           </Button>
                         </CardContent>
@@ -395,26 +472,42 @@ export default function PremiumExperienceSingle() {
 
                       <div>
                         <label className="block text-sm font-medium mb-2">Preferred Time</label>
-                        <select className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                          <option>Morning Session (9:00 AM)</option>
-                          <option>Afternoon Session (2:00 PM)</option>
-                          <option>Sunset Session (5:30 PM)</option>
+                        <select 
+                          value={selectedTime}
+                          onChange={(e) => setSelectedTime(e.target.value)}
+                          className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        >
+                          <option value="morning">Morning Session (9:00 AM)</option>
+                          <option value="afternoon">Afternoon Session (2:00 PM)</option>
+                          <option value="sunset">Sunset Session (5:30 PM)</option>
                         </select>
                       </div>
                     </div>
 
                     <div className="space-y-3">
-                      <Button className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white py-3">
-                        Book Sacred Experience
+                      <Button 
+                        onClick={handleBooking}
+                        disabled={isBooking}
+                        className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white py-3"
+                      >
+                        {isBooking ? "Confirming..." : "Book Sacred Experience"}
                       </Button>
-                      <Button variant="outline" className="w-full">
+                      <Button 
+                        variant="outline" 
+                        className="w-full"
+                        onClick={handleAddToWishlist}
+                      >
                         <Heart className="w-4 h-4 mr-2" />
                         Add to Wishlist
                       </Button>
                     </div>
 
                     <div className="flex justify-center gap-4 mt-6 pt-6 border-t">
-                      <Button variant="ghost" size="sm">
+                      <Button 
+                        variant="ghost" 
+                        size="sm"
+                        onClick={handleShare}
+                      >
                         <Share2 className="w-4 h-4 mr-2" />
                         Share
                       </Button>
@@ -436,8 +529,12 @@ export default function PremiumExperienceSingle() {
               <div className="font-semibold">${experience.price} / person</div>
               <div className="text-sm text-gray-600">{experience.duration}</div>
             </div>
-            <Button className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white">
-              Book Now
+            <Button 
+              onClick={handleBooking}
+              disabled={isBooking}
+              className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white"
+            >
+              {isBooking ? "Booking..." : "Book Now"}
             </Button>
           </div>
         </div>

@@ -26,6 +26,7 @@ import NewExperiencesArchive from "@/pages/NewExperiencesArchive";
 import AdminLogin from "@/pages/admin-login";
 import AdminDashboard from "@/pages/admin-dashboard";
 import PageBuilderPage from "@/pages/page-builder";
+import PremiumExperienceSingle from "@/pages/premium-experience-single";
 import NotFound from "@/pages/not-found";
 
 // Scroll Restoration Component
@@ -69,6 +70,7 @@ function Router() {
         <Route path="/experience/sunset-sand-surfing" component={SunsetSandSurfing} />
         <Route path="/experience/cleopatra-spring-soak" component={CleopatraSpringRSoak} />
         <Route path="/experience/desert-breathwork-meditation" component={DesertBreathworkMeditation} />
+        <Route path="/experience/premium/cleopatra-sacred-soak" component={PremiumExperienceSingle} />
         <Route path="/admin/login" component={AdminLogin} />
         <Route path="/admin/dashboard" component={AdminDashboard} />
         <Route path="/admin/page-builder/:pageId" component={PageBuilderPage} />

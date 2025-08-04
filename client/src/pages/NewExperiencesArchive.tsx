@@ -6,6 +6,7 @@ import { ExperienceCluster } from "@/components/archive/ExperienceCluster";
 import { FloatingMapToggle } from "@/components/archive/FloatingMapToggle";
 import { TestimonialCard } from "@/components/archive/TestimonialCard";
 import { StickyNavBar } from "@/components/archive/StickyNavBar";
+import Layout from "@/components/layout/layout";
 import { Experience } from "@/types/experience";
 import experiencesData from "@/data/experiencesAll.json";
 
@@ -57,17 +58,18 @@ export default function NewExperiencesArchive() {
   }, 0);
 
   return (
-    <div className="min-h-screen">
-      {/* Sticky Navigation */}
-      <StickyNavBar
-        selectedMoods={selectedMoods}
-        onMoodToggle={handleMoodToggle}
-        popularMoods={popularMoods}
-        searchTerm={searchQuery}
-        onSearchChange={setSearchQuery}
-      />
-      {/* Dynamic Hero Section */}
-      <section className="relative min-h-[90vh] bg-gradient-to-br from-slate-900 via-blue-900 to-cyan-900 overflow-hidden">
+    <Layout>
+      <div className="min-h-screen">
+        {/* Sticky Navigation */}
+        <StickyNavBar
+          selectedMoods={selectedMoods}
+          onMoodToggle={handleMoodToggle}
+          popularMoods={popularMoods}
+          searchTerm={searchQuery}
+          onSearchChange={setSearchQuery}
+        />
+        {/* Dynamic Hero Section */}
+      <section className="relative min-h-[90vh] bg-gradient-to-br from-slate-900 via-blue-900 to-cyan-900 overflow-hidden pt-20">
         {/* Background Video/Animation Area */}
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-black/60 z-10"></div>
@@ -276,8 +278,7 @@ export default function NewExperiencesArchive() {
           </div>
         </div>
       )}
-
-
-    </div>
+      </div>
+    </Layout>
   );
 }

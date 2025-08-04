@@ -42,7 +42,7 @@ export function StickyNavBar({
   if (!isVisible) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-lg border-b border-gray-200 transition-all duration-300">
+    <div className="fixed top-16 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm shadow-lg border-b border-gray-200 transition-all duration-300">
       <div className="container mx-auto px-6 py-3">
         <div className="flex items-center justify-between gap-4">
           {/* Quick navigation */}

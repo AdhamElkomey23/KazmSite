@@ -48,7 +48,7 @@ export default function ExperienceCard({ experience, onAddToCart, onMapView }: E
       }}
     >
       {/* Media Container */}
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-[4/3] overflow-hidden bg-gray-200">
         {experience.type === 'video' && experience.video && isHovered ? (
           <video
             autoPlay
@@ -60,11 +60,17 @@ export default function ExperienceCard({ experience, onAddToCart, onMapView }: E
             <source src={experience.video} type="video/mp4" />
           </video>
         ) : (
-          <img
-            src={experience.img}
-            alt={experience.title}
+          <video
+            muted
+            preload="metadata"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
+            onLoadedMetadata={(e) => {
+              // Seek to a frame that shows content (1 second in)
+              e.currentTarget.currentTime = 1;
+            }}
+          >
+            <source src={experience.video || experience.img} type="video/mp4" />
+          </video>
         )}
 
         {/* Video Play Indicator */}

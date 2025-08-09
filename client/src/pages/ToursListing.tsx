@@ -11,18 +11,18 @@ import Layout from "@/components/layout/layout";
 import toursData from "@/data/tours.json";
 
 interface Tour {
-  id: string;
+  id: number;
   title: string;
+  subtitle?: string;
   duration: string;
-  days: number;
-  location: string;
-  style: string;
   priceFrom: number;
   currency: string;
-  short: string;
-  theme: string[];
-  img: string;
-  type?: string;
+  location: string;
+  category: string;
+  tags: string[];
+  image: string;
+  description: string;
+  highlights: string[];
   size: string;
 }
 
@@ -63,7 +63,10 @@ export default function ToursListing() {
     let filtered = toursData.slice();
     
     if (activeFilter !== "all") {
-      filtered = filtered.filter(tour => tour.theme.includes(activeFilter));
+      filtered = filtered.filter(tour => 
+        tour.tags.some(tag => tag.toLowerCase() === activeFilter.toLowerCase()) ||
+        tour.category.toLowerCase() === activeFilter.toLowerCase()
+      );
     }
     
     if (searchTerm.trim()) {
@@ -71,8 +74,9 @@ export default function ToursListing() {
       filtered = filtered.filter(tour => 
         tour.title.toLowerCase().includes(term) ||
         tour.location.toLowerCase().includes(term) ||
-        tour.style.toLowerCase().includes(term) ||
-        tour.short.toLowerCase().includes(term)
+        tour.category.toLowerCase().includes(term) ||
+        tour.description.toLowerCase().includes(term) ||
+        (tour.subtitle && tour.subtitle.toLowerCase().includes(term))
       );
     }
     
@@ -93,7 +97,7 @@ export default function ToursListing() {
     setEnquiryForm({
       ...enquiryForm,
       tour: tour.title,
-      days: tour.days.toString()
+      days: "1"
     });
     document.body.style.overflow = 'hidden';
   };
@@ -126,11 +130,11 @@ export default function ToursListing() {
   };
 
   const TileMedia = ({ tour }: { tour: Tour }) => {
-    if (tour.type === "video") {
+    if (tour.image.endsWith('.mp4')) {
       return (
         <video
           ref={(el) => {
-            if (el) videoRefs.current[tour.id] = el;
+            if (el) videoRefs.current[tour.id.toString()] = el;
           }}
           className="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-700 ease-out group-hover:scale-110"
           autoPlay
@@ -139,7 +143,7 @@ export default function ToursListing() {
           playsInline
           preload="metadata"
         >
-          <source src={tour.img} type="video/mp4" />
+          <source src={tour.image} type="video/mp4" />
         </video>
       );
     }
@@ -147,7 +151,7 @@ export default function ToursListing() {
     return (
       <div 
         className="absolute inset-0 w-full h-full bg-cover bg-center scale-105 transition-transform duration-700 ease-out group-hover:scale-110"
-        style={{ backgroundImage: `url(${tour.img})` }}
+        style={{ backgroundImage: `url(${tour.image})` }}
       />
     );
   };
@@ -213,17 +217,20 @@ export default function ToursListing() {
                 key={tour.id}
                 onClick={() => openModal(tour)}
                 className={`group relative overflow-hidden cursor-pointer outline-none border-0 text-left block ${
-                  tour.size === 'size-1' ? 'col-span-6' :
-                  tour.size === 'size-2' ? 'col-span-4' :
-                  tour.size === 'size-3' ? 'col-span-8' :
-                  'col-span-12'
+                  tour.size === 'small' ? 'col-span-4' :
+                  tour.size === 'medium' ? 'col-span-6' :
+                  tour.size === 'large' ? 'col-span-12' :
+                  'col-span-6'
                 } ${
-                  tour.size === 'size-4' ? 'min-h-80' : 'min-h-60'
+                  tour.size === 'small' ? 'min-h-64' :
+                  tour.size === 'medium' ? 'min-h-80' :
+                  tour.size === 'large' ? 'min-h-96' :
+                  'min-h-80'
                 } md:${
-                  tour.size === 'size-1' ? 'col-span-6' :
-                  tour.size === 'size-2' ? 'col-span-4' :
-                  tour.size === 'size-3' ? 'col-span-8' :
-                  'col-span-12'
+                  tour.size === 'small' ? 'col-span-4' :
+                  tour.size === 'medium' ? 'col-span-6' :
+                  tour.size === 'large' ? 'col-span-12' :
+                  'col-span-6'
                 } sm:col-span-6 xs:col-span-12`}
                 style={{ 
                   borderRadius: '22px',
@@ -241,7 +248,7 @@ export default function ToursListing() {
                 {/* Labels */}
                 <div className="absolute left-4 top-3.5 z-10 flex gap-2 items-center">
                   <Badge className="bg-white/80 text-slate-700 px-2.5 py-1.5 rounded-full text-xs backdrop-blur-sm">
-                    {tour.style}
+                    {tour.category}
                   </Badge>
                   <Badge className="bg-white/80 text-slate-700 px-2.5 py-1.5 rounded-full text-xs backdrop-blur-sm">
                     {tour.location}
@@ -249,11 +256,16 @@ export default function ToursListing() {
                 </div>
                 
                 {/* Content */}
-                <div className="absolute left-4.5 right-4.5 bottom-4 z-10 text-white">
-                  <h3 className="text-xl md:text-2xl lg:text-3xl font-bold leading-tight mb-1.5 text-shadow-lg pl-1">
+                <div className="absolute left-6 right-6 bottom-6 z-10 text-white">
+                  <h3 className="text-xl md:text-2xl lg:text-3xl font-bold leading-tight mb-1 text-shadow-lg">
                     {tour.title}
                   </h3>
-                  <div className="flex gap-3 opacity-90 text-sm pl-1">
+                  {tour.subtitle && (
+                    <h4 className="text-sm md:text-base lg:text-lg opacity-90 mb-2 text-shadow-lg">
+                      {tour.subtitle}
+                    </h4>
+                  )}
+                  <div className="flex gap-3 opacity-90 text-sm">
                     <span>{tour.duration}</span>
                     <span>From {formatPrice(tour.priceFrom, tour.currency)}</span>
                   </div>
@@ -290,7 +302,7 @@ export default function ToursListing() {
               
               {/* Media */}
               <div className="md:col-span-3 min-h-80 relative overflow-hidden">
-                {selectedTour.type === "video" ? (
+                {selectedTour.image.endsWith('.mp4') ? (
                   <video
                     className="w-full h-full object-cover"
                     autoPlay
@@ -298,12 +310,12 @@ export default function ToursListing() {
                     loop
                     playsInline
                   >
-                    <source src={selectedTour.img} type="video/mp4" />
+                    <source src={selectedTour.image} type="video/mp4" />
                   </video>
                 ) : (
                   <div 
                     className="w-full h-full bg-cover bg-center"
-                    style={{ backgroundImage: `url(${selectedTour.img})` }}
+                    style={{ backgroundImage: `url(${selectedTour.image})` }}
                   />
                 )}
               </div>
@@ -316,8 +328,13 @@ export default function ToursListing() {
                 <h2 className="text-2xl md:text-3xl font-bold mb-1.5 leading-tight">
                   {selectedTour.title}
                 </h2>
+                {selectedTour.subtitle && (
+                  <h3 className="text-lg font-medium text-gray-700 mb-2">
+                    {selectedTour.subtitle}
+                  </h3>
+                )}
                 <p className="text-gray-600 text-sm leading-relaxed mb-3">
-                  {selectedTour.short}
+                  {selectedTour.description}
                 </p>
                 
                 <div className="grid grid-cols-3 gap-2 my-3.5">
@@ -325,7 +342,7 @@ export default function ToursListing() {
                     {selectedTour.duration}
                   </div>
                   <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">
-                    {selectedTour.style}
+                    {selectedTour.category}
                   </div>
                   <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">
                     {selectedTour.location}

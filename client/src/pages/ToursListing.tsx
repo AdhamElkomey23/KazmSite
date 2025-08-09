@@ -162,7 +162,7 @@ export default function ToursListing() {
         background: 'linear-gradient(180deg, #fff, #F7F5F2)',
         fontFamily: "'Poppins', system-ui, -apple-system, sans-serif"
       }}>
-        <div className="max-w-7xl mx-auto px-5 py-7 pb-20">
+        <div className="max-w-7xl mx-auto px-5 pt-24 pb-20">
           {/* Header */}
           <header className="flex items-center justify-between gap-4 mb-6 flex-wrap">
             <div className="flex items-center gap-3">

@@ -250,10 +250,10 @@ export default function ToursListing() {
                 
                 {/* Content */}
                 <div className="absolute left-4.5 right-4.5 bottom-4 z-10 text-white">
-                  <h3 className="text-xl md:text-2xl lg:text-3xl font-bold leading-tight mb-1.5 text-shadow-lg">
+                  <h3 className="text-xl md:text-2xl lg:text-3xl font-bold leading-tight mb-1.5 text-shadow-lg pl-1">
                     {tour.title}
                   </h3>
-                  <div className="flex gap-3 opacity-90 text-sm">
+                  <div className="flex gap-3 opacity-90 text-sm pl-1">
                     <span>{tour.duration}</span>
                     <span>From {formatPrice(tour.priceFrom, tour.currency)}</span>
                   </div>

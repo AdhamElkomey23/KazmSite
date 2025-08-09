@@ -48,7 +48,8 @@ export default function NewExperiencesArchive() {
       'cleopatra-spring-soak': '/experience/cleopatra-spring-soak', 
       'desert-breathwork-meditation': '/experience/desert-breathwork-meditation',
       'sleeping-under-stars': '/experience/sleeping-under-stars',
-      'salt-lake-float-therapy': '/experience/salt-lake-float-therapy'
+      'salt-lake-float-therapy': '/experience/salt-lake-float-therapy',
+      'sunset-horseback-ride': '/experience/sunset-horseback-ride'
     };
 
     const route = experienceRoutes[experience.slug];

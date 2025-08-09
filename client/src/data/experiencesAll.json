@@ -216,5 +216,22 @@
     "bestMonths": ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
     "coords": [25.5197, 29.2030],
     "slug": "sleeping-under-stars"
+  },
+  {
+    "id": "siwa-sunset-horseback-ride",
+    "title": "Sunset Horseback Ride",
+    "destination": "siwa-oasis",
+    "category": "Romance & Adventure",
+    "mood": ["Romance", "Adventure", "Eco"],
+    "price": 95,
+    "img": "/attached_assets/sunset-horse riding_1754739000614.jpg",
+    "video": "",
+    "type": "image",
+    "summary": "A private horseback ride at sunset in Siwa is pure desert poetry.",
+    "description": "Your journey begins beneath the swaying palms, where the scent of date trees mingles with the warm desert breeze. As you ride out of the oasis, the golden light softens, and the horizon begins to glow with the colours of an approaching sunset. The world around you feels still—except for the rhythmic sound of your horse's hooves on the sand and the gentle swish of its tail. Soon, the open desert unfolds before you, a vast canvas of rippling dunes and shimmering salt lakes. Your guide, an expert horseman, leads you to hidden vantage points where the setting sun spills molten gold across the sands. In the distance, the silhouette of a galloping Arabian horse captures the spirit of freedom that defines Siwa. As twilight deepens, you ride alongside your partner or alone with your thoughts, the desert painted in hues of amber, rose, and violet. The first stars begin to appear, and the air cools, wrapping you in the serenity only the desert can offer. It's not just a ride—it's an intimate, timeless moment where you feel a profound connection to the land, the horse beneath you, and the person beside you.",
+    "duration": "2.5 hrs",
+    "bestMonths": ["Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May"],
+    "coords": [25.5197, 29.2030],
+    "slug": "sunset-horseback-ride"
   }
 ]

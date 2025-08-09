@@ -240,7 +240,7 @@ export default function CleopatraSpringRSoak() {
               <Button 
                 size="lg"
                 variant="outline"
-                className="border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 text-lg font-semibold rounded-full shadow-lg transition-all duration-300"
+                className="border-white bg-white/10 text-white hover:bg-white hover:text-gray-900 px-8 py-4 text-lg font-semibold rounded-full shadow-lg transition-all duration-300 backdrop-blur-sm"
                 onClick={() => document.getElementById('details')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Learn More

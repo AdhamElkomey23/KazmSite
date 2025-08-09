@@ -289,7 +289,7 @@ export default function ToursListing() {
             <div className="absolute inset-0 bg-black/35" onClick={closeModal} />
             
             <div 
-              className="relative z-10 w-full max-w-4xl bg-white overflow-hidden grid grid-cols-1 md:grid-cols-5 min-h-[440px]"
+              className="relative z-10 w-full max-w-5xl bg-white overflow-hidden grid grid-cols-1 md:grid-cols-5 min-h-[500px]"
               style={{ borderRadius: '28px', boxShadow: '0 6px 30px rgba(0,0,0,.12)' }}
             >
               <Button
@@ -321,7 +321,7 @@ export default function ToursListing() {
               </div>
               
               {/* Content */}
-              <div className="md:col-span-2 p-5.5">
+              <div className="md:col-span-2 p-6">
                 <div className="text-orange-500 text-xs font-bold tracking-wider uppercase mb-1.5">
                   Tailor‑Made Egypt
                 </div>
@@ -333,9 +333,24 @@ export default function ToursListing() {
                     {selectedTour.subtitle}
                   </h3>
                 )}
-                <p className="text-gray-600 text-sm leading-relaxed mb-3">
+                <p className="text-gray-600 text-sm leading-relaxed mb-4">
                   {selectedTour.description}
                 </p>
+
+                {/* Highlights */}
+                {selectedTour.highlights && selectedTour.highlights.length > 0 && (
+                  <div className="mb-4">
+                    <h4 className="text-sm font-semibold text-gray-800 mb-2">Experience Highlights:</h4>
+                    <ul className="space-y-1">
+                      {selectedTour.highlights.map((highlight, index) => (
+                        <li key={index} className="text-xs text-gray-600 flex items-start">
+                          <span className="text-orange-500 mr-2">•</span>
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 
                 <div className="grid grid-cols-3 gap-2 my-3.5">
                   <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">

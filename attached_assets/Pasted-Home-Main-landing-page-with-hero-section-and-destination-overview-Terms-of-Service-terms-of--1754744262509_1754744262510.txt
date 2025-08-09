@@ -1,0 +1,36 @@
+Home (/) - Main landing page with hero section and destination overview
+Terms of Service (/terms-of-service) - Legal terms page
+Not Found (404 page) - Error page for invalid routes
+Destination Pages
+North Coast (/north-coast) - Mediterranean luxury destination page
+Siwa Sanctuary (/siwa-sanctuary) - Desert oasis destination page
+Siwa Sanctuary Simple (alternative version)
+Hotel Pages (9 hotels total)
+Adrere Amellal (/hotel/adrere-amellal) - Luxury eco-lodge
+Taziry Ecolodge (/hotel/taziry-ecolodge) - Sustainable retreat
+Siwa Shali Resort (/hotel/siwa-shali-resort) - Heritage resort
+Soléi Old Town (/hotel/solei-old-town) - Boutique heritage hotel
+Soléi Royal (/hotel/solei-royal) - Luxury accommodation
+Talist Siwa (/hotel/talist-siwa) - Traditional lodge
+Azad Siwa Hotel (/hotel/azad-siwa-hotel) - Boutique oasis comfort
+Ghaliet Ecolodge Spa (/hotel/ghaliet-ecolodge-spa) - Holistic retreat
+Grand Siwa Lodge (created but not routed yet)
+Experience Pages (8 individual experiences)
+Salt Lake Float Therapy (/experience/salt-lake-float-therapy)
+Sunset Sand Surfing (/experience/sunset-sand-surfing)
+Cleopatra Spring Soak (/experience/cleopatra-spring-soak)
+Desert Breathwork Meditation (/experience/desert-breathwork-meditation)
+Sleeping Under Stars (/experience/sleeping-under-stars)
+Sunset Horseback Ride (/experience/sunset-horseback-ride)
+Desert Stargazing Experience (/experience/desert-stargazing-experience)
+Flamingo Watching Experience (/experience/flamingo-watching-experience)
+Archive & Listing Pages
+Experiences Archive (/experiences) - Original experiences listing
+New Experiences Archive (/experiences-new) - Updated experiences marketplace
+Tours Listing (/tours) - Magazine-style tours with authentic Siwa content
+Premium Experience Pages
+Premium Experience Single (/experience/premium/cleopatra-sacred-soak) - Template for premium experiences
+Admin Pages
+Admin Login (/admin/login) - Administrative login
+Admin Dashboard (/admin/dashboard) - Content management system
+Page Builder (/admin/page-builder/:pageId) - Visual page editor (Elementor-style)

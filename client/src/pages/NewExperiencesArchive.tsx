@@ -49,7 +49,8 @@ export default function NewExperiencesArchive() {
       'desert-breathwork-meditation': '/experience/desert-breathwork-meditation',
       'sleeping-under-stars': '/experience/sleeping-under-stars',
       'salt-lake-float-therapy': '/experience/salt-lake-float-therapy',
-      'sunset-horseback-ride': '/experience/sunset-horseback-ride'
+      'sunset-horseback-ride': '/experience/sunset-horseback-ride',
+      'desert-stargazing-experience': '/experience/desert-stargazing-experience'
     };
 
     const route = experienceRoutes[experience.slug];

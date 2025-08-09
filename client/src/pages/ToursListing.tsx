@@ -3,8 +3,6 @@ import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import Layout from "@/components/layout/layout";
@@ -14,29 +12,29 @@ interface Tour {
   id: number;
   title: string;
   subtitle?: string;
+  description: string;
+  highlights: string[];
   duration: string;
   priceFrom: number;
   currency: string;
-  location: string;
   category: string;
-  tags: string[];
+  location: string;
   image: string;
-  description: string;
-  highlights: string[];
-  size: string;
+  size: "small" | "medium" | "large";
 }
 
 export default function ToursListing() {
-  const [filteredTours, setFilteredTours] = useState<Tour[]>(toursData);
-  const [activeFilter, setActiveFilter] = useState("all");
+  const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState("");
+  const [activeFilter, setActiveFilter] = useState("all");
   const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [showEnquiryForm, setShowEnquiryForm] = useState(false);
+  const videoRefs = useRef<{ [key: string]: HTMLVideoElement }>({});
+  
   const [enquiryForm, setEnquiryForm] = useState({
     tour: "",
     date: "",
-    days: "",
     adults: "2",
     children: "0",
     name: "",
@@ -44,50 +42,30 @@ export default function ToursListing() {
     phone: "",
     notes: ""
   });
-  const videoRefs = useRef<{ [key: string]: HTMLVideoElement }>({});
-  const { toast } = useToast();
+
+  const tours: Tour[] = toursData as Tour[];
 
   const filters = [
     { id: "all", label: "All" },
-    { id: "culture", label: "Culture" },
-    { id: "desert", label: "Desert" },
-    { id: "redsea", label: "Red Sea" },
-    { id: "family", label: "Family" }
+    { id: "Culture", label: "Culture" },
+    { id: "Desert", label: "Desert" },
+    { id: "Wellness", label: "Wellness" },
+    { id: "Adventure", label: "Adventure" }
   ];
 
-  useEffect(() => {
-    applyFilters();
-  }, [activeFilter, searchTerm]);
-
-  const applyFilters = () => {
-    let filtered = toursData.slice();
+  const filteredTours = tours.filter(tour => {
+    const matchesSearch = searchTerm === "" || 
+      tour.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      tour.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      tour.category.toLowerCase().includes(searchTerm.toLowerCase());
     
-    if (activeFilter !== "all") {
-      filtered = filtered.filter(tour => 
-        tour.tags.some(tag => tag.toLowerCase() === activeFilter.toLowerCase()) ||
-        tour.category.toLowerCase() === activeFilter.toLowerCase()
-      );
-    }
+    const matchesFilter = activeFilter === "all" || tour.category === activeFilter;
     
-    if (searchTerm.trim()) {
-      const term = searchTerm.toLowerCase();
-      filtered = filtered.filter(tour => 
-        tour.title.toLowerCase().includes(term) ||
-        tour.location.toLowerCase().includes(term) ||
-        tour.category.toLowerCase().includes(term) ||
-        tour.description.toLowerCase().includes(term) ||
-        (tour.subtitle && tour.subtitle.toLowerCase().includes(term))
-      );
-    }
-    
-    setFilteredTours(filtered);
-  };
+    return matchesSearch && matchesFilter;
+  });
 
   const formatPrice = (price: number, currency: string) => {
-    return new Intl.NumberFormat(undefined, {
-      style: 'currency',
-      currency: currency
-    }).format(price);
+    return `${currency}${price.toFixed(2)}`;
   };
 
   const openModal = (tour: Tour) => {
@@ -95,31 +73,33 @@ export default function ToursListing() {
     setIsModalOpen(true);
     setShowEnquiryForm(false);
     setEnquiryForm({
-      ...enquiryForm,
       tour: tour.title,
-      days: "1"
+      date: "",
+      adults: "2",
+      children: "0",
+      name: "",
+      email: "",
+      phone: "",
+      notes: ""
     });
-    document.body.style.overflow = 'hidden';
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
     setSelectedTour(null);
     setShowEnquiryForm(false);
-    document.body.style.overflow = '';
   };
 
   const handleEnquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
       title: "Enquiry Sent!",
-      description: "Thank you for your interest. We'll get back to you within 24 hours.",
+      description: `Thank you for your interest in "${enquiryForm.tour}". We'll be in touch soon.`,
     });
-    closeModal();
+    setShowEnquiryForm(false);
     setEnquiryForm({
       tour: "",
       date: "",
-      days: "",
       adults: "2",
       children: "0",
       name: "",
@@ -226,31 +206,24 @@ export default function ToursListing() {
                   tour.size === 'medium' ? 'min-h-80' :
                   tour.size === 'large' ? 'min-h-96' :
                   'min-h-80'
-                } md:${
-                  tour.size === 'small' ? 'col-span-4' :
-                  tour.size === 'medium' ? 'col-span-6' :
-                  tour.size === 'large' ? 'col-span-12' :
-                  'col-span-6'
-                } sm:col-span-6 xs:col-span-12`}
+                }`}
                 style={{ 
-                  borderRadius: '22px',
-                  background: '#ddd',
-                  isolation: 'isolate'
+                  borderRadius: '24px',
+                  background: 'linear-gradient(135deg, rgba(0,0,0,0.15), rgba(0,0,0,0.25))',
+                  boxShadow: '0 4px 20px rgba(0,0,0,0.08)'
                 }}
-                aria-label={`${tour.title}: quick view`}
               >
-                {/* Media */}
                 <TileMedia tour={tour} />
                 
-                {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 
-                {/* Labels */}
-                <div className="absolute left-4 top-3.5 z-10 flex gap-2 items-center">
-                  <Badge className="bg-white/80 text-slate-700 px-2.5 py-1.5 rounded-full text-xs backdrop-blur-sm">
+                {/* Category Badge */}
+                <div className="absolute top-4 left-4 z-10">
+                  <Badge variant="secondary" className="bg-white/90 text-gray-800 text-xs px-2 py-1">
                     {tour.category}
                   </Badge>
-                  <Badge className="bg-white/80 text-slate-700 px-2.5 py-1.5 rounded-full text-xs backdrop-blur-sm">
+                  <Badge variant="secondary" className="bg-white/90 text-gray-800 text-xs px-2 py-1 ml-2">
                     {tour.location}
                   </Badge>
                 </div>
@@ -289,7 +262,7 @@ export default function ToursListing() {
             <div className="absolute inset-0 bg-black/35" onClick={closeModal} />
             
             <div 
-              className="relative z-10 w-full max-w-5xl bg-white overflow-hidden grid grid-cols-1 md:grid-cols-5 min-h-[500px]"
+              className="relative z-10 w-full max-w-5xl bg-white overflow-hidden grid grid-cols-1 md:grid-cols-5 min-h-[500px] max-h-[90vh]"
               style={{ borderRadius: '28px', boxShadow: '0 6px 30px rgba(0,0,0,.12)' }}
             >
               <Button
@@ -321,7 +294,7 @@ export default function ToursListing() {
               </div>
               
               {/* Content */}
-              <div className="md:col-span-2 p-6">
+              <div className="md:col-span-2 p-6 overflow-y-auto">
                 <div className="text-orange-500 text-xs font-bold tracking-wider uppercase mb-1.5">
                   Tailor‑Made Egypt
                 </div>
@@ -382,7 +355,7 @@ export default function ToursListing() {
                 
                 {/* Enquiry Form */}
                 {showEnquiryForm && (
-                  <div className="border-t border-dashed border-gray-200 pt-4 mt-3.5">
+                  <div className="border-t border-dashed border-gray-200 pt-4 mt-3.5 max-h-60 overflow-y-auto">
                     <form onSubmit={handleEnquirySubmit} className="space-y-3">
                       <div className="grid grid-cols-2 gap-2.5">
                         <div>
@@ -391,7 +364,7 @@ export default function ToursListing() {
                             id="tour"
                             value={enquiryForm.tour}
                             readOnly
-                            className="text-sm"
+                            className="text-sm bg-gray-50"
                           />
                         </div>
                         <div>
@@ -462,10 +435,9 @@ export default function ToursListing() {
                       </div>
                       
                       <div>
-                        <Label htmlFor="phone" className="text-xs text-gray-600 mb-1.5 block">Phone</Label>
+                        <Label htmlFor="phone" className="text-xs text-gray-600 mb-1.5 block">Phone (optional)</Label>
                         <Input 
                           id="phone"
-                          type="tel"
                           value={enquiryForm.phone}
                           onChange={(e) => setEnquiryForm({...enquiryForm, phone: e.target.value})}
                           placeholder="+1 555 123 4567"
@@ -475,22 +447,32 @@ export default function ToursListing() {
                       
                       <div>
                         <Label htmlFor="notes" className="text-xs text-gray-600 mb-1.5 block">Notes (optional)</Label>
-                        <Textarea 
+                        <textarea 
                           id="notes"
                           value={enquiryForm.notes}
                           onChange={(e) => setEnquiryForm({...enquiryForm, notes: e.target.value})}
-                          placeholder="Tell us about special interests, hotel class, dietary needs…"
+                          placeholder="Tell us about special interests, hotel class, dietary needs..."
                           rows={3}
-                          className="text-sm"
+                          className="w-full p-3 border border-gray-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20 resize-none"
                         />
                       </div>
                       
-                      <Button 
-                        type="submit"
-                        className="w-full bg-orange-500 hover:bg-orange-600 text-white py-2.5 rounded-xl text-sm font-medium"
-                      >
-                        Submit Enquiry
-                      </Button>
+                      <div className="flex gap-3 pt-2">
+                        <Button 
+                          type="button"
+                          variant="outline"
+                          onClick={() => setShowEnquiryForm(false)}
+                          className="flex-1 rounded-xl"
+                        >
+                          Cancel
+                        </Button>
+                        <Button 
+                          type="submit"
+                          className="flex-1 bg-orange-500 hover:bg-orange-600 text-white rounded-xl"
+                        >
+                          Send Enquiry
+                        </Button>
+                      </div>
                     </form>
                   </div>
                 )}

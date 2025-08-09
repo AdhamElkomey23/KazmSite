@@ -1,0 +1,472 @@
+import { useState, useEffect, useRef } from "react";
+import { Search, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import Layout from "@/components/layout/layout";
+import toursData from "@/data/tours.json";
+
+interface Tour {
+  id: string;
+  title: string;
+  duration: string;
+  days: number;
+  location: string;
+  style: string;
+  priceFrom: number;
+  currency: string;
+  short: string;
+  theme: string[];
+  img: string;
+  type?: string;
+  size: string;
+}
+
+export default function ToursListing() {
+  const [filteredTours, setFilteredTours] = useState<Tour[]>(toursData);
+  const [activeFilter, setActiveFilter] = useState("all");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [showEnquiryForm, setShowEnquiryForm] = useState(false);
+  const [enquiryForm, setEnquiryForm] = useState({
+    tour: "",
+    date: "",
+    days: "",
+    adults: "2",
+    children: "0",
+    name: "",
+    email: "",
+    phone: "",
+    notes: ""
+  });
+  const videoRefs = useRef<{ [key: string]: HTMLVideoElement }>({});
+  const { toast } = useToast();
+
+  const filters = [
+    { id: "all", label: "All" },
+    { id: "culture", label: "Culture" },
+    { id: "desert", label: "Desert" },
+    { id: "redsea", label: "Red Sea" },
+    { id: "family", label: "Family" }
+  ];
+
+  useEffect(() => {
+    applyFilters();
+  }, [activeFilter, searchTerm]);
+
+  const applyFilters = () => {
+    let filtered = toursData.slice();
+    
+    if (activeFilter !== "all") {
+      filtered = filtered.filter(tour => tour.theme.includes(activeFilter));
+    }
+    
+    if (searchTerm.trim()) {
+      const term = searchTerm.toLowerCase();
+      filtered = filtered.filter(tour => 
+        tour.title.toLowerCase().includes(term) ||
+        tour.location.toLowerCase().includes(term) ||
+        tour.style.toLowerCase().includes(term) ||
+        tour.short.toLowerCase().includes(term)
+      );
+    }
+    
+    setFilteredTours(filtered);
+  };
+
+  const formatPrice = (price: number, currency: string) => {
+    return new Intl.NumberFormat(undefined, {
+      style: 'currency',
+      currency: currency
+    }).format(price);
+  };
+
+  const openModal = (tour: Tour) => {
+    setSelectedTour(tour);
+    setIsModalOpen(true);
+    setShowEnquiryForm(false);
+    setEnquiryForm({
+      ...enquiryForm,
+      tour: tour.title,
+      days: tour.days.toString()
+    });
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedTour(null);
+    setShowEnquiryForm(false);
+    document.body.style.overflow = '';
+  };
+
+  const handleEnquirySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast({
+      title: "Enquiry Sent!",
+      description: "Thank you for your interest. We'll get back to you within 24 hours.",
+    });
+    closeModal();
+    setEnquiryForm({
+      tour: "",
+      date: "",
+      days: "",
+      adults: "2",
+      children: "0",
+      name: "",
+      email: "",
+      phone: "",
+      notes: ""
+    });
+  };
+
+  const TileMedia = ({ tour }: { tour: Tour }) => {
+    if (tour.type === "video") {
+      return (
+        <video
+          ref={(el) => {
+            if (el) videoRefs.current[tour.id] = el;
+          }}
+          className="absolute inset-0 w-full h-full object-cover scale-105 transition-transform duration-700 ease-out group-hover:scale-110"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        >
+          <source src={tour.img} type="video/mp4" />
+        </video>
+      );
+    }
+    
+    return (
+      <div 
+        className="absolute inset-0 w-full h-full bg-cover bg-center scale-105 transition-transform duration-700 ease-out group-hover:scale-110"
+        style={{ backgroundImage: `url(${tour.img})` }}
+      />
+    );
+  };
+
+  return (
+    <Layout>
+      <div className="min-h-screen" style={{ 
+        background: 'linear-gradient(180deg, #fff, #F7F5F2)',
+        fontFamily: "'Poppins', system-ui, -apple-system, sans-serif"
+      }}>
+        <div className="max-w-7xl mx-auto px-5 py-7 pb-20">
+          {/* Header */}
+          <header className="flex items-center justify-between gap-4 mb-6 flex-wrap">
+            <div className="flex items-center gap-3">
+              <div 
+                className="w-9 h-9 rounded-xl flex-shrink-0"
+                style={{ 
+                  background: '#DC834E',
+                  boxShadow: 'inset 0 0 0 6px #fff'
+                }}
+              />
+              <div className="font-bold text-lg tracking-wide" style={{ color: '#202F59' }}>
+                Soléi • Hand‑crafted Tours
+              </div>
+            </div>
+            
+            <div className="flex gap-3 flex-wrap items-center">
+              {/* Search */}
+              <div className="relative flex items-center">
+                <Search className="absolute left-3 w-4 h-4 opacity-60" />
+                <Input
+                  type="search"
+                  placeholder="Search tours, cities, themes…"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-10 pr-4 py-2.5 w-60 rounded-full border-gray-200 focus:border-orange-400 focus:ring-orange-400/20"
+                />
+              </div>
+              
+              {/* Filter Chips */}
+              {filters.map((filter) => (
+                <Button
+                  key={filter.id}
+                  variant="outline"
+                  size="sm"
+                  className={`rounded-full px-3 py-2 text-sm transition-all duration-200 ${
+                    activeFilter === filter.id
+                      ? 'bg-orange-500 text-white border-transparent shadow-lg shadow-orange-500/25'
+                      : 'bg-white border-gray-200 text-gray-700 hover:border-orange-400 hover:shadow-lg hover:shadow-orange-500/15'
+                  }`}
+                  onClick={() => setActiveFilter(filter.id)}
+                >
+                  {filter.label}
+                </Button>
+              ))}
+            </div>
+          </header>
+
+          {/* Tours Grid */}
+          <section className="grid grid-cols-12 gap-3.5 mt-4">
+            {filteredTours.map((tour) => (
+              <button
+                key={tour.id}
+                onClick={() => openModal(tour)}
+                className={`group relative overflow-hidden cursor-pointer outline-none border-0 text-left block ${
+                  tour.size === 'size-1' ? 'col-span-6' :
+                  tour.size === 'size-2' ? 'col-span-4' :
+                  tour.size === 'size-3' ? 'col-span-8' :
+                  'col-span-12'
+                } ${
+                  tour.size === 'size-4' ? 'min-h-80' : 'min-h-60'
+                } md:${
+                  tour.size === 'size-1' ? 'col-span-6' :
+                  tour.size === 'size-2' ? 'col-span-4' :
+                  tour.size === 'size-3' ? 'col-span-8' :
+                  'col-span-12'
+                } sm:col-span-6 xs:col-span-12`}
+                style={{ 
+                  borderRadius: '22px',
+                  background: '#ddd',
+                  isolation: 'isolate'
+                }}
+                aria-label={`${tour.title}: quick view`}
+              >
+                {/* Media */}
+                <TileMedia tour={tour} />
+                
+                {/* Overlay Gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                
+                {/* Labels */}
+                <div className="absolute left-4 top-3.5 z-10 flex gap-2 items-center">
+                  <Badge className="bg-white/80 text-slate-700 px-2.5 py-1.5 rounded-full text-xs backdrop-blur-sm">
+                    {tour.style}
+                  </Badge>
+                  <Badge className="bg-white/80 text-slate-700 px-2.5 py-1.5 rounded-full text-xs backdrop-blur-sm">
+                    {tour.location}
+                  </Badge>
+                </div>
+                
+                {/* Content */}
+                <div className="absolute left-4.5 right-4.5 bottom-4 z-10 text-white">
+                  <h3 className="text-xl md:text-2xl lg:text-3xl font-bold leading-tight mb-1.5 text-shadow-lg">
+                    {tour.title}
+                  </h3>
+                  <div className="flex gap-3 opacity-90 text-sm">
+                    <span>{tour.duration}</span>
+                    <span>From {formatPrice(tour.priceFrom, tour.currency)}</span>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </section>
+
+          <div className="mt-6 text-xs text-gray-500 text-center">
+            Click any tour to see a quick pop‑up with price and a short description. Send an enquiry in seconds—no separate pages.
+          </div>
+        </div>
+
+        {/* Modal */}
+        {isModalOpen && selectedTour && (
+          <div 
+            className="fixed inset-0 flex items-center justify-center p-5 z-50"
+            style={{ backdropFilter: 'blur(6px)' }}
+            onClick={(e) => e.target === e.currentTarget && closeModal()}
+          >
+            <div className="absolute inset-0 bg-black/35" onClick={closeModal} />
+            
+            <div 
+              className="relative z-10 w-full max-w-4xl bg-white overflow-hidden grid grid-cols-1 md:grid-cols-5 min-h-[440px]"
+              style={{ borderRadius: '28px', boxShadow: '0 6px 30px rgba(0,0,0,.12)' }}
+            >
+              <Button
+                onClick={closeModal}
+                className="absolute top-2.5 right-2.5 z-20 w-9 h-9 rounded-full bg-white border border-gray-200 hover:bg-gray-50 p-0"
+                aria-label="Close"
+              >
+                <X className="w-4.5 h-4.5" />
+              </Button>
+              
+              {/* Media */}
+              <div className="md:col-span-3 min-h-80 relative overflow-hidden">
+                {selectedTour.type === "video" ? (
+                  <video
+                    className="w-full h-full object-cover"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                  >
+                    <source src={selectedTour.img} type="video/mp4" />
+                  </video>
+                ) : (
+                  <div 
+                    className="w-full h-full bg-cover bg-center"
+                    style={{ backgroundImage: `url(${selectedTour.img})` }}
+                  />
+                )}
+              </div>
+              
+              {/* Content */}
+              <div className="md:col-span-2 p-5.5">
+                <div className="text-orange-500 text-xs font-bold tracking-wider uppercase mb-1.5">
+                  Tailor‑Made Egypt
+                </div>
+                <h2 className="text-2xl md:text-3xl font-bold mb-1.5 leading-tight">
+                  {selectedTour.title}
+                </h2>
+                <p className="text-gray-600 text-sm leading-relaxed mb-3">
+                  {selectedTour.short}
+                </p>
+                
+                <div className="grid grid-cols-3 gap-2 my-3.5">
+                  <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">
+                    {selectedTour.duration}
+                  </div>
+                  <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">
+                    {selectedTour.style}
+                  </div>
+                  <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">
+                    {selectedTour.location}
+                  </div>
+                </div>
+                
+                <div className="font-bold text-xl mb-1 text-slate-800">
+                  From {formatPrice(selectedTour.priceFrom, selectedTour.currency)} per person
+                </div>
+                <div className="text-xs text-gray-500 mb-3.5">
+                  All experiences are private and fully customisable. Ask for upgrades or family options.
+                </div>
+                
+                <div className="flex gap-2.5 flex-wrap mb-3">
+                  <Button 
+                    className="bg-orange-500 hover:bg-orange-600 text-white px-3.5 py-2.5 rounded-xl text-sm font-medium shadow-lg shadow-orange-500/25"
+                    onClick={() => setShowEnquiryForm(!showEnquiryForm)}
+                  >
+                    Send Enquiry
+                  </Button>
+                </div>
+                
+                {/* Enquiry Form */}
+                {showEnquiryForm && (
+                  <div className="border-t border-dashed border-gray-200 pt-4 mt-3.5">
+                    <form onSubmit={handleEnquirySubmit} className="space-y-3">
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <div>
+                          <Label htmlFor="tour" className="text-xs text-gray-600 mb-1.5 block">Tour</Label>
+                          <Input 
+                            id="tour"
+                            value={enquiryForm.tour}
+                            readOnly
+                            className="text-sm"
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="date" className="text-xs text-gray-600 mb-1.5 block">Date</Label>
+                          <Input 
+                            id="date"
+                            type="date"
+                            value={enquiryForm.date}
+                            onChange={(e) => setEnquiryForm({...enquiryForm, date: e.target.value})}
+                            className="text-sm"
+                          />
+                        </div>
+                      </div>
+                      
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <div>
+                          <Label htmlFor="adults" className="text-xs text-gray-600 mb-1.5 block">Adults</Label>
+                          <select 
+                            id="adults"
+                            value={enquiryForm.adults}
+                            onChange={(e) => setEnquiryForm({...enquiryForm, adults: e.target.value})}
+                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                          >
+                            {[1,2,3,4,5,6,7,8,9,10].map(n => (
+                              <option key={n} value={n}>{n}</option>
+                            ))}
+                          </select>
+                        </div>
+                        <div>
+                          <Label htmlFor="children" className="text-xs text-gray-600 mb-1.5 block">Children</Label>
+                          <select 
+                            id="children"
+                            value={enquiryForm.children}
+                            onChange={(e) => setEnquiryForm({...enquiryForm, children: e.target.value})}
+                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                          >
+                            {[0,1,2,3,4,5,6].map(n => (
+                              <option key={n} value={n}>{n}</option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                      
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <div>
+                          <Label htmlFor="name" className="text-xs text-gray-600 mb-1.5 block">Your Name</Label>
+                          <Input 
+                            id="name"
+                            value={enquiryForm.name}
+                            onChange={(e) => setEnquiryForm({...enquiryForm, name: e.target.value})}
+                            placeholder="Full name"
+                            required
+                            className="text-sm"
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="email" className="text-xs text-gray-600 mb-1.5 block">Email</Label>
+                          <Input 
+                            id="email"
+                            type="email"
+                            value={enquiryForm.email}
+                            onChange={(e) => setEnquiryForm({...enquiryForm, email: e.target.value})}
+                            placeholder="you@example.com"
+                            required
+                            className="text-sm"
+                          />
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <Label htmlFor="phone" className="text-xs text-gray-600 mb-1.5 block">Phone</Label>
+                        <Input 
+                          id="phone"
+                          type="tel"
+                          value={enquiryForm.phone}
+                          onChange={(e) => setEnquiryForm({...enquiryForm, phone: e.target.value})}
+                          placeholder="+1 555 123 4567"
+                          className="text-sm"
+                        />
+                      </div>
+                      
+                      <div>
+                        <Label htmlFor="notes" className="text-xs text-gray-600 mb-1.5 block">Notes (optional)</Label>
+                        <Textarea 
+                          id="notes"
+                          value={enquiryForm.notes}
+                          onChange={(e) => setEnquiryForm({...enquiryForm, notes: e.target.value})}
+                          placeholder="Tell us about special interests, hotel class, dietary needs…"
+                          rows={3}
+                          className="text-sm"
+                        />
+                      </div>
+                      
+                      <Button 
+                        type="submit"
+                        className="w-full bg-orange-500 hover:bg-orange-600 text-white py-2.5 rounded-xl text-sm font-medium"
+                      >
+                        Submit Enquiry
+                      </Button>
+                    </form>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </Layout>
+  );
+}

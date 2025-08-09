@@ -110,7 +110,7 @@ export default function ToursListing() {
   };
 
   const TileMedia = ({ tour }: { tour: Tour }) => {
-    if (tour.image.endsWith('.mp4')) {
+    if (tour.image.endsWith('.mp4') || tour.image.endsWith('.mov')) {
       return (
         <video
           ref={(el) => {
@@ -123,7 +123,7 @@ export default function ToursListing() {
           playsInline
           preload="metadata"
         >
-          <source src={tour.image} type="video/mp4" />
+          <source src={tour.image} type={tour.image.endsWith('.mp4') ? "video/mp4" : "video/quicktime"} />
         </video>
       );
     }
@@ -275,7 +275,7 @@ export default function ToursListing() {
               
               {/* Media */}
               <div className="md:col-span-3 min-h-80 relative overflow-hidden">
-                {selectedTour.image.endsWith('.mp4') ? (
+                {(selectedTour.image.endsWith('.mp4') || selectedTour.image.endsWith('.mov')) ? (
                   <video
                     className="w-full h-full object-cover"
                     autoPlay
@@ -283,7 +283,7 @@ export default function ToursListing() {
                     loop
                     playsInline
                   >
-                    <source src={selectedTour.image} type="video/mp4" />
+                    <source src={selectedTour.image} type={selectedTour.image.endsWith('.mp4') ? "video/mp4" : "video/quicktime"} />
                   </video>
                 ) : (
                   <div 

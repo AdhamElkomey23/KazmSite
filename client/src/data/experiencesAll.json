@@ -233,5 +233,22 @@
     "bestMonths": ["Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May"],
     "coords": [25.5197, 29.2030],
     "slug": "sunset-horseback-ride"
+  },
+  {
+    "id": "siwa-flamingo-watching",
+    "title": "Flamingo Watching Experience",
+    "destination": "siwa-oasis",
+    "category": "Nature & Wildlife",
+    "mood": ["Eco", "Relaxation", "Educational", "Spiritual"],
+    "price": 85,
+    "img": "/attached_assets/Experience-flamengo_1754739953638.jpg",
+    "video": "",
+    "type": "image",
+    "summary": "A serene encounter with nature's elegance.",
+    "description": "At dawn or dusk, when the desert sky blushes in shades of gold and rose, the salt lakes of Siwa transform into a living mirror. Here, flocks of graceful flamingos gather, their long necks arching in perfect harmony as they wade through shimmering waters. The scene is almost surreal—fiery reflections dance around their pale pink feathers, and the stillness of the lake magnifies every ripple they make. As you stand quietly on the shore, the air is filled with the soft calls of distant birds and the gentle lapping of water. You might witness them take flight, their wings painting streaks of pink and black against the endless horizon, or watch them forage, their movements slow and deliberate, like a choreographed dance. This is more than birdwatching—it's a moment of pure connection with the rhythms of the natural world, a chance to feel the peaceful heartbeat of Siwa's wild side.",
+    "duration": "3 hrs",
+    "bestMonths": ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
+    "coords": [25.5197, 29.2030],
+    "slug": "flamingo-watching-experience"
   }
 ]

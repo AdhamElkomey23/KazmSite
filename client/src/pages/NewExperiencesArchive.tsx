@@ -50,7 +50,8 @@ export default function NewExperiencesArchive() {
       'sleeping-under-stars': '/experience/sleeping-under-stars',
       'salt-lake-float-therapy': '/experience/salt-lake-float-therapy',
       'sunset-horseback-ride': '/experience/sunset-horseback-ride',
-      'desert-stargazing-experience': '/experience/desert-stargazing-experience'
+      'desert-stargazing-experience': '/experience/desert-stargazing-experience',
+      'flamingo-watching-experience': '/experience/flamingo-watching-experience'
     };
 
     const route = experienceRoutes[experience.slug];

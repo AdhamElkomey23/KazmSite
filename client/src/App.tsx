@@ -24,6 +24,7 @@ import DesertBreathworkMeditation from "@/pages/desert-breathwork-meditation";
 import SleepingUnderStars from "@/pages/sleeping-under-stars";
 import SunsetHorsebackRide from "@/pages/sunset-horseback-ride";
 import DesertStargazingExperience from "@/pages/desert-stargazing-experience";
+import FlamingoWatchingExperience from "@/pages/flamingo-watching-experience";
 import ExperiencesArchive from "@/pages/ExperiencesArchive";
 import NewExperiencesArchive from "@/pages/NewExperiencesArchive";
 import AdminLogin from "@/pages/admin-login";
@@ -77,6 +78,7 @@ function Router() {
         <Route path="/sleeping-under-stars" component={SleepingUnderStars} />
         <Route path="/experience/sunset-horseback-ride" component={SunsetHorsebackRide} />
         <Route path="/experience/desert-stargazing-experience" component={DesertStargazingExperience} />
+        <Route path="/experience/flamingo-watching-experience" component={FlamingoWatchingExperience} />
         <Route path="/experience/premium/cleopatra-sacred-soak" component={PremiumExperienceSingle} />
         <Route path="/admin/login" component={AdminLogin} />
         <Route path="/admin/dashboard" component={AdminDashboard} />

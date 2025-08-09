@@ -8,12 +8,14 @@ import { TestimonialCard } from "@/components/archive/TestimonialCard";
 import { StickyNavBar } from "@/components/archive/StickyNavBar";
 import Layout from "@/components/layout/layout";
 import { Experience } from "@/types/experience";
+import { useLocation } from "wouter";
 import experiencesData from "@/data/experiencesAll.json";
 
 export default function NewExperiencesArchive() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedExperiences, setSelectedExperiences] = useState<string[]>([]);
   const [selectedMoods, setSelectedMoods] = useState<string[]>([]);
+  const [, setLocation] = useLocation();
   
   const experiences = experiencesData as Experience[];
   
@@ -40,8 +42,21 @@ export default function NewExperiencesArchive() {
   const popularMoods = allMoods.slice(0, 8);
 
   const handleExperienceClick = (experience: Experience) => {
-    // Handle experience detail view
-    console.log('Experience clicked:', experience);
+    // Navigate to individual experience pages based on slug
+    const experienceRoutes: Record<string, string> = {
+      'sunset-sand-surfing': '/experience/sunset-sand-surfing',
+      'cleopatra-spring-soak': '/experience/cleopatra-spring-soak', 
+      'desert-breathwork-meditation': '/experience/desert-breathwork-meditation',
+      'sleeping-under-stars': '/experience/sleeping-under-stars',
+      'salt-lake-float-therapy': '/experience/salt-lake-float-therapy'
+    };
+
+    const route = experienceRoutes[experience.slug];
+    if (route) {
+      setLocation(route);
+    } else {
+      console.log('No dedicated page found for experience:', experience.slug);
+    }
   };
 
   const handleMoodToggle = (mood: string) => {

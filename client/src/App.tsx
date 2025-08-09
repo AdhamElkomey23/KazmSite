@@ -21,6 +21,7 @@ import SaltLakeFloatTherapy from "@/pages/salt-lake-float-therapy";
 import SunsetSandSurfing from "@/pages/sunset-sand-surfing";
 import CleopatraSpringRSoak from "@/pages/cleopatra-spring-soak";
 import DesertBreathworkMeditation from "@/pages/desert-breathwork-meditation";
+import SleepingUnderStars from "@/pages/sleeping-under-stars";
 import ExperiencesArchive from "@/pages/ExperiencesArchive";
 import NewExperiencesArchive from "@/pages/NewExperiencesArchive";
 import AdminLogin from "@/pages/admin-login";
@@ -70,6 +71,8 @@ function Router() {
         <Route path="/experience/sunset-sand-surfing" component={SunsetSandSurfing} />
         <Route path="/experience/cleopatra-spring-soak" component={CleopatraSpringRSoak} />
         <Route path="/experience/desert-breathwork-meditation" component={DesertBreathworkMeditation} />
+        <Route path="/experience/sleeping-under-stars" component={SleepingUnderStars} />
+        <Route path="/sleeping-under-stars" component={SleepingUnderStars} />
         <Route path="/experience/premium/cleopatra-sacred-soak" component={PremiumExperienceSingle} />
         <Route path="/admin/login" component={AdminLogin} />
         <Route path="/admin/dashboard" component={AdminDashboard} />

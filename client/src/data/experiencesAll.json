@@ -231,5 +231,21 @@
     "bestMonths": ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
     "coords": [25.5197, 29.2030],
     "slug": "desert-breathwork-meditation"
+  },
+  {
+    "id": "siwa-sleeping-under-stars",
+    "title": "Sleeping Under the Stars",
+    "destination": "siwa-oasis",
+    "category": "Adventure & Romance",
+    "mood": ["Romance", "Adventure", "Luxury"],
+    "price": 150,
+    "img": "/attached_assets/siwa-desert_1754736103389.jpg",
+    "type": "image",
+    "summary": "Experience the magic of the Siwa Oasis night sky in an intimate desert camping adventure.",
+    "description": "Under the vast Siwa Oasis sky, sleeping beneath the stars is nothing short of magical. As the desert night embraces you, the air turns cool and still, carrying only the soft whisper of the wind through the dunes. Above, the Milky Way stretches like a river of diamonds, so vivid it feels close enough to touch.",
+    "duration": "Overnight (6 PM - 8 AM)",
+    "bestMonths": ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
+    "coords": [25.5197, 29.2030],
+    "slug": "sleeping-under-stars"
   }
 ]

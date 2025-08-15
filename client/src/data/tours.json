@@ -22,21 +22,21 @@
   },
   {
     "id": 2,
-    "title": "Salt Lake Float Therapy",
-    "subtitle": "& Cleopatra Spring",
-    "duration": "1.5-2 Hours",
+    "title": "Siwa Serenity & Wellness",
+    "subtitle": "7 Days / 6 Nights",
+    "duration": "7 Days / 6 Nights",
     "priceFrom": 20,
     "currency": "USD",
     "location": "Siwa Oasis",
     "category": "Wellness",
     "tags": ["Desert", "Wellness"],
     "image": "/attached_assets/Salt Lake Float Therapy_1751926016176.mp4",
-    "description": "Let your body surrender to the healing embrace of Siwa's hypersaline lakes. Then soak in the legendary Cleopatra Spring's fresh, clear waters.",
+    "description": "A wellness-focused retreat in the heart of the desert. Daily yoga, spa treatments, and organic cuisine meet cultural exploration in Siwa's Old Town.",
     "highlights": [
-      "Hypersaline lake floating",
-      "Cleopatra Spring bathing",
-      "Natural healing waters",
-      "Refreshments included"
+      "Daily private yoga sessions",
+      "Meditation at Temple of Amun",
+      "Natural spring pools",
+      "Local crafts workshops"
     ],
     "size": "medium"
   },

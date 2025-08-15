@@ -1,21 +1,22 @@
 [
   {
     "id": 1,
-    "title": "Path of Prophecy",
-    "subtitle": "Oracle Temple & Mountain of the Dead",
-    "duration": "3-4 Hours",
+    "title": "Royal Siwa Escape",
+    "subtitle": "5 Days / 4 Nights",
+    "duration": "5 Days / 4 Nights",
     "priceFrom": 40,
     "currency": "USD",
     "location": "Siwa Oasis",
     "category": "Culture",
     "tags": ["Culture", "Desert"],
     "image": "/attached_assets/oracle-temple_1754746042801.jpg",
-    "description": "Uncover the mystique of Siwa with a spiritual and historical journey through the famed Oracle Temple, once visited by Alexander the Great, and the ancient tombs of the Mountain of the Dead.",
+    "description": "Experience the timeless beauty of Siwa in complete luxury — from private natural springs to sunset dinners in the dunes. Stay in Soléi Royal or Soléi Old Town with curated daily experiences.",
     "highlights": [
-      "Oracle Temple guided exploration",
-      "Mountain of the Dead ancient tombs", 
-      "Alexander the Great historical sites",
-      "Entry permits included"
+      "Private sand bath",
+      "Stargazing experiences", 
+      "Temple of the Oracle",
+      "Salt lakes exploration",
+      "Desert safari adventures"
     ],
     "size": "large"
   },

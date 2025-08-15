@@ -135,21 +135,20 @@
   },
   {
     "id": 8,
-    "title": "Sleeping Under the Stars",
-    "subtitle": "1 Night Desert Camp",
-    "duration": "Overnight",
+    "title": "Mediterranean & Siwa Wellness Escape",
+    "duration": "6 Days / 5 Nights",
     "priceFrom": 120,
     "currency": "USD",
     "location": "Desert Camp",
     "category": "Desert",
     "tags": ["Desert", "Wellness"],
     "image": "/attached_assets/IMG_7483_1754739536174.JPG",
-    "description": "Spend the night in silence under a canopy of stars. Includes sunset tea, campfire dinner, and sunrise dips.",
+    "description": "Perfect for those seeking both sea breeze and desert calm. A balanced mix of beachside relaxation and desert wellness activities.",
     "highlights": [
-      "Overnight desert camping",
-      "Sunset tea ceremony",
-      "Campfire dinner",
-      "Sunrise desert experience"
+      "Seafront massages",
+      "Organic dining",
+      "Siwa salt spa",
+      "Guided meditation sessions"
     ],
     "size": "small"
   },

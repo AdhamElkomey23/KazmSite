@@ -406,9 +406,368 @@ function getExperienceIcon(category: string) {
   }
 }
 
+// Experience Booking Modal Component
+function ExperienceBookingModal({ experience, isOpen, onClose }: { experience: any, isOpen: boolean, onClose: () => void }) {
+  const [bookingStep, setBookingStep] = useState(1);
+  
+  // Extract numeric price from string format like "$200 per person"
+  const getNumericPrice = (priceString: string) => {
+    if (!priceString) return 0;
+    const match = priceString.match(/\$(\d+)/);
+    return match ? parseInt(match[1]) : 0;
+  };
+
+  const basePrice = getNumericPrice(experience?.price || '');
+
+  const [bookingData, setBookingData] = useState({
+    date: '',
+    guests: '2',
+    time: '',
+    name: '',
+    email: '',
+    phone: '',
+    specialRequests: '',
+    totalPrice: basePrice * 2
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setBookingData(prev => {
+      const updated = { ...prev, [name]: value };
+      
+      // Update price based on guests
+      if (name === 'guests') {
+        const guestCount = parseInt(value);
+        updated.totalPrice = basePrice * guestCount;
+      }
+      
+      return updated;
+    });
+  };
+
+  const handleNextStep = () => {
+    if (bookingStep < 3) setBookingStep(bookingStep + 1);
+  };
+
+  const handlePrevStep = () => {
+    if (bookingStep > 1) setBookingStep(bookingStep - 1);
+  };
+
+  const handleBookingSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Booking submitted:', bookingData);
+    // Handle booking submission here
+    alert('Booking submitted successfully! We will contact you within 24 hours to confirm your experience.');
+    onClose();
+    setBookingStep(1);
+  };
+
+  const resetBooking = () => {
+    setBookingStep(1);
+    setBookingData({
+      date: '',
+      guests: '2',
+      time: '',
+      name: '',
+      email: '',
+      phone: '',
+      specialRequests: '',
+      totalPrice: basePrice * 2
+    });
+  };
+
+  if (!isOpen || !experience) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={onClose}>
+      <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+        <div className="relative">
+          {experience.type === 'video' ? (
+            <SimpleVideo
+              src={experience.img}
+              fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
+              className="w-full h-48 object-cover"
+            />
+          ) : (
+            <img src={experience.img} alt={experience.name} className="w-full h-48 object-cover" />
+          )}
+          <button 
+            onClick={() => { onClose(); resetBooking(); }}
+            className="absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full flex items-center justify-center"
+          >
+            ×
+          </button>
+          
+          {/* Progress Indicator */}
+          <div className="absolute bottom-4 left-4 right-4">
+            <div className="flex items-center gap-2 bg-white/90 rounded-full px-4 py-2">
+              <span className={`w-2 h-2 rounded-full ${bookingStep >= 1 ? 'bg-solei-teal' : 'bg-gray-300'}`} />
+              <span className={`w-2 h-2 rounded-full ${bookingStep >= 2 ? 'bg-solei-teal' : 'bg-gray-300'}`} />
+              <span className={`w-2 h-2 rounded-full ${bookingStep >= 3 ? 'bg-solei-teal' : 'bg-gray-300'}`} />
+              <span className="text-sm font-medium text-gray-700 ml-2">
+                Step {bookingStep} of 3
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="p-6">
+          {/* Step 1: Experience Details & Date Selection */}
+          {bookingStep === 1 && (
+            <div>
+              <div className="flex items-start gap-3 mb-6">
+                {(() => {
+                  const IconComponent = getExperienceIcon(experience.category);
+                  return <IconComponent className="w-6 h-6 text-solei-teal mt-1 flex-shrink-0" />;
+                })()}
+                <div className="flex-1">
+                  <h3 className="text-2xl font-serif font-bold text-solei-navy mb-2">{experience.name}</h3>
+                  <div className="flex items-center gap-4 text-sm text-gray-600 mb-3">
+                    <span>Duration: {experience.duration}</span>
+                    <span>•</span>
+                    <span className="font-semibold text-solei-coral">${basePrice} per person</span>
+                  </div>
+                  <p className="text-gray-600 mb-4">{experience.description}</p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Experience Date *</label>
+                    <input 
+                      type="date" 
+                      name="date"
+                      value={bookingData.date}
+                      onChange={handleInputChange}
+                      min={new Date().toISOString().split('T')[0]}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Number of Guests *</label>
+                    <select 
+                      name="guests"
+                      value={bookingData.guests}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
+                      required
+                    >
+                      <option value="1">1 Guest</option>
+                      <option value="2">2 Guests</option>
+                      <option value="3">3 Guests</option>
+                      <option value="4">4 Guests</option>
+                      <option value="5">5 Guests</option>
+                      <option value="6">6 Guests</option>
+                      <option value="7">7 Guests</option>
+                      <option value="8">8 Guests</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Preferred Time</label>
+                  <select 
+                    name="time"
+                    value={bookingData.time}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
+                  >
+                    <option value="">Select preferred time</option>
+                    <option value="morning">Morning (8:00 AM - 12:00 PM)</option>
+                    <option value="afternoon">Afternoon (12:00 PM - 5:00 PM)</option>
+                    <option value="evening">Evening (5:00 PM - 8:00 PM)</option>
+                    {experience.category === 'water-sports' && <option value="sunset">Sunset (6:00 PM - 8:00 PM)</option>}
+                  </select>
+                </div>
+
+                <div className="bg-solei-navy/5 rounded-lg p-4">
+                  <div className="flex justify-between items-center">
+                    <span className="font-medium text-gray-700">Total Price:</span>
+                    <span className="text-2xl font-bold text-solei-coral">${bookingData.totalPrice}</span>
+                  </div>
+                  <p className="text-sm text-gray-500 mt-1">
+                    {bookingData.guests} guest{parseInt(bookingData.guests) > 1 ? 's' : ''} × ${basePrice}
+                  </p>
+                </div>
+
+                <button 
+                  onClick={handleNextStep}
+                  disabled={!bookingData.date || !bookingData.guests}
+                  className="w-full bg-solei-teal text-white py-3 rounded-lg font-semibold hover:bg-teal-600 transition-colors duration-200 disabled:bg-gray-300 disabled:cursor-not-allowed"
+                >
+                  Continue to Contact Details
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Contact Information */}
+          {bookingStep === 2 && (
+            <div>
+              <h3 className="text-xl font-serif font-bold text-solei-navy mb-6">Contact Information</h3>
+              
+              <div className="space-y-4">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                    <input 
+                      type="text" 
+                      name="name"
+                      value={bookingData.name}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                    <input 
+                      type="email" 
+                      name="email"
+                      value={bookingData.email}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                  <input 
+                    type="tel" 
+                    name="phone"
+                    value={bookingData.phone}
+                    onChange={handleInputChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Special Requests or Notes</label>
+                  <textarea 
+                    rows={3} 
+                    name="specialRequests"
+                    value={bookingData.specialRequests}
+                    onChange={handleInputChange}
+                    placeholder="Any dietary restrictions, accessibility needs, or special celebrations?"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
+                  />
+                </div>
+
+                <div className="flex gap-3">
+                  <button 
+                    onClick={handlePrevStep}
+                    className="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors duration-200"
+                  >
+                    Back
+                  </button>
+                  <button 
+                    onClick={handleNextStep}
+                    disabled={!bookingData.name || !bookingData.email || !bookingData.phone}
+                    className="flex-1 bg-solei-teal text-white py-3 rounded-lg font-semibold hover:bg-teal-600 transition-colors duration-200 disabled:bg-gray-300 disabled:cursor-not-allowed"
+                  >
+                    Review Booking
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Booking Confirmation */}
+          {bookingStep === 3 && (
+            <div>
+              <h3 className="text-xl font-serif font-bold text-solei-navy mb-6">Confirm Your Booking</h3>
+              
+              <div className="space-y-6">
+                {/* Experience Summary */}
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-semibold text-gray-800 mb-3">Experience Details</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Experience:</span>
+                      <span className="font-medium">{experience.name}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Date:</span>
+                      <span className="font-medium">{new Date(bookingData.date).toLocaleDateString()}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Guests:</span>
+                      <span className="font-medium">{bookingData.guests} person{parseInt(bookingData.guests) > 1 ? 's' : ''}</span>
+                    </div>
+                    {bookingData.time && (
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Time:</span>
+                        <span className="font-medium capitalize">{bookingData.time.replace('-', ' ')}</span>
+                      </div>
+                    )}
+                    <div className="flex justify-between text-lg font-bold pt-2 border-t">
+                      <span>Total:</span>
+                      <span className="text-solei-coral">${bookingData.totalPrice}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Contact Summary */}
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-semibold text-gray-800 mb-3">Contact Information</h4>
+                  <div className="space-y-1 text-sm">
+                    <p><span className="text-gray-600">Name:</span> {bookingData.name}</p>
+                    <p><span className="text-gray-600">Email:</span> {bookingData.email}</p>
+                    <p><span className="text-gray-600">Phone:</span> {bookingData.phone}</p>
+                    {bookingData.specialRequests && (
+                      <p><span className="text-gray-600">Special Requests:</span> {bookingData.specialRequests}</p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="bg-solei-navy/5 rounded-lg p-4">
+                  <p className="text-sm text-gray-600">
+                    <strong>Please note:</strong> This is a booking request. Our team will contact you within 24 hours to confirm availability and arrange payment. No charges will be made at this time.
+                  </p>
+                </div>
+
+                <form onSubmit={handleBookingSubmit}>
+                  <div className="flex gap-3">
+                    <button 
+                      type="button"
+                      onClick={handlePrevStep}
+                      className="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors duration-200"
+                    >
+                      Back
+                    </button>
+                    <button 
+                      type="submit"
+                      className="flex-1 bg-solei-coral text-white py-3 rounded-lg font-semibold hover:bg-red-500 transition-colors duration-200"
+                    >
+                      Submit Booking Request
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Experiences Grid Component
 function ExperiencesGrid() {
   const [selectedExperience, setSelectedExperience] = useState<any>(null);
+  const [showBookingModal, setShowBookingModal] = useState(false);
+  const [bookingExperience, setBookingExperience] = useState<any>(null);
+
+  const handleBookNow = (experience: any) => {
+    setBookingExperience(experience);
+    setShowBookingModal(true);
+    setSelectedExperience(null); // Close the details modal
+  };
 
   return (
     <section id="experiences" className="py-16 bg-white">
@@ -523,17 +882,30 @@ function ExperiencesGrid() {
               <div className="flex items-center gap-4 mb-4 text-sm text-gray-600">
                 <span>Duration: {selectedExperience.duration}</span>
                 <span>•</span>
-                <span className="font-semibold text-solei-coral">{selectedExperience.price}</span>
+                <span className="font-semibold text-solei-coral">${selectedExperience.price} per person</span>
               </div>
               <p className="text-gray-600 mb-6">{selectedExperience.description}</p>
-              <button className="w-full flex items-center justify-center gap-2 bg-solei-teal text-white py-3 rounded-lg font-semibold hover:bg-teal-600 transition-colors duration-200">
+              <button 
+                onClick={() => handleBookNow(selectedExperience)}
+                className="w-full flex items-center justify-center gap-2 bg-solei-coral text-white py-3 rounded-lg font-semibold hover:bg-red-500 transition-colors duration-200"
+              >
                 <Star className="w-4 h-4" />
-                Add to Itinerary
+                Book Now
               </button>
             </div>
           </div>
         </div>
       )}
+
+      {/* Booking Modal */}
+      <ExperienceBookingModal 
+        experience={bookingExperience} 
+        isOpen={showBookingModal} 
+        onClose={() => {
+          setShowBookingModal(false);
+          setBookingExperience(null);
+        }} 
+      />
     </section>
   );
 }

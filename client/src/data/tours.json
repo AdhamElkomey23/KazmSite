@@ -97,21 +97,20 @@
   },
   {
     "id": 6,
-    "title": "El-Arag & Bahrain Oasis",
-    "subtitle": "Full Day Exploration",
-    "duration": "5-6 Hours",
+    "title": "From the Oasis to the Ocean (Winter Edition)",
+    "duration": "7 Days / 6 Nights",
     "priceFrom": 99,
     "currency": "USD",
     "location": "Remote Oases",
     "category": "Desert",
     "tags": ["Desert", "Culture"],
     "image": "/attached_assets/Experience-flamengo_1754739953638.jpg",
-    "description": "Escape the main path and explore the lush, untouched oases of El-Arag and Bahrain — home to freshwater springs, ancient palms, and off-grid serenity.",
+    "description": "Start in Siwa for a deep cultural and wellness immersion, then enjoy three days of luxury by the Mediterranean.",
     "highlights": [
-      "Private 4x4 transportation",
-      "Freshwater spring visits",
-      "Ancient palm groves",
-      "Traditional lunch included"
+      "Salt lake spa",
+      "Temple of the Oracle",
+      "Sunset dunes",
+      "Gourmet dining at North Coast resorts"
     ],
     "size": "large"
   },

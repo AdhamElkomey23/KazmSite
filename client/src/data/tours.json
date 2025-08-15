@@ -78,21 +78,20 @@
   },
   {
     "id": 5,
-    "title": "The Old Town",
-    "subtitle": "Shali Fortress & Museum",
-    "duration": "1.5-2 Hours",
+    "title": "From the Sea to the Sands (Summer Edition)",
+    "duration": "7 Days / 6 Nights",
     "priceFrom": 15,
     "currency": "USD",
     "location": "Siwa Town",
     "category": "Culture",
     "tags": ["Culture"],
     "image": "/attached_assets/Old Town- Shali Fortress _1751636630449.mp4",
-    "description": "Explore the heart of Siwa at the ancient Shali Fortress — a maze of mudbrick architecture and panoramic views. Discover Siwa's story at the local heritage museum.",
+    "description": "Begin with three nights in a luxury North Coast resort, then fly privately to Siwa for three nights of desert magic.",
     "highlights": [
-      "Ancient Shali Fortress exploration",
-      "Mudbrick architecture tour",
-      "Panoramic desert views",
-      "Heritage museum visit"
+      "Beach club access",
+      "Private yacht day",
+      "Desert safari",
+      "Cultural Siwa tour"
     ],
     "size": "small"
   },

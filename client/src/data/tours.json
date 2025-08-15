@@ -59,21 +59,20 @@
   },
   {
     "id": 4,
-    "title": "Great Sand Sea Safari",
-    "subtitle": "Half Day Adventure",
-    "duration": "3-4 Hours",
+    "title": "The Great Sand Sea Odyssey",
+    "duration": "4 Days / 3 Nights",
     "priceFrom": 75,
     "currency": "USD",
     "location": "Great Sand Sea",
     "category": "Desert",
     "tags": ["Desert"],
     "image": "/attached_assets/2-horses_1754739000602.jpg",
-    "description": "Feel the adrenaline in a 4x4 across the Great Sand Sea. Slide down golden dunes, visit fossil valleys, and dip in desert springs.",
+    "description": "Dive deeper into the vastness of Egypt's most pristine desert, with luxury camping, gourmet desert dining, and exclusive access to remote dunes.",
     "highlights": [
-      "4x4 desert expedition",
-      "Sandboarding adventures",
-      "Fossil valley exploration",
-      "Desert spring visits"
+      "Fossil hunting",
+      "Giant dunes",
+      "Salt lake picnic",
+      "Private chef service in the desert"
     ],
     "size": "small"
   },

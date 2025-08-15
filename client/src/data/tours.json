@@ -40,21 +40,20 @@
   },
   {
     "id": 3,
-    "title": "Sandy Serenity",
-    "subtitle": "Sunset Picnic & Stargazing",
-    "duration": "2.5-3 Hours",
+    "title": "Desert & Stars Experience",
+    "duration": "3 Days / 2 Nights",
     "priceFrom": 40,
     "currency": "USD",
     "location": "Siwa Desert",
     "category": "Desert",
     "tags": ["Desert", "Wellness"],
     "image": "/attached_assets/sand-serenty_1754747396814.mov",
-    "description": "Begin with a romantic picnic amidst the dunes at sunset. Then enjoy guided stargazing under the desert sky with Bedouin stories and hot tea.",
+    "description": "A short but unforgettable escape to the Great Sand Sea. Nights under the desert sky with a fully serviced luxury camp.",
     "highlights": [
-      "Sunset dune picnic",
-      "Guided stargazing experience",
-      "Bedouin storytelling",
-      "Traditional desert tea"
+      "4x4 dune drive",
+      "Stargazing dinner",
+      "Hot spring bathing",
+      "Sunset camel ride"
     ],
     "size": "medium"
   },

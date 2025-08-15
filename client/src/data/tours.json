@@ -2,7 +2,6 @@
   {
     "id": 1,
     "title": "Royal Siwa Escape",
-    "subtitle": "5 Days / 4 Nights",
     "duration": "5 Days / 4 Nights",
     "priceFrom": 40,
     "currency": "USD",
@@ -23,7 +22,6 @@
   {
     "id": 2,
     "title": "Siwa Serenity & Wellness",
-    "subtitle": "7 Days / 6 Nights",
     "duration": "7 Days / 6 Nights",
     "priceFrom": 20,
     "currency": "USD",

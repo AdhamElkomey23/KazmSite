@@ -116,21 +116,20 @@
   },
   {
     "id": 7,
-    "title": "Handicrafts Workshop",
-    "subtitle": "& Sufi Cooking Experience",
-    "duration": "3-4 Hours",
+    "title": "Coastal & Desert Royalty Journey",
+    "duration": "10 Days / 9 Nights",
     "priceFrom": 50,
     "currency": "USD",
     "location": "Siwa Village",
     "category": "Culture",
     "tags": ["Culture", "Family"],
     "image": "/attached_assets/IMG_8517_1754739536177.JPG",
-    "description": "Immerse yourself in Siwa's living heritage. Learn the art of traditional palm weaving or salt carving from skilled artisans, then join a local family for a Sufi-inspired cooking experience.",
+    "description": "The ultimate Egyptian luxury adventure — five nights in the North Coast, five nights in Siwa, with private flights, butler service, and curated daily experiences.",
     "highlights": [
-      "Traditional palm weaving",
-      "Salt carving workshop",
-      "Sufi cooking experience",
-      "Cultural meal included"
+      "Private yacht charters",
+      "Historical tours",
+      "Luxury spa days",
+      "Guided desert exploration"
     ],
     "size": "medium"
   },

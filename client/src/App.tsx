@@ -17,6 +17,7 @@ import TalistSiwa from "@/pages/talist-siwa";
 import AzadSiwaHotel from "@/pages/azad-siwa-hotel";
 import GhalietEcolodgeSpa from "@/pages/ghaliet-ecolodge-spa";
 import TheGHotelSeashell from "@/pages/the-g-hotel-seashell";
+import VidaMarinaResortMarassi from "@/pages/vida-marina-resort-marassi";
 
 import SaltLakeFloatTherapy from "@/pages/salt-lake-float-therapy";
 import SunsetSandSurfing from "@/pages/sunset-sand-surfing";
@@ -70,6 +71,7 @@ function Router() {
         <Route path="/hotel/azad-siwa-hotel" component={AzadSiwaHotel} />
         <Route path="/hotel/ghaliet-ecolodge-spa" component={GhalietEcolodgeSpa} />
         <Route path="/hotel/the-g-hotel-seashell" component={TheGHotelSeashell} />
+        <Route path="/hotel/vida-marina-resort-marassi" component={VidaMarinaResortMarassi} />
         <Route path="/experiences" component={ExperiencesArchive} />
         <Route path="/experiences-new" component={NewExperiencesArchive} />
         <Route path="/experience/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />

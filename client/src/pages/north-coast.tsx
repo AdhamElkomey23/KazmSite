@@ -351,13 +351,26 @@ function ResortsCarousel() {
 
       {/* Resort Detail Modal */}
       {selectedResort && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => setSelectedResort(null)}>
-          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="relative">
-              <img src={selectedResort.img} alt={selectedResort.name} className="w-full h-64 object-cover" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50" onClick={() => setSelectedResort(null)}>
+          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            {/* Mobile-friendly header with close button */}
+            <div className="sticky top-0 z-10 bg-white rounded-t-xl border-b border-gray-200 px-4 py-3 flex items-center justify-between sm:hidden">
+              <h2 className="text-lg font-serif font-bold text-solei-navy">Resort Details</h2>
               <button 
                 onClick={() => setSelectedResort(null)}
-                className="absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full flex items-center justify-center"
+                className="bg-gray-100 hover:bg-gray-200 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center"
+              >
+                ×
+              </button>
+            </div>
+            
+            <div className="relative">
+              <img src={selectedResort.img} alt={selectedResort.name} className="w-full h-48 sm:h-64 object-cover" />
+              
+              {/* Desktop close button */}
+              <button 
+                onClick={() => setSelectedResort(null)}
+                className="hidden sm:flex absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full items-center justify-center"
               >
                 ×
               </button>
@@ -479,32 +492,45 @@ function ExperienceBookingModal({ experience, isOpen, onClose }: { experience: a
   if (!isOpen || !experience) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={onClose}>
-      <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50" onClick={onClose}>
+      <div className="bg-white rounded-xl max-w-2xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+        {/* Mobile-friendly header with close button */}
+        <div className="sticky top-0 z-10 bg-white rounded-t-xl border-b border-gray-200 px-4 py-3 flex items-center justify-between sm:hidden">
+          <h2 className="text-lg font-serif font-bold text-solei-navy">Book Experience</h2>
+          <button 
+            onClick={() => { onClose(); resetBooking(); }}
+            className="bg-gray-100 hover:bg-gray-200 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center"
+          >
+            ×
+          </button>
+        </div>
+        
         <div className="relative">
           {experience.type === 'video' ? (
             <SimpleVideo
               src={experience.img}
               fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
-              className="w-full h-48 object-cover"
+              className="w-full h-32 sm:h-48 object-cover"
             />
           ) : (
-            <img src={experience.img} alt={experience.name} className="w-full h-48 object-cover" />
+            <img src={experience.img} alt={experience.name} className="w-full h-32 sm:h-48 object-cover" />
           )}
+          
+          {/* Desktop close button */}
           <button 
             onClick={() => { onClose(); resetBooking(); }}
-            className="absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full flex items-center justify-center"
+            className="hidden sm:flex absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full items-center justify-center"
           >
             ×
           </button>
           
           {/* Progress Indicator */}
-          <div className="absolute bottom-4 left-4 right-4">
-            <div className="flex items-center gap-2 bg-white/90 rounded-full px-4 py-2">
+          <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 right-2 sm:right-4">
+            <div className="flex items-center gap-2 bg-white/90 rounded-full px-3 sm:px-4 py-2">
               <span className={`w-2 h-2 rounded-full ${bookingStep >= 1 ? 'bg-solei-teal' : 'bg-gray-300'}`} />
               <span className={`w-2 h-2 rounded-full ${bookingStep >= 2 ? 'bg-solei-teal' : 'bg-gray-300'}`} />
               <span className={`w-2 h-2 rounded-full ${bookingStep >= 3 ? 'bg-solei-teal' : 'bg-gray-300'}`} />
-              <span className="text-sm font-medium text-gray-700 ml-2">
+              <span className="text-xs sm:text-sm font-medium text-gray-700 ml-2">
                 Step {bookingStep} of 3
               </span>
             </div>
@@ -841,21 +867,34 @@ function ExperiencesGrid() {
 
       {/* Experience Detail Modal */}
       {selectedExperience && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => setSelectedExperience(null)}>
-          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50" onClick={() => setSelectedExperience(null)}>
+          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            {/* Mobile-friendly header with close button */}
+            <div className="sticky top-0 z-10 bg-white rounded-t-xl border-b border-gray-200 px-4 py-3 flex items-center justify-between sm:hidden">
+              <h2 className="text-lg font-serif font-bold text-solei-navy">Experience Details</h2>
+              <button 
+                onClick={() => setSelectedExperience(null)}
+                className="bg-gray-100 hover:bg-gray-200 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center"
+              >
+                ×
+              </button>
+            </div>
+            
             <div className="relative">
               {selectedExperience.type === 'video' ? (
                 <SimpleVideo
                   src={selectedExperience.img}
                   fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
-                  className="w-full h-64 object-cover"
+                  className="w-full h-48 sm:h-64 object-cover"
                 />
               ) : (
-                <img src={selectedExperience.img} alt={selectedExperience.name} className="w-full h-64 object-cover" />
+                <img src={selectedExperience.img} alt={selectedExperience.name} className="w-full h-48 sm:h-64 object-cover" />
               )}
+              
+              {/* Desktop close button */}
               <button 
                 onClick={() => setSelectedExperience(null)}
-                className="absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full flex items-center justify-center"
+                className="hidden sm:flex absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full items-center justify-center"
               >
                 ×
               </button>
@@ -957,29 +996,46 @@ function OffersCTA() {
 
       {/* Email Capture Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" onClick={() => setIsModalOpen(false)}>
-          <div className="bg-white rounded-xl max-w-md w-full p-6" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Stay Updated</h3>
-            <p className="text-gray-600 mb-6">Get exclusive offers and updates delivered to your inbox.</p>
-            <form className="space-y-4">
-              <input 
-                type="email" 
-                placeholder="Your email address"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
-              />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50" onClick={() => setIsModalOpen(false)}>
+          <div className="bg-white rounded-xl max-w-md w-full" onClick={(e) => e.stopPropagation()}>
+            {/* Mobile-friendly header with close button */}
+            <div className="flex items-center justify-between px-4 pt-4 pb-2 sm:hidden">
+              <h3 className="text-lg font-serif font-bold text-solei-navy">Stay Updated</h3>
               <button 
-                type="submit"
-                className="w-full bg-solei-teal text-white py-3 rounded-lg font-semibold hover:bg-teal-600 transition-colors duration-200"
+                onClick={() => setIsModalOpen(false)}
+                className="bg-gray-100 hover:bg-gray-200 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center"
               >
-                Subscribe
+                ×
               </button>
-            </form>
-            <button 
-              onClick={() => setIsModalOpen(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
-            >
-              ×
-            </button>
+            </div>
+            
+            <div className="p-4 sm:p-6">
+              {/* Desktop header */}
+              <div className="hidden sm:flex items-center justify-between mb-4">
+                <h3 className="text-2xl font-serif font-bold text-solei-navy">Stay Updated</h3>
+                <button 
+                  onClick={() => setIsModalOpen(false)}
+                  className="text-gray-400 hover:text-gray-600"
+                >
+                  ×
+                </button>
+              </div>
+              
+              <p className="text-gray-600 mb-6">Get exclusive offers and updates delivered to your inbox.</p>
+              <form className="space-y-4">
+                <input 
+                  type="email" 
+                  placeholder="Your email address"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
+                />
+                <button 
+                  type="submit"
+                  className="w-full bg-solei-teal text-white py-3 rounded-lg font-semibold hover:bg-teal-600 transition-colors duration-200"
+                >
+                  Subscribe
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       )}

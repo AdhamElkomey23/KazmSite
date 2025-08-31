@@ -23,6 +23,7 @@ import RixosPremiumAlamein from "@/pages/rixos-premium-alamein";
 import AddressBeachResortMarassi from "@/pages/address-beach-resort-marassi";
 import CasaCookNorthCoast from "@/pages/casa-cook-north-coast";
 import JazAlmazaBeachResort from "@/pages/jaz-almaza-beach-resort";
+import AddressMarassiGolfResort from "@/pages/address-marassi-golf-resort";
 
 import SaltLakeFloatTherapy from "@/pages/salt-lake-float-therapy";
 import SunsetSandSurfing from "@/pages/sunset-sand-surfing";
@@ -82,6 +83,7 @@ function Router() {
         <Route path="/hotel/address-beach-resort-marassi" component={AddressBeachResortMarassi} />
         <Route path="/hotel/casa-cook-north-coast" component={CasaCookNorthCoast} />
         <Route path="/hotel/jaz-almaza-beach-resort" component={JazAlmazaBeachResort} />
+        <Route path="/hotel/address-marassi-golf-resort" component={AddressMarassiGolfResort} />
         <Route path="/experiences" component={ExperiencesArchive} />
         <Route path="/experiences-new" component={NewExperiencesArchive} />
         <Route path="/experience/salt-lake-float-therapy" component={SaltLakeFloatTherapy} />

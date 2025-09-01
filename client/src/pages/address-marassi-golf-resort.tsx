@@ -385,9 +385,9 @@ export default function AddressMarassiGolfResort() {
               </p>
             </div>
 
-            {/* Custom Grid Layout for 4 rooms */}
+            {/* Custom Grid Layout for 4 rooms in 2 rows */}
             <div className="grid grid-cols-3 gap-6 auto-rows-auto">
-              {/* First row: Deluxe Room + Deluxe Golf View (spans 2 columns) */}
+              {/* First row: Deluxe Room (medium) + Deluxe Golf View (large spanning 2 columns) */}
               <RoomCard 
                 room={rooms[0]} 
                 onClick={() => setSelectedRoom(rooms[0])} 
@@ -397,17 +397,14 @@ export default function AddressMarassiGolfResort() {
                 onClick={() => setSelectedRoom(rooms[1])} 
               />
               
-              {/* Second row: Junior Suite + empty space for visual balance */}
+              {/* Second row: Junior Suite Golf View (large spanning 2 columns) + Junior Suite (medium) */}
+              <RoomCard 
+                room={{...rooms[3], cardSize: 'large'}} 
+                onClick={() => setSelectedRoom(rooms[3])} 
+              />
               <RoomCard 
                 room={rooms[2]} 
                 onClick={() => setSelectedRoom(rooms[2])} 
-              />
-              <div></div>
-              
-              {/* Junior Suite Golf View spans full width on its own row */}
-              <RoomCard 
-                room={rooms[3]} 
-                onClick={() => setSelectedRoom(rooms[3])} 
               />
             </div>
           </div>

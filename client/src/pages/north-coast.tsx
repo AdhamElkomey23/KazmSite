@@ -1,9 +1,26 @@
 import { useEffect, useState } from 'react';
 import { Building2, MapPin, Plane, Hotel, Waves, Mountain, Star, Users, Car, Utensils, ChevronLeft, ChevronRight, Anchor, Umbrella, Zap, UtensilsCrossed, Sparkles, Music } from 'lucide-react';
+import { Link } from 'wouter';
 import { SimpleVideo } from '@/components/simple-video';
 import resortsData from '@/data/resorts.json';
 import experiencesData from '@/data/experiences.json';
 import Layout from "@/components/layout/layout";
+
+// Helper function to get hotel route from name
+function getHotelRoute(hotelName: string): string {
+  const routeMap: Record<string, string> = {
+    "The G Hotel Seashell": "/hotel/the-g-hotel-seashell",
+    "Vida Marina Marassi": "/hotel/vida-marina-resort-marassi",
+    "Al Alamein Hotel": "/hotel/al-alamein-hotel", 
+    "Rixos Premium Alamein": "/hotel/rixos-premium-alamein",
+    "Address Beach Resort": "/hotel/address-beach-resort-marassi",
+    "Casa Cook North Coast": "/hotel/casa-cook-north-coast",
+    "JAZ Almaza Beach Resort": "/hotel/jaz-almaza-beach-resort",
+    "Address Golf Resort": "/hotel/address-marassi-golf-resort"
+  };
+  
+  return routeMap[hotelName] || "#";
+}
 
 // Sticky Navigation Component
 function StickyNav() {
@@ -310,13 +327,23 @@ function ResortsCarousel() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-                    <button
-                      onClick={() => setSelectedResort(resort)}
-                      className="flex items-center gap-2 bg-solei-coral text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-all duration-200 hover:scale-105"
-                    >
-                      <Hotel className="w-4 h-4" />
-                      Explore →
-                    </button>
+                    <div className="flex gap-2">
+                      <Link 
+                        href={getHotelRoute(resort.name)}
+                        className="flex items-center gap-2 bg-solei-coral text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-red-500 transition-all duration-200 hover:scale-105 flex-1"
+                        data-testid={`link-hotel-${resort.name.toLowerCase().replace(/\s+/g, '-')}`}
+                      >
+                        <Hotel className="w-4 h-4" />
+                        View Hotel →
+                      </Link>
+                      <button
+                        onClick={() => setSelectedResort(resort)}
+                        className="flex items-center gap-2 bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/30 transition-all duration-200"
+                        data-testid={`button-details-${resort.name.toLowerCase().replace(/\s+/g, '-')}`}
+                      >
+                        Details
+                      </button>
+                    </div>
                   </div>
                   
                   {/* Category Badge with Icon */}
@@ -337,7 +364,7 @@ function ResortsCarousel() {
                     <h3 className="text-lg font-serif font-bold text-solei-navy line-clamp-1">{resort.name}</h3>
                   </div>
                   <p className="text-gray-600 mb-4 text-sm line-clamp-2">{resort.blurb}</p>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 mb-4">
                     {resort.amenities?.slice(0, 2).map((amenity) => (
                       <span key={amenity} className="flex items-center gap-1 bg-solei-teal/10 text-solei-teal px-3 py-1 rounded-full text-xs font-medium">
                         {amenity.includes('Pool') && <Waves className="w-3 h-3" />}
@@ -353,6 +380,14 @@ function ResortsCarousel() {
                       </span>
                     )}
                   </div>
+                  <Link 
+                    href={getHotelRoute(resort.name)}
+                    className="inline-flex items-center gap-2 text-solei-coral font-medium text-sm hover:text-red-500 transition-colors duration-200"
+                    data-testid={`link-main-${resort.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  >
+                    View Details & Book
+                    <ChevronRight className="w-4 h-4" />
+                  </Link>
                 </div>
               </div>
             ))}

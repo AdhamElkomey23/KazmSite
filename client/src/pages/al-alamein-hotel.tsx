@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, MapPin, Wifi, Car, Utensils, Waves, Star, Users, Coffee, Sparkles, Calendar, Phone, Mail, Home, TreePine } from 'lucide-react';
 import { Link } from 'wouter';
 import Layout from "@/components/layout/layout";
+import { useToast } from "@/hooks/use-toast";
 
 interface Room {
   id: string;
@@ -179,7 +180,84 @@ function RoomCard({ room, onClick }: { room: Room, onClick: () => void }) {
 }
 
 function RoomModal({ room, isOpen, onClose }: { room: Room | null, isOpen: boolean, onClose: () => void }) {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    checkIn: '',
+    checkOut: '',
+    guests: '1'
+  });
+
   if (!isOpen || !room) return null;
+
+  // Function to calculate next day date
+  const getNextDay = (dateString: string) => {
+    const date = new Date(dateString + 'T00:00:00');
+    date.setDate(date.getDate() + 1);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
+  // Handle check-in date change and automatically set check-out to next day
+  const handleCheckInChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const checkInDate = e.target.value;
+    const nextDay = getNextDay(checkInDate);
+    
+    setFormData(prev => ({
+      ...prev,
+      checkIn: checkInDate,
+      checkOut: nextDay
+    }));
+  };
+
+  // Handle check-out date change
+  const handleCheckOutChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData(prev => ({
+      ...prev,
+      checkOut: e.target.value
+    }));
+  };
+
+  // Handle guests change
+  const handleGuestsChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setFormData(prev => ({
+      ...prev,
+      guests: e.target.value
+    }));
+  };
+
+  // Handle check availability
+  const handleCheckAvailability = () => {
+    if (!formData.checkIn || !formData.checkOut) {
+      toast({
+        title: "Missing Information",
+        description: "Please select both check-in and check-out dates.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (new Date(formData.checkOut) <= new Date(formData.checkIn)) {
+      toast({
+        title: "Invalid Dates",
+        description: "Check-out date must be after check-in date.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Calculate number of nights
+    const checkIn = new Date(formData.checkIn);
+    const checkOut = new Date(formData.checkOut);
+    const nights = Math.ceil((checkOut.getTime() - checkIn.getTime()) / (1000 * 60 * 60 * 24));
+    const totalPrice = room.priceFrom * nights;
+
+    toast({
+      title: "Availability Confirmed!",
+      description: `${room.name} is available for ${nights} night${nights > 1 ? 's' : ''} (${formData.guests} guest${formData.guests !== '1' ? 's' : ''}). Total: $${totalPrice}`,
+    });
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50" onClick={onClose}>
@@ -190,6 +268,7 @@ function RoomModal({ room, isOpen, onClose }: { room: Room | null, isOpen: boole
           <button 
             onClick={onClose}
             className="bg-gray-100 hover:bg-gray-200 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center"
+            data-testid="close-modal-mobile"
           >
             ×
           </button>
@@ -202,6 +281,7 @@ function RoomModal({ room, isOpen, onClose }: { room: Room | null, isOpen: boole
           <button 
             onClick={onClose}
             className="hidden sm:flex absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full items-center justify-center"
+            data-testid="close-modal-desktop"
           >
             ×
           </button>
@@ -210,25 +290,25 @@ function RoomModal({ room, isOpen, onClose }: { room: Room | null, isOpen: boole
         <div className="p-6">
           <div className="grid lg:grid-cols-2 gap-8">
             <div>
-              <h2 className="text-3xl font-serif font-bold text-solei-navy mb-2">{room.name}</h2>
-              <p className="text-solei-coral font-semibold text-lg mb-4">{room.subtitle}</p>
+              <h2 className="text-3xl font-serif font-bold text-solei-navy mb-2" data-testid="room-name">{room.name}</h2>
+              <p className="text-solei-coral font-semibold text-lg mb-4" data-testid="room-subtitle">{room.subtitle}</p>
               
               <div className="grid grid-cols-3 gap-4 mb-6">
                 <div className="text-center p-4 bg-gray-50 rounded-lg">
-                  <div className="text-2xl font-bold text-solei-teal">{room.size}</div>
+                  <div className="text-2xl font-bold text-solei-teal" data-testid="room-size">{room.size}</div>
                   <div className="text-sm text-gray-600">Room Size</div>
                 </div>
                 <div className="text-center p-4 bg-gray-50 rounded-lg">
-                  <div className="text-lg font-semibold text-solei-navy">{room.view}</div>
+                  <div className="text-lg font-semibold text-solei-navy" data-testid="room-view">{room.view}</div>
                   <div className="text-sm text-gray-600">View</div>
                 </div>
                 <div className="text-center p-4 bg-gray-50 rounded-lg">
-                  <div className="text-lg font-semibold text-solei-navy">{room.capacity}</div>
+                  <div className="text-lg font-semibold text-solei-navy" data-testid="room-capacity">{room.capacity}</div>
                   <div className="text-sm text-gray-600">Capacity</div>
                 </div>
               </div>
 
-              <p className="text-gray-700 mb-6 leading-relaxed">{room.description}</p>
+              <p className="text-gray-700 mb-6 leading-relaxed" data-testid="room-description">{room.description}</p>
 
               <div>
                 <h3 className="font-semibold text-solei-navy mb-3">Room Features</h3>
@@ -236,7 +316,7 @@ function RoomModal({ room, isOpen, onClose }: { room: Room | null, isOpen: boole
                   {room.features.map((feature, index) => (
                     <div key={index} className="flex items-center gap-2 text-sm text-gray-600">
                       <div className="w-2 h-2 bg-solei-teal rounded-full"></div>
-                      <span>{feature}</span>
+                      <span data-testid={`feature-${index}`}>{feature}</span>
                     </div>
                   ))}
                 </div>
@@ -248,7 +328,7 @@ function RoomModal({ room, isOpen, onClose }: { room: Room | null, isOpen: boole
               
               <div className="mb-6">
                 <div className="flex items-baseline gap-2 mb-2">
-                  <span className="text-3xl font-bold text-solei-gold">${room.priceFrom}</span>
+                  <span className="text-3xl font-bold text-solei-gold" data-testid="room-price">${room.priceFrom}</span>
                   <span className="text-white/80">per night</span>
                 </div>
                 <p className="text-white/70 text-sm">Rates may vary by season and availability</p>
@@ -259,21 +339,32 @@ function RoomModal({ room, isOpen, onClose }: { room: Room | null, isOpen: boole
                   <label className="block text-sm font-medium mb-2">Check-in Date</label>
                   <input 
                     type="date" 
+                    value={formData.checkIn}
+                    onChange={handleCheckInChange}
                     className="w-full px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-solei-gold"
                     min={new Date().toISOString().split('T')[0]}
+                    data-testid="input-checkin"
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-2">Check-out Date</label>
                   <input 
                     type="date" 
+                    value={formData.checkOut}
+                    onChange={handleCheckOutChange}
                     className="w-full px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-solei-gold"
-                    min={new Date().toISOString().split('T')[0]}
+                    min={formData.checkIn || new Date().toISOString().split('T')[0]}
+                    data-testid="input-checkout"
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-2">Guests</label>
-                  <select className="w-full px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-solei-gold">
+                  <select 
+                    value={formData.guests}
+                    onChange={handleGuestsChange}
+                    className="w-full px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-solei-gold"
+                    data-testid="select-guests"
+                  >
                     <option value="1">1 Guest</option>
                     <option value="2">2 Guests</option>
                     <option value="3">3 Guests</option>
@@ -293,18 +384,22 @@ function RoomModal({ room, isOpen, onClose }: { room: Room | null, isOpen: boole
                 </div>
               </div>
 
-              <button className="w-full bg-solei-gold text-solei-navy py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-colors duration-200 mb-4">
+              <button 
+                onClick={handleCheckAvailability}
+                className="w-full bg-solei-gold text-solei-navy py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-colors duration-200 mb-4"
+                data-testid="button-check-availability"
+              >
                 Check Availability
               </button>
 
               <div className="text-center">
                 <p className="text-white/70 text-sm mb-2">Need assistance?</p>
                 <div className="flex items-center justify-center gap-4 text-sm">
-                  <a href="tel:+201234567890" className="flex items-center gap-1 text-solei-gold hover:text-yellow-400">
+                  <a href="tel:+201234567890" className="flex items-center gap-1 text-solei-gold hover:text-yellow-400" data-testid="link-call">
                     <Phone className="w-4 h-4" />
                     Call Us
                   </a>
-                  <a href="mailto:reservations@alalameinhotel.com" className="flex items-center gap-1 text-solei-gold hover:text-yellow-400">
+                  <a href="mailto:reservations@alalameinhotel.com" className="flex items-center gap-1 text-solei-gold hover:text-yellow-400" data-testid="link-email">
                     <Mail className="w-4 h-4" />
                     Email
                   </a>

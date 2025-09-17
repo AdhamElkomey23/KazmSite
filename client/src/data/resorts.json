@@ -70,14 +70,5 @@
     "category": "marassi",
     "description": "Premier golf resort combining championship greens with beachfront luxury, perfect for golfers seeking the ultimate coastal sporting experience.",
     "amenities": ["Championship Golf", "Beachfront Location", "Golf Packages", "Pro Shop", "Golfer's Paradise"]
-  },
-  {
-    "name": "Soul Luxury Beach Resort",
-    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "blurb": "The coast's freshest destination for curated summer experiences",
-    "coords": [30.937, 28.448],
-    "category": "new-icons",
-    "description": "The newest addition to North Coast luxury, offering innovative experiences, contemporary design, and curated summer programs for the modern traveler.",
-    "amenities": ["New & Fresh", "Curated Experiences", "Contemporary Design", "Summer Programs", "Modern Luxury"]
   }
 ]

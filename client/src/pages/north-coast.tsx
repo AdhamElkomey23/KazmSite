@@ -139,7 +139,25 @@ function ResortsCarousel() {
   const scrollContainer = (direction: 'left' | 'right') => {
     const container = document.getElementById(`resorts-scroll-${activeCategory}`);
     if (container) {
-      const scrollAmount = 336; // Card width (320) + gap (24) - increased for smoother movement
+      const containerWidth = container.clientWidth;
+      const cardWidth = 320; // w-80 = 320px
+      const gap = 24; // gap-6 = 24px
+      
+      // Calculate how many complete cards can fit in viewport
+      let cardsPerView = Math.floor(containerWidth / (cardWidth + gap));
+      
+      // Ensure at least 1 card and maximum based on screen size
+      if (containerWidth >= 1024) {
+        cardsPerView = Math.min(cardsPerView, 3); // Max 3 cards on desktop
+      } else if (containerWidth >= 768) {
+        cardsPerView = Math.min(cardsPerView, 2); // Max 2 cards on tablet
+      } else {
+        cardsPerView = 1; // 1 card on mobile
+      }
+      
+      // Calculate scroll amount to show exactly cardsPerView cards
+      const scrollAmount = cardsPerView * (cardWidth + gap);
+      
       container.scrollBy({
         left: direction === 'left' ? -scrollAmount : scrollAmount,
         behavior: 'smooth'
@@ -258,7 +276,9 @@ function ResortsCarousel() {
             style={{ 
               scrollbarWidth: 'none', 
               msOverflowStyle: 'none',
-              scrollBehavior: isDragging ? 'auto' : 'smooth'
+              scrollBehavior: isDragging ? 'auto' : 'smooth',
+              scrollSnapType: 'x mandatory',
+              scrollPadding: '0 24px'
             }}
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
@@ -280,6 +300,7 @@ function ResortsCarousel() {
               <div 
                 key={resort.name} 
                 className="flex-none w-80 group relative rounded-xl overflow-hidden shadow-lg bg-white transform transition-all duration-500 hover:scale-105 hover:shadow-xl"
+                style={{ scrollSnapAlign: 'start' }}
               >
                 <div className="relative h-64 overflow-hidden">
                   <img 

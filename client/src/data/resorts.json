@@ -45,33 +45,6 @@
     "amenities": ["Family-Friendly", "Pristine Beach", "Kids Club", "Water Activities", "All-Inclusive Options"]
   },
   {
-    "name": "Le Sidi",
-    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "blurb": "Mediterranean romance meets North African flair in an adults-only escape",
-    "coords": [30.945, 28.458],
-    "category": "boutique",
-    "description": "An intimate adults-only retreat blending Mediterranean elegance with authentic North African touches, perfect for romantic getaways and peaceful escapes.",
-    "amenities": ["Adults Only", "Mediterranean Design", "North African Flair", "Romantic Dining", "Intimate Setting"]
-  },
-  {
-    "name": "Marmarica Boutique Cabanas",
-    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "blurb": "Desert meets sea in a thoughtfully designed, private retreat",
-    "coords": [30.939, 28.451],
-    "category": "boutique",
-    "description": "Unique boutique experience where desert aesthetics meet coastal luxury in thoughtfully designed cabanas offering privacy and authentic Egyptian charm.",
-    "amenities": ["Private Cabanas", "Desert-Sea Design", "Boutique Experience", "Authentic Charm", "Secluded Setting"]
-  },
-  {
-    "name": "Locanda Cabanas",
-    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "blurb": "Intimate cabana-style stay with beachfront views and barefoot comfort",
-    "coords": [30.936, 28.447],
-    "category": "boutique",
-    "description": "Charming cabana-style accommodations offering intimate beachfront living with casual elegance and barefoot luxury by the sea.",
-    "amenities": ["Cabana-Style Living", "Beachfront Views", "Barefoot Luxury", "Intimate Setting", "Casual Elegance"]
-  },
-  {
     "name": "Vida Marina Marassi",
     "img": "/attached_assets/Vida Marina Resort Marassi _1758142322079.jpg",
     "blurb": "Contemporary, connected, and steps from the region's liveliest marina",
@@ -81,15 +54,6 @@
     "amenities": ["Marina Location", "Contemporary Design", "Vibrant Nightlife", "Restaurant Access", "Modern Amenities"]
   },
   {
-    "name": "Marassi Boutique Hotels",
-    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "blurb": "A curated village of stylish hotels inside Egypt's flagship coastal town",
-    "coords": [30.942, 28.454],
-    "category": "marassi",
-    "description": "Collection of carefully curated boutique hotels within Marassi's prestigious development, each offering unique style and access to the coastal town's amenities.",
-    "amenities": ["Boutique Collection", "Curated Design", "Town Access", "Golf Course", "Marina Privileges"]
-  },
-  {
     "name": "Al Alamein Hotel",
     "img": "/attached_assets/Al Alamein Hotel__1758143858816.png",
     "blurb": "A heritage icon reimagined for modern comfort and timeless style",
@@ -97,15 +61,6 @@
     "category": "marassi",
     "description": "Historic hotel reimagined with modern luxury while preserving its heritage character, offering timeless elegance and contemporary comfort.",
     "amenities": ["Heritage Character", "Modern Luxury", "Timeless Style", "Historic Significance", "Elegant Design"]
-  },
-  {
-    "name": "Palace Beach Resort",
-    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "blurb": "Royal retreat nestled in Marassi's calmest, most exclusive bay",
-    "coords": [30.940, 28.452],
-    "category": "marassi",
-    "description": "Exclusive royal-style retreat in Marassi's most tranquil bay, offering unparalleled privacy, luxury, and access to pristine, secluded beaches.",
-    "amenities": ["Exclusive Bay", "Royal Treatment", "Private Beach", "Luxury Suites", "Secluded Setting"]
   },
   {
     "name": "Address Golf Resort",

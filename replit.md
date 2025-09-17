@@ -125,6 +125,13 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+✓ September 17, 2025 - Added hotel navigation links and improved UX:
+  - Added proper navigation links to all hotel cards on North Coast page
+  - Connected hotel cards to individual hotel pages with correct routes
+  - Improved horizontal scrolling with complete card sets and smooth snap scrolling
+  - Enhanced responsive behavior with proper breakpoints for different screen sizes
+  - Added dual navigation options: hover overlay buttons and main content links
+
 ✓ July 9, 2025 - Fixed critical admin dashboard issues:
   - Resolved Select component validation errors by replacing empty string values with "all"
   - Fixed Zod validation error in experience updates by handling updatedAt field properly
@@ -137,6 +144,19 @@ Preferred communication style: Simple, everyday language.
   - Improved image upload and filtering system
   - Added page-specific image organization
   - Fixed authentication token handling in API requests
+
+## Payment Processing Strategy
+
+**Current Approach**: Request-based booking system without online payment processing
+- Customers can browse hotels and send booking requests
+- No payment collection at booking time
+- Stripe implementation kept in codebase for future activation
+- When Stripe account is available, payment processing can be easily enabled
+
+**Future Plans**: Stripe integration ready for activation
+- Complete Stripe infrastructure already implemented
+- Payment components and forms ready to use
+- Secure payment processing ready to activate when Stripe account is set up
 
 ## Changelog
 

@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Building2, MapPin, Plane, Hotel, Waves, Mountain, Star, Users, Car, Utensils, ChevronLeft, ChevronRight, Anchor, Umbrella, Zap, UtensilsCrossed, Sparkles, Music } from 'lucide-react';
+import { Building2, MapPin, Plane, Hotel, Waves, Mountain, Star, Users, Car, Utensils, ChevronLeft, ChevronRight, Anchor, Umbrella, Zap, UtensilsCrossed, Sparkles, Music, Calendar as CalendarIcon } from 'lucide-react';
 import { Link } from 'wouter';
+import { format } from 'date-fns';
 import { SimpleVideo } from '@/components/simple-video';
 import resortsData from '@/data/resorts.json';
 import experiencesData from '@/data/experiences.json';
 import Layout from "@/components/layout/layout";
+import { Button } from "@/components/ui/button";
+import { Calendar as CalendarComponent } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useToast } from "@/hooks/use-toast";
 
 // Helper function to get hotel route from name
 function getHotelRoute(hotelName: string): string {
@@ -1101,10 +1106,11 @@ function OffersCTA() {
 
 // Plan Trip Component
 function PlanTrip() {
+  const { toast } = useToast();
+  const [date, setDate] = useState<Date>();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    dates: '',
     guests: '2',
     interests: [],
     budget: '',
@@ -1113,8 +1119,47 @@ function PlanTrip() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
+    console.log('Form submitted! Button is working.'); // Debug log
+    console.log('Current form data:', formData);
+    console.log('Selected date:', date);
+    
+    // Validate required fields
+    if (!formData.name || !formData.email || !date) {
+      console.log('Validation failed - missing fields'); // Debug log
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields including travel dates.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    // Prepare submission data
+    const submissionData = {
+      ...formData,
+      travelDate: format(date, 'PPP'),
+      submittedAt: new Date().toISOString()
+    };
+
+    // Handle form submission - for now we'll show a success message
+    console.log('Custom Itinerary Request:', submissionData);
+    
+    toast({
+      title: "Request Submitted Successfully!",
+      description: "Our travel experts will contact you within 24 hours with a personalized proposal.",
+      variant: "default"
+    });
+
+    // Reset form
+    setFormData({
+      name: '',
+      email: '',
+      guests: '2',
+      interests: [],
+      budget: '',
+      message: ''
+    });
+    setDate(undefined);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -1168,14 +1213,28 @@ function PlanTrip() {
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Travel Dates</label>
-                  <input 
-                    type="text" 
-                    name="dates"
-                    value={formData.dates}
-                    onChange={handleInputChange}
-                    placeholder="e.g., July 15-22, 2025"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent" 
-                  />
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant="outline"
+                        className="w-full justify-start text-left font-normal px-4 py-3 h-auto border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent hover:bg-gray-50"
+                        data-testid="date-picker-trigger"
+                      >
+                        <CalendarIcon className="mr-2 h-4 w-4 text-gray-500" />
+                        {date ? format(date, "PPP") : <span className="text-gray-500">Pick a date</span>}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <CalendarComponent
+                        mode="single"
+                        selected={date}
+                        onSelect={setDate}
+                        disabled={(date) => date < new Date()}
+                        initialFocus
+                        data-testid="date-picker-calendar"
+                      />
+                    </PopoverContent>
+                  </Popover>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Number of Guests</label>
@@ -1224,7 +1283,12 @@ function PlanTrip() {
 
               <button 
                 type="submit" 
+                onClick={(e) => {
+                  console.log('Button clicked directly!');
+                  handleSubmit(e);
+                }}
                 className="w-full bg-solei-teal text-white py-4 rounded-lg font-semibold text-lg hover:bg-teal-600 transition-colors duration-200"
+                data-testid="button-create-itinerary"
               >
                 Create My Custom Itinerary
               </button>

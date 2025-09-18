@@ -40,6 +40,7 @@ import AdminLogin from "@/pages/admin-login";
 import AdminDashboard from "@/pages/admin-dashboard";
 import PageBuilderPage from "@/pages/page-builder";
 import PremiumExperienceSingle from "@/pages/premium-experience-single";
+import GetQuote from "@/pages/get-quote";
 import NotFound from "@/pages/not-found";
 
 // Scroll Restoration Component
@@ -97,6 +98,7 @@ function Router() {
         <Route path="/experience/desert-stargazing-experience" component={DesertStargazingExperience} />
         <Route path="/experience/flamingo-watching-experience" component={FlamingoWatchingExperience} />
         <Route path="/tours" component={ToursListing} />
+        <Route path="/get-quote" component={GetQuote} />
         <Route path="/experience/premium/cleopatra-sacred-soak" component={PremiumExperienceSingle} />
         <Route path="/admin/login" component={AdminLogin} />
         <Route path="/admin/dashboard" component={AdminDashboard} />

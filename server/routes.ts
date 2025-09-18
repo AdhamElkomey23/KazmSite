@@ -662,6 +662,101 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Quote request endpoint
+  app.post('/api/send-quote-request', rateLimitMiddleware, async (req, res) => {
+    try {
+      const {
+        fullName,
+        email,
+        phone,
+        contactMethod,
+        dateFrom,
+        dateTo,
+        destinations,
+        experienceType,
+        numberOfTravelers,
+        accommodationPreference,
+        specialRequests,
+        budget
+      } = req.body;
+
+      if (!fullName || !email || !contactMethod || !dateFrom || !dateTo || !destinations || !experienceType?.length || !numberOfTravelers || !accommodationPreference?.length) {
+        return res.status(400).json({
+          success: false,
+          message: 'Please fill in all required fields'
+        });
+      }
+
+      // Create email content
+      const emailHtml = `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+          <h2 style="color: #2c5530; border-bottom: 2px solid #2c5530; padding-bottom: 10px;">
+            New Quote Request from ${fullName}
+          </h2>
+          
+          <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3 style="color: #2c5530; margin-top: 0;">Contact Information</h3>
+            <p><strong>Name:</strong> ${fullName}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ''}
+            <p><strong>Preferred Contact Method:</strong> ${contactMethod}</p>
+          </div>
+
+          <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3 style="color: #2c5530; margin-top: 0;">Travel Details</h3>
+            <p><strong>Travel Dates:</strong> ${dateFrom} to ${dateTo}</p>
+            <p><strong>Destination(s):</strong> ${destinations}</p>
+            <p><strong>Number of Travelers:</strong> ${numberOfTravelers}</p>
+            ${budget ? `<p><strong>Budget:</strong> ${budget}</p>` : ''}
+          </div>
+
+          <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3 style="color: #2c5530; margin-top: 0;">Experience Preferences</h3>
+            <p><strong>Experience Type(s):</strong></p>
+            <ul>
+              ${experienceType.map((exp: string) => `<li>${exp}</li>`).join('')}
+            </ul>
+            <p><strong>Accommodation Preference(s):</strong></p>
+            <ul>
+              ${accommodationPreference.map((acc: string) => `<li>${acc}</li>`).join('')}
+            </ul>
+          </div>
+
+          ${specialRequests ? `
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+              <h3 style="color: #2c5530; margin-top: 0;">Special Requests</h3>
+              <p>${specialRequests}</p>
+            </div>
+          ` : ''}
+
+          <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 12px;">
+            <p>This quote request was submitted through the Soléi Travel website on ${new Date().toLocaleString()}.</p>
+          </div>
+        </div>
+      `;
+
+      // Send email
+      await sendEmail({
+        to: 'hello@solei.com',
+        from: 'noreply@solei.com',
+        subject: `New Quote Request from ${fullName}`,
+        html: emailHtml
+      });
+
+      res.json({
+        success: true,
+        message: 'Quote request submitted successfully'
+      });
+
+    } catch (error) {
+      console.error('Error processing quote request:', error);
+      res.status(500).json({
+        success: false,
+        message: 'Failed to process quote request'
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

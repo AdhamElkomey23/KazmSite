@@ -29,8 +29,9 @@ export default function Header() {
               Tours
             </Link>
             <Link 
-              href="/hotel/adrere-amellal" 
+              href="/get-quote" 
               className="bg-travel-teal hover:bg-travel-navy px-6 py-2 rounded-lg text-white font-medium transition-colors"
+              data-testid="button-get-quote"
             >
               Get a Free Quote
             </Link>
@@ -78,9 +79,10 @@ export default function Header() {
                 Tours
               </Link>
               <Link 
-                href="/hotel/adrere-amellal" 
+                href="/get-quote" 
                 className="bg-travel-teal hover:bg-travel-navy px-6 py-2 rounded-lg text-white font-medium transition-colors inline-block w-fit"
                 onClick={() => setIsMenuOpen(false)}
+                data-testid="button-get-quote-mobile"
               >
                 Get a Free Quote
               </Link>

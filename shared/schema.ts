@@ -137,6 +137,19 @@ export const insertBlockTemplateSchema = createInsertSchema(blockTemplates).omit
   createdAt: true,
 });
 
+// Hotel Request Schema (for email sending - no database table needed)
+export const hotelRequestSchema = z.object({
+  name: z.string().min(1, "Name is required"),
+  email: z.string().email("Valid email is required"),
+  phone: z.string().optional(),
+  checkIn: z.string().optional(),
+  checkOut: z.string().optional(),
+  guests: z.string().default("2"),
+  message: z.string().optional(),
+  hotelName: z.string().min(1, "Hotel name is required"),
+  hotelEmail: z.string().email("Valid hotel email is required").default("hello@solei.com"),
+});
+
 // Types
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -154,3 +167,5 @@ export type InsertPageBlock = z.infer<typeof insertPageBlockSchema>;
 export type PageBlock = typeof pageBlocks.$inferSelect;
 export type InsertBlockTemplate = z.infer<typeof insertBlockTemplateSchema>;
 export type BlockTemplate = typeof blockTemplates.$inferSelect;
+
+export type HotelRequest = z.infer<typeof hotelRequestSchema>;

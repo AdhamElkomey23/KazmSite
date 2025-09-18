@@ -13,8 +13,96 @@ import {
   insertImageSchema,
   insertPageSchema,
   insertPageBlockSchema,
-  insertBlockTemplateSchema
+  insertBlockTemplateSchema,
+  hotelRequestSchema
 } from "@shared/schema";
+import { sendEmail, generateHotelRequestEmail } from "./sendgrid";
+
+// Simple rate limiting store
+interface RateLimit {
+  count: number;
+  lastReset: number;
+}
+
+const rateLimitStore = new Map<string, RateLimit>();
+const RATE_LIMIT_WINDOW = 15 * 60 * 1000; // 15 minutes
+const RATE_LIMIT_MAX_REQUESTS = 3; // Max 3 requests per IP per window
+
+// Rate limiting middleware
+function rateLimitMiddleware(req: any, res: any, next: any) {
+  const clientIP = req.ip || req.connection.remoteAddress || 'unknown';
+  const now = Date.now();
+  
+  let rateLimit = rateLimitStore.get(clientIP);
+  
+  // Reset counter if window has passed
+  if (!rateLimit || (now - rateLimit.lastReset) > RATE_LIMIT_WINDOW) {
+    rateLimit = {
+      count: 0,
+      lastReset: now
+    };
+  }
+  
+  rateLimit.count++;
+  rateLimitStore.set(clientIP, rateLimit);
+  
+  if (rateLimit.count > RATE_LIMIT_MAX_REQUESTS) {
+    return res.status(429).json({
+      success: false,
+      message: 'Too many requests. Please wait 15 minutes before trying again.',
+      retryAfter: Math.ceil((rateLimit.lastReset + RATE_LIMIT_WINDOW - now) / 1000)
+    });
+  }
+  
+  next();
+}
+
+// Additional validation for hotel requests
+function validateHotelRequest(req: any, res: any, next: any) {
+  const { name, email, message } = req.body;
+  
+  // Check for suspicious patterns (basic spam detection)
+  const spamKeywords = ['viagra', 'casino', 'lottery', 'winner', 'congratulations', 'click here', 'free money'];
+  const suspiciousPatterns = [
+    /http[s]?:\/\/[^\s]+/gi, // URLs in name or message
+    /[A-Z]{10,}/, // Too many consecutive capitals
+    /(.)\1{5,}/, // Repeated characters (aaaaaa)
+  ];
+  
+  const textToCheck = `${name || ''} ${message || ''}`.toLowerCase();
+  
+  // Check for spam keywords
+  const hasSpamKeywords = spamKeywords.some(keyword => textToCheck.includes(keyword));
+  
+  // Check for suspicious patterns
+  const hasSuspiciousPatterns = suspiciousPatterns.some(pattern => 
+    pattern.test(name || '') || pattern.test(message || '')
+  );
+  
+  if (hasSpamKeywords || hasSuspiciousPatterns) {
+    return res.status(400).json({
+      success: false,
+      message: 'Your request contains invalid content. Please review and try again.'
+    });
+  }
+  
+  // Additional validation
+  if (name && name.length > 100) {
+    return res.status(400).json({
+      success: false,
+      message: 'Name is too long. Please use less than 100 characters.'
+    });
+  }
+  
+  if (message && message.length > 2000) {
+    return res.status(400).json({
+      success: false,
+      message: 'Message is too long. Please use less than 2000 characters.'
+    });
+  }
+  
+  next();
+}
 
 // JWT Secret (in production, this should be an environment variable)
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
@@ -155,6 +243,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Login error:', error);
       res.status(500).json({ message: 'Login failed' });
+    }
+  });
+
+  // Public API: Hotel Request (Send Email)
+  app.post('/api/hotel-requests', rateLimitMiddleware, validateHotelRequest, async (req, res) => {
+    try {
+      console.log('Received hotel request:', req.body);
+      
+      // Validate request data with Zod schema
+      const validatedData = hotelRequestSchema.parse(req.body);
+      
+      // Generate email content
+      const emailParams = generateHotelRequestEmail(validatedData);
+      
+      // Send email
+      const emailSent = await sendEmail(emailParams);
+      
+      if (emailSent) {
+        console.log('Hotel request email sent successfully');
+        res.json({ 
+          success: true, 
+          message: 'Your hotel request has been sent successfully. We will contact you within 24 hours.' 
+        });
+      } else {
+        console.error('Failed to send hotel request email');
+        res.status(500).json({ 
+          success: false, 
+          message: 'Failed to send your request. Please try again or contact us directly.' 
+        });
+      }
+    } catch (error) {
+      // Enhanced error handling
+      if (error instanceof Error) {
+        if (error.name === 'ZodError') {
+          console.error('Hotel request validation error:', error.message);
+          return res.status(400).json({ 
+            success: false, 
+            message: 'Please check your information and ensure all required fields are filled correctly.' 
+          });
+        }
+        
+        if (error.message.includes('email')) {
+          console.error('Email service error:', error.message);
+          return res.status(503).json({ 
+            success: false, 
+            message: 'Email service is temporarily unavailable. Please try again in a few minutes or contact us directly.' 
+          });
+        }
+      }
+      
+      console.error('Hotel request error:', error);
+      res.status(500).json({ 
+        success: false, 
+        message: 'An unexpected error occurred. Please try again or contact us directly if the problem persists.' 
+      });
     }
   });
 

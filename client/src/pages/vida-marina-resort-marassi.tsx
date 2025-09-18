@@ -3,6 +3,7 @@ import { ArrowLeft, MapPin, Wifi, Car, Utensils, Waves, Star, Users, Coffee, Spa
 import { Link } from 'wouter';
 import Layout from "@/components/layout/layout";
 import { useToast } from "@/hooks/use-toast";
+import { RequestModal } from "@/components/request-modal";
 
 interface Room {
   id: string;
@@ -379,6 +380,7 @@ function RoomModal({ room, isOpen, onClose }: { room: Room | null, isOpen: boole
 
 export default function VidaMarinaResortMarassi() {
   const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+  const [showRequestModal, setShowRequestModal] = useState(false);
 
   return (
     <Layout>
@@ -542,8 +544,12 @@ export default function VidaMarinaResortMarassi() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-solei-gold text-solei-navy px-8 py-3 rounded-full font-semibold hover:bg-yellow-400 transition-colors duration-200">
-                Book Now
+              <button 
+                onClick={() => setShowRequestModal(true)}
+                className="bg-solei-gold text-solei-navy px-8 py-3 rounded-full font-semibold hover:bg-yellow-400 transition-colors duration-200"
+                data-testid="button-send-request"
+              >
+                Send a Request
               </button>
               <a 
                 href="https://www.vidahotels.com/en/resorts/vida-marina-resort-marassi/" 
@@ -563,6 +569,14 @@ export default function VidaMarinaResortMarassi() {
         room={selectedRoom} 
         isOpen={!!selectedRoom} 
         onClose={() => setSelectedRoom(null)} 
+      />
+
+      {/* Request Modal */}
+      <RequestModal 
+        isOpen={showRequestModal}
+        onClose={() => setShowRequestModal(false)}
+        hotelName="Vida Marina Resort Marassi"
+        hotelEmail="reservations@vidahotels.com"
       />
     </Layout>
   );

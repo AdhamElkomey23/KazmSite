@@ -164,9 +164,10 @@ export default function SiwaShaliResort() {
                 size="lg" 
                 variant="outline" 
                 className="border-white text-white bg-white/10 hover:bg-white hover:text-black px-8 py-3"
-                data-testid="button-explore-resort"
+                onClick={() => window.location.href = '/experiences-new'}
+                data-testid="button-explore-experiences"
               >
-                Explore Resort
+                Explore Experiences
               </Button>
             </div>
           </motion.div>

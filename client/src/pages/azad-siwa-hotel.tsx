@@ -663,7 +663,7 @@ export default function AzadSiwaHotel() {
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="border-white text-white hover:bg-white hover:text-travel-teal px-8 py-4 text-lg"
+                className="border-white text-white bg-white/10 hover:bg-white hover:text-travel-teal px-8 py-4 text-lg"
                 onClick={() => window.open('https://azadsiwahotel.com/', '_blank')}
                 data-testid="button-visit-website"
               >

@@ -361,8 +361,14 @@ export default function SiwaShaliResort() {
             >
               Submit a Request
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-amber-700 px-8 py-3">
-              View Entertainment
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="border-white text-white bg-white/10 hover:bg-white hover:text-amber-700 px-8 py-3"
+              onClick={() => window.open('https://siwashaliresort.com/', '_blank')}
+              data-testid="button-visit-website"
+            >
+              Visit Website
             </Button>
           </div>
         </div>

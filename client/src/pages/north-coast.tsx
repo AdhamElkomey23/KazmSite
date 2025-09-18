@@ -1087,7 +1087,8 @@ function OffersCTA() {
                 <input 
                   type="email" 
                   placeholder="Your email address"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-solei-teal focus:border-transparent text-gray-900 placeholder:text-gray-500"
+                  data-testid="email-subscription-input"
                 />
                 <button 
                   type="submit"

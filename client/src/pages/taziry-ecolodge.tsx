@@ -171,10 +171,21 @@ export default function TaziryEcolodge() {
               A serene sustainable retreat tucked at the foot of the iconic Red and White Mountains
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-white text-black hover:bg-gray-100 px-8 py-3">
-                Book Your Stay
+              <Button 
+                size="lg" 
+                className="bg-white text-black hover:bg-gray-100 px-8 py-3"
+                onClick={() => setIsRequestModalOpen(true)}
+                data-testid="button-submit-request"
+              >
+                Submit a Request
               </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black px-8 py-3">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-white text-white bg-white/10 hover:bg-white hover:text-black px-8 py-3"
+                onClick={() => window.location.href = '/experiences-new'}
+                data-testid="button-explore-experiences"
+              >
                 Explore Experiences
               </Button>
             </div>

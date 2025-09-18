@@ -345,8 +345,14 @@ export default function TaziryEcolodge() {
             >
               Submit a Request
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-green-700 px-8 py-3">
-              Download Brochure
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="border-white text-white bg-white/10 hover:bg-white hover:text-green-700 px-8 py-3"
+              onClick={() => window.open('https://taziry.com/', '_blank')}
+              data-testid="button-visit-website"
+            >
+              Visit Website
             </Button>
           </div>
         </div>

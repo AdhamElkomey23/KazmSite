@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import Layout from '@/components/layout/layout';
 import { VisualJourneyGallery } from '@/components/visual-journey-gallery';
+import { RequestModal } from '@/components/request-modal';
 
 // Import images
 import coverImage from "@assets/Cover_1753546805078.jpg";
@@ -345,6 +346,7 @@ export default function AzadSiwaHotel() {
   const { toast } = useToast();
   const [selectedRoom, setSelectedRoom] = useState<any>(null);
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   const handleBookRoom = (room: any) => {
     setSelectedRoom(room);
@@ -653,17 +655,19 @@ export default function AzadSiwaHotel() {
               <Button 
                 size="lg" 
                 className="bg-white text-travel-teal hover:bg-gray-100 px-8 py-4 text-lg"
-                onClick={() => handleBookRoom({ name: "Any Available Room", priceFrom: "From $45", capacity: "2 guests", size: "Various", description: "Choose from our selection of comfortable rooms", image: coverImage })}
+                onClick={() => setIsRequestModalOpen(true)}
+                data-testid="button-submit-request"
               >
-                Book Now
+                Submit a Request
               </Button>
               <Button 
                 size="lg" 
                 variant="outline" 
                 className="border-white text-white hover:bg-white hover:text-travel-teal px-8 py-4 text-lg"
-                onClick={handleContactHotel}
+                onClick={() => window.open('https://azadsiwahotel.com/', '_blank')}
+                data-testid="button-visit-website"
               >
-                Contact Hotel
+                Visit Website
               </Button>
             </div>
           </div>
@@ -676,6 +680,11 @@ export default function AzadSiwaHotel() {
           onClose={() => setBookingModalOpen(false)}
         />
       </div>
+      <RequestModal
+        isOpen={isRequestModalOpen}
+        onClose={() => setIsRequestModalOpen(false)}
+        hotelName="Azad Siwa Hotel"
+      />
     </Layout>
   );
 }

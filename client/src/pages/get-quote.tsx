@@ -164,7 +164,7 @@ export default function GetQuote() {
 
   return (
     <Layout>
-      <div className="min-h-screen bg-gradient-to-b from-amber-50 to-white">
+      <div className="min-h-screen bg-gradient-to-b from-amber-50 to-white pt-[35px]">
         {/* Hero Section */}
         <section className="py-20 px-4 text-center">
           <div className="max-w-4xl mx-auto">

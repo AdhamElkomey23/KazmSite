@@ -28,8 +28,8 @@ export function ExperiencesSection() {
                 <div className="text-xs sm:text-sm">Diving</div>
               </div>
             </div>
-            <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Underwater Paradise</h4>
-            <p className="text-gray-600 text-xs sm:text-sm">Explore vibrant coral reefs and marine life</p>
+            <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Healing & Wellness in Siwa</h4>
+            <p className="text-gray-600 text-xs sm:text-sm">Hot springs, salt lakes, meditation, and holistic therapies.</p>
           </div>
 
           <div className="group">
@@ -46,8 +46,8 @@ export function ExperiencesSection() {
                 <div className="text-xs sm:text-sm">Private Tour</div>
               </div>
             </div>
-            <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Ancient Wonders</h4>
-            <p className="text-gray-600 text-xs sm:text-sm">Exclusive access to Egypt's most iconic monuments</p>
+            <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">North Coast Luxury Resorts</h4>
+            <p className="text-gray-600 text-xs sm:text-sm">Exclusive stays in Marassi, Almaza Bay, and Sidi Abdelrahman.</p>
           </div>
 
           <div className="group">
@@ -64,8 +64,8 @@ export function ExperiencesSection() {
                 <div className="text-xs sm:text-sm">Historical</div>
               </div>
             </div>
-            <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Sacred Temples</h4>
-            <p className="text-gray-600 text-xs sm:text-sm">Journey through millennia of Egyptian history</p>
+            <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Family-Friendly Holidays</h4>
+            <p className="text-gray-600 text-xs sm:text-sm">Safe beach resorts, kid-friendly pools, and gentle desert adventures.</p>
           </div>
 
           <div className="group">
@@ -82,8 +82,8 @@ export function ExperiencesSection() {
                 <div className="text-xs sm:text-sm">Cruise</div>
               </div>
             </div>
-            <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Nile Journey</h4>
-            <p className="text-gray-600 text-xs sm:text-sm">Luxury cruise along the legendary river</p>
+            <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Adventure & Sports</h4>
+            <p className="text-gray-600 text-xs sm:text-sm">Horse riding, sandboarding, kitesurfing, and hiking trails.</p>
           </div>
         </div>
       </div>

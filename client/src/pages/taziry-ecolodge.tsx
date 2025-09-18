@@ -5,6 +5,7 @@ import { MapPin, Wifi, Car, Users, Coffee, Waves } from "lucide-react";
 import { VisualJourneyGallery } from "@/components/visual-journey-gallery";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Layout from "@/components/layout/layout";
 
 // Placeholder images - to be replaced with actual room images
 import placeholderImage from "@assets/desert-room_1752964588962.png";
@@ -144,7 +145,8 @@ export default function TaziryEcolodge() {
   const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen bg-white">
+    <Layout>
+      <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10" />
@@ -342,6 +344,7 @@ export default function TaziryEcolodge() {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </Layout>
   );
 }

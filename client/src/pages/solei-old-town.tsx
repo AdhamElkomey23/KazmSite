@@ -5,6 +5,7 @@ import { MapPin, Users, BookOpen, Home, Star, Heart } from "lucide-react";
 import { VisualJourneyGallery } from "@/components/visual-journey-gallery";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Layout from "@/components/layout/layout";
 
 // Authentic room images
 import standardRoomImage from "@assets/Standard Room_1753494119676.png";
@@ -197,7 +198,8 @@ export default function SoleiOldTown() {
   const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen bg-white">
+    <Layout>
+      <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-black/20 z-10" />
@@ -422,6 +424,7 @@ export default function SoleiOldTown() {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </Layout>
   );
 }

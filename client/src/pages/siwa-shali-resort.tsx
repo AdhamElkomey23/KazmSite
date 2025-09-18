@@ -160,7 +160,12 @@ export default function SiwaShaliResort() {
               >
                 Submit a Request
               </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black px-8 py-3">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-white text-white bg-white/10 hover:bg-white hover:text-black px-8 py-3"
+                data-testid="button-explore-resort"
+              >
                 Explore Resort
               </Button>
             </div>

@@ -398,19 +398,19 @@ export default function AzadSiwaHotel() {
               <Button 
                 size="lg" 
                 className="bg-travel-teal hover:bg-travel-navy text-white px-8 py-4 text-lg"
-                onClick={() => handleBookRoom({ name: "Any Available Room", priceFrom: "From $45", capacity: "2 guests", size: "Various", description: "Choose from our selection of comfortable rooms", image: coverImage })}
+                onClick={() => setIsRequestModalOpen(true)}
+                data-testid="button-submit-request"
               >
-                Book Your Stay
+                Submit a Request
               </Button>
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 text-lg"
-                onClick={() => {
-                  document.getElementById('rooms-section')?.scrollIntoView({ behavior: 'smooth' });
-                }}
+                className="border-white text-white bg-white/10 hover:bg-white hover:text-gray-900 px-8 py-4 text-lg"
+                onClick={() => window.location.href = '/experiences-new'}
+                data-testid="button-explore-experiences"
               >
-                View Rooms
+                Explore Experiences
               </Button>
             </div>
           </div>

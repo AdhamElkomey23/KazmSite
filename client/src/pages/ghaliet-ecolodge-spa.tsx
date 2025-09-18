@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Star, Wifi, Car, TreePine, Dumbbell, Users, Utensils, MapPin, Phone, Mail, Globe, Clock, CheckCircle, Heart, Leaf, Sparkles, X } from "lucide-react";
 import Layout from "@/components/layout/layout";
 import { useToast } from "@/hooks/use-toast";
+import { RequestModal } from '@/components/request-modal';
 
 // Import room images
 import deluxeDoubleRoom from "@assets/deluxe-double-room_1753549987539.jpg";
@@ -118,6 +119,7 @@ const galleryImages = [
 export default function GhalietEcolodgeSpa() {
   const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   const handleBookRoom = (room?: Room) => {
     if (room) {
@@ -160,17 +162,19 @@ export default function GhalietEcolodgeSpa() {
               <Button 
                 size="lg"
                 className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 text-lg font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
-                onClick={() => handleBookRoom()}
+                onClick={() => setIsRequestModalOpen(true)}
+                data-testid="button-submit-request"
               >
-                Book Your Wellness Retreat
+                Submit a Request
               </Button>
               <Button 
                 size="lg"
                 variant="outline"
-                className="border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 text-lg font-semibold rounded-full shadow-lg transition-all duration-300"
-                onClick={() => document.getElementById('rooms')?.scrollIntoView({ behavior: 'smooth' })}
+                className="border-white text-white bg-white/10 hover:bg-white hover:text-gray-900 px-8 py-4 text-lg font-semibold rounded-full shadow-lg transition-all duration-300"
+                onClick={() => window.location.href = '/experiences-new'}
+                data-testid="button-explore-experiences"
               >
-                Explore Rooms
+                Explore Experiences
               </Button>
             </div>
           </div>
@@ -472,6 +476,11 @@ export default function GhalietEcolodgeSpa() {
           onClose={() => setBookingModalOpen(false)}
         />
       </div>
+      <RequestModal
+        isOpen={isRequestModalOpen}
+        onClose={() => setIsRequestModalOpen(false)}
+        hotelName="Ghaliet Ecolodge & Spa"
+      />
     </Layout>
   );
 }

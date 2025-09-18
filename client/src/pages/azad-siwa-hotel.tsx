@@ -664,7 +664,7 @@ export default function AzadSiwaHotel() {
                 size="lg" 
                 variant="outline" 
                 className="border-white text-white bg-white/10 hover:bg-white hover:text-travel-teal px-8 py-4 text-lg"
-                onClick={() => window.open('https://azadsiwahotel.com/', '_blank')}
+                onClick={() => window.open('https://azadsiwahotel.com/', '_blank', 'noopener,noreferrer')}
                 data-testid="button-visit-website"
               >
                 Visit Website

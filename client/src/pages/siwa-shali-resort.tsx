@@ -365,7 +365,7 @@ export default function SiwaShaliResort() {
               size="lg" 
               variant="outline" 
               className="border-white text-white bg-white/10 hover:bg-white hover:text-amber-700 px-8 py-3"
-              onClick={() => window.open('https://siwashaliresort.com/', '_blank')}
+              onClick={() => window.open('https://siwashaliresort.com/', '_blank', 'noopener,noreferrer')}
               data-testid="button-visit-website"
             >
               Visit Website

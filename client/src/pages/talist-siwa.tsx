@@ -424,8 +424,14 @@ export default function TalistSiwa() {
             >
               Submit a Request
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-green-600 px-8 py-3">
-              Custom Experiences
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="border-white text-white bg-white/10 hover:bg-white hover:text-green-600 px-8 py-3"
+              onClick={() => window.open('https://talistsiwa.com/', '_blank', 'noopener,noreferrer')}
+              data-testid="button-visit-website"
+            >
+              Visit Website
             </Button>
           </div>
           <p className="text-sm opacity-70 mt-6">

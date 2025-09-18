@@ -6,6 +6,7 @@ import { VisualJourneyGallery } from "@/components/visual-journey-gallery";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/layout";
+import { RequestModal } from "@/components/request-modal";
 
 // Authentic villa images
 import naturalSpringImage from "@assets/natural-spring_1753497426905.png";
@@ -118,6 +119,7 @@ const visualJourneyImages = [
 
 export default function SoleiRoyal() {
   const [selectedFeature, setSelectedFeature] = useState<string | null>(null);
+  const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   return (
     <Layout>
@@ -151,8 +153,13 @@ export default function SoleiRoyal() {
               Owned by Prince Abbas Helmy, descendant of Khedive Mohamed Ali Pasha
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-amber-600 text-white hover:bg-amber-700 px-8 py-3">
-                Reserve Villa
+              <Button 
+                size="lg" 
+                className="bg-amber-600 text-white hover:bg-amber-700 px-8 py-3"
+                onClick={() => setIsRequestModalOpen(true)}
+                data-testid="button-submit-request"
+              >
+                Submit a Request
               </Button>
               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black px-8 py-3">
                 Royal Experience
@@ -340,8 +347,13 @@ export default function SoleiRoyal() {
             remains intimate and utterly private.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-amber-600 text-white hover:bg-amber-700 px-8 py-3">
-              Reserve Entire Villa
+            <Button 
+              size="lg" 
+              className="bg-amber-600 text-white hover:bg-amber-700 px-8 py-3"
+              onClick={() => setIsRequestModalOpen(true)}
+              data-testid="button-submit-request-cta"
+            >
+              Submit a Request
             </Button>
             <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-amber-600 px-8 py-3">
               Royal Concierge
@@ -353,6 +365,11 @@ export default function SoleiRoyal() {
         </div>
       </section>
       </div>
+      <RequestModal
+        isOpen={isRequestModalOpen}
+        onClose={() => setIsRequestModalOpen(false)}
+        hotelName="Soléi Royal"
+      />
     </Layout>
   );
 }

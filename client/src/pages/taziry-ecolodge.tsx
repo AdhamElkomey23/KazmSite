@@ -6,6 +6,7 @@ import { VisualJourneyGallery } from "@/components/visual-journey-gallery";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/layout";
+import { RequestModal } from "@/components/request-modal";
 
 // Placeholder images - to be replaced with actual room images
 import placeholderImage from "@assets/desert-room_1752964588962.png";
@@ -143,6 +144,7 @@ const visualJourneyImages = [
 
 export default function TaziryEcolodge() {
   const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
+  const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   return (
     <Layout>
@@ -335,8 +337,13 @@ export default function TaziryEcolodge() {
             local communities and environmental conservation.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-green-700 hover:bg-gray-100 px-8 py-3">
-              Reserve Your Stay
+            <Button 
+              size="lg" 
+              className="bg-white text-green-700 hover:bg-gray-100 px-8 py-3"
+              onClick={() => setIsRequestModalOpen(true)}
+              data-testid="button-submit-request"
+            >
+              Submit a Request
             </Button>
             <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-green-700 px-8 py-3">
               Download Brochure
@@ -345,6 +352,11 @@ export default function TaziryEcolodge() {
         </div>
       </section>
       </div>
+      <RequestModal
+        isOpen={isRequestModalOpen}
+        onClose={() => setIsRequestModalOpen(false)}
+        hotelName="Taziry Ecolodge"
+      />
     </Layout>
   );
 }

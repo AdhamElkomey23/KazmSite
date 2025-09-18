@@ -6,6 +6,7 @@ import { VisualJourneyGallery } from "@/components/visual-journey-gallery";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/layout";
+import { RequestModal } from "@/components/request-modal";
 
 // Placeholder images - to be replaced with actual resort images
 import placeholderImage from "@assets/siwa-shali-resort-_1751832607933.jpg";
@@ -121,6 +122,7 @@ const visualJourneyImages = [
 
 export default function SiwaShaliResort() {
   const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
+  const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   return (
     <Layout>
@@ -150,8 +152,13 @@ export default function SiwaShaliResort() {
               Located at Gabal El Dakror, Siwa Oasis Egypt
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-white text-black hover:bg-gray-100 px-8 py-3">
-                Book Your Stay
+              <Button 
+                size="lg" 
+                className="bg-white text-black hover:bg-gray-100 px-8 py-3"
+                onClick={() => setIsRequestModalOpen(true)}
+                data-testid="button-submit-request"
+              >
+                Submit a Request
               </Button>
               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black px-8 py-3">
                 Explore Resort
@@ -346,8 +353,13 @@ export default function SiwaShaliResort() {
             Complete entertainment programs for the whole family await.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-amber-700 hover:bg-gray-100 px-8 py-3">
-              Reserve Your Room
+            <Button 
+              size="lg" 
+              className="bg-white text-amber-700 hover:bg-gray-100 px-8 py-3"
+              onClick={() => setIsRequestModalOpen(true)}
+              data-testid="button-submit-request-cta"
+            >
+              Submit a Request
             </Button>
             <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-amber-700 px-8 py-3">
               View Entertainment
@@ -356,6 +368,11 @@ export default function SiwaShaliResort() {
         </div>
       </section>
       </div>
+      <RequestModal
+        isOpen={isRequestModalOpen}
+        onClose={() => setIsRequestModalOpen(false)}
+        hotelName="Siwa Shali Resort"
+      />
     </Layout>
   );
 }

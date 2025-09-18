@@ -5,6 +5,8 @@ import { Leaf, Users, Waves, ChefHat, Sun, Heart, Recycle, MapPin } from "lucide
 import { VisualJourneyGallery } from "@/components/visual-journey-gallery";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/layout";
+import { RequestModal } from "@/components/request-modal";
+import { useState } from "react";
 
 // Authentic Talist Siwa images
 import bungalowImage from "@assets/bungalow_1753545430987.jpg";
@@ -157,6 +159,8 @@ const visualJourneyImages = [
 ];
 
 export default function TalistSiwa() {
+  const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
+  
   return (
     <Layout>
       <div className="min-h-screen bg-white">
@@ -189,8 +193,13 @@ export default function TalistSiwa() {
               100% solar-powered eco-lodge built with heart by a family for conscious travelers
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-green-600 text-white hover:bg-green-700 px-8 py-3">
-                Book Your Stay
+              <Button 
+                size="lg" 
+                className="bg-green-600 text-white hover:bg-green-700 px-8 py-3"
+                onClick={() => setIsRequestModalOpen(true)}
+                data-testid="button-submit-request"
+              >
+                Submit a Request
               </Button>
               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-green-600 px-8 py-3">
                 Discover Experiences
@@ -407,8 +416,13 @@ export default function TalistSiwa() {
             Let us help you leave the city behind and reconnect with nature, culture, and yourself.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-green-600 text-white hover:bg-green-700 px-8 py-3">
-              Book Your Retreat
+            <Button 
+              size="lg" 
+              className="bg-green-600 text-white hover:bg-green-700 px-8 py-3"
+              onClick={() => setIsRequestModalOpen(true)}
+              data-testid="button-submit-request-cta"
+            >
+              Submit a Request
             </Button>
             <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-green-600 px-8 py-3">
               Custom Experiences
@@ -420,6 +434,11 @@ export default function TalistSiwa() {
         </div>
       </section>
       </div>
+      <RequestModal
+        isOpen={isRequestModalOpen}
+        onClose={() => setIsRequestModalOpen(false)}
+        hotelName="Talist Siwa"
+      />
     </Layout>
   );
 }

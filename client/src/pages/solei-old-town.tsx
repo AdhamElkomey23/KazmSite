@@ -6,6 +6,7 @@ import { VisualJourneyGallery } from "@/components/visual-journey-gallery";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/layout";
+import { RequestModal } from "@/components/request-modal";
 
 // Authentic room images
 import standardRoomImage from "@assets/Standard Room_1753494119676.png";
@@ -196,6 +197,7 @@ const visualJourneyImages = [
 
 export default function SoleiOldTown() {
   const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
+  const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   return (
     <Layout>
@@ -225,8 +227,13 @@ export default function SoleiOldTown() {
               Steps from the Shali Fortress and the Black Books Library
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-white text-black hover:bg-gray-100 px-8 py-3">
-                Book Your Retreat
+              <Button 
+                size="lg" 
+                className="bg-white text-black hover:bg-gray-100 px-8 py-3"
+                onClick={() => setIsRequestModalOpen(true)}
+                data-testid="button-submit-request"
+              >
+                Submit a Request
               </Button>
               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black px-8 py-3">
                 Personalized Experience
@@ -425,6 +432,11 @@ export default function SoleiOldTown() {
         </div>
       </section>
       </div>
+      <RequestModal
+        isOpen={isRequestModalOpen}
+        onClose={() => setIsRequestModalOpen(false)}
+        hotelName="Soléi Old Town Heritage"
+      />
     </Layout>
   );
 }

@@ -66,54 +66,101 @@ export function SiwaSection() {
       <div className="py-20 bg-solei-cream">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="text-center mb-16">
-            <h3 className="text-4xl font-serif font-bold text-solei-navy mb-6">Desert Mystique</h3>
+            <h3 className="text-4xl font-serif font-bold text-solei-navy mb-6">Siwa Oasis: Egypt's Hidden Sanctuary</h3>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Immerse yourself in the timeless beauty and ancient wisdom of the Western Desert
+              A desert paradise where tradition, healing, and adventure meet under endless skies.
             </p>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            <div className="space-y-8">
-              {/* Siwa's famous salt lakes */}
-              <img 
-                src="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
-                alt="Siwa salt lakes" 
-                className="w-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300"
-              />
-              {/* Traditional Siwan architecture */}
-              <img 
-                src="https://images.unsplash.com/photo-1569165003085-e8a1066f1cb8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=500" 
-                alt="Traditional Siwan buildings" 
-                className="w-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300"
-              />
+          <div className="grid md:grid-cols-3 lg:grid-cols-3 gap-8 mb-16">
+            {/* Card 1 - Mountain of the Dead */}
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-mountain-dead">
+              <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
+                <img 
+                  src="https://images.unsplash.com/photo-1574435505244-1e0d4d1ea161?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  alt="Ancient tombs carved into rocky hillside - Mountain of the Dead" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Mountain of the Dead</h4>
+                <p className="text-gray-700 leading-relaxed">Explore ancient tombs carved into a rocky hillside.</p>
+              </div>
             </div>
-            <div className="space-y-8">
-              {/* Desert landscape with sand dunes */}
-              <img 
-                src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=500" 
-                alt="Desert sand dunes" 
-                className="w-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300"
-              />
-              {/* Oasis palms and natural springs */}
-              <img 
-                src="https://images.unsplash.com/photo-1542401886-65d6c61db217?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
-                alt="Oasis palms and springs" 
-                className="w-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300"
-              />
+
+            {/* Card 2 - Great Sand Sea Adventures */}
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-sand-sea-adventures">
+              <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
+                <img 
+                  src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  alt="Golden sand dunes and 4x4 desert adventures" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Great Sand Sea Adventures</h4>
+                <p className="text-gray-700 leading-relaxed">Ride over golden dunes with 4x4s or try sandboarding.</p>
+              </div>
             </div>
-            <div className="space-y-8">
-              {/* Starry night sky over desert */}
-              <img 
-                src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
-                alt="Starry desert night sky" 
-                className="w-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300"
-              />
-              {/* Traditional crafts and culture */}
-              <img 
-                src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=500" 
-                alt="Traditional crafts" 
-                className="w-full rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300"
-              />
+
+            {/* Card 3 - Traditional Siwan Homes */}
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-traditional-homes">
+              <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
+                <img 
+                  src="https://images.unsplash.com/photo-1569165003085-e8a1066f1cb8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  alt="Traditional mud-brick Siwan architecture and village life" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Traditional Siwan Homes</h4>
+                <p className="text-gray-700 leading-relaxed">Experience mud-brick architecture and timeless village life.</p>
+              </div>
+            </div>
+
+            {/* Card 4 - Local Crafts & Markets */}
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-crafts-markets">
+              <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
+                <img 
+                  src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  alt="Local crafts and markets with handwoven textiles and silver jewelry" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Local Crafts & Markets</h4>
+                <p className="text-gray-700 leading-relaxed">Handwoven textiles, silver jewellery, and olive products.</p>
+              </div>
+            </div>
+
+            {/* Card 5 - Palm Groves & Olive Fields */}
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-palm-groves">
+              <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
+                <img 
+                  src="https://images.unsplash.com/photo-1542401886-65d6c61db217?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  alt="Lush palm groves and olive fields in Siwa oasis" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Palm Groves & Olive Fields</h4>
+                <p className="text-gray-700 leading-relaxed">Walk through lush gardens that sustain Siwan life.</p>
+              </div>
+            </div>
+
+            {/* Card 6 - Festivals of Siwa */}
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-festivals-siwa">
+              <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
+                <img 
+                  src="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  alt="Traditional Siwan festivals with music and dance celebrations" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Festivals of Siwa</h4>
+                <p className="text-gray-700 leading-relaxed">Celebrate the Date Harvest Festival with music and dance.</p>
+              </div>
             </div>
           </div>
 

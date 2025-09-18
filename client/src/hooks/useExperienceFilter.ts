@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Fuse from "fuse.js";
-import experiencesData from "@/data/experiencesAll.json";
 
 interface FilterState {
   destination: string;
@@ -39,6 +39,12 @@ export function useExperienceFilter() {
 
   const [selectedSeason, setSelectedSeason] = useState<string | null>(null);
 
+  // Fetch experiences from API
+  const { data: experiencesData = [], isLoading } = useQuery<Experience[]>({
+    queryKey: ['/api/experiences'],
+    select: (data) => data || []
+  });
+
   // Setup Fuse.js for fuzzy search
   const fuse = useMemo(() => {
     return new Fuse(experiencesData as Experience[], {
@@ -46,9 +52,10 @@ export function useExperienceFilter() {
       threshold: 0.3,
       includeScore: true
     });
-  }, []);
+  }, [experiencesData]);
 
   const filtered = useMemo(() => {
+    if (!experiencesData.length) return [];
     let results = experiencesData as Experience[];
 
     // Apply search filter first
@@ -88,7 +95,7 @@ export function useExperienceFilter() {
     });
 
     return results;
-  }, [filters, selectedSeason, fuse]);
+  }, [filters, selectedSeason, fuse, experiencesData]);
 
   return {
     experiences: experiencesData as Experience[],
@@ -96,6 +103,7 @@ export function useExperienceFilter() {
     filters,
     setFilters,
     selectedSeason,
-    setSelectedSeason
+    setSelectedSeason,
+    isLoading
   };
 }

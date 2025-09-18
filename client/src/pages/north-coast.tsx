@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 import { Building2, MapPin, Plane, Hotel, Waves, Mountain, Star, Users, Car, Utensils, ChevronLeft, ChevronRight, Anchor, Umbrella, Zap, UtensilsCrossed, Sparkles, Music, Calendar as CalendarIcon } from 'lucide-react';
 import { Link } from 'wouter';
 import { format } from 'date-fns';
+import { useQuery } from '@tanstack/react-query';
 import { SimpleVideo } from '@/components/simple-video';
-import resortsData from '@/data/resorts.json';
-import experiencesData from '@/data/experiences.json';
 import Layout from "@/components/layout/layout";
 import { Button } from "@/components/ui/button";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
@@ -135,6 +134,24 @@ function ResortsCarousel() {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
+
+  // Fetch hotels from API
+  const { data: hotelsData = [] } = useQuery({
+    queryKey: ['/api/hotels', 'north-coast'],
+    queryFn: () => fetch('/api/hotels?destination=north-coast').then(res => res.json()),
+    select: (data) => data || []
+  });
+  
+  // Map API data to match expected format
+  const resortsData = hotelsData.map((hotel: any) => ({
+    name: hotel.name,
+    img: hotel.imageUrl,
+    blurb: hotel.blurb,
+    category: hotel.category,
+    description: hotel.description,
+    amenities: hotel.amenities,
+    coords: hotel.latitude && hotel.longitude ? [parseFloat(hotel.latitude), parseFloat(hotel.longitude)] : [0, 0]
+  }));
 
   const categories = [
     { id: 'all', label: 'All Resorts', icon: Building2 },
@@ -849,6 +866,13 @@ function ExperiencesGrid() {
   const [selectedExperience, setSelectedExperience] = useState<any>(null);
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [bookingExperience, setBookingExperience] = useState<any>(null);
+
+  // Fetch experiences from API
+  const { data: experiencesData = [] } = useQuery({
+    queryKey: ['/api/experiences', 'north-coast'],
+    queryFn: () => fetch('/api/experiences?destination=north-coast').then(res => res.json()),
+    select: (data) => data || []
+  });
 
   const handleBookNow = (experience: any) => {
     setBookingExperience(experience);

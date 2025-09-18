@@ -5,13 +5,10 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+import { useQuery } from '@tanstack/react-query';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-
-// Data imports
-import siwaHotelsData from '../data/siwaHotels.json';
-import siwaExperiencesData from '../data/siwaExperiences.json';
 
 // Component imports
 import { SimpleVideo } from '../components/simple-video';
@@ -195,6 +192,13 @@ function HotelsCarousel() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedHotel, setSelectedHotel] = useState<any>(null);
 
+  // Fetch hotels from API
+  const { data: siwaHotelsData = [] } = useQuery({
+    queryKey: ['/api/hotels', 'siwa'],
+    queryFn: () => fetch('/api/hotels?destination=siwa').then(res => res.json()),
+    select: (data) => data || []
+  });
+
   const categories = [
     { id: 'all', name: 'All Lodges', count: siwaHotelsData.length },
     { id: 'eco-luxury', name: 'Eco-Luxury', count: siwaHotelsData.filter(h => h.category === 'eco-luxury').length },
@@ -375,6 +379,13 @@ function HotelsCarousel() {
 function ExperiencesMasonry() {
   const [selectedExperience, setSelectedExperience] = useState<any>(null);
   const [selectedCategory, setSelectedCategory] = useState('all');
+
+  // Fetch experiences from API
+  const { data: siwaExperiencesData = [] } = useQuery({
+    queryKey: ['/api/experiences', 'siwa'],
+    queryFn: () => fetch('/api/experiences?destination=siwa-oasis').then(res => res.json()),
+    select: (data) => data || []
+  });
 
   const categories = [
     { id: 'all', name: 'All Experiences' },
@@ -655,6 +666,19 @@ function PlanRetreat() {
   });
 
   const [showToast, setShowToast] = useState(false);
+
+  // Fetch hotels and experiences from API for form options
+  const { data: siwaHotelsData = [] } = useQuery({
+    queryKey: ['/api/hotels', 'siwa'],
+    queryFn: () => fetch('/api/hotels?destination=siwa').then(res => res.json()),
+    select: (data) => data || []
+  });
+  
+  const { data: siwaExperiencesData = [] } = useQuery({
+    queryKey: ['/api/experiences', 'siwa'],
+    queryFn: () => fetch('/api/experiences?destination=siwa-oasis').then(res => res.json()),
+    select: (data) => data || []
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Search, Play, Star, Sparkles } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ExperienceCluster } from "@/components/archive/ExperienceCluster";
@@ -9,7 +10,6 @@ import { StickyNavBar } from "@/components/archive/StickyNavBar";
 import Layout from "@/components/layout/layout";
 import { Experience } from "@/types/experience";
 import { useLocation } from "wouter";
-import experiencesData from "@/data/experiencesAll.json";
 
 export default function NewExperiencesArchive() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -17,7 +17,13 @@ export default function NewExperiencesArchive() {
   const [selectedMoods, setSelectedMoods] = useState<string[]>([]);
   const [, setLocation] = useLocation();
   
-  const experiences = experiencesData as Experience[];
+  // Fetch experiences from API
+  const { data: experiencesData = [], isLoading } = useQuery<Experience[]>({
+    queryKey: ['/api/experiences'],
+    select: (data) => data || []
+  });
+  
+  const experiences = experiencesData;
   
   // Filter experiences based on search and mood
   const filteredExperiences = experiences.filter(exp => {

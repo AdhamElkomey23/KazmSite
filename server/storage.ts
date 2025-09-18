@@ -92,6 +92,7 @@ export interface IStorage {
   getVideos(): Promise<Video[]>;
   getVideo(id: number): Promise<Video | undefined>;
   getVideoBySlug(slug: string): Promise<Video | undefined>;
+  getVideosByCategory(category: string): Promise<Video[]>;
   createVideo(video: InsertVideo): Promise<Video>;
   updateVideo(id: number, updates: UpdateVideo): Promise<Video | undefined>;
   deleteVideo(id: number): Promise<boolean>;
@@ -148,6 +149,9 @@ export class MemStorage implements IStorage {
     
     // Initialize with default hotels
     this.initializeDefaultHotels();
+    
+    // Initialize with default videos
+    this.initializeDefaultVideos();
   }
 
   private async createDefaultAdmin() {
@@ -1110,6 +1114,12 @@ export class MemStorage implements IStorage {
     return Array.from(this.videosMap.values()).find(video => video.slug === slug);
   }
 
+  async getVideosByCategory(category: string): Promise<Video[]> {
+    return Array.from(this.videosMap.values()).filter(video => 
+      video.isActive && video.category.toLowerCase() === category.toLowerCase()
+    );
+  }
+
   async createVideo(insertVideo: InsertVideo): Promise<Video> {
     const id = this.currentVideoId++;
     const video: Video = {
@@ -1191,6 +1201,49 @@ export class MemStorage implements IStorage {
       };
       
       this.hotelsMap.set(hotel.id, hotel);
+    });
+  }
+
+  // Initialize video data from attached assets
+  private initializeDefaultVideos() {
+    const videoData = [
+      // North Coast Videos
+      { title: "Sunset Yacht Charter", slug: "sunset-yacht-charter", videoUrl: "/attached_assets/sunset-yacht-ride_1754269442675.mp4", category: "Water Sports", description: "Experience luxury yacht charter at sunset along Egypt's stunning North Coast. Premium refreshments and breathtaking coastal views included.", autoplay: true, muted: true, loop: true, controls: false },
+      { title: "Beach Club Experience", slug: "beach-club-experience", videoUrl: "/attached_assets/Beach Club Experience_1754270187133.mp4", category: "Relaxation", description: "Exclusive access to premium beach clubs with VIP cabana service, gourmet cuisine, and pristine private beaches.", autoplay: true, muted: true, loop: true, controls: false },
+      { title: "Water Sports Adventure", slug: "water-sports-adventure", videoUrl: "/attached_assets/water-sport-adventure_1754269930685.mp4", category: "Water Sports", description: "Thrilling water sports activities including jet skiing, parasailing, and windsurfing along the Mediterranean coast.", autoplay: true, muted: true, loop: true, controls: false },
+      { title: "North Coast Beach", slug: "north-coast-beach", videoUrl: "/attached_assets/beach_1754271424219.mp4", category: "Beach", description: "Stunning views of the pristine beaches and crystal-clear waters of Egypt's North Coast.", autoplay: true, muted: true, loop: true, controls: false },
+      { title: "North Coast Overview", slug: "north-coast-overview", videoUrl: "/attached_assets/northcoast_1751038997736.mp4", category: "Destination", description: "Comprehensive overview of Egypt's North Coast destination showcasing luxury resorts and Mediterranean beauty.", autoplay: true, muted: true, loop: true, controls: false },
+      { title: "Spa & Wellness Retreat", slug: "spa-wellness-retreat", videoUrl: "/attached_assets/Spa & Wellness Retreat_1754271102938.mp4", category: "Wellness", description: "Luxury spa and wellness experiences featuring holistic treatments and peaceful relaxation environments.", autoplay: true, muted: true, loop: true, controls: false },
+      { title: "El Gouna Nightlife", slug: "el-gouna-nightlife", videoUrl: "/attached_assets/el gouna nightlife_1754270925465.mp4", category: "Entertainment", description: "Vibrant nightlife and entertainment scene in El Gouna with world-class dining and socializing.", autoplay: true, muted: true, loop: true, controls: false },
+
+      // Siwa Videos  
+      { title: "Siwa Oasis Desert", slug: "siwa-oasis-desert", videoUrl: "/attached_assets/siwa_1751042722081.mp4", category: "Desert", description: "Breathtaking desert landscapes and ancient oasis views in the mystical Siwa region.", autoplay: true, muted: true, loop: true, controls: false },
+      { title: "Salt Lake Float Therapy", slug: "salt-lake-float-therapy", videoUrl: "/attached_assets/Salt Lake Float Therapy_1751926016176.mp4", category: "Wellness", description: "Therapeutic floating experience in Siwa's natural salt lakes with healing properties and tranquil environment.", autoplay: true, muted: true, loop: true, controls: false },
+      { title: "Old Town Shali Fortress", slug: "old-town-shali-fortress", videoUrl: "/attached_assets/Old Town- Shali Fortress _1751636630449.mp4", category: "Heritage", description: "Explore the ancient Shali Fortress and historic Old Town of Siwa with its unique mud-brick architecture.", autoplay: true, muted: true, loop: true, controls: false }
+    ];
+
+    videoData.forEach(data => {
+      const video: Video = {
+        id: this.currentVideoId++,
+        title: data.title,
+        slug: data.slug,
+        videoUrl: data.videoUrl,
+        posterUrl: null,
+        webmUrl: null,
+        mp4Url: data.videoUrl,
+        category: data.category,
+        description: data.description,
+        duration: null,
+        autoplay: data.autoplay,
+        muted: data.muted,
+        loop: data.loop,
+        controls: data.controls,
+        isActive: true,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      };
+      
+      this.videosMap.set(video.id, video);
     });
   }
 }

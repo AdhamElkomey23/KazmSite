@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { ArrowLeft, MapPin, Star, Users, Maximize2, X } from 'lucide-react';
 import { VisualJourneyGallery } from '@/components/visual-journey-gallery';
 import Layout from "@/components/layout/layout";
+import { RequestModal } from '@/components/request-modal';
 
 // Sample gallery images data
 const galleryImages = [
@@ -741,6 +742,8 @@ function RoomsGrid() {
 }
 
 export default function AdrereAmellal() {
+  const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
+  
   const handleBookExperience = (experienceTitle: string) => {
     // Handle booking experience - could integrate with booking system
     console.log('Booking experience:', experienceTitle);
@@ -858,16 +861,29 @@ export default function AdrereAmellal() {
           <h3 className="text-2xl font-semibold mb-2">Ready to Experience Adrère Amellal?</h3>
           <p className="mb-6">Book your stay at this iconic desert sanctuary</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-travel-teal px-6 py-3 rounded-lg font-semibold hover:bg-travel-sand transition-all duration-200 shadow-md">
-              Check Availability
+            <button 
+              className="bg-white text-travel-teal px-6 py-3 rounded-lg font-semibold hover:bg-travel-sand transition-all duration-200 shadow-md"
+              onClick={() => setIsRequestModalOpen(true)}
+              data-testid="button-submit-request"
+            >
+              Submit a Request
             </button>
-            <button className="border border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-all duration-200">
-              Request Information
+            <button 
+              className="border border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-all duration-200"
+              onClick={() => window.open('https://www.adrereamellal.com/adrere/', '_blank')}
+              data-testid="button-visit-website"
+            >
+              Visit Website
             </button>
           </div>
         </div>
       </div>
     </div>
+      <RequestModal
+        isOpen={isRequestModalOpen}
+        onClose={() => setIsRequestModalOpen(false)}
+        hotelName="Adrère Amellal"
+      />
     </Layout>
   );
 }

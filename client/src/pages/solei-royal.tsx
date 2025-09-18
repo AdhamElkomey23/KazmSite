@@ -355,8 +355,19 @@ export default function SoleiRoyal() {
             >
               Submit a Request
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-amber-600 px-8 py-3">
-              Royal Concierge
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="border-white text-white bg-white/10 hover:bg-white hover:text-amber-600 px-8 py-3"
+              onClick={() => {
+                const link = document.createElement('a');
+                link.href = '/attached_assets/solei-old-town-heritage-brochure.pdf';
+                link.download = 'Solei-Royal-Brochure.pdf';
+                link.click();
+              }}
+              data-testid="button-download-brochure"
+            >
+              Download Brochure
             </Button>
           </div>
           <p className="text-sm opacity-70 mt-6">

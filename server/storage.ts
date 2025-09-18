@@ -723,6 +723,13 @@ export class MemStorage implements IStorage {
       wellness: false,
       isActive: true,
       mediaType: 'image',
+      priceFor2: null,
+      priceFor3: null,
+      priceFor4: null,
+      priceFor5: null,
+      priceFor6: null,
+      priceFor7: null,
+      priceFor8: null,
       ...insertExperience,
       imageUrl: insertExperience.imageUrl || null,
       videoUrl: insertExperience.videoUrl || null,
@@ -865,6 +872,8 @@ export class MemStorage implements IStorage {
   async createPage(insertPage: InsertPage): Promise<Page> {
     const id = this.currentPageId++;
     const page: Page = {
+      metaDescription: null,
+      isPublished: false,
       ...insertPage,
       id,
       createdAt: new Date(),
@@ -893,11 +902,11 @@ export class MemStorage implements IStorage {
     const deleted = this.pagesMap.delete(id);
     if (deleted) {
       // Also delete all blocks for this page
-      for (const [blockId, block] of this.pageBlocksMap.entries()) {
+      Array.from(this.pageBlocksMap.entries()).forEach(([blockId, block]) => {
         if (block.pageId === id) {
           this.pageBlocksMap.delete(blockId);
         }
-      }
+      });
     }
     return deleted;
   }
@@ -916,6 +925,8 @@ export class MemStorage implements IStorage {
   async createPageBlock(insertBlock: InsertPageBlock): Promise<PageBlock> {
     const id = this.currentPageBlockId++;
     const block: PageBlock = {
+      position: 0,
+      isVisible: true,
       ...insertBlock,
       id,
       createdAt: new Date(),
@@ -970,6 +981,8 @@ export class MemStorage implements IStorage {
   async createBlockTemplate(insertTemplate: InsertBlockTemplate): Promise<BlockTemplate> {
     const id = this.currentBlockTemplateId++;
     const template: BlockTemplate = {
+      category: "general",
+      preview: null,
       ...insertTemplate,
       id,
       createdAt: new Date(),

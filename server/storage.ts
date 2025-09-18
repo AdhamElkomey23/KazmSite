@@ -1169,12 +1169,15 @@ export class MemStorage implements IStorage {
       { name: "Al Alamein Hotel", img: "/attached_assets/Al Alamein Hotel__1758143858816.png", blurb: "A heritage icon reimagined for modern comfort and timeless style", coords: [30.948, 28.462], category: "marassi", description: "Historic hotel reimagined with modern luxury while preserving its heritage character, offering timeless elegance and contemporary comfort.", amenities: ["Heritage Character", "Modern Luxury", "Timeless Style", "Historic Significance", "Elegant Design"], destination: "north-coast" },
       { name: "Address Golf Resort", img: "/attached_assets/Address Golf Resort_1758143858790.jpg", blurb: "For those who pair waves with world-class greens", coords: [30.946, 28.459], category: "marassi", description: "Premier golf resort combining championship greens with beachfront luxury, perfect for golfers seeking the ultimate coastal sporting experience.", amenities: ["Championship Golf", "Beachfront Location", "Golf Packages", "Pro Shop", "Golfer's Paradise"], destination: "north-coast" },
       
-      // Siwa hotels from siwa-hotels.json
-      { name: "Adrère Amellal", img: "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp", blurb: "World-famous earth-brick ecolodge facing a shimmering salt lake", coords: [29.205, 25.519], category: "eco-luxury", description: "Built entirely from salt rock and clay by hand, this legendary ecolodge offers an authentic desert experience without sacrificing luxury. Wake to sunrise over the salt lake and dine by candlelight under star-filled skies.", amenities: ["Salt Lake Views", "Candlelit Dining", "Eco-Architecture", "Star Gazing", "Desert Spa"], eco: true, luxury: true, destination: "siwa" },
-      { name: "Soléi Siwa Sanctuary", img: "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp", blurb: "Contemporary desert retreat blending modern luxury with ancient wisdom", coords: [29.203, 25.517], category: "luxury", description: "Our flagship Siwa property combines modern amenities with traditional desert architecture. Experience world-class wellness treatments using ancient Egyptian healing methods in a contemporary luxury setting.", amenities: ["Ancient Healing Spa", "Infinity Pool", "Oracle Temple Views", "Gourmet Dining", "Private Desert Tours"], eco: false, luxury: true, destination: "siwa" },
-      { name: "Talist Eco Lodge", img: "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp", blurb: "Sustainable palm grove hideaway with solar power and organic gardens", coords: [29.208, 25.521], category: "eco-boutique", description: "Nestled in ancient palm groves, this eco-friendly lodge operates entirely on solar power. Enjoy organic meals from the on-site garden while staying in beautifully crafted mud-brick accommodations.", amenities: ["Solar Powered", "Organic Gardens", "Palm Grove Setting", "Mud-Brick Architecture", "Sustainable Practices"], eco: true, luxury: false, destination: "siwa" },
-      { name: "Desert Rose Camp", img: "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp", blurb: "Luxury desert camping under the clearest night skies in Egypt", coords: [29.201, 25.523], category: "glamping", description: "Experience the romance of desert camping with luxury amenities. Each tent features comfortable bedding, private bathrooms, and unobstructed views of the Milky Way in one of the world's darkest sky areas.", amenities: ["Dark Sky Reserve", "Luxury Tents", "Stargazing Deck", "Desert Excursions", "Bedouin Dining"], eco: true, luxury: true, destination: "siwa" },
-      { name: "Shali Lodge", img: "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp", blurb: "Historic lodge built within the ancient ruins of Shali fortress", coords: [29.207, 25.519], category: "heritage", description: "Stay within the ancient walls of Shali, the 13th-century fortress that once protected Siwa. This unique lodge preserves historical architecture while offering modern comfort and cultural immersion.", amenities: ["Historic Setting", "Cultural Tours", "Traditional Architecture", "Museum Access", "Local Crafts"], eco: false, luxury: false, destination: "siwa" }
+      // Siwa hotels from siwaHotels.json (exact match)
+      { name: "Adrère Amellal", img: "/attached_assets/adrerre-amelal_1751755031600.jpg", blurb: "Iconic earth-brick ecolodge on shimmering salt lake", coords: [29.205, 25.519], category: "eco-luxury", price: "$450/night", amenities: ["Salt Lake Access", "Organic Cuisine", "Stargazing Deck", "Desert Spa"], destination: "siwa" },
+      { name: "Taziry Ecolodge", img: "/attached_assets/taziry-room-_1751754795479.jpg", blurb: "Sustainable palm grove retreat with natural pools", coords: [29.201, 25.515], category: "wellness", price: "$320/night", amenities: ["Natural Pools", "Yoga Studio", "Organic Garden", "Sand Bath Therapy"], destination: "siwa" },
+      { name: "Soléi Old Town Heritage", img: "/attached_assets/solei-old-town-heritage.png", blurb: "Traditional Siwan architecture in the heart of ancient ruins", coords: [29.203, 25.521], category: "heritage", price: "$280/night", amenities: ["Historic Location", "Cultural Tours", "Rooftop Views", "Traditional Crafts"], destination: "siwa" },
+      { name: "Siwa Shali Resort", img: "/attached_assets/siwa-shali-resort-_1751832607933.jpg", blurb: "Luxury desert camp under star-filled skies", coords: [29.195, 25.505], category: "glamping", price: "$380/night", amenities: ["Luxury Tents", "Campfire Dining", "Desert Excursions", "Astronomy Tours"], destination: "siwa" },
+      { name: "Soléi Royal", img: "/attached_assets/soliel-royal_1751757316304.png", blurb: "Therapeutic mineral spa resort on salt lake shores", coords: [29.208, 25.525], category: "wellness", price: "$520/night", amenities: ["Mineral Spa", "Float Therapy", "Wellness Programs", "Meditation Gardens"], destination: "siwa" },
+      { name: "Talist Siwa", img: "/attached_assets/talist-siwa_1751833699938.jpg", blurb: "Intimate boutique lodge among ancient date palms", coords: [29.199, 25.518], category: "eco-luxury", price: "$420/night", amenities: ["Private Gardens", "Date Palm Groves", "Eco-Friendly Design", "Wellness Treatments"], destination: "siwa" },
+      { name: "Ghaliet Ecolodge & Spa", img: "/attached_assets/galit-lodge-siwa_1751833109925.jpg", blurb: "Sustainable wellness sanctuary with natural healing", coords: [29.196, 25.512], category: "wellness", price: "$360/night", amenities: ["Eco-Spa", "Natural Healing", "Meditation Gardens", "Organic Treatments"], destination: "siwa" },
+      { name: "Azad Siwa Hotel", img: "/attached_assets/azad-siwa-hotel_1751832908544.jpg", blurb: "Modern comfort blended with traditional Siwan hospitality", coords: [29.204, 25.516], category: "eco-luxury", price: "$340/night", amenities: ["Modern Amenities", "Traditional Hospitality", "Oasis Views", "Local Experiences"], destination: "siwa" }
     ];
 
     hotelData.forEach(data => {
@@ -1186,15 +1189,15 @@ export class MemStorage implements IStorage {
         slug,
         imageUrl: data.img,
         blurb: data.blurb,
-        description: data.description || data.blurb,
+        description: data.description || data.blurb || null,
         latitude: data.coords[0]?.toString() || null,
         longitude: data.coords[1]?.toString() || null,
         category: data.category,
         pricePerNight: null,
         amenities: data.amenities,
         destination: data.destination,
-        eco: data.eco || false,
-        luxury: data.luxury || false,
+        eco: false,
+        luxury: false,
         isActive: true,
         createdAt: new Date(),
         updatedAt: new Date()

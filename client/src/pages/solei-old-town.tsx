@@ -235,8 +235,14 @@ export default function SoleiOldTown() {
               >
                 Submit a Request
               </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black px-8 py-3">
-                Personalized Experience
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-white text-white bg-white/10 hover:bg-white hover:text-black px-8 py-3"
+                onClick={() => window.location.href = '/experiences-new'}
+                data-testid="button-explore-experiences"
+              >
+                Explore Experiences
               </Button>
             </div>
           </motion.div>

@@ -94,6 +94,48 @@ export const blockTemplates = pgTable("block_templates", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Hotels table
+export const hotels = pgTable("hotels", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  slug: text("slug").notNull().unique(),
+  imageUrl: text("image_url"),
+  blurb: text("blurb").notNull(),
+  description: text("description"),
+  latitude: decimal("latitude", { precision: 10, scale: 6 }),
+  longitude: decimal("longitude", { precision: 10, scale: 6 }),
+  category: text("category").notNull(),
+  pricePerNight: text("price_per_night"), // Flexible pricing as string
+  amenities: jsonb("amenities").notNull().default('[]'), // Array of amenities
+  destination: text("destination").notNull(), // 'north-coast' or 'siwa'
+  eco: boolean("eco").notNull().default(false),
+  luxury: boolean("luxury").notNull().default(false),
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Videos table
+export const videos = pgTable("videos", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  slug: text("slug").notNull().unique(),
+  videoUrl: text("video_url").notNull(),
+  posterUrl: text("poster_url"),
+  webmUrl: text("webm_url"),
+  mp4Url: text("mp4_url"),
+  category: text("category").notNull(),
+  description: text("description"),
+  duration: integer("duration"), // Duration in seconds
+  autoplay: boolean("autoplay").notNull().default(false),
+  muted: boolean("muted").notNull().default(true),
+  loop: boolean("loop").notNull().default(false),
+  controls: boolean("controls").notNull().default(false),
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Schema definitions
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
@@ -137,6 +179,26 @@ export const insertBlockTemplateSchema = createInsertSchema(blockTemplates).omit
   createdAt: true,
 });
 
+export const insertHotelSchema = createInsertSchema(hotels).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const updateHotelSchema = createInsertSchema(hotels).omit({
+  id: true,
+}).partial();
+
+export const insertVideoSchema = createInsertSchema(videos).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const updateVideoSchema = createInsertSchema(videos).omit({
+  id: true,
+}).partial();
+
 // Hotel Request Schema (for email sending - no database table needed)
 export const hotelRequestSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -167,5 +229,12 @@ export type InsertPageBlock = z.infer<typeof insertPageBlockSchema>;
 export type PageBlock = typeof pageBlocks.$inferSelect;
 export type InsertBlockTemplate = z.infer<typeof insertBlockTemplateSchema>;
 export type BlockTemplate = typeof blockTemplates.$inferSelect;
+
+export type InsertHotel = z.infer<typeof insertHotelSchema>;
+export type UpdateHotel = z.infer<typeof updateHotelSchema>;
+export type Hotel = typeof hotels.$inferSelect;
+export type InsertVideo = z.infer<typeof insertVideoSchema>;
+export type UpdateVideo = z.infer<typeof updateVideoSchema>;
+export type Video = typeof videos.$inferSelect;
 
 export type HotelRequest = z.infer<typeof hotelRequestSchema>;

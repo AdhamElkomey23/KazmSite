@@ -16,9 +16,6 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <Link href="/" className="text-white hover:text-travel-teal transition-colors">
-              Home
-            </Link>
             <Link href="/north-coast" className="text-white hover:text-travel-teal transition-colors">
               North Coast
             </Link>
@@ -35,7 +32,7 @@ export default function Header() {
               href="/hotel/adrere-amellal" 
               className="bg-travel-teal hover:bg-travel-navy px-6 py-2 rounded-lg text-white font-medium transition-colors"
             >
-              Book Stay
+              Get a Free Quote
             </Link>
           </nav>
 
@@ -52,13 +49,6 @@ export default function Header() {
         {isMenuOpen && (
           <nav className="md:hidden mt-6 pb-4 border-t border-white/10 pt-4">
             <div className="flex flex-col space-y-4">
-              <Link 
-                href="/" 
-                className="text-white hover:text-travel-teal transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Home
-              </Link>
               <Link 
                 href="/north-coast" 
                 className="text-white hover:text-travel-teal transition-colors"
@@ -92,7 +82,7 @@ export default function Header() {
                 className="bg-travel-teal hover:bg-travel-navy px-6 py-2 rounded-lg text-white font-medium transition-colors inline-block w-fit"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Book Stay
+                Get a Free Quote
               </Link>
             </div>
           </nav>

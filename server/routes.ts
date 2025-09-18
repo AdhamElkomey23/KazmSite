@@ -14,6 +14,8 @@ import {
   insertPageSchema,
   insertPageBlockSchema,
   insertBlockTemplateSchema,
+  insertHotelSchema,
+  updateHotelSchema,
   hotelRequestSchema
 } from "@shared/schema";
 import { sendEmail, generateHotelRequestEmail } from "./sendgrid";
@@ -212,6 +214,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error fetching experience:', error);
       res.status(500).json({ message: 'Failed to fetch experience' });
+    }
+  });
+
+  // Public API: Get all hotels
+  app.get('/api/hotels', async (req, res) => {
+    try {
+      const destination = req.query.destination as string;
+      let hotels;
+      
+      if (destination) {
+        hotels = await storage.getHotelsByDestination(destination);
+      } else {
+        hotels = await storage.getHotels();
+      }
+      
+      res.json(hotels);
+    } catch (error) {
+      console.error('Error fetching hotels:', error);
+      res.status(500).json({ message: 'Failed to fetch hotels' });
+    }
+  });
+
+  // Public API: Get hotel by slug
+  app.get('/api/hotels/:slug', async (req, res) => {
+    try {
+      const slug = req.params.slug;
+      console.log('Looking for hotel with slug:', slug);
+      
+      const hotel = await storage.getHotelBySlug(slug);
+      
+      if (!hotel) {
+        return res.status(404).json({ message: 'Hotel not found' });
+      }
+      
+      res.json(hotel);
+    } catch (error) {
+      console.error('Error fetching hotel:', error);
+      res.status(500).json({ message: 'Failed to fetch hotel' });
     }
   });
 

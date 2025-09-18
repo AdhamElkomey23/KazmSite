@@ -6,6 +6,8 @@ import {
   pages,
   pageBlocks,
   blockTemplates,
+  hotels,
+  videos,
   type User,
   type InsertUser,
   type Admin,
@@ -21,6 +23,12 @@ import {
   type InsertPageBlock,
   type BlockTemplate,
   type InsertBlockTemplate,
+  type Hotel,
+  type InsertHotel,
+  type UpdateHotel,
+  type Video,
+  type InsertVideo,
+  type UpdateVideo,
 } from "@shared/schema";
 
 export interface IStorage {
@@ -70,6 +78,23 @@ export interface IStorage {
   createBlockTemplate(template: InsertBlockTemplate): Promise<BlockTemplate>;
   updateBlockTemplate(id: number, updates: Partial<InsertBlockTemplate>): Promise<BlockTemplate | undefined>;
   deleteBlockTemplate(id: number): Promise<boolean>;
+  
+  // Hotel operations
+  getHotels(): Promise<Hotel[]>;
+  getHotel(id: number): Promise<Hotel | undefined>;
+  getHotelBySlug(slug: string): Promise<Hotel | undefined>;
+  getHotelsByDestination(destination: string): Promise<Hotel[]>;
+  createHotel(hotel: InsertHotel): Promise<Hotel>;
+  updateHotel(id: number, updates: UpdateHotel): Promise<Hotel | undefined>;
+  deleteHotel(id: number): Promise<boolean>;
+  
+  // Video operations
+  getVideos(): Promise<Video[]>;
+  getVideo(id: number): Promise<Video | undefined>;
+  getVideoBySlug(slug: string): Promise<Video | undefined>;
+  createVideo(video: InsertVideo): Promise<Video>;
+  updateVideo(id: number, updates: UpdateVideo): Promise<Video | undefined>;
+  deleteVideo(id: number): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -80,6 +105,8 @@ export class MemStorage implements IStorage {
   private pagesMap: Map<number, Page>;
   private pageBlocksMap: Map<number, PageBlock>;
   private blockTemplatesMap: Map<number, BlockTemplate>;
+  private hotelsMap: Map<number, Hotel>;
+  private videosMap: Map<number, Video>;
   private currentUserId: number;
   private currentAdminId: number;
   private currentImageId: number;
@@ -87,6 +114,8 @@ export class MemStorage implements IStorage {
   private currentPageId: number;
   private currentPageBlockId: number;
   private currentBlockTemplateId: number;
+  private currentHotelId: number;
+  private currentVideoId: number;
 
   constructor() {
     this.users = new Map();
@@ -96,6 +125,8 @@ export class MemStorage implements IStorage {
     this.pagesMap = new Map();
     this.pageBlocksMap = new Map();
     this.blockTemplatesMap = new Map();
+    this.hotelsMap = new Map();
+    this.videosMap = new Map();
     this.currentUserId = 1;
     this.currentAdminId = 1;
     this.currentImageId = 1;
@@ -103,6 +134,8 @@ export class MemStorage implements IStorage {
     this.currentPageId = 1;
     this.currentPageBlockId = 1;
     this.currentBlockTemplateId = 1;
+    this.currentHotelId = 1;
+    this.currentVideoId = 1;
     
     // Create default admin user
     this.createDefaultAdmin();
@@ -112,6 +145,9 @@ export class MemStorage implements IStorage {
     
     // Initialize page builder templates
     this.initializeBlockTemplates();
+    
+    // Initialize with default hotels
+    this.initializeDefaultHotels();
   }
 
   private async createDefaultAdmin() {
@@ -1007,6 +1043,155 @@ export class MemStorage implements IStorage {
 
   async deleteBlockTemplate(id: number): Promise<boolean> {
     return this.blockTemplatesMap.delete(id);
+  }
+
+  // Hotel operations
+  async getHotels(): Promise<Hotel[]> {
+    return Array.from(this.hotelsMap.values()).filter(hotel => hotel.isActive);
+  }
+
+  async getHotel(id: number): Promise<Hotel | undefined> {
+    return this.hotelsMap.get(id);
+  }
+
+  async getHotelBySlug(slug: string): Promise<Hotel | undefined> {
+    return Array.from(this.hotelsMap.values()).find(hotel => hotel.slug === slug);
+  }
+
+  async getHotelsByDestination(destination: string): Promise<Hotel[]> {
+    return Array.from(this.hotelsMap.values())
+      .filter(hotel => hotel.destination === destination && hotel.isActive);
+  }
+
+  async createHotel(insertHotel: InsertHotel): Promise<Hotel> {
+    const id = this.currentHotelId++;
+    const hotel: Hotel = {
+      eco: false,
+      luxury: false,
+      isActive: true,
+      ...insertHotel,
+      id,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.hotelsMap.set(id, hotel);
+    return hotel;
+  }
+
+  async updateHotel(id: number, updates: UpdateHotel): Promise<Hotel | undefined> {
+    const existing = this.hotelsMap.get(id);
+    if (!existing) return undefined;
+
+    const updated: Hotel = {
+      ...existing,
+      ...updates,
+      id,
+      updatedAt: new Date(),
+    };
+    
+    this.hotelsMap.set(id, updated);
+    return updated;
+  }
+
+  async deleteHotel(id: number): Promise<boolean> {
+    return this.hotelsMap.delete(id);
+  }
+
+  // Video operations
+  async getVideos(): Promise<Video[]> {
+    return Array.from(this.videosMap.values()).filter(video => video.isActive);
+  }
+
+  async getVideo(id: number): Promise<Video | undefined> {
+    return this.videosMap.get(id);
+  }
+
+  async getVideoBySlug(slug: string): Promise<Video | undefined> {
+    return Array.from(this.videosMap.values()).find(video => video.slug === slug);
+  }
+
+  async createVideo(insertVideo: InsertVideo): Promise<Video> {
+    const id = this.currentVideoId++;
+    const video: Video = {
+      autoplay: false,
+      muted: true,
+      loop: false,
+      controls: false,
+      isActive: true,
+      ...insertVideo,
+      id,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.videosMap.set(id, video);
+    return video;
+  }
+
+  async updateVideo(id: number, updates: UpdateVideo): Promise<Video | undefined> {
+    const existing = this.videosMap.get(id);
+    if (!existing) return undefined;
+
+    const updated: Video = {
+      ...existing,
+      ...updates,
+      id,
+      updatedAt: new Date(),
+    };
+    
+    this.videosMap.set(id, updated);
+    return updated;
+  }
+
+  async deleteVideo(id: number): Promise<boolean> {
+    return this.videosMap.delete(id);
+  }
+
+  // Initialize hotel data from JSON files
+  private initializeDefaultHotels() {
+    const hotelData = [
+      // North Coast hotels from resorts.json
+      { name: "Address Beach Resort", img: "/attached_assets/Address beach Resort _1758144493080.jpg", blurb: "Chic, beachfront serenity with panoramic sea views and private pool suites", coords: [30.947, 28.461], category: "flagship", description: "Experience unparalleled luxury at Address Beach Resort, where contemporary design meets Mediterranean elegance. Our beachfront sanctuary offers pristine white sand beaches, world-class amenities, and breathtaking sunset views.", amenities: ["Private Pool Suites", "Panoramic Sea Views", "Spa & Wellness", "Fine Dining", "Beach Service"], destination: "north-coast" },
+      { name: "Rixos Premium Alamein", img: "/attached_assets/Rixos Premium Alamein_1758143858817.png", blurb: "All-inclusive opulence, gourmet dining, and world-class entertainment", coords: [30.952, 28.468], category: "flagship", description: "A flagship all-inclusive resort offering the pinnacle of luxury with gourmet restaurants, premium entertainment, and exceptional service in an stunning beachfront setting.", amenities: ["All-Inclusive Luxury", "Gourmet Dining", "World-Class Entertainment", "Premium Suites", "Multiple Pools"], destination: "north-coast" },
+      { name: "Casa Cook North Coast", img: "/attached_assets/Casa Cook North Coast _001_1758143858816.png", blurb: "Boho-luxe lifestyle haven for design lovers and soulful escapists", coords: [30.943, 28.455], category: "flagship", description: "A design-forward retreat combining bohemian aesthetics with luxury comfort, perfect for travelers seeking authentic style and soulful experiences.", amenities: ["Boho-Luxe Design", "Adults Only", "Lifestyle Experiences", "Artisan Cuisine", "Wellness Programs"], destination: "north-coast" },
+      { name: "The G Hotel Seashell", img: "/attached_assets/The G Hotel Seashell_1758142922930.png", blurb: "Glamorous seaside living with a fashion-forward edge", coords: [30.938, 28.449], category: "flagship", description: "Sophisticated beachfront glamour meets contemporary design in this fashion-forward resort offering stylish accommodations and trendy seaside living.", amenities: ["Fashion-Forward Design", "Glamorous Suites", "Trendy Beach Club", "Rooftop Dining", "Designer Shopping"], destination: "north-coast" },
+      { name: "JAZ Almaza Beach Resort", img: "/attached_assets/JAZ Almaza Beach-Resort_1758143858816.jpg", blurb: "Family-friendly comfort on one of the coast's most pristine stretches", coords: [30.941, 28.453], category: "flagship", description: "Exceptional family resort on pristine beachfront, offering comfort, entertainment, and memorable experiences for travelers of all ages.", amenities: ["Family-Friendly", "Pristine Beach", "Kids Club", "Water Activities", "All-Inclusive Options"], destination: "north-coast" },
+      { name: "Vida Marina Marassi", img: "/attached_assets/Vida Marina Resort Marassi _1758142322079.jpg", blurb: "Contemporary, connected, and steps from the region's liveliest marina", coords: [30.944, 28.456], category: "marassi", description: "Modern lifestyle hotel in the heart of Marassi, offering contemporary comfort steps away from the vibrant marina, restaurants, and entertainment.", amenities: ["Marina Location", "Contemporary Design", "Vibrant Nightlife", "Restaurant Access", "Modern Amenities"], destination: "north-coast" },
+      { name: "Al Alamein Hotel", img: "/attached_assets/Al Alamein Hotel__1758143858816.png", blurb: "A heritage icon reimagined for modern comfort and timeless style", coords: [30.948, 28.462], category: "marassi", description: "Historic hotel reimagined with modern luxury while preserving its heritage character, offering timeless elegance and contemporary comfort.", amenities: ["Heritage Character", "Modern Luxury", "Timeless Style", "Historic Significance", "Elegant Design"], destination: "north-coast" },
+      { name: "Address Golf Resort", img: "/attached_assets/Address Golf Resort_1758143858790.jpg", blurb: "For those who pair waves with world-class greens", coords: [30.946, 28.459], category: "marassi", description: "Premier golf resort combining championship greens with beachfront luxury, perfect for golfers seeking the ultimate coastal sporting experience.", amenities: ["Championship Golf", "Beachfront Location", "Golf Packages", "Pro Shop", "Golfer's Paradise"], destination: "north-coast" },
+      
+      // Siwa hotels from siwa-hotels.json
+      { name: "Adrère Amellal", img: "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp", blurb: "World-famous earth-brick ecolodge facing a shimmering salt lake", coords: [29.205, 25.519], category: "eco-luxury", description: "Built entirely from salt rock and clay by hand, this legendary ecolodge offers an authentic desert experience without sacrificing luxury. Wake to sunrise over the salt lake and dine by candlelight under star-filled skies.", amenities: ["Salt Lake Views", "Candlelit Dining", "Eco-Architecture", "Star Gazing", "Desert Spa"], eco: true, luxury: true, destination: "siwa" },
+      { name: "Soléi Siwa Sanctuary", img: "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp", blurb: "Contemporary desert retreat blending modern luxury with ancient wisdom", coords: [29.203, 25.517], category: "luxury", description: "Our flagship Siwa property combines modern amenities with traditional desert architecture. Experience world-class wellness treatments using ancient Egyptian healing methods in a contemporary luxury setting.", amenities: ["Ancient Healing Spa", "Infinity Pool", "Oracle Temple Views", "Gourmet Dining", "Private Desert Tours"], eco: false, luxury: true, destination: "siwa" },
+      { name: "Talist Eco Lodge", img: "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp", blurb: "Sustainable palm grove hideaway with solar power and organic gardens", coords: [29.208, 25.521], category: "eco-boutique", description: "Nestled in ancient palm groves, this eco-friendly lodge operates entirely on solar power. Enjoy organic meals from the on-site garden while staying in beautifully crafted mud-brick accommodations.", amenities: ["Solar Powered", "Organic Gardens", "Palm Grove Setting", "Mud-Brick Architecture", "Sustainable Practices"], eco: true, luxury: false, destination: "siwa" },
+      { name: "Desert Rose Camp", img: "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp", blurb: "Luxury desert camping under the clearest night skies in Egypt", coords: [29.201, 25.523], category: "glamping", description: "Experience the romance of desert camping with luxury amenities. Each tent features comfortable bedding, private bathrooms, and unobstructed views of the Milky Way in one of the world's darkest sky areas.", amenities: ["Dark Sky Reserve", "Luxury Tents", "Stargazing Deck", "Desert Excursions", "Bedouin Dining"], eco: true, luxury: true, destination: "siwa" },
+      { name: "Shali Lodge", img: "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp", blurb: "Historic lodge built within the ancient ruins of Shali fortress", coords: [29.207, 25.519], category: "heritage", description: "Stay within the ancient walls of Shali, the 13th-century fortress that once protected Siwa. This unique lodge preserves historical architecture while offering modern comfort and cultural immersion.", amenities: ["Historic Setting", "Cultural Tours", "Traditional Architecture", "Museum Access", "Local Crafts"], eco: false, luxury: false, destination: "siwa" }
+    ];
+
+    hotelData.forEach(data => {
+      const slug = data.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+      
+      const hotel: Hotel = {
+        id: this.currentHotelId++,
+        name: data.name,
+        slug,
+        imageUrl: data.img,
+        blurb: data.blurb,
+        description: data.description || data.blurb,
+        latitude: data.coords[0]?.toString() || null,
+        longitude: data.coords[1]?.toString() || null,
+        category: data.category,
+        pricePerNight: null,
+        amenities: data.amenities,
+        destination: data.destination,
+        eco: data.eco || false,
+        luxury: data.luxury || false,
+        isActive: true,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      };
+      
+      this.hotelsMap.set(hotel.id, hotel);
+    });
   }
 }
 

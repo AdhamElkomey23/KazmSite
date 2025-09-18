@@ -422,11 +422,27 @@ export default function SoleiOldTown() {
             your individual journey and the timeless wisdom of the Siwan desert.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-amber-700 hover:bg-gray-100 px-8 py-3">
-              Begin Your Journey
+            <Button 
+              size="lg" 
+              className="bg-white text-amber-700 hover:bg-gray-100 px-8 py-3"
+              onClick={() => setIsRequestModalOpen(true)}
+              data-testid="button-submit-request"
+            >
+              Submit a Request
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-amber-700 px-8 py-3">
-              Personal Consultation
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="border-white text-white bg-white/10 hover:bg-white hover:text-amber-700 px-8 py-3"
+              onClick={() => {
+                const link = document.createElement('a');
+                link.href = '/attached_assets/solei-old-town-heritage-brochure.pdf';
+                link.download = 'Solei-Old-Town-Heritage-Brochure.pdf';
+                link.click();
+              }}
+              data-testid="button-download-brochure"
+            >
+              Download Brochure
             </Button>
           </div>
         </div>

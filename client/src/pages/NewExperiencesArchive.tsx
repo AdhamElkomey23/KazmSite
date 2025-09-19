@@ -233,14 +233,8 @@ function getExperienceIcon(category: string) {
 function ExperienceBookingModal({ experience, isOpen, onClose }: { experience: any, isOpen: boolean, onClose: () => void }) {
   const [bookingStep, setBookingStep] = useState(1);
   
-  // Extract numeric price from string format like "$200 per person"
-  const getNumericPrice = (priceString: string) => {
-    if (!priceString) return 0;
-    const match = priceString.match(/\$(\d+)/);
-    return match ? parseInt(match[1]) : 0;
-  };
-
-  const basePrice = getNumericPrice(experience?.price || '');
+  // Get numeric price - experience.price is already a number
+  const basePrice = Number(experience?.price ?? 0);
 
   const [bookingData, setBookingData] = useState({
     date: '',

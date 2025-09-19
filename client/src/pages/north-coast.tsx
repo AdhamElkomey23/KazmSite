@@ -867,11 +867,50 @@ function ExperiencesGrid() {
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [bookingExperience, setBookingExperience] = useState<any>(null);
 
-  // Fetch experiences from API
+  // Fetch experiences from API and filter for North Coast
   const { data: experiencesData = [] } = useQuery({
-    queryKey: ['/api/experiences', 'north-coast'],
-    queryFn: () => fetch('/api/experiences?destination=north-coast').then(res => res.json()),
-    select: (data) => data || []
+    queryKey: ['/api/experiences'],
+    select: (data) => {
+      if (!data || !Array.isArray(data)) return [];
+      
+      return data.filter((exp: any) => {
+        const title = (exp.title || '').toLowerCase();
+        const summary = (exp.summary || '').toLowerCase();
+        const description = (exp.description || '').toLowerCase();
+        const category = exp.category || '';
+        
+        // Filter for North Coast experiences
+        return category === 'Water Sports' || 
+               category === 'Beach Club' ||
+               category === 'Nightlife' ||
+               title.includes('yacht') ||
+               title.includes('beach') ||
+               title.includes('coastal') ||
+               title.includes('marina') ||
+               title.includes('spa') ||
+               summary.includes('sea-inspired') ||
+               summary.includes('marina') ||
+               summary.includes('luxury marina') ||
+               description.includes('marina') ||
+               description.includes('sea') ||
+               description.includes('coastal');
+      }).map((exp: any) => ({
+        id: exp.id?.toString() || Math.random().toString(),
+        name: exp.title || '',
+        title: exp.title || '',
+        category: exp.category || 'Other',
+        price: typeof exp.pricePerPerson === 'string' 
+          ? parseInt(exp.pricePerPerson) || 0
+          : exp.pricePerPerson || 0,
+        img: exp.imageUrl || exp.videoUrl || '',
+        video: exp.videoUrl,
+        type: exp.mediaType || 'image',
+        summary: exp.summary || '',
+        description: exp.description || '',
+        duration: exp.duration || '',
+        slug: exp.title?.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') || ''
+      }));
+    }
   });
 
   const handleBookNow = (experience: any) => {
@@ -889,7 +928,100 @@ function ExperiencesGrid() {
         <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
           From sunrise yacht charters to sunset beach dining, discover extraordinary moments along the Mediterranean coast.
         </p>
+
+        {/* Experience Cards Grid */}
+        {experiencesData.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {experiencesData.map((experience: any, index: number) => (
+              <div 
+                key={experience.id} 
+                className="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer"
+                onClick={() => setSelectedExperience(experience)}
+                style={{ 
+                  animationDelay: `${index * 0.1}s`,
+                  opacity: 0,
+                  animation: 'fadeInUp 0.6s ease-out forwards'
+                }}
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  {experience.type === 'video' && experience.video ? (
+                    <SimpleVideo
+                      src={experience.video}
+                      fallbackImage={experience.img}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <img
+                      src={experience.img}
+                      alt={experience.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  )}
+                  
+                  {/* Category Badge */}
+                  <div className="absolute top-3 left-3">
+                    <span className="px-3 py-1 text-xs font-medium bg-white/90 text-gray-800 rounded-full">
+                      {experience.category}
+                    </span>
+                  </div>
+
+                  {/* Price Badge */}
+                  <div className="absolute top-3 right-3">
+                    <span className="px-3 py-1 text-xs font-medium bg-solei-coral text-white rounded-full">
+                      ${experience.price}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <h3 className="text-xl font-serif font-bold text-solei-navy mb-2 group-hover:text-solei-teal transition-colors">
+                    {experience.title}
+                  </h3>
+                  
+                  <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                    {experience.summary}
+                  </p>
+
+                  <div className="flex items-center justify-between text-sm text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <Clock className="w-4 h-4" />
+                      <span>{experience.duration}</span>
+                    </div>
+                    <span className="text-solei-coral font-medium">${experience.price} per person</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-12">
+            <p className="text-gray-500 text-lg">No experiences available at the moment.</p>
+            <p className="text-gray-400 text-sm mt-2">Check back soon for new North Coast adventures.</p>
+          </div>
+        )}
       </div>
+
+      <style dangerouslySetInnerHTML={{
+        __html: `
+          @keyframes fadeInUp {
+            from {
+              opacity: 0;
+              transform: translateY(20px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+          
+          .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+        `
+      }} />
 
       {/* Experience Detail Modal */}
       {selectedExperience && (

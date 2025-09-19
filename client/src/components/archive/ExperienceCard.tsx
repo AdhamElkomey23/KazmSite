@@ -125,14 +125,26 @@ export default function ExperienceCard({ experience, onClick, onAddToCart, onMap
 
         {/* Actions */}
         <div className="flex gap-2">
-          <Link 
-            href={`/experience/${experience.slug}`}
-            className="flex-1 bg-travel-teal hover:bg-travel-navy text-white text-center py-2 px-4 rounded-lg transition-colors font-medium"
-          >
-            View Details
-          </Link>
+          {experience.destination === 'north-coast' ? (
+            <button
+              onClick={() => onClick?.(experience)}
+              className="flex-1 bg-travel-teal hover:bg-travel-navy text-white text-center py-2 px-4 rounded-lg transition-colors font-medium"
+            >
+              View Details
+            </button>
+          ) : (
+            <Link 
+              href={`/experience/${experience.slug}`}
+              className="flex-1 bg-travel-teal hover:bg-travel-navy text-white text-center py-2 px-4 rounded-lg transition-colors font-medium"
+            >
+              View Details
+            </Link>
+          )}
           <button
-            onClick={() => onMapView?.(experience.coords)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onMapView?.(experience.coords);
+            }}
             className="p-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
             title="View on Map"
           >

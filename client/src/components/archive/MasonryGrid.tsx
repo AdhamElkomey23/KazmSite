@@ -23,9 +23,10 @@ interface MasonryGridProps {
   experiences: Experience[];
   onAddToCart: (experience: Experience) => void;
   onMapView: (coords: [number, number]) => void;
+  onExperienceClick?: (experience: Experience) => void;
 }
 
-export default function MasonryGrid({ experiences, onAddToCart, onMapView }: MasonryGridProps) {
+export default function MasonryGrid({ experiences, onAddToCart, onMapView, onExperienceClick }: MasonryGridProps) {
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -66,6 +67,7 @@ export default function MasonryGrid({ experiences, onAddToCart, onMapView }: Mas
             experience={experience}
             onAddToCart={onAddToCart}
             onMapView={onMapView}
+            onClick={onExperienceClick}
           />
         </div>
       ))}

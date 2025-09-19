@@ -23,10 +23,6 @@ export function ExperiencesSection() {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-solei-navy/70 to-transparent"></div>
-              <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 text-white">
-                <div className="text-lg sm:text-xl lg:text-2xl font-bold">Red Sea</div>
-                <div className="text-xs sm:text-sm">Diving</div>
-              </div>
             </div>
             <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Healing & Wellness in Siwa</h4>
             <p className="text-gray-600 text-xs sm:text-sm">Hot springs, salt lakes, meditation, and holistic therapies.</p>
@@ -41,10 +37,6 @@ export function ExperiencesSection() {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-solei-teal/70 to-transparent"></div>
-              <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 text-white">
-                <div className="text-lg sm:text-xl lg:text-2xl font-bold">Pyramids</div>
-                <div className="text-xs sm:text-sm">Private Tour</div>
-              </div>
             </div>
             <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">North Coast Luxury Resorts</h4>
             <p className="text-gray-600 text-xs sm:text-sm">Exclusive stays in Marassi, Almaza Bay, and Sidi Abdelrahman.</p>
@@ -59,10 +51,6 @@ export function ExperiencesSection() {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-solei-gold/70 to-transparent"></div>
-              <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 text-white">
-                <div className="text-lg sm:text-xl lg:text-2xl font-bold">Temples</div>
-                <div className="text-xs sm:text-sm">Historical</div>
-              </div>
             </div>
             <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Family-Friendly Holidays</h4>
             <p className="text-gray-600 text-xs sm:text-sm">Safe beach resorts, kid-friendly pools, and gentle desert adventures.</p>
@@ -77,10 +65,6 @@ export function ExperiencesSection() {
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-solei-coral/70 to-transparent"></div>
-              <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 text-white">
-                <div className="text-lg sm:text-xl lg:text-2xl font-bold">Nile</div>
-                <div className="text-xs sm:text-sm">Cruise</div>
-              </div>
             </div>
             <h4 className="font-semibold text-solei-navy mb-2 text-sm sm:text-base">Adventure & Sports</h4>
             <p className="text-gray-600 text-xs sm:text-sm">Horse riding, sandboarding, kitesurfing, and hiking trails.</p>

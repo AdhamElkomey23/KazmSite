@@ -47,12 +47,27 @@ export function useExperienceFilter() {
       
       return data.map((apiExp: any) => {
         // Determine destination based on experience type or category
-        const destination = apiExp.category === 'Water Sports' || 
-                           apiExp.category === 'Beach Club' ||
-                           apiExp.title.toLowerCase().includes('yacht') ||
-                           apiExp.title.toLowerCase().includes('beach') ||
-                           apiExp.title.toLowerCase().includes('coastal')
-                           ? 'north-coast' : 'siwa';
+        const title = (apiExp.title || '').toLowerCase();
+        const summary = (apiExp.summary || '').toLowerCase();
+        const description = (apiExp.description || '').toLowerCase();
+        const category = apiExp.category || '';
+        
+        const isNorthCoast = category === 'Water Sports' || 
+                           category === 'Beach Club' ||
+                           category === 'Nightlife' ||
+                           title.includes('yacht') ||
+                           title.includes('beach') ||
+                           title.includes('coastal') ||
+                           title.includes('marina') ||
+                           title.includes('spa') ||
+                           summary.includes('sea-inspired') ||
+                           summary.includes('marina') ||
+                           summary.includes('luxury marina') ||
+                           description.includes('marina') ||
+                           description.includes('sea') ||
+                           description.includes('coastal');
+                           
+        const destination = isNorthCoast ? 'north-coast' : 'siwa';
         
         // Convert price to number
         const price = typeof apiExp.pricePerPerson === 'string' 

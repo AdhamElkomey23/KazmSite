@@ -74,7 +74,7 @@ export function SiwaSection() {
           
           <div className="grid md:grid-cols-3 lg:grid-cols-3 gap-8 mb-16">
             {/* Card 1 - Mountain of the Dead */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-mountain-dead">
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-mountain-dead">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Mountain of the Dead _1758263739553.jpg" 
@@ -89,7 +89,7 @@ export function SiwaSection() {
             </div>
 
             {/* Card 2 - Great Sand Sea Adventures */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-sand-sea-adventures">
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-sand-sea-adventures">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Great Sand Sea Adventures _1758263739553.jpg" 
@@ -104,7 +104,7 @@ export function SiwaSection() {
             </div>
 
             {/* Card 3 - Traditional Siwan Homes */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-traditional-homes">
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-traditional-homes">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Traditional Siwan Homes _1758263739547.jpg" 
@@ -119,7 +119,7 @@ export function SiwaSection() {
             </div>
 
             {/* Card 4 - Local Crafts & Markets */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-crafts-markets">
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-crafts-markets">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Local Crafts & Markets_1758263739553.jpg" 
@@ -134,7 +134,7 @@ export function SiwaSection() {
             </div>
 
             {/* Card 5 - Palm Groves & Olive Fields */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-palm-groves">
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-palm-groves">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Palm Groves & Olive Fields_1758263739552.jpg" 
@@ -149,7 +149,7 @@ export function SiwaSection() {
             </div>
 
             {/* Card 6 - Festivals of Siwa */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-festivals-siwa">
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-festivals-siwa">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Festivals of Siwa_1758263739553.jpeg" 

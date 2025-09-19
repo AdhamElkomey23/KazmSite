@@ -70,7 +70,7 @@ export function NorthCoastSection() {
           
           <div className="grid md:grid-cols-3 lg:grid-cols-3 gap-8 mb-16">
             {/* Card 1 - Pristine Beaches */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-pristine-beaches">
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-pristine-beaches">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Pristine Beaches_1758262774773.jpg" 
@@ -85,7 +85,7 @@ export function NorthCoastSection() {
             </div>
 
             {/* Card 2 - Golf & Leisure */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-golf-leisure">
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-golf-leisure">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
@@ -100,7 +100,7 @@ export function NorthCoastSection() {
             </div>
 
             {/* Card 3 - Family-Friendly Escapes */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-family-friendly">
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-family-friendly">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/family-friendly_1758262774772.jpg" 
@@ -115,7 +115,7 @@ export function NorthCoastSection() {
             </div>
 
             {/* Card 4 - Shopping & Boutiques */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-shopping-boutiques">
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-shopping-boutiques">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
@@ -130,7 +130,7 @@ export function NorthCoastSection() {
             </div>
 
             {/* Card 5 - Cultural Heritage */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-cultural-heritage">
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-cultural-heritage">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/ El Alamein's WWII _1758262774770.jpg" 
@@ -145,7 +145,7 @@ export function NorthCoastSection() {
             </div>
 
             {/* Card 6 - Water Sports */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-water-sports">
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-water-sports">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/water sports_1758262774773.jpg" 

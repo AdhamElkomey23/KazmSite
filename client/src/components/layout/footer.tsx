@@ -73,12 +73,12 @@ export default function Footer() {
               </div>
               <div className="flex items-center space-x-3">
                 <Phone size={16} className="text-travel-teal flex-shrink-0" />
-                <span className="text-gray-300 text-sm">+20 xxx xxx xxxx</span>
+                <span className="text-gray-300 text-sm">+20 120 688 7575</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail size={16} className="text-travel-teal flex-shrink-0" />
-                <a href="mailto:info@solei-travel.com" className="text-gray-300 hover:text-travel-teal transition-colors text-sm">
-                  info@solei-travel.com
+                <a href="mailto:hello@soléi.com" className="text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                  hello@soléi.com
                 </a>
               </div>
             </div>

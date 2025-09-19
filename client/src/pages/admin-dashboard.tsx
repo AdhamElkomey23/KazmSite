@@ -359,6 +359,8 @@ function PageBuilderManagement() {
 export default function AdminDashboard() {
   const [, setLocation] = useLocation();
   const [editingExperience, setEditingExperience] = useState<Experience | null>(null);
+  const [editingHotel, setEditingHotel] = useState<Hotel | null>(null);
+  const [newHotelDialogOpen, setNewHotelDialogOpen] = useState(false);
   const [uploadDialogOpen, setUploadDialogOpen] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<FileList | null>(null);
   const [uploadCategory, setUploadCategory] = useState('general');
@@ -485,6 +487,79 @@ export default function AdminDashboard() {
         description: "Image has been successfully deleted",
       });
     },
+  });
+
+  // === HOTEL CRUD MUTATIONS ===
+  
+  // Create hotel mutation
+  const createHotelMutation = useMutation({
+    mutationFn: async (data: Partial<Hotel>) => {
+      const response = await apiRequest('POST', '/api/admin/hotels', data);
+      if (!response.ok) throw new Error('Failed to create hotel');
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/hotels'] });
+      setNewHotelDialogOpen(false);
+      toast({
+        title: "Hotel Created",
+        description: "Hotel has been successfully created",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Creation Failed",
+        description: "Failed to create hotel",
+        variant: "destructive"
+      });
+    }
+  });
+
+  // Update hotel mutation
+  const updateHotelMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: number; data: Partial<Hotel> }) => {
+      const response = await apiRequest('PUT', `/api/admin/hotels/${id}`, data);
+      if (!response.ok) throw new Error('Failed to update hotel');
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/hotels'] });
+      setEditingHotel(null);
+      toast({
+        title: "Hotel Updated",
+        description: "Hotel has been successfully updated",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Update Failed",
+        description: "Failed to update hotel",
+        variant: "destructive"
+      });
+    }
+  });
+
+  // Delete hotel mutation
+  const deleteHotelMutation = useMutation({
+    mutationFn: async (id: number) => {
+      const response = await apiRequest('DELETE', `/api/admin/hotels/${id}`);
+      if (!response.ok) throw new Error('Failed to delete hotel');
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/hotels'] });
+      toast({
+        title: "Hotel Deleted",
+        description: "Hotel has been successfully deleted",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Delete Failed",
+        description: "Failed to delete hotel",
+        variant: "destructive"
+      });
+    }
   });
 
   const handleLogout = () => {
@@ -646,7 +721,10 @@ export default function AdminDashboard() {
           <TabsContent value="hotels" className="space-y-6">
             <div className="flex justify-between items-center">
               <h2 className="text-xl font-semibold">Hotel Management</h2>
-              <Button className="flex items-center gap-2 bg-teal-600 hover:bg-teal-700">
+              <Button 
+                onClick={() => setNewHotelDialogOpen(true)}
+                className="flex items-center gap-2 bg-teal-600 hover:bg-teal-700"
+              >
                 <Plus className="w-4 h-4" />
                 Add New Hotel
               </Button>
@@ -681,12 +759,18 @@ export default function AdminDashboard() {
                       </div>
                       <div className="flex items-center gap-2">
                         <Button
+                          onClick={() => setEditingHotel(hotel)}
                           variant="outline"
                           size="sm"
                         >
                           <Edit3 className="w-4 h-4" />
                         </Button>
                         <Button
+                          onClick={() => {
+                            if (confirm(`Are you sure you want to delete ${hotel.name}?`)) {
+                              deleteHotelMutation.mutate(hotel.id);
+                            }
+                          }}
                           variant="outline"
                           size="sm"
                           className="text-red-600 hover:text-red-700"
@@ -734,7 +818,10 @@ export default function AdminDashboard() {
                 <p className="text-sm">
                   Add your first hotel to get started with hotel management
                 </p>
-                <Button className="mt-4 flex items-center gap-2 bg-teal-600 hover:bg-teal-700">
+                <Button 
+                  onClick={() => setNewHotelDialogOpen(true)}
+                  className="mt-4 flex items-center gap-2 bg-teal-600 hover:bg-teal-700"
+                >
                   <Plus className="w-4 h-4" />
                   Add New Hotel
                 </Button>
@@ -1279,6 +1366,249 @@ export default function AdminDashboard() {
           </DialogContent>
         </Dialog>
       )}
+
+      {/* Hotel Creation Dialog */}
+      <Dialog open={newHotelDialogOpen} onOpenChange={setNewHotelDialogOpen}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Create New Hotel</DialogTitle>
+          </DialogHeader>
+          <HotelForm 
+            onSubmit={(data) => createHotelMutation.mutate(data)}
+            onCancel={() => setNewHotelDialogOpen(false)}
+            isLoading={createHotelMutation.isPending}
+            submitText="Create Hotel"
+          />
+        </DialogContent>
+      </Dialog>
+
+      {/* Hotel Editing Dialog */}
+      {editingHotel && (
+        <Dialog open={true} onOpenChange={() => setEditingHotel(null)}>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Edit Hotel</DialogTitle>
+            </DialogHeader>
+            <HotelForm 
+              hotel={editingHotel}
+              onSubmit={(data) => updateHotelMutation.mutate({ id: editingHotel.id, data })}
+              onCancel={() => setEditingHotel(null)}
+              isLoading={updateHotelMutation.isPending}
+              submitText="Update Hotel"
+            />
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
+  );
+}
+
+// Hotel Form Component
+function HotelForm({ 
+  hotel, 
+  onSubmit, 
+  onCancel, 
+  isLoading = false, 
+  submitText = "Save" 
+}: {
+  hotel?: Hotel;
+  onSubmit: (data: Partial<Hotel>) => void;
+  onCancel: () => void;
+  isLoading?: boolean;
+  submitText?: string;
+}) {
+  const [formData, setFormData] = useState({
+    name: hotel?.name || '',
+    slug: hotel?.slug || '',
+    imageUrl: hotel?.imageUrl || '',
+    blurb: hotel?.blurb || '',
+    description: hotel?.description || '',
+    latitude: hotel?.latitude || '',
+    longitude: hotel?.longitude || '',
+    category: hotel?.category || '',
+    pricePerNight: hotel?.pricePerNight || '',
+    amenities: hotel?.amenities ? hotel.amenities.join(', ') : '',
+    destination: hotel?.destination || 'north-coast',
+    eco: hotel?.eco || false,
+    luxury: hotel?.luxury || false,
+    isActive: hotel?.isActive !== undefined ? hotel.isActive : true,
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const amenitiesArray = formData.amenities
+      .split(',')
+      .map(item => item.trim())
+      .filter(item => item.length > 0);
+
+    const submitData = {
+      ...formData,
+      amenities: amenitiesArray,
+      latitude: formData.latitude ? formData.latitude : undefined,
+      longitude: formData.longitude ? formData.longitude : undefined,
+    };
+
+    onSubmit(submitData);
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <Label htmlFor="name">Hotel Name *</Label>
+          <Input
+            id="name"
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            required
+          />
+        </div>
+        <div>
+          <Label htmlFor="slug">Slug *</Label>
+          <Input
+            id="slug"
+            value={formData.slug}
+            onChange={(e) => setFormData({ ...formData, slug: e.target.value.toLowerCase().replace(/\s+/g, '-') })}
+            required
+          />
+        </div>
+      </div>
+
+      <div>
+        <Label htmlFor="imageUrl">Image URL</Label>
+        <Input
+          id="imageUrl"
+          value={formData.imageUrl}
+          onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
+          placeholder="https://example.com/hotel-image.jpg"
+        />
+      </div>
+
+      <div>
+        <Label htmlFor="blurb">Short Description *</Label>
+        <Textarea
+          id="blurb"
+          value={formData.blurb}
+          onChange={(e) => setFormData({ ...formData, blurb: e.target.value })}
+          rows={2}
+          required
+        />
+      </div>
+
+      <div>
+        <Label htmlFor="description">Full Description</Label>
+        <Textarea
+          id="description"
+          value={formData.description}
+          onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+          rows={4}
+        />
+      </div>
+
+      <div className="grid grid-cols-3 gap-4">
+        <div>
+          <Label htmlFor="destination">Destination *</Label>
+          <Select value={formData.destination} onValueChange={(value) => setFormData({ ...formData, destination: value })}>
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="north-coast">North Coast</SelectItem>
+              <SelectItem value="siwa">Siwa</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div>
+          <Label htmlFor="category">Category *</Label>
+          <Input
+            id="category"
+            value={formData.category}
+            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+            placeholder="e.g., Resort, Boutique, Luxury"
+            required
+          />
+        </div>
+        <div>
+          <Label htmlFor="pricePerNight">Price per Night</Label>
+          <Input
+            id="pricePerNight"
+            value={formData.pricePerNight}
+            onChange={(e) => setFormData({ ...formData, pricePerNight: e.target.value })}
+            placeholder="e.g., $200"
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <Label htmlFor="latitude">Latitude</Label>
+          <Input
+            id="latitude"
+            value={formData.latitude}
+            onChange={(e) => setFormData({ ...formData, latitude: e.target.value })}
+            placeholder="e.g., 31.0409"
+          />
+        </div>
+        <div>
+          <Label htmlFor="longitude">Longitude</Label>
+          <Input
+            id="longitude"
+            value={formData.longitude}
+            onChange={(e) => setFormData({ ...formData, longitude: e.target.value })}
+            placeholder="e.g., 28.9578"
+          />
+        </div>
+      </div>
+
+      <div>
+        <Label htmlFor="amenities">Amenities (comma-separated)</Label>
+        <Textarea
+          id="amenities"
+          value={formData.amenities}
+          onChange={(e) => setFormData({ ...formData, amenities: e.target.value })}
+          rows={3}
+          placeholder="Pool, WiFi, Restaurant, Spa, Beach Access"
+        />
+      </div>
+
+      <div className="flex gap-6">
+        <label className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            checked={formData.eco}
+            onChange={(e) => setFormData({ ...formData, eco: e.target.checked })}
+            className="rounded"
+          />
+          <span>Eco-Friendly</span>
+        </label>
+        <label className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            checked={formData.luxury}
+            onChange={(e) => setFormData({ ...formData, luxury: e.target.checked })}
+            className="rounded"
+          />
+          <span>Luxury</span>
+        </label>
+        <label className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            checked={formData.isActive}
+            onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
+            className="rounded"
+          />
+          <span>Active</span>
+        </label>
+      </div>
+
+      <div className="flex justify-end gap-2 pt-4">
+        <Button type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
+          Cancel
+        </Button>
+        <Button type="submit" disabled={isLoading} className="bg-teal-600 hover:bg-teal-700">
+          {isLoading ? 'Saving...' : submitText}
+        </Button>
+      </div>
+    </form>
   );
 }

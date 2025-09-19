@@ -160,6 +160,12 @@ const visualJourneyImages = [
 
 export default function TalistSiwa() {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
+  const [selectedRoom, setSelectedRoom] = useState<string>("");
+
+  const handleRoomBooking = (roomName: string) => {
+    setSelectedRoom(roomName);
+    setIsRequestModalOpen(true);
+  };
   
   return (
     <Layout>
@@ -310,7 +316,11 @@ export default function TalistSiwa() {
                       </div>
                     </div>
                     
-                    <Button className="bg-green-600 text-white hover:bg-green-700">
+                    <Button 
+                      className="bg-green-600 text-white hover:bg-green-700"
+                      onClick={() => handleRoomBooking(room.name)}
+                      data-testid={`button-book-${room.id}`}
+                    >
                       Book {room.name}
                     </Button>
                   </CardContent>
@@ -448,8 +458,11 @@ export default function TalistSiwa() {
       </div>
       <RequestModal
         isOpen={isRequestModalOpen}
-        onClose={() => setIsRequestModalOpen(false)}
-        hotelName="Talist Siwa"
+        onClose={() => {
+          setIsRequestModalOpen(false);
+          setSelectedRoom("");
+        }}
+        hotelName={`Talist Siwa${selectedRoom ? ` - ${selectedRoom}` : ''}`}
       />
     </Layout>
   );

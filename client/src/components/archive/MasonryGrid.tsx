@@ -39,25 +39,63 @@ export default function MasonryGrid({ experiences, onAddToCart, onMapView }: Mas
     }
   }, [experiences]);
 
+  // Group experiences by destination
+  const northCoastExperiences = experiences.filter(exp => exp.destination === 'north-coast');
+  const siwaExperiences = experiences.filter(exp => exp.destination === 'siwa');
+
+  const SectionHeader = ({ title, subtitle }: { title: string; subtitle: string }) => (
+    <div className="text-center mb-12">
+      <h2 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">
+        {title}
+      </h2>
+      <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+        {subtitle}
+      </p>
+    </div>
+  );
+
+  const ExperienceGrid = ({ experiences: gridExperiences, startIndex }: { experiences: Experience[]; startIndex: number }) => (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {gridExperiences.map((experience, index) => (
+        <div 
+          key={experience.id} 
+          className="experience-card opacity-0"
+          style={{ animationFillMode: 'forwards' }}
+        >
+          <ExperienceCard
+            experience={experience}
+            onAddToCart={onAddToCart}
+            onMapView={onMapView}
+          />
+        </div>
+      ))}
+    </div>
+  );
+
   return (
     <div className="container mx-auto px-6 py-12">
-      <div 
-        ref={gridRef}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-      >
-        {experiences.map((experience) => (
-          <div 
-            key={experience.id} 
-            className="experience-card opacity-0"
-            style={{ animationFillMode: 'forwards' }}
-          >
-            <ExperienceCard
-              experience={experience}
-              onAddToCart={onAddToCart}
-              onMapView={onMapView}
+      <div ref={gridRef}>
+        {/* North Coast Section */}
+        {northCoastExperiences.length > 0 && (
+          <div className="mb-16">
+            <SectionHeader 
+              title="Egypt's Coastal Escape: The North Coast"
+              subtitle="Sandy beaches, sparkling waters, and bespoke adventures by the Mediterranean."
             />
+            <ExperienceGrid experiences={northCoastExperiences} startIndex={0} />
           </div>
-        ))}
+        )}
+
+        {/* Siwa Section */}
+        {siwaExperiences.length > 0 && (
+          <div className={northCoastExperiences.length > 0 ? "pt-16 mt-16 border-t border-gray-200" : ""}>
+            <SectionHeader 
+              title="The Timeless Oasis: Siwa Adventures"
+              subtitle="Discover the serenity, culture, and hidden gems of Egypt's western sanctuary."
+            />
+            <ExperienceGrid experiences={siwaExperiences} startIndex={northCoastExperiences.length} />
+          </div>
+        )}
       </div>
       
       {experiences.length === 0 && (

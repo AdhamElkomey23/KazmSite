@@ -452,6 +452,8 @@ function SiwaSanctuarySimple() {
                 experienceLink = `/experience/cleopatra-spring-soak`;
               } else if (experience.title.includes('Desert') && (experience.title.includes('Meditation') || experience.title.includes('Stargazing'))) {
                 experienceLink = `/experience/desert-breathwork-meditation`;
+              } else if (experience.title === 'Traditional Sand Bath Healing') {
+                experienceLink = `/experience/traditional-sand-bath-healing`;
               }
               
               return (
@@ -500,6 +502,7 @@ function SiwaSanctuarySimple() {
                       experience.title === 'Sunset Sand-Surfing' ||
                       experience.title.includes('Cleopatra') ||
                       experience.title.includes('Oracle') ||
+                      experience.title === 'Traditional Sand Bath Healing' ||
                       (experience.title.includes('Desert') && (experience.title.includes('Meditation') || experience.title.includes('Stargazing')))) && (
                       <div className="mt-4 flex items-center gap-2 text-teal-600 font-medium text-sm">
                         <span>View Details</span>

@@ -182,14 +182,12 @@ function ResortsCarousel() {
       const cardWidth = 320; // w-80 = 320px
       const gap = 24; // gap-6 = 24px
       
-      // Calculate how many complete cards can fit in viewport
-      let cardsPerView = Math.floor(containerWidth / (cardWidth + gap));
-      
-      // Ensure at least 1 card and maximum based on screen size
+      // Set explicit cards per view to match Siwa carousel (3 cards clean layout)
+      let cardsPerView;
       if (containerWidth >= 1024) {
-        cardsPerView = Math.min(cardsPerView, 3); // Max 3 cards on desktop
+        cardsPerView = 3; // Exactly 3 cards on desktop (like Siwa)
       } else if (containerWidth >= 768) {
-        cardsPerView = Math.min(cardsPerView, 2); // Max 2 cards on tablet
+        cardsPerView = 2; // 2 cards on tablet
       } else {
         cardsPerView = 1; // 1 card on mobile
       }

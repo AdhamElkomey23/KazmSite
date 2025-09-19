@@ -447,7 +447,7 @@ export class MemStorage implements IStorage {
         difficulty: "Easy",
         summary: "Bathe in the legendary spring where Cleopatra once relaxed.",
         description: "Nestled among fragrant date palms and sun-bleached palm fronds, Cleopatra Spring offers a serene oasis experience where ancient royalty once bathed. The naturally warm, mineral-rich waters bubble up from deep underground, creating a perfect circular pool surrounded by lush greenery.",
-        imageUrl: "/attached_assets/cleopatra-spring-soak.jpg",
+        imageUrl: "/attached_assets/erial-view_1753576589824.jpg",
         videoUrl: null,
         mediaType: "image",
         eco: true,

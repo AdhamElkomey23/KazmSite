@@ -25,41 +25,53 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Destinations */}
+          {/* Experiences */}
           <div className="space-y-4">
-            <h4 className="font-semibold text-lg">Destinations</h4>
+            <h4 className="font-semibold text-lg">Experiences</h4>
             <div className="space-y-2">
-              <Link href="/north-coast" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
-                North Coast
-              </Link>
-              <Link href="/siwa-sanctuary" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
-                Siwa Oasis
-              </Link>
-              <Link href="/hotel/adrere-amellal" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
-                Adrère Amellal Lodge
-              </Link>
               <Link href="/experience/salt-lake-float-therapy" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
-                Salt Lake Therapy
+                Salt Lake Float Therapy
+              </Link>
+              <Link href="/experience/sunset-sand-surfing" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                Sunset Sand-Surfing
+              </Link>
+              <Link href="/experience/cleopatra-spring-soak" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                Cleopatra Spring Soak
+              </Link>
+              <Link href="/experience/desert-stargazing-experience" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                Desert Stargazing
+              </Link>
+              <Link href="/experience/sleeping-under-stars" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                Sleeping Under Stars
+              </Link>
+              <Link href="/experiences" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                Browse All Experiences
               </Link>
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Tours */}
           <div className="space-y-4">
-            <h4 className="font-semibold text-lg">Quick Links</h4>
+            <h4 className="font-semibold text-lg">Tours</h4>
             <div className="space-y-2">
-              <Link href="/" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
-                Home
+              <Link href="/tours" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                Royal Siwa Escape
               </Link>
-              <Link href="/terms-of-service" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
-                Terms of Service
+              <Link href="/tours" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                Desert & Stars Experience
               </Link>
-              <a href="#" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
-                Privacy Policy
-              </a>
-              <a href="#" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
-                Contact Us
-              </a>
+              <Link href="/tours" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                Great Sand Sea Odyssey
+              </Link>
+              <Link href="/tours" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                Mediterranean & Siwa Wellness
+              </Link>
+              <Link href="/tours" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                Coastal & Desert Royalty
+              </Link>
+              <Link href="/tours" className="block text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                Browse All Tours
+              </Link>
             </div>
           </div>
 

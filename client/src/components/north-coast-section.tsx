@@ -167,7 +167,7 @@ export function NorthCoastSection() {
                 <i className="fas fa-swimmer text-solei-coral text-2xl"></i>
               </div>
               <h4 className="text-xl font-semibold text-solei-navy mb-3">Water Activities</h4>
-              <p className="text-gray-600">Diving, snorkeling, sailing, and water sports in crystal-clear Mediterranean waters.</p>
+              <p className="text-gray-600">Dive, snorkel, and sail the Mediterranean.</p>
             </div>
             <div className="text-center">
               <div className="bg-solei-gold/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">

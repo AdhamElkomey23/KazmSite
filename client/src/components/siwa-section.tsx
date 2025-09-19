@@ -77,7 +77,7 @@ export function SiwaSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-mountain-dead">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="https://images.unsplash.com/photo-1574435505244-1e0d4d1ea161?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  src="/attached_assets/Mountain of the Dead _1758263739553.jpg" 
                   alt="Ancient tombs carved into rocky hillside - Mountain of the Dead" 
                   className="w-full h-full object-cover"
                 />
@@ -92,8 +92,8 @@ export function SiwaSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-sand-sea-adventures">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
-                  alt="Golden sand dunes and 4x4 desert adventures" 
+                  src="/attached_assets/Great Sand Sea Adventures _1758263739553.jpg" 
+                  alt="Golden sand dunes and desert adventures with oryx" 
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -107,7 +107,7 @@ export function SiwaSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-traditional-homes">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="https://images.unsplash.com/photo-1569165003085-e8a1066f1cb8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  src="/attached_assets/Traditional Siwan Homes _1758263739547.jpg" 
                   alt="Traditional mud-brick Siwan architecture and village life" 
                   className="w-full h-full object-cover"
                 />
@@ -122,7 +122,7 @@ export function SiwaSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-crafts-markets">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  src="/attached_assets/Local Crafts & Markets_1758263739553.jpg" 
                   alt="Local crafts and markets with handwoven textiles and silver jewelry" 
                   className="w-full h-full object-cover"
                 />
@@ -137,7 +137,7 @@ export function SiwaSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-palm-groves">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="https://images.unsplash.com/photo-1542401886-65d6c61db217?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  src="/attached_assets/Palm Groves & Olive Fields_1758263739552.jpg" 
                   alt="Lush palm groves and olive fields in Siwa oasis" 
                   className="w-full h-full object-cover"
                 />
@@ -152,7 +152,7 @@ export function SiwaSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-festivals-siwa">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  src="/attached_assets/Festivals of Siwa_1758263739553.jpeg" 
                   alt="Traditional Siwan festivals with music and dance celebrations" 
                   className="w-full h-full object-cover"
                 />

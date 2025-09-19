@@ -101,7 +101,7 @@ export default function ExperienceCard({ experience, onClick, onAddToCart, onMap
 
         {/* Mood Tags */}
         <div className="flex flex-wrap gap-1 mb-4">
-          {experience.mood.slice(0, 3).map((mood, index) => (
+          {(experience.mood || []).slice(0, 3).map((mood, index) => (
             <span
               key={index}
               className="px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded-full"

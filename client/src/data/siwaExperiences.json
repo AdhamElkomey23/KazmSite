@@ -65,32 +65,6 @@
     "wellness": true
   },
   {
-    "title": "Date Palm Grove Trek",
-    "category": "Desert & Dunes",
-    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "type": "image",
-    "summary": "Explore ancient date palm groves and learn traditional cultivation methods.",
-    "description": "Walk through Siwa's famous date palm groves, some over 1000 years old. Learn about traditional cultivation techniques, taste fresh dates and palm honey, and discover how these trees have sustained life in the oasis for millennia. Perfect for nature lovers and cultural enthusiasts.",
-    "duration": "2.5 hrs",
-    "price": "$70",
-    "eco": true,
-    "luxury": false,
-    "wellness": false
-  },
-  {
-    "title": "Berber Cultural Immersion",
-    "category": "Culture & History",
-    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
-    "type": "image",
-    "summary": "Learn traditional crafts and customs with local Berber families.",
-    "description": "Spend time with local Berber families to learn traditional crafts like basket weaving, pottery, and embroidery. Participate in cooking traditional dishes, learn about Berber customs and language, and gain insight into the authentic desert lifestyle that has endured for generations.",
-    "duration": "5 hrs",
-    "price": "$120",
-    "eco": true,
-    "luxury": false,
-    "wellness": false
-  },
-  {
     "title": "Cleopatra's Pool Experience",
     "category": "Salt Lakes",
     "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",

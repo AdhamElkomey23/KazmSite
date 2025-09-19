@@ -16,7 +16,7 @@ export default function Footer() {
               <a href="#" className="text-gray-300 hover:text-travel-teal transition-colors">
                 <Facebook size={20} />
               </a>
-              <a href="#" className="text-gray-300 hover:text-travel-teal transition-colors">
+              <a href="https://www.instagram.com/soleiluxury" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-travel-teal transition-colors">
                 <Instagram size={20} />
               </a>
               <a href="#" className="text-gray-300 hover:text-travel-teal transition-colors">

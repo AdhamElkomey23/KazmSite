@@ -879,6 +879,24 @@ function ExperiencesGrid() {
         const description = (exp.description || '').toLowerCase();
         const category = exp.category || '';
         
+        // Exclude Siwa-specific experiences first
+        const isSiwaExperience = title.includes('sand-surfing') ||
+                                title.includes('sand surfing') ||
+                                title.includes('sunset sand') ||
+                                category === 'Desert & Dunes' ||
+                                category === 'Salt Lakes' ||
+                                category === 'Culture & History' ||
+                                category === 'Wellbeing' ||
+                                title.includes('stargazing') ||
+                                title.includes('oracle') ||
+                                title.includes('cleopatra') ||
+                                summary.includes('dunes') ||
+                                summary.includes('desert') ||
+                                description.includes('dunes') ||
+                                description.includes('sand sea');
+        
+        if (isSiwaExperience) return false;
+        
         // Filter for North Coast experiences
         return category === 'Water Sports' || 
                category === 'Beach Club' ||

@@ -29,7 +29,8 @@ import {
   Users,
   Star,
   Layout,
-  ExternalLink
+  ExternalLink,
+  Building
 } from 'lucide-react';
 
 interface Experience {
@@ -50,6 +51,26 @@ interface Experience {
   luxury: boolean;
   wellness: boolean;
   isActive: boolean;
+  updatedAt: Date;
+}
+
+interface Hotel {
+  id: number;
+  name: string;
+  slug: string;
+  imageUrl?: string;
+  blurb: string;
+  description?: string;
+  latitude?: string;
+  longitude?: string;
+  category: string;
+  pricePerNight?: string;
+  amenities: string[];
+  destination: string;
+  eco: boolean;
+  luxury: boolean;
+  isActive: boolean;
+  createdAt: Date;
   updatedAt: Date;
 }
 
@@ -363,6 +384,12 @@ export default function AdminDashboard() {
     retry: false,
   });
 
+  // Fetch hotels
+  const { data: hotels = [], isLoading: hotelsLoading } = useQuery({
+    queryKey: ['/api/admin/hotels'],
+    retry: false,
+  });
+
   // Fetch images
   const { data: images = [], isLoading: imagesLoading } = useQuery({
     queryKey: ['/api/admin/images', filterCategory, filterPageId],
@@ -496,7 +523,7 @@ export default function AdminDashboard() {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   };
 
-  if (experiencesLoading) {
+  if (experiencesLoading || hotelsLoading) {
     return <div className="flex items-center justify-center min-h-screen">Loading...</div>;
   }
 
@@ -508,7 +535,7 @@ export default function AdminDashboard() {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Soléi Admin Dashboard</h1>
-              <p className="text-gray-600">Manage images and experience pricing</p>
+              <p className="text-gray-600">Manage hotels, experiences, images and pages</p>
             </div>
             <Button onClick={handleLogout} variant="outline" className="flex items-center gap-2">
               <LogOut className="w-4 h-4" />
@@ -521,10 +548,14 @@ export default function AdminDashboard() {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-6 py-8">
         <Tabs defaultValue="experiences" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="experiences" className="flex items-center gap-2">
               <DollarSign className="w-4 h-4" />
               Experience Pricing
+            </TabsTrigger>
+            <TabsTrigger value="hotels" className="flex items-center gap-2">
+              <Building className="w-4 h-4" />
+              Hotels
             </TabsTrigger>
             <TabsTrigger value="images" className="flex items-center gap-2">
               <Image className="w-4 h-4" />
@@ -609,6 +640,106 @@ export default function AdminDashboard() {
                 </Card>
               ))}
             </div>
+          </TabsContent>
+
+          {/* Hotels Management */}
+          <TabsContent value="hotels" className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-xl font-semibold">Hotel Management</h2>
+              <Button className="flex items-center gap-2 bg-teal-600 hover:bg-teal-700">
+                <Plus className="w-4 h-4" />
+                Add New Hotel
+              </Button>
+            </div>
+            
+            <div className="grid gap-6">
+              {hotels.map((hotel: Hotel) => (
+                <Card key={hotel.id}>
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <CardTitle className="flex items-center gap-3">
+                          <Building className="w-5 h-5 text-teal-600" />
+                          {hotel.name}
+                        </CardTitle>
+                        <div className="flex items-center gap-4 mt-2 text-sm text-gray-600">
+                          <span className="flex items-center gap-1">
+                            <MapPin className="w-3 h-3" />
+                            {hotel.destination}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Star className="w-3 h-3" />
+                            {hotel.category}
+                          </span>
+                          {hotel.pricePerNight && (
+                            <span className="flex items-center gap-1">
+                              <DollarSign className="w-3 h-3" />
+                              ${hotel.pricePerNight}/night
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="text-red-600 hover:text-red-700"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600 mb-4">{hotel.blurb}</p>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {hotel.eco && (
+                        <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">
+                          Eco-Friendly
+                        </span>
+                      )}
+                      {hotel.luxury && (
+                        <span className="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">
+                          Luxury
+                        </span>
+                      )}
+                      <span className={`px-2 py-1 rounded-full text-xs ${
+                        hotel.isActive 
+                          ? 'bg-green-100 text-green-800' 
+                          : 'bg-red-100 text-red-800'
+                      }`}>
+                        {hotel.isActive ? 'Active' : 'Inactive'}
+                      </span>
+                    </div>
+                    {hotel.amenities && hotel.amenities.length > 0 && (
+                      <div className="text-sm text-gray-600">
+                        <strong>Amenities:</strong> {hotel.amenities.join(', ')}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            
+            {hotels.length === 0 && (
+              <div className="text-center py-12 text-gray-500">
+                <Building className="w-12 h-12 mx-auto mb-4 text-gray-300" />
+                <p className="text-lg font-medium mb-2">No hotels found</p>
+                <p className="text-sm">
+                  Add your first hotel to get started with hotel management
+                </p>
+                <Button className="mt-4 flex items-center gap-2 bg-teal-600 hover:bg-teal-700">
+                  <Plus className="w-4 h-4" />
+                  Add New Hotel
+                </Button>
+              </div>
+            )}
           </TabsContent>
 
           {/* Image Management */}

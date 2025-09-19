@@ -411,6 +411,67 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // === ADMIN HOTEL MANAGEMENT ROUTES ===
+  
+  // Get all hotels (admin)
+  app.get('/api/admin/hotels', authenticateAdmin, async (req, res) => {
+    try {
+      const hotels = await storage.getHotels();
+      res.json(hotels);
+    } catch (error) {
+      console.error('Error fetching hotels:', error);
+      res.status(500).json({ message: 'Failed to fetch hotels' });
+    }
+  });
+
+  // Create hotel (admin)
+  app.post('/api/admin/hotels', authenticateAdmin, async (req, res) => {
+    try {
+      const validatedData = insertHotelSchema.parse(req.body);
+      const hotel = await storage.createHotel(validatedData);
+      res.json(hotel);
+    } catch (error) {
+      console.error('Error creating hotel:', error);
+      res.status(500).json({ message: 'Failed to create hotel' });
+    }
+  });
+
+  // Update hotel (admin)
+  app.put('/api/admin/hotels/:id', authenticateAdmin, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const { updatedAt, ...updateData } = req.body;
+      const validatedData = updateHotelSchema.parse(updateData);
+      
+      const updatedHotel = await storage.updateHotel(id, validatedData);
+      if (!updatedHotel) {
+        return res.status(404).json({ message: 'Hotel not found' });
+      }
+      
+      res.json(updatedHotel);
+    } catch (error) {
+      console.error('Error updating hotel:', error);
+      res.status(500).json({ message: 'Failed to update hotel' });
+    }
+  });
+
+  // Delete hotel (admin)
+  app.delete('/api/admin/hotels/:id', authenticateAdmin, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const deleted = await storage.deleteHotel(id);
+      
+      if (!deleted) {
+        return res.status(404).json({ message: 'Hotel not found' });
+      }
+      
+      res.json({ message: 'Hotel deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting hotel:', error);
+      res.status(500).json({ message: 'Failed to delete hotel' });
+    }
+  });
+
   // Get all images (admin)
   app.get('/api/admin/images', authenticateAdmin, async (req, res) => {
     try {

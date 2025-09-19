@@ -34,6 +34,7 @@ import SunsetHorsebackRide from "@/pages/sunset-horseback-ride";
 import DesertStargazingExperience from "@/pages/desert-stargazing-experience";
 import FlamingoWatchingExperience from "@/pages/flamingo-watching-experience";
 import TraditionalSandBathHealing from "@/pages/traditional-sand-bath-healing";
+import OracleTemplePilgrimage from "@/pages/oracle-temple-pilgrimage";
 import ExperiencesArchive from "@/pages/ExperiencesArchive";
 import NewExperiencesArchive from "@/pages/NewExperiencesArchive";
 import ToursListing from "@/pages/ToursListing";
@@ -99,6 +100,9 @@ function Router() {
         <Route path="/experience/desert-stargazing-experience" component={DesertStargazingExperience} />
         <Route path="/experience/flamingo-watching-experience" component={FlamingoWatchingExperience} />
         <Route path="/experience/traditional-sand-bath-healing" component={TraditionalSandBathHealing} />
+        <Route path="/traditional-sand-bath-healing" component={TraditionalSandBathHealing} />
+        <Route path="/experience/oracle-temple-pilgrimage" component={OracleTemplePilgrimage} />
+        <Route path="/oracle-temple-pilgrimage" component={OracleTemplePilgrimage} />
         <Route path="/tours" component={ToursListing} />
         <Route path="/get-quote" component={GetQuote} />
         <Route path="/experience/premium/cleopatra-sacred-soak" component={PremiumExperienceSingle} />

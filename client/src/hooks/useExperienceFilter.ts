@@ -66,8 +66,19 @@ export function useExperienceFilter() {
                            description.includes('marina') ||
                            description.includes('sea') ||
                            description.includes('coastal');
+        
+        // Force specific experiences to correct destinations
+        const isSiwaExperience = title.includes('sand-surfing') ||
+                                title.includes('sand surfing') ||
+                                category === 'Desert & Dunes' ||
+                                category === 'Salt Lakes' ||
+                                category === 'Culture & History' ||
+                                category === 'Wellbeing' ||
+                                title.includes('stargazing') ||
+                                title.includes('oracle') ||
+                                title.includes('cleopatra');
                            
-        const destination = isNorthCoast ? 'north-coast' : 'siwa';
+        const destination = isSiwaExperience ? 'siwa' : (isNorthCoast ? 'north-coast' : 'siwa');
         
         // Convert price to number
         const price = typeof apiExp.pricePerPerson === 'string' 

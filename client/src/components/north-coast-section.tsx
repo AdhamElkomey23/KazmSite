@@ -2,7 +2,7 @@ export function NorthCoastSection() {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      const offset = -200; // Adjust this value to position the form perfectly
+      const offset = 150; // Positive offset scrolls down to show the full form
       const elementPosition = element.offsetTop;
       const offsetPosition = elementPosition + offset;
       

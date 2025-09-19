@@ -4,6 +4,7 @@ import { SimpleVideo } from '../components/simple-video';
 import siwaHotelsData from '../data/siwaHotels.json';
 import siwaExperiencesData from '../data/siwaExperiences.json';
 import Layout from "@/components/layout/layout";
+import { useToast } from '@/hooks/use-toast';
 import { 
   SparklesIcon, 
   BuildingOfficeIcon, 
@@ -102,6 +103,8 @@ function SiwaSanctuarySimple() {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
 
   // Filter hotels based on selected category
   const filteredHotels = selectedCategory === 'all' 
@@ -203,6 +206,90 @@ function SiwaSanctuarySimple() {
     if (window.innerWidth >= 1024) return 3; // desktop: 3 cards
     if (window.innerWidth >= 768) return 2; // tablet: 2 cards
     return 1; // mobile: 1 card
+  };
+
+  // Function to calculate next day date
+  const getNextDay = (dateString: string) => {
+    const date = new Date(dateString + 'T00:00:00');
+    date.setDate(date.getDate() + 1);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
+  // Handle check-in date change and auto-set check-out to next day
+  const handleCheckInChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const checkInDate = e.target.value;
+    const nextDay = getNextDay(checkInDate);
+    
+    setFormData(prev => ({
+      ...prev,
+      checkIn: checkInDate,
+      checkOut: nextDay
+    }));
+  };
+
+  // Handle form submission
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!formData.name || !formData.email || !formData.checkIn || !formData.checkOut) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          type: 'retreat_booking',
+          name: formData.name,
+          email: formData.email,
+          checkIn: formData.checkIn,
+          checkOut: formData.checkOut,
+          guests: formData.guests,
+          specialRequests: formData.specialRequests,
+          subject: 'New Desert Retreat Booking Request'
+        }),
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Retreat Request Sent!",
+          description: "We'll contact you within 24 hours to plan your perfect desert retreat.",
+        });
+        
+        // Reset form
+        setFormData({
+          name: '',
+          email: '',
+          checkIn: '',
+          checkOut: '',
+          guests: '2',
+          specialRequests: ''
+        });
+      } else {
+        throw new Error('Failed to send retreat request');
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to send retreat request. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -719,7 +806,7 @@ function SiwaSanctuarySimple() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <form className="bg-white rounded-xl shadow-lg p-8">
+            <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-lg p-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
@@ -749,7 +836,7 @@ function SiwaSanctuarySimple() {
                   <input
                     type="date"
                     value={formData.checkIn}
-                    onChange={(e) => setFormData(prev => ({ ...prev, checkIn: e.target.value }))}
+                    onChange={handleCheckInChange}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-palmgreen focus:border-transparent"
                     required
                   />
@@ -794,9 +881,10 @@ function SiwaSanctuarySimple() {
 
               <button
                 type="submit"
-                className="w-full bg-palmgreen text-datesand py-4 rounded-lg font-semibold text-lg hover:bg-palmgreen/90 transition-colors duration-200"
+                disabled={isSubmitting}
+                className="w-full bg-palmgreen text-datesand py-4 rounded-lg font-semibold text-lg hover:bg-palmgreen/90 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Create My Desert Retreat
+                {isSubmitting ? 'Sending Request...' : 'Create My Desert Retreat'}
               </button>
             </form>
 

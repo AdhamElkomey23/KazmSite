@@ -39,48 +39,48 @@ export function useExperienceFilter() {
 
   const [selectedSeason, setSelectedSeason] = useState<string | null>(null);
 
-  // Fetch experiences from API
-  const { data: rawExperiencesData = [], isLoading } = useQuery({
-    queryKey: ['/api/experiences']
+  // Fetch experiences from API and transform to expected structure
+  const { data: rawExperiencesData = [], isLoading } = useQuery<Experience[]>({
+    queryKey: ['/api/experiences'],
+    select: (data) => {
+      if (!data || !Array.isArray(data)) return [];
+      
+      return data.map((apiExp: any) => {
+        // Determine destination based on experience type or category
+        const destination = apiExp.category === 'Water Sports' || 
+                           apiExp.category === 'Beach Club' ||
+                           apiExp.title.toLowerCase().includes('yacht') ||
+                           apiExp.title.toLowerCase().includes('beach') ||
+                           apiExp.title.toLowerCase().includes('coastal')
+                           ? 'north-coast' : 'siwa';
+        
+        // Convert price to number
+        const price = typeof apiExp.pricePerPerson === 'string' 
+          ? parseInt(apiExp.pricePerPerson) || 0
+          : apiExp.pricePerPerson || 0;
+
+        return {
+          id: apiExp.id?.toString() || Math.random().toString(),
+          title: apiExp.title || '',
+          destination,
+          category: apiExp.category || 'Other',
+          mood: [], // Default empty array for mood
+          price,
+          img: apiExp.imageUrl || apiExp.videoUrl || '',
+          video: apiExp.videoUrl,
+          type: apiExp.mediaType || 'image',
+          summary: apiExp.summary || '',
+          description: apiExp.description || '',
+          duration: apiExp.duration || '',
+          bestMonths: [], // Default empty array for bestMonths
+          coords: [0, 0] as [number, number], // Default coordinates
+          slug: apiExp.title?.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') || ''
+        } as Experience;
+      });
+    }
   });
 
-  // Transform API data to match expected structure
-  const experiencesData = useMemo(() => {
-    if (!rawExperiencesData || !Array.isArray(rawExperiencesData)) return [];
-    
-    return rawExperiencesData.map((apiExp: any) => {
-      // Determine destination based on experience type or category
-      const destination = apiExp.category === 'Water Sports' || 
-                         apiExp.category === 'Beach Club' ||
-                         apiExp.title.toLowerCase().includes('yacht') ||
-                         apiExp.title.toLowerCase().includes('beach') ||
-                         apiExp.title.toLowerCase().includes('coastal')
-                         ? 'north-coast' : 'siwa';
-      
-      // Convert price to number
-      const price = typeof apiExp.pricePerPerson === 'string' 
-        ? parseInt(apiExp.pricePerPerson) || 0
-        : apiExp.pricePerPerson || 0;
-
-      return {
-        id: apiExp.id?.toString() || Math.random().toString(),
-        title: apiExp.title || '',
-        destination,
-        category: apiExp.category || 'Other',
-        mood: [], // Default empty array for mood
-        price,
-        img: apiExp.imageUrl || apiExp.videoUrl || '',
-        video: apiExp.videoUrl,
-        type: apiExp.mediaType || 'image',
-        summary: apiExp.summary || '',
-        description: apiExp.description || '',
-        duration: apiExp.duration || '',
-        bestMonths: [], // Default empty array for bestMonths
-        coords: [0, 0] as [number, number], // Default coordinates
-        slug: apiExp.title?.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') || ''
-      } as Experience;
-    });
-  }, [rawExperiencesData]);
+  const experiencesData = rawExperiencesData;
 
   // Setup Fuse.js for fuzzy search
   const fuse = useMemo(() => {

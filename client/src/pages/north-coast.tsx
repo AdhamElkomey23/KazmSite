@@ -182,10 +182,10 @@ function ResortsCarousel() {
       const cardWidth = 320; // w-80 = 320px
       const gap = 24; // gap-6 = 24px
       
-      // Set explicit cards per view to match Siwa carousel (3 cards clean layout)
+      // Set explicit cards per view (4 cards clean layout for North Coast)
       let cardsPerView;
       if (containerWidth >= 1024) {
-        cardsPerView = 3; // Exactly 3 cards on desktop (like Siwa)
+        cardsPerView = 4; // Exactly 4 cards on desktop
       } else if (containerWidth >= 768) {
         cardsPerView = 2; // 2 cards on tablet
       } else {

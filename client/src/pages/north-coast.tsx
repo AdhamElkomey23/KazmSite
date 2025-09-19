@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Building2, MapPin, Plane, Hotel, Waves, Mountain, Star, Users, Car, Utensils, ChevronLeft, ChevronRight, Anchor, Umbrella, Zap, UtensilsCrossed, Sparkles, Music, Calendar as CalendarIcon } from 'lucide-react';
+import { Building2, MapPin, Plane, Hotel, Waves, Mountain, Star, Users, Car, Utensils, ChevronLeft, ChevronRight, Anchor, Umbrella, Zap, UtensilsCrossed, Sparkles, Music, Calendar as CalendarIcon, Clock } from 'lucide-react';
 import { Link } from 'wouter';
 import { format } from 'date-fns';
 import { useQuery } from '@tanstack/react-query';

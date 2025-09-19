@@ -30,6 +30,8 @@ import {
   type InsertVideo,
   type UpdateVideo,
 } from "@shared/schema";
+import { db } from "./db";
+import { eq, and } from "drizzle-orm";
 
 export interface IStorage {
   // User operations
@@ -106,7 +108,6 @@ export class MemStorage implements IStorage {
   private pagesMap: Map<number, Page>;
   private pageBlocksMap: Map<number, PageBlock>;
   private blockTemplatesMap: Map<number, BlockTemplate>;
-  private hotelsMap: Map<number, Hotel>;
   private videosMap: Map<number, Video>;
   private currentUserId: number;
   private currentAdminId: number;
@@ -115,7 +116,6 @@ export class MemStorage implements IStorage {
   private currentPageId: number;
   private currentPageBlockId: number;
   private currentBlockTemplateId: number;
-  private currentHotelId: number;
   private currentVideoId: number;
 
   constructor() {
@@ -126,7 +126,6 @@ export class MemStorage implements IStorage {
     this.pagesMap = new Map();
     this.pageBlocksMap = new Map();
     this.blockTemplatesMap = new Map();
-    this.hotelsMap = new Map();
     this.videosMap = new Map();
     this.currentUserId = 1;
     this.currentAdminId = 1;
@@ -135,7 +134,6 @@ export class MemStorage implements IStorage {
     this.currentPageId = 1;
     this.currentPageBlockId = 1;
     this.currentBlockTemplateId = 1;
-    this.currentHotelId = 1;
     this.currentVideoId = 1;
     
     // Create default admin user
@@ -147,8 +145,7 @@ export class MemStorage implements IStorage {
     // Initialize page builder templates
     this.initializeBlockTemplates();
     
-    // Initialize with default hotels
-    this.initializeDefaultHotels();
+    // Hotels are now stored in the database
     
     // Initialize with default videos
     this.initializeDefaultVideos();
@@ -1051,54 +1048,40 @@ export class MemStorage implements IStorage {
 
   // Hotel operations
   async getHotels(): Promise<Hotel[]> {
-    return Array.from(this.hotelsMap.values()).filter(hotel => hotel.isActive);
+    return await db.select().from(hotels).where(eq(hotels.isActive, true));
   }
 
   async getHotel(id: number): Promise<Hotel | undefined> {
-    return this.hotelsMap.get(id);
+    const result = await db.select().from(hotels).where(eq(hotels.id, id));
+    return result[0] || undefined;
   }
 
   async getHotelBySlug(slug: string): Promise<Hotel | undefined> {
-    return Array.from(this.hotelsMap.values()).find(hotel => hotel.slug === slug);
+    const result = await db.select().from(hotels).where(eq(hotels.slug, slug));
+    return result[0] || undefined;
   }
 
   async getHotelsByDestination(destination: string): Promise<Hotel[]> {
-    return Array.from(this.hotelsMap.values())
-      .filter(hotel => hotel.destination === destination && hotel.isActive);
+    return await db.select().from(hotels)
+      .where(and(eq(hotels.destination, destination), eq(hotels.isActive, true)));
   }
 
   async createHotel(insertHotel: InsertHotel): Promise<Hotel> {
-    const id = this.currentHotelId++;
-    const hotel: Hotel = {
-      eco: false,
-      luxury: false,
-      isActive: true,
-      ...insertHotel,
-      id,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    };
-    this.hotelsMap.set(id, hotel);
-    return hotel;
+    const result = await db.insert(hotels).values(insertHotel).returning();
+    return result[0];
   }
 
   async updateHotel(id: number, updates: UpdateHotel): Promise<Hotel | undefined> {
-    const existing = this.hotelsMap.get(id);
-    if (!existing) return undefined;
-
-    const updated: Hotel = {
-      ...existing,
-      ...updates,
-      id,
-      updatedAt: new Date(),
-    };
-    
-    this.hotelsMap.set(id, updated);
-    return updated;
+    const result = await db.update(hotels)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(hotels.id, id))
+      .returning();
+    return result[0] || undefined;
   }
 
   async deleteHotel(id: number): Promise<boolean> {
-    return this.hotelsMap.delete(id);
+    const result = await db.delete(hotels).where(eq(hotels.id, id));
+    return result.count > 0;
   }
 
   // Video operations
@@ -1156,56 +1139,6 @@ export class MemStorage implements IStorage {
     return this.videosMap.delete(id);
   }
 
-  // Initialize hotel data from JSON files
-  private initializeDefaultHotels() {
-    const hotelData = [
-      // North Coast hotels from resorts.json
-      { name: "Address Beach Resort", img: "/attached_assets/Address beach Resort _1758144493080.jpg", blurb: "Chic, beachfront serenity with panoramic sea views and private pool suites", coords: [30.947, 28.461], category: "flagship", description: "Experience unparalleled luxury at Address Beach Resort, where contemporary design meets Mediterranean elegance. Our beachfront sanctuary offers pristine white sand beaches, world-class amenities, and breathtaking sunset views.", amenities: ["Private Pool Suites", "Panoramic Sea Views", "Spa & Wellness", "Fine Dining", "Beach Service"], destination: "north-coast" },
-      { name: "Rixos Premium Alamein", img: "/attached_assets/Rixos Premium Alamein_1758143858817.png", blurb: "All-inclusive opulence, gourmet dining, and world-class entertainment", coords: [30.952, 28.468], category: "flagship", description: "A flagship all-inclusive resort offering the pinnacle of luxury with gourmet restaurants, premium entertainment, and exceptional service in an stunning beachfront setting.", amenities: ["All-Inclusive Luxury", "Gourmet Dining", "World-Class Entertainment", "Premium Suites", "Multiple Pools"], destination: "north-coast" },
-      { name: "Casa Cook North Coast", img: "/attached_assets/Casa Cook North Coast _001_1758143858816.png", blurb: "Boho-luxe lifestyle haven for design lovers and soulful escapists", coords: [30.943, 28.455], category: "flagship", description: "A design-forward retreat combining bohemian aesthetics with luxury comfort, perfect for travelers seeking authentic style and soulful experiences.", amenities: ["Boho-Luxe Design", "Adults Only", "Lifestyle Experiences", "Artisan Cuisine", "Wellness Programs"], destination: "north-coast" },
-      { name: "The G Hotel Seashell", img: "/attached_assets/The G Hotel Seashell_1758142922930.png", blurb: "Glamorous seaside living with a fashion-forward edge", coords: [30.938, 28.449], category: "flagship", description: "Sophisticated beachfront glamour meets contemporary design in this fashion-forward resort offering stylish accommodations and trendy seaside living.", amenities: ["Fashion-Forward Design", "Glamorous Suites", "Trendy Beach Club", "Rooftop Dining", "Designer Shopping"], destination: "north-coast" },
-      { name: "JAZ Almaza Beach Resort", img: "/attached_assets/JAZ Almaza Beach-Resort_1758143858816.jpg", blurb: "Family-friendly comfort on one of the coast's most pristine stretches", coords: [30.941, 28.453], category: "flagship", description: "Exceptional family resort on pristine beachfront, offering comfort, entertainment, and memorable experiences for travelers of all ages.", amenities: ["Family-Friendly", "Pristine Beach", "Kids Club", "Water Activities", "All-Inclusive Options"], destination: "north-coast" },
-      { name: "Vida Marina Marassi", img: "/attached_assets/Vida Marina Resort Marassi _1758142322079.jpg", blurb: "Contemporary, connected, and steps from the region's liveliest marina", coords: [30.944, 28.456], category: "marassi", description: "Modern lifestyle hotel in the heart of Marassi, offering contemporary comfort steps away from the vibrant marina, restaurants, and entertainment.", amenities: ["Marina Location", "Contemporary Design", "Vibrant Nightlife", "Restaurant Access", "Modern Amenities"], destination: "north-coast" },
-      { name: "Al Alamein Hotel", img: "/attached_assets/Al Alamein Hotel__1758143858816.png", blurb: "A heritage icon reimagined for modern comfort and timeless style", coords: [30.948, 28.462], category: "marassi", description: "Historic hotel reimagined with modern luxury while preserving its heritage character, offering timeless elegance and contemporary comfort.", amenities: ["Heritage Character", "Modern Luxury", "Timeless Style", "Historic Significance", "Elegant Design"], destination: "north-coast" },
-      { name: "Address Golf Resort", img: "/attached_assets/Address Golf Resort_1758143858790.jpg", blurb: "For those who pair waves with world-class greens", coords: [30.946, 28.459], category: "marassi", description: "Premier golf resort combining championship greens with beachfront luxury, perfect for golfers seeking the ultimate coastal sporting experience.", amenities: ["Championship Golf", "Beachfront Location", "Golf Packages", "Pro Shop", "Golfer's Paradise"], destination: "north-coast" },
-      
-      // Siwa hotels from siwaHotels.json (exact match)
-      { name: "Adrère Amellal", img: "/attached_assets/adrerre-amelal_1751755031600.jpg", blurb: "Iconic earth-brick ecolodge on shimmering salt lake", coords: [29.205, 25.519], category: "eco-luxury", price: "$450/night", amenities: ["Salt Lake Access", "Organic Cuisine", "Stargazing Deck", "Desert Spa"], destination: "siwa" },
-      { name: "Taziry Ecolodge", img: "/attached_assets/taziry-room-_1751754795479.jpg", blurb: "Sustainable palm grove retreat with natural pools", coords: [29.201, 25.515], category: "wellness", price: "$320/night", amenities: ["Natural Pools", "Yoga Studio", "Organic Garden", "Sand Bath Therapy"], destination: "siwa" },
-      { name: "Soléi Old Town Heritage", img: "/attached_assets/solei-old-town-heritage.png", blurb: "Traditional Siwan architecture in the heart of ancient ruins", coords: [29.203, 25.521], category: "heritage", price: "$280/night", amenities: ["Historic Location", "Cultural Tours", "Rooftop Views", "Traditional Crafts"], destination: "siwa" },
-      { name: "Siwa Shali Resort", img: "/attached_assets/siwa-shali-resort-_1751832607933.jpg", blurb: "Luxury desert camp under star-filled skies", coords: [29.195, 25.505], category: "glamping", price: "$380/night", amenities: ["Luxury Tents", "Campfire Dining", "Desert Excursions", "Astronomy Tours"], destination: "siwa" },
-      { name: "Soléi Royal", img: "/attached_assets/soliel-royal_1751757316304.png", blurb: "Therapeutic mineral spa resort on salt lake shores", coords: [29.208, 25.525], category: "wellness", price: "$520/night", amenities: ["Mineral Spa", "Float Therapy", "Wellness Programs", "Meditation Gardens"], destination: "siwa" },
-      { name: "Talist Siwa", img: "/attached_assets/talist-siwa_1751833699938.jpg", blurb: "Intimate boutique lodge among ancient date palms", coords: [29.199, 25.518], category: "eco-luxury", price: "$420/night", amenities: ["Private Gardens", "Date Palm Groves", "Eco-Friendly Design", "Wellness Treatments"], destination: "siwa" },
-      { name: "Ghaliet Ecolodge & Spa", img: "/attached_assets/galit-lodge-siwa_1751833109925.jpg", blurb: "Sustainable wellness sanctuary with natural healing", coords: [29.196, 25.512], category: "wellness", price: "$360/night", amenities: ["Eco-Spa", "Natural Healing", "Meditation Gardens", "Organic Treatments"], destination: "siwa" },
-      { name: "Azad Siwa Hotel", img: "/attached_assets/azad-siwa-hotel_1751832908544.jpg", blurb: "Modern comfort blended with traditional Siwan hospitality", coords: [29.204, 25.516], category: "eco-luxury", price: "$340/night", amenities: ["Modern Amenities", "Traditional Hospitality", "Oasis Views", "Local Experiences"], destination: "siwa" }
-    ];
-
-    hotelData.forEach(data => {
-      const slug = data.name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-      
-      const hotel: Hotel = {
-        id: this.currentHotelId++,
-        name: data.name,
-        slug,
-        imageUrl: data.img,
-        blurb: data.blurb,
-        description: data.description || data.blurb || null,
-        latitude: data.coords[0]?.toString() || null,
-        longitude: data.coords[1]?.toString() || null,
-        category: data.category,
-        pricePerNight: null,
-        amenities: data.amenities,
-        destination: data.destination,
-        eco: false,
-        luxury: false,
-        isActive: true,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      };
-      
-      this.hotelsMap.set(hotel.id, hotel);
-    });
-  }
 
   // Initialize video data from attached assets
   private initializeDefaultVideos() {

@@ -889,65 +889,6 @@ function ExperiencesGrid() {
         <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
           From sunrise yacht charters to sunset beach dining, discover extraordinary moments along the Mediterranean coast.
         </p>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {experiencesData.map((experience, index) => {
-            const IconComponent = getExperienceIcon(experience.category);
-            return (
-              <div 
-                key={experience.name} 
-                className="group relative rounded-xl overflow-hidden shadow-lg bg-white cursor-pointer transform transition-all duration-300 hover:scale-105 hover:shadow-xl" 
-                onClick={() => setSelectedExperience(experience)}
-              >
-                <div className="relative h-64 overflow-hidden">
-                  {experience.type === 'video' ? (
-                    <SimpleVideo
-                      src={experience.img}
-                      fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  ) : (
-                    <img 
-                      src={experience.img} 
-                      alt={experience.name} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  
-                  {/* Category Icon Badge */}
-                  <div className="absolute top-4 left-4">
-                    <div className="flex items-center gap-2 bg-white/90 text-solei-navy px-3 py-1 rounded-full text-xs font-medium">
-                      <IconComponent className="w-3 h-3" />
-                      <span className="capitalize">{experience.category.replace('-', ' ')}</span>
-                    </div>
-                  </div>
-                  
-                  {/* Price Badge */}
-                  <div className="absolute top-4 right-4">
-                    <span className="bg-solei-coral text-white px-3 py-1 rounded-full text-xs font-medium">
-                      {experience.price}
-                    </span>
-                  </div>
-                  
-                  {/* Content Overlay */}
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <div className="flex items-start gap-2 mb-1">
-                      <IconComponent className="w-5 h-5 text-solei-gold mt-0.5 flex-shrink-0" />
-                      <h3 className="text-lg font-serif font-bold">{experience.name}</h3>
-                    </div>
-                    <p className="text-sm opacity-90">{experience.blurb}</p>
-                    <div className="mt-2 flex items-center gap-2 text-xs opacity-75">
-                      <span>{experience.duration}</span>
-                      <span>•</span>
-                      <span>{experience.category.replace('-', ' ')}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
       </div>
 
       {/* Experience Detail Modal */}

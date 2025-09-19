@@ -695,14 +695,13 @@ function SiwaSanctuarySimple() {
           <p className="text-datesand/90 text-lg md:text-xl mb-8 max-w-2xl mx-auto leading-relaxed">
             Experience the therapeutic benefits of Siwa's mineral-rich salt lakes, where ancient Egyptians sought healing for thousands of years.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-datesand text-palmgreen px-8 py-4 rounded-full font-semibold hover:bg-datesand/90 transition-all duration-300 flex items-center justify-center gap-2 transform hover:scale-105">
-              <SparklesIcon className="w-5 h-5" />
-              Book Salt Lake Experience
-            </button>
-            <button className="bg-white/20 backdrop-blur-sm text-datesand border-2 border-datesand/50 px-8 py-4 rounded-full font-semibold hover:bg-white/30 transition-all duration-300">
-              View All Wellness Treatments
-            </button>
+          <div className="flex justify-center">
+            <Link href="/salt-lake-float-therapy">
+              <button className="bg-datesand text-palmgreen px-8 py-4 rounded-full font-semibold hover:bg-datesand/90 transition-all duration-300 flex items-center justify-center gap-2 transform hover:scale-105">
+                <SparklesIcon className="w-5 h-5" />
+                Book Salt Lake Experience
+              </button>
+            </Link>
           </div>
         </div>
       </section>

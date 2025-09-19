@@ -66,7 +66,7 @@ export function NorthCoastSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-pristine-beaches">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  src="/attached_assets/Pristine Beaches_1758262774773.jpg" 
                   alt="Pristine beaches with white sand and turquoise waters" 
                   className="w-full h-full object-cover"
                 />
@@ -96,8 +96,8 @@ export function NorthCoastSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-family-friendly">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
-                  alt="Family-friendly resort pool area with kids playing" 
+                  src="/attached_assets/family-friendly_1758262774772.jpg" 
+                  alt="Family-friendly beach experience with children" 
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -126,7 +126,7 @@ export function NorthCoastSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-cultural-heritage">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="https://images.unsplash.com/photo-1574435505244-1e0d4d1ea161?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  src="/attached_assets/ El Alamein's WWII _1758262774770.jpg" 
                   alt="El Alamein WWII memorial and museum" 
                   className="w-full h-full object-cover"
                 />
@@ -141,7 +141,7 @@ export function NorthCoastSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer" data-testid="card-water-sports">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=450" 
+                  src="/attached_assets/water sports_1758262774773.jpg" 
                   alt="Water sports activities - kitesurfing and sailing" 
                   className="w-full h-full object-cover"
                 />

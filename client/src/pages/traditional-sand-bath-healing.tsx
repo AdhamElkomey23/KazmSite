@@ -210,44 +210,91 @@ export default function TraditionalSandBathHealing() {
     <Layout>
       <div className="min-h-screen bg-white">
         {/* Hero Section */}
-        <section className="relative h-[70vh] overflow-hidden">
-          <img 
-            src={heroImage} 
-            alt="Traditional Sand Bath Healing in Siwa Desert"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+        <section className="relative h-screen flex items-center justify-center overflow-hidden">
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url(${heroImage})` }}
+          >
+            <div className="absolute inset-0 bg-black/40"></div>
+          </div>
           
-          {/* Hero Content */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center text-white max-w-4xl mx-auto px-6">
-              <Badge className="mb-4 bg-solei-gold/90 text-solei-navy hover:bg-solei-gold">
-                <Shield className="w-3 h-3 mr-1" />
-                Ancient Healing Tradition
-              </Badge>
-              <h1 className="text-4xl md:text-6xl font-serif font-bold mb-6">
-                Traditional Sand Bath Healing
-              </h1>
-              <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto">
-                {experienceData.summary}
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-6 text-sm md:text-base">
-                <div className="flex items-center gap-2">
-                  <Clock className="w-5 h-5" />
-                  <span>{experienceData.duration}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Users className="w-5 h-5" />
-                  <span>Max {experienceData.maxGuests} guests</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Thermometer className="w-5 h-5" />
-                  <span>{experienceData.temperature}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-5 h-5" />
-                  <span>Gebel Dakrour, Siwa</span>
-                </div>
+          <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-6">
+            <Badge className="mb-4 bg-amber-600 hover:bg-amber-700 text-white border-none">
+              {experienceData.category} Experience
+            </Badge>
+            
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+              {experienceData.title}
+            </h1>
+            
+            <p className="text-xl md:text-2xl mb-8 opacity-90 max-w-3xl mx-auto leading-relaxed">
+              {experienceData.summary}
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-6 mb-10 text-sm">
+              <div className="flex items-center gap-2">
+                <Clock className="w-5 h-5 text-amber-400" />
+                <span>{experienceData.duration}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Users className="w-5 h-5 text-amber-400" />
+                <span>Up to {experienceData.maxGuests} guests</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Thermometer className="w-5 h-5 text-amber-400" />
+                <span>{experienceData.temperature}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Star className="w-5 h-5 text-amber-400" />
+                <span>Ages {experienceData.minAge}+</span>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                size="lg"
+                className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 text-lg font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+                onClick={() => setShowBookingModal(true)}
+                data-testid="button-book-healing"
+              >
+                Book Healing - ${totalPrice}
+              </Button>
+              <Button 
+                size="lg"
+                variant="outline"
+                className="border-white bg-white/10 text-white hover:bg-white hover:text-gray-900 px-8 py-4 text-lg font-semibold rounded-full shadow-lg transition-all duration-300 backdrop-blur-sm"
+                onClick={() => document.getElementById('details')?.scrollIntoView({ behavior: 'smooth' })}
+                data-testid="button-learn-more"
+              >
+                Learn More
+              </Button>
+            </div>
+
+            {/* Guest Counter */}
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <span className="text-white/80">Guests:</span>
+              <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2">
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="h-8 w-8 rounded-full p-0 text-white hover:bg-white/20"
+                  onClick={() => setBookingData(prev => ({ ...prev, guests: Math.max(1, prev.guests - 1) }))}
+                  disabled={bookingData.guests <= 1}
+                  data-testid="button-decrease-guests"
+                >
+                  <Minus className="h-4 w-4" />
+                </Button>
+                <span className="w-8 text-center font-semibold text-white">{bookingData.guests}</span>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="h-8 w-8 rounded-full p-0 text-white hover:bg-white/20"
+                  onClick={() => setBookingData(prev => ({ ...prev, guests: Math.min(experienceData.maxGuests, prev.guests + 1) }))}
+                  disabled={bookingData.guests >= experienceData.maxGuests}
+                  data-testid="button-increase-guests"
+                >
+                  <Plus className="h-4 w-4" />
+                </Button>
               </div>
             </div>
           </div>

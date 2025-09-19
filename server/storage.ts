@@ -552,7 +552,7 @@ export class MemStorage implements IStorage {
         difficulty: "Easy",
         summary: "Ancient therapeutic practice using naturally heated desert sand.",
         description: "Experience this traditional healing method where you're buried in naturally heated sand that has absorbed the sun's energy. The therapy improves circulation, relieves joint pain, and detoxifies the body. This ancient practice has been used by desert peoples for centuries.",
-        imageUrl: "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+        imageUrl: "/attached_assets/hero-image_1758254792611.jpg",
         videoUrl: null,
         mediaType: "image",
         eco: true,

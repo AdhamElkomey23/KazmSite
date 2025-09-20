@@ -77,6 +77,9 @@ export function NorthCoastSection() {
                   alt="Pristine beaches with white sand and turquoise waters" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                  Dip Your Toes In
+                </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
                 <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Pristine Beaches</h4>
@@ -92,6 +95,9 @@ export function NorthCoastSection() {
                   alt="Golf course overlooking the Mediterranean sea" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                  Swing Into Relaxation
+                </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
                 <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Golf & Leisure</h4>
@@ -107,6 +113,9 @@ export function NorthCoastSection() {
                   alt="Family-friendly beach experience with children" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                  Make Memories Together
+                </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
                 <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Family-Friendly Escapes</h4>
@@ -122,6 +131,9 @@ export function NorthCoastSection() {
                   alt="Luxury shopping boutiques and designer stores" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                  Shop the Local Way
+                </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
                 <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Shopping & Boutiques</h4>
@@ -137,6 +149,9 @@ export function NorthCoastSection() {
                   alt="El Alamein WWII memorial and museum" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                  Walk Through Time
+                </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
                 <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Cultural Heritage</h4>
@@ -152,6 +167,9 @@ export function NorthCoastSection() {
                   alt="Water sports activities - kitesurfing and sailing" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                  Ride the Waves
+                </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
                 <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Water Sports</h4>

@@ -81,6 +81,9 @@ export function SiwaSection() {
                   alt="Ancient tombs carved into rocky hillside - Mountain of the Dead" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                  Secrets in Stone
+                </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
                 <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Mountain of the Dead</h4>
@@ -96,6 +99,9 @@ export function SiwaSection() {
                   alt="Golden sand dunes and desert adventures with oryx" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                  "Nature Untamed
+                </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
                 <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Great Sand Sea Adventures</h4>
@@ -111,6 +117,9 @@ export function SiwaSection() {
                   alt="Traditional mud-brick Siwan architecture and village life" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                  Streets of History
+                </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
                 <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Traditional Siwan Homes</h4>
@@ -126,6 +135,9 @@ export function SiwaSection() {
                   alt="Local crafts and markets with handwoven textiles and silver jewelry" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                  Treasures to Take
+                </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
                 <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Local Crafts & Markets</h4>
@@ -141,6 +153,9 @@ export function SiwaSection() {
                   alt="Lush palm groves and olive fields in Siwa oasis" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                  Into the Green
+                </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
                 <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Palm Groves & Olive Fields</h4>
@@ -156,6 +171,9 @@ export function SiwaSection() {
                   alt="Traditional Siwan festivals with music and dance celebrations" 
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                  Colours of Culture
+                </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
                 <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Festivals of Siwa</h4>

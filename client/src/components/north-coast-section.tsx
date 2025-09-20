@@ -77,7 +77,7 @@ export function NorthCoastSection() {
                   alt="Pristine beaches with white sand and turquoise waters" 
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
                   Dip Your Toes In
                 </div>
               </div>
@@ -95,7 +95,7 @@ export function NorthCoastSection() {
                   alt="Golf course overlooking the Mediterranean sea" 
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
                   Swing Into Relaxation
                 </div>
               </div>
@@ -113,7 +113,7 @@ export function NorthCoastSection() {
                   alt="Family-friendly beach experience with children" 
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
                   Make Memories Together
                 </div>
               </div>
@@ -131,7 +131,7 @@ export function NorthCoastSection() {
                   alt="Luxury shopping boutiques and designer stores" 
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
                   Shop the Local Way
                 </div>
               </div>
@@ -149,7 +149,7 @@ export function NorthCoastSection() {
                   alt="El Alamein WWII memorial and museum" 
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
                   Walk Through Time
                 </div>
               </div>
@@ -167,7 +167,7 @@ export function NorthCoastSection() {
                   alt="Water sports activities - kitesurfing and sailing" 
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
+                <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
                   Ride the Waves
                 </div>
               </div>

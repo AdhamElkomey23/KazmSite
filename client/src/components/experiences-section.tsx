@@ -43,7 +43,7 @@ export function ExperiencesSection() {
           >
             <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
               <img 
-                src="/attached_assets/solie royal_1758407426888.png" 
+                src="/attached_assets/solie royal-_1758409345569.png" 
                 alt="Soléi Royale - Premier luxury ecolodge with traditional architecture" 
                 className="w-full h-full object-cover"
                 loading="lazy"

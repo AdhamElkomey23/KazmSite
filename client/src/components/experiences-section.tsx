@@ -55,7 +55,7 @@ export function ExperiencesSection() {
           >
             <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
               <img 
-                src="/attached_assets/Soléi old town_1758407426883.jpg" 
+                src="/attached_assets/solei-old-town-heritage.png" 
                 alt="Soléi Old Town - Boutique ecolodge in historic setting" 
                 className="w-full h-full object-cover"
                 loading="lazy"

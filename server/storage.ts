@@ -1038,6 +1038,7 @@ export class MemStorage implements IStorage {
       duration: insertVideo.duration || null,
       posterUrl: insertVideo.posterUrl || null,
       webmUrl: insertVideo.webmUrl || null,
+      mp4Url: insertVideo.mp4Url || null,
       id,
       createdAt: new Date(),
       updatedAt: new Date(),

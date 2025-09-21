@@ -1,10 +1,11 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import Layout from "@/components/layout/layout";
 import toursData from "@/data/tours.json";
@@ -46,12 +47,7 @@ export default function ToursListing() {
 
   const tours: Tour[] = toursData as Tour[];
 
-  // Cleanup body scroll lock on component unmount
-  useEffect(() => {
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, []);
+  // No body scroll manipulation needed - Dialog handles this automatically
 
   const filters = [
     { id: "all", label: "All" },
@@ -90,16 +86,14 @@ export default function ToursListing() {
       phone: "",
       notes: ""
     });
-    // Prevent body scroll when modal is open
-    document.body.style.overflow = 'hidden';
+    // Dialog component handles body scroll automatically
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
     setSelectedTour(null);
     setShowEnquiryForm(false);
-    // Restore body scroll when modal is closed
-    document.body.style.overflow = 'unset';
+    // Dialog component handles body scroll restoration automatically
   };
 
   const handleEnquirySubmit = (e: React.FormEvent) => {
@@ -274,259 +268,245 @@ export default function ToursListing() {
           </div>
         </div>
 
-        {/* Modal */}
-        {isModalOpen && selectedTour && (
-          <div 
-            className="fixed inset-0 flex items-center justify-center p-2 sm:p-5 z-50"
-            style={{ backdropFilter: 'blur(6px)' }}
-            onClick={(e) => e.target === e.currentTarget && closeModal()}
-          >
-            <div className="absolute inset-0 bg-black/35" onClick={closeModal} />
-            
-            <div 
-              className="relative z-10 w-full max-w-5xl bg-white max-h-[90vh] overflow-hidden lg:grid lg:grid-cols-5 flex flex-col"
-              style={{ borderRadius: '16px', boxShadow: '0 6px 30px rgba(0,0,0,.12)' }}
-            >
-              {/* Close Button - More Prominent */}
-              <Button
-                onClick={closeModal}
-                className="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-white/95 border-2 border-gray-300 hover:bg-gray-100 hover:border-gray-400 p-0 shadow-lg transition-all duration-200"
-                aria-label="Close"
-                data-testid="modal-close-btn"
-              >
-                <X className="w-5 h-5 text-gray-700" />
-              </Button>
-              
-              {/* Alternative Close Option - Click outside */}
-              <div className="absolute top-3 left-3 z-20 text-xs text-gray-500 bg-black/10 backdrop-blur-sm px-2 py-1 rounded-full lg:hidden">
-                Tap outside to close
-              </div>
-              
+        {/* Portal-based Modal using shadcn Dialog */}
+        <Dialog open={isModalOpen} onOpenChange={(open) => !open && closeModal()}>
+          <DialogContent className="max-w-7xl w-[95vw] h-[90vh] p-0 overflow-hidden">
+            <div className="h-full lg:grid lg:grid-cols-5 flex flex-col">
               {/* Media */}
               <div className="h-56 sm:h-64 lg:h-auto flex-shrink-0 overflow-hidden lg:col-span-3 relative">
-                {(selectedTour.image.endsWith('.mp4') || selectedTour.image.endsWith('.mov')) ? (
-                  <video
-                    className="w-full h-full object-cover"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                  >
-                    <source src={selectedTour.image} type={selectedTour.image.endsWith('.mp4') ? "video/mp4" : "video/quicktime"} />
-                  </video>
-                ) : (
-                  <div 
-                    className="w-full h-full bg-cover bg-center"
-                    style={{ backgroundImage: `url(${selectedTour.image})` }}
-                  />
+                {selectedTour && (
+                  (selectedTour.image.endsWith('.mp4') || selectedTour.image.endsWith('.mov')) ? (
+                    <video
+                      className="w-full h-full object-cover"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                    >
+                      <source src={selectedTour.image} type={selectedTour.image.endsWith('.mp4') ? "video/mp4" : "video/quicktime"} />
+                    </video>
+                  ) : (
+                    <div 
+                      className="w-full h-full bg-cover bg-center"
+                      style={{ backgroundImage: `url(${selectedTour.image})` }}
+                    />
+                  )
                 )}
               </div>
               
               {/* Right Pane Wrapper */}
               <div className="lg:col-span-2 flex flex-col flex-1 min-h-0">
-                {/* Scrollable Content */}
-                <ScrollArea type="always" className="flex-1 min-h-0">
-                  <div className="p-4 sm:p-6 space-y-4">
-                <div className="text-orange-500 text-xs font-bold tracking-wider uppercase mb-1.5">
-                  Tailor‑Made Egypt
-                </div>
-                <h2 className="text-2xl md:text-3xl font-bold mb-1.5 leading-tight">
-                  {selectedTour.title}
-                </h2>
-                {selectedTour.subtitle && (
-                  <h3 className="text-lg font-medium text-gray-700 mb-2">
-                    {selectedTour.subtitle}
-                  </h3>
-                )}
-                <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                  {selectedTour.description}
-                </p>
+                {selectedTour && (
+                  <>
+                    {/* Modal Header */}
+                    <DialogHeader className="p-4 sm:p-6 pb-2">
+                      <div className="text-orange-500 text-xs font-bold tracking-wider uppercase mb-1.5">
+                        Tailor‑Made Egypt
+                      </div>
+                      <DialogTitle className="text-2xl md:text-3xl font-bold mb-1.5 leading-tight text-left">
+                        {selectedTour.title}
+                      </DialogTitle>
+                      {selectedTour.subtitle && (
+                        <h3 className="text-lg font-medium text-gray-700 mb-2 text-left">
+                          {selectedTour.subtitle}
+                        </h3>
+                      )}
+                    </DialogHeader>
+                    
+                    {/* Scrollable Content */}
+                    <ScrollArea type="always" className="flex-1 min-h-0">
+                      <div className="px-4 sm:px-6 pb-4 space-y-4">
+                        <p className="text-gray-600 text-sm leading-relaxed mb-4">
+                          {selectedTour.description}
+                        </p>
 
-                {/* Highlights */}
-                {selectedTour.highlights && selectedTour.highlights.length > 0 && (
-                  <div className="mb-4">
-                    <h4 className="text-sm font-semibold text-gray-800 mb-2">Experience Highlights:</h4>
-                    <ul className="space-y-1">
-                      {selectedTour.highlights.map((highlight, index) => (
-                        <li key={index} className="text-xs text-gray-600 flex items-start">
-                          <span className="text-orange-500 mr-2">•</span>
-                          {highlight}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                        {/* Highlights */}
+                        {selectedTour.highlights && selectedTour.highlights.length > 0 && (
+                          <div className="mb-4">
+                            <h4 className="text-sm font-semibold text-gray-800 mb-2">Experience Highlights:</h4>
+                            <ul className="space-y-1">
+                              {selectedTour.highlights.map((highlight, index) => (
+                                <li key={index} className="text-xs text-gray-600 flex items-start">
+                                  <span className="text-orange-500 mr-2">•</span>
+                                  {highlight}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 my-3.5">
+                          <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">
+                            {selectedTour.duration}
+                          </div>
+                          <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">
+                            {selectedTour.category}
+                          </div>
+                          <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">
+                            {selectedTour.location}
+                          </div>
+                        </div>
+                        
+                        <div className="font-bold text-lg sm:text-xl mb-1 text-slate-800">
+                          From {formatPrice(selectedTour.priceFrom, selectedTour.currency)} per person
+                        </div>
+                        <div className="text-xs text-gray-500 mb-3.5">
+                          All experiences are private and fully customisable. Ask for upgrades or family options.
+                        </div>
+                        
+                        {/* Enquiry Form */}
+                        {showEnquiryForm && (
+                          <div className="border-t border-dashed border-gray-200 pt-4 mt-2 bg-gray-50 rounded-lg p-4 mb-4">
+                            <form onSubmit={handleEnquirySubmit} className="space-y-3">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                  <Label htmlFor="tour" className="text-xs text-gray-600 mb-1.5 block">Tour</Label>
+                                  <Input 
+                                    id="tour"
+                                    value={enquiryForm.tour}
+                                    readOnly
+                                    className="text-sm bg-gray-50"
+                                    data-testid="enquiry-tour"
+                                  />
+                                </div>
+                                <div>
+                                  <Label htmlFor="date" className="text-xs text-gray-600 mb-1.5 block">Date</Label>
+                                  <Input 
+                                    id="date"
+                                    type="date"
+                                    value={enquiryForm.date}
+                                    onChange={(e) => setEnquiryForm({...enquiryForm, date: e.target.value})}
+                                    className="text-sm"
+                                    data-testid="enquiry-date"
+                                  />
+                                </div>
+                              </div>
+                              
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                  <Label htmlFor="adults" className="text-xs text-gray-600 mb-1.5 block">Adults</Label>
+                                  <select 
+                                    id="adults"
+                                    value={enquiryForm.adults}
+                                    onChange={(e) => setEnquiryForm({...enquiryForm, adults: e.target.value})}
+                                    className="w-full p-2.5 border border-gray-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                                    data-testid="enquiry-adults"
+                                  >
+                                    {[1,2,3,4,5,6,7,8,9,10].map(n => (
+                                      <option key={n} value={n}>{n}</option>
+                                    ))}
+                                  </select>
+                                </div>
+                                <div>
+                                  <Label htmlFor="children" className="text-xs text-gray-600 mb-1.5 block">Children</Label>
+                                  <select 
+                                    id="children"
+                                    value={enquiryForm.children}
+                                    onChange={(e) => setEnquiryForm({...enquiryForm, children: e.target.value})}
+                                    className="w-full p-2.5 border border-gray-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                                    data-testid="enquiry-children"
+                                  >
+                                    {[0,1,2,3,4,5,6].map(n => (
+                                      <option key={n} value={n}>{n}</option>
+                                    ))}
+                                  </select>
+                                </div>
+                              </div>
+                              
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                  <Label htmlFor="name" className="text-xs text-gray-600 mb-1.5 block">Your Name</Label>
+                                  <Input 
+                                    id="name"
+                                    value={enquiryForm.name}
+                                    onChange={(e) => setEnquiryForm({...enquiryForm, name: e.target.value})}
+                                    placeholder="Full name"
+                                    required
+                                    className="text-sm"
+                                    data-testid="enquiry-name"
+                                  />
+                                </div>
+                                <div>
+                                  <Label htmlFor="email" className="text-xs text-gray-600 mb-1.5 block">Email</Label>
+                                  <Input 
+                                    id="email"
+                                    type="email"
+                                    value={enquiryForm.email}
+                                    onChange={(e) => setEnquiryForm({...enquiryForm, email: e.target.value})}
+                                    placeholder="you@example.com"
+                                    required
+                                    className="text-sm"
+                                    data-testid="enquiry-email"
+                                  />
+                                </div>
+                              </div>
+                              
+                              <div>
+                                <Label htmlFor="phone" className="text-xs text-gray-600 mb-1.5 block">Phone (optional)</Label>
+                                <Input 
+                                  id="phone"
+                                  value={enquiryForm.phone}
+                                  onChange={(e) => setEnquiryForm({...enquiryForm, phone: e.target.value})}
+                                  placeholder="+1 555 123 4567"
+                                  className="text-sm"
+                                  data-testid="enquiry-phone"
+                                />
+                              </div>
+                              
+                              <div>
+                                <Label htmlFor="notes" className="text-xs text-gray-600 mb-1.5 block">Notes (optional)</Label>
+                                <textarea 
+                                  id="notes"
+                                  value={enquiryForm.notes}
+                                  onChange={(e) => setEnquiryForm({...enquiryForm, notes: e.target.value})}
+                                  placeholder="Tell us about special interests, hotel class, dietary needs..."
+                                  rows={3}
+                                  className="w-full p-3 border border-gray-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20 resize-none"
+                                  data-testid="enquiry-notes"
+                                />
+                              </div>
+                              
+                              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                                <Button 
+                                  type="button"
+                                  variant="outline"
+                                  onClick={() => setShowEnquiryForm(false)}
+                                  className="flex-1 rounded-xl"
+                                  data-testid="enquiry-cancel"
+                                >
+                                  Cancel
+                                </Button>
+                                <Button 
+                                  type="submit"
+                                  className="flex-1 bg-orange-500 hover:bg-orange-600 text-white rounded-xl"
+                                  data-testid="enquiry-submit"
+                                >
+                                  Send Enquiry
+                                </Button>
+                              </div>
+                            </form>
+                          </div>
+                        )}
+                      </div>
+                      <ScrollBar orientation="vertical" />
+                    </ScrollArea>
+                    
+                    {/* CTA Section - Always Visible at Bottom */}
+                    <div className="flex-shrink-0 border-t bg-white p-4">
+                      <Button 
+                        className="bg-orange-500 hover:bg-orange-600 text-white px-3.5 py-2.5 rounded-xl text-sm font-medium shadow-lg shadow-orange-500/25 w-full"
+                        onClick={() => setShowEnquiryForm(!showEnquiryForm)}
+                        data-testid="send-enquiry-btn"
+                      >
+                        {showEnquiryForm ? 'Hide Form' : 'Send Enquiry'}
+                      </Button>
+                    </div>
+                  </>
                 )}
-                
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 my-3.5">
-                  <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">
-                    {selectedTour.duration}
-                  </div>
-                  <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">
-                    {selectedTour.category}
-                  </div>
-                  <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">
-                    {selectedTour.location}
-                  </div>
-                </div>
-                
-                <div className="font-bold text-lg sm:text-xl mb-1 text-slate-800">
-                  From {formatPrice(selectedTour.priceFrom, selectedTour.currency)} per person
-                </div>
-                <div className="text-xs text-gray-500 mb-3.5">
-                  All experiences are private and fully customisable. Ask for upgrades or family options.
-                </div>
-                
-                {/* Enquiry Form */}
-                {showEnquiryForm && (
-                  <div className="border-t border-dashed border-gray-200 pt-4 mt-2 bg-gray-50 rounded-lg p-4 mb-4">
-                    <form onSubmit={handleEnquirySubmit} className="space-y-3">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <div>
-                          <Label htmlFor="tour" className="text-xs text-gray-600 mb-1.5 block">Tour</Label>
-                          <Input 
-                            id="tour"
-                            value={enquiryForm.tour}
-                            readOnly
-                            className="text-sm bg-gray-50"
-                            data-testid="enquiry-tour"
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="date" className="text-xs text-gray-600 mb-1.5 block">Date</Label>
-                          <Input 
-                            id="date"
-                            type="date"
-                            value={enquiryForm.date}
-                            onChange={(e) => setEnquiryForm({...enquiryForm, date: e.target.value})}
-                            className="text-sm"
-                            data-testid="enquiry-date"
-                          />
-                        </div>
-                      </div>
-                      
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <div>
-                          <Label htmlFor="adults" className="text-xs text-gray-600 mb-1.5 block">Adults</Label>
-                          <select 
-                            id="adults"
-                            value={enquiryForm.adults}
-                            onChange={(e) => setEnquiryForm({...enquiryForm, adults: e.target.value})}
-                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
-                            data-testid="enquiry-adults"
-                          >
-                            {[1,2,3,4,5,6,7,8,9,10].map(n => (
-                              <option key={n} value={n}>{n}</option>
-                            ))}
-                          </select>
-                        </div>
-                        <div>
-                          <Label htmlFor="children" className="text-xs text-gray-600 mb-1.5 block">Children</Label>
-                          <select 
-                            id="children"
-                            value={enquiryForm.children}
-                            onChange={(e) => setEnquiryForm({...enquiryForm, children: e.target.value})}
-                            className="w-full p-2.5 border border-gray-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
-                            data-testid="enquiry-children"
-                          >
-                            {[0,1,2,3,4,5,6].map(n => (
-                              <option key={n} value={n}>{n}</option>
-                            ))}
-                          </select>
-                        </div>
-                      </div>
-                      
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <div>
-                          <Label htmlFor="name" className="text-xs text-gray-600 mb-1.5 block">Your Name</Label>
-                          <Input 
-                            id="name"
-                            value={enquiryForm.name}
-                            onChange={(e) => setEnquiryForm({...enquiryForm, name: e.target.value})}
-                            placeholder="Full name"
-                            required
-                            className="text-sm"
-                            data-testid="enquiry-name"
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="email" className="text-xs text-gray-600 mb-1.5 block">Email</Label>
-                          <Input 
-                            id="email"
-                            type="email"
-                            value={enquiryForm.email}
-                            onChange={(e) => setEnquiryForm({...enquiryForm, email: e.target.value})}
-                            placeholder="you@example.com"
-                            required
-                            className="text-sm"
-                            data-testid="enquiry-email"
-                          />
-                        </div>
-                      </div>
-                      
-                      <div>
-                        <Label htmlFor="phone" className="text-xs text-gray-600 mb-1.5 block">Phone (optional)</Label>
-                        <Input 
-                          id="phone"
-                          value={enquiryForm.phone}
-                          onChange={(e) => setEnquiryForm({...enquiryForm, phone: e.target.value})}
-                          placeholder="+1 555 123 4567"
-                          className="text-sm"
-                          data-testid="enquiry-phone"
-                        />
-                      </div>
-                      
-                      <div>
-                        <Label htmlFor="notes" className="text-xs text-gray-600 mb-1.5 block">Notes (optional)</Label>
-                        <textarea 
-                          id="notes"
-                          value={enquiryForm.notes}
-                          onChange={(e) => setEnquiryForm({...enquiryForm, notes: e.target.value})}
-                          placeholder="Tell us about special interests, hotel class, dietary needs..."
-                          rows={3}
-                          className="w-full p-3 border border-gray-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20 resize-none"
-                          data-testid="enquiry-notes"
-                        />
-                      </div>
-                      
-                      <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                        <Button 
-                          type="button"
-                          variant="outline"
-                          onClick={() => setShowEnquiryForm(false)}
-                          className="flex-1 rounded-xl"
-                          data-testid="enquiry-cancel"
-                        >
-                          Cancel
-                        </Button>
-                        <Button 
-                          type="submit"
-                          className="flex-1 bg-orange-500 hover:bg-orange-600 text-white rounded-xl"
-                          data-testid="enquiry-submit"
-                        >
-                          Send Enquiry
-                        </Button>
-                      </div>
-                    </form>
-                  </div>
-                )}
-                </div>
-                  <ScrollBar orientation="vertical" />
-                </ScrollArea>
-                
-                {/* CTA Section - Always Visible at Bottom */}
-                <div className="flex-shrink-0 border-t bg-white p-4">
-                  <Button 
-                    className="bg-orange-500 hover:bg-orange-600 text-white px-3.5 py-2.5 rounded-xl text-sm font-medium shadow-lg shadow-orange-500/25 w-full"
-                    onClick={() => setShowEnquiryForm(!showEnquiryForm)}
-                    data-testid="send-enquiry-btn"
-                  >
-                    {showEnquiryForm ? 'Hide Form' : 'Send Enquiry'}
-                  </Button>
-                </div>
               </div>
             </div>
-          </div>
-        )}
+          </DialogContent>
+        </Dialog>
       </div>
     </Layout>
   );

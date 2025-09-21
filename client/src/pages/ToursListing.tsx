@@ -284,7 +284,7 @@ export default function ToursListing() {
             <div className="absolute inset-0 bg-black/35" onClick={closeModal} />
             
             <div 
-              className="relative z-10 w-full max-w-5xl bg-white grid grid-cols-1 lg:grid-cols-5 max-h-[90vh] overflow-hidden"
+              className="relative z-10 w-full max-w-5xl bg-white max-h-[90vh] overflow-hidden lg:grid lg:grid-cols-5 flex flex-col"
               style={{ borderRadius: '16px', boxShadow: '0 6px 30px rgba(0,0,0,.12)' }}
             >
               {/* Close Button - More Prominent */}
@@ -303,7 +303,7 @@ export default function ToursListing() {
               </div>
               
               {/* Media */}
-              <div className="lg:col-span-3 min-h-48 sm:min-h-64 lg:min-h-80 relative overflow-hidden">
+              <div className="h-56 sm:h-64 lg:h-auto flex-shrink-0 overflow-hidden lg:col-span-3 relative">
                 {(selectedTour.image.endsWith('.mp4') || selectedTour.image.endsWith('.mov')) ? (
                   <video
                     className="w-full h-full object-cover"
@@ -322,16 +322,11 @@ export default function ToursListing() {
                 )}
               </div>
               
-              {/* Content */}
-              <div 
-                className="lg:col-span-2 h-full overflow-y-scroll scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100" 
-                style={{
-                  scrollbarWidth: 'thin', /* Firefox */
-                  msOverflowStyle: 'auto', /* IE and Edge */
-                  WebkitOverflowScrolling: 'touch' /* iOS smooth scrolling */
-                }}
-              >
-                <div className="p-4 sm:p-6 space-y-4">
+              {/* Right Pane Wrapper */}
+              <div className="lg:col-span-2 flex flex-col flex-1 min-h-0">
+                {/* Scrollable Content */}
+                <ScrollArea type="always" className="flex-1 min-h-0">
+                  <div className="p-4 sm:p-6 space-y-4">
                 <div className="text-orange-500 text-xs font-bold tracking-wider uppercase mb-1.5">
                   Tailor‑Made Egypt
                 </div>
@@ -379,19 +374,6 @@ export default function ToursListing() {
                 </div>
                 <div className="text-xs text-gray-500 mb-3.5">
                   All experiences are private and fully customisable. Ask for upgrades or family options.
-                </div>
-                
-                {/* Bottom CTA Section - Always Visible */}
-                <div className="mt-auto pt-4 border-t border-gray-100 bg-white sticky bottom-0">
-                  <div className="flex gap-2.5 flex-wrap mb-3">
-                    <Button 
-                      className="bg-orange-500 hover:bg-orange-600 text-white px-3.5 py-2.5 rounded-xl text-sm font-medium shadow-lg shadow-orange-500/25 w-full sm:w-auto"
-                      onClick={() => setShowEnquiryForm(!showEnquiryForm)}
-                      data-testid="send-enquiry-btn"
-                    >
-                      {showEnquiryForm ? 'Hide Form' : 'Send Enquiry'}
-                    </Button>
-                  </div>
                 </div>
                 
                 {/* Enquiry Form */}
@@ -527,6 +509,19 @@ export default function ToursListing() {
                     </form>
                   </div>
                 )}
+                  </div>
+                  <ScrollBar orientation="vertical" />
+                </ScrollArea>
+                
+                {/* CTA Section - Always Visible at Bottom */}
+                <div className="flex-shrink-0 border-t bg-white p-4">
+                  <Button 
+                    className="bg-orange-500 hover:bg-orange-600 text-white px-3.5 py-2.5 rounded-xl text-sm font-medium shadow-lg shadow-orange-500/25 w-full"
+                    onClick={() => setShowEnquiryForm(!showEnquiryForm)}
+                    data-testid="send-enquiry-btn"
+                  >
+                    {showEnquiryForm ? 'Hide Form' : 'Send Enquiry'}
+                  </Button>
                 </div>
               </div>
             </div>

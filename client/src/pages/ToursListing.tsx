@@ -270,7 +270,7 @@ export default function ToursListing() {
 
         {/* Portal-based Modal using shadcn Dialog */}
         <Dialog open={isModalOpen} onOpenChange={(open) => !open && closeModal()}>
-          <DialogContent className="max-w-7xl w-[95vw] h-[90vh] p-0 overflow-hidden">
+          <DialogContent className="max-w-7xl w-[95vw] max-h-[90vh] p-0 overflow-y-auto">
             {/* Explicit Close Button */}
             <DialogClose asChild>
               <Button

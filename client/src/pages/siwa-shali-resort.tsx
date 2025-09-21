@@ -121,8 +121,13 @@ const visualJourneyImages = [
 ];
 
 export default function SiwaShaliResort() {
-  const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
+  const [selectedRoomForBooking, setSelectedRoomForBooking] = useState<string | null>(null);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
+
+  const handleRoomBooking = (roomName: string) => {
+    setSelectedRoomForBooking(roomName);
+    setIsRequestModalOpen(true);
+  };
 
   return (
     <Layout>
@@ -268,10 +273,10 @@ export default function SiwaShaliResort() {
                   
                   <Button 
                     className="w-full" 
-                    variant={selectedRoom === room.id ? "default" : "outline"}
-                    onClick={() => setSelectedRoom(selectedRoom === room.id ? null : room.id)}
+                    onClick={() => handleRoomBooking(room.name)}
+                    data-testid={`button-book-${room.id}`}
                   >
-                    {selectedRoom === room.id ? "Selected" : "Select Room"}
+                    Book This Room
                   </Button>
                 </CardContent>
               </Card>
@@ -382,8 +387,11 @@ export default function SiwaShaliResort() {
       </div>
       <RequestModal
         isOpen={isRequestModalOpen}
-        onClose={() => setIsRequestModalOpen(false)}
-        hotelName="Siwa Shali Resort"
+        onClose={() => {
+          setIsRequestModalOpen(false);
+          setSelectedRoomForBooking(null);
+        }}
+        hotelName={`Siwa Shali Resort${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
       />
     </Layout>
   );

@@ -117,15 +117,14 @@ const galleryImages = [
 ];
 
 export default function GhalietEcolodgeSpa() {
-  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
-  const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [selectedRoomForBooking, setSelectedRoomForBooking] = useState<string | null>(null);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   const handleBookRoom = (room?: Room) => {
     if (room) {
-      setSelectedRoom(room);
+      setSelectedRoomForBooking(room.name);
     }
-    setBookingModalOpen(true);
+    setIsRequestModalOpen(true);
   };
 
   return (
@@ -369,6 +368,7 @@ export default function GhalietEcolodgeSpa() {
                     <Button 
                       className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 rounded-lg"
                       onClick={() => handleBookRoom(room)}
+                      data-testid={`button-book-${room.id}`}
                     >
                       Book This Room
                     </Button>
@@ -460,7 +460,8 @@ export default function GhalietEcolodgeSpa() {
                 <Button 
                   size="lg"
                   className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-4 rounded-lg"
-                  onClick={() => handleBookRoom()}
+                  onClick={() => setIsRequestModalOpen(true)}
+                  data-testid="button-contact-hotel"
                 >
                   Contact Hotel
                 </Button>
@@ -469,245 +470,16 @@ export default function GhalietEcolodgeSpa() {
           </div>
         </section>
 
-        {/* Booking Modal */}
-        <BookingModal 
-          room={selectedRoom}
-          isOpen={bookingModalOpen}
-          onClose={() => setBookingModalOpen(false)}
-        />
       </div>
       <RequestModal
         isOpen={isRequestModalOpen}
-        onClose={() => setIsRequestModalOpen(false)}
-        hotelName="Ghaliet Ecolodge & Spa"
+        onClose={() => {
+          setIsRequestModalOpen(false);
+          setSelectedRoomForBooking(null);
+        }}
+        hotelName={`Ghaliet Ecolodge & Spa${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
       />
     </Layout>
   );
 }
 
-// Booking Modal Component  
-function BookingModal({ room, isOpen, onClose }: { room: Room | null; isOpen: boolean; onClose: () => void }) {
-  const [showBookingForm, setShowBookingForm] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const { toast } = useToast();
-
-  if (!isOpen) return null;
-
-  const handleBookingRequest = () => {
-    setShowBookingForm(true);
-  };
-
-  const handleSubmitBooking = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitted(true);
-    toast({
-      title: "Booking Request Sent!",
-      description: `We'll contact you within 24 hours to confirm your ${room?.name || 'room'} reservation at Ghaliet Ecolodge & Spa.`,
-    });
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setShowBookingForm(false);
-      onClose();
-    }, 2000);
-  };
-
-  if (isSubmitted) {
-    return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-        <div className="bg-white rounded-2xl max-w-md w-full p-8 text-center">
-          <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <h3 className="text-xl font-semibold text-gray-900 mb-2">Booking Request Sent!</h3>
-          <p className="text-gray-600">We'll contact you within 24 hours to confirm your reservation.</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (showBookingForm) {
-    return (
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-        <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto">
-          <div className="p-6">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-semibold text-gray-900">Book {room?.name}</h2>
-              <button 
-                onClick={onClose}
-                className="text-gray-400 hover:text-gray-600"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
-            
-            <form onSubmit={handleSubmitBooking} className="space-y-4">
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">First Name</label>
-                  <input 
-                    type="text" 
-                    required 
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">Last Name</label>
-                  <input 
-                    type="text" 
-                    required 
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
-                  />
-                </div>
-              </div>
-              
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">Email</label>
-                  <input 
-                    type="email" 
-                    required 
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">Phone</label>
-                  <input 
-                    type="tel" 
-                    required 
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
-                  />
-                </div>
-              </div>
-              
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">Check-in Date</label>
-                  <input 
-                    type="date" 
-                    required 
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">Check-out Date</label>
-                  <input 
-                    type="date" 
-                    required 
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
-                  />
-                </div>
-              </div>
-              
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">Number of Guests</label>
-                  <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
-                    <option value="1">1 Guest</option>
-                    <option value="2">2 Guests</option>
-                    <option value="3">3 Guests</option>
-                    <option value="4">4 Guests</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-900 mb-2">Dietary Requirements</label>
-                  <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
-                    <option value="">No special requirements</option>
-                    <option value="vegetarian">Vegetarian</option>
-                    <option value="vegan">Vegan</option>
-                    <option value="gluten-free">Gluten-free</option>
-                    <option value="other">Other (specify in comments)</option>
-                  </select>
-                </div>
-              </div>
-              
-              <div>
-                <label className="block text-sm font-medium text-gray-900 mb-2">Special Requests or Comments</label>
-                <textarea 
-                  rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
-                  placeholder="Any special requirements, spa treatment requests, or comments..."
-                />
-              </div>
-              
-              <div className="bg-amber-50 p-4 rounded-lg">
-                <div className="flex justify-between items-center">
-                  <span className="font-medium text-gray-900">Room Rate:</span>
-                  <span className="text-xl font-bold text-amber-600">{room?.priceRange}/night</span>
-                </div>
-                <p className="text-sm text-gray-600 mt-2">
-                  Final pricing and payment will be confirmed by our team
-                </p>
-              </div>
-              
-              <div className="flex gap-3">
-                <button 
-                  type="button"
-                  onClick={() => setShowBookingForm(false)}
-                  className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
-                >
-                  Back
-                </button>
-                <button 
-                  type="submit"
-                  className="flex-1 px-6 py-3 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors font-semibold"
-                >
-                  Send Booking Request
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl max-w-lg w-full">
-        <div className="p-6">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-semibold text-gray-900">
-              {room ? `Book ${room.name}` : 'Book Your Stay'}
-            </h2>
-            <button 
-              onClick={onClose}
-              className="text-gray-400 hover:text-gray-600"
-            >
-              <X className="w-6 h-6" />
-            </button>
-          </div>
-          
-          {room && (
-            <div className="mb-6">
-              <img 
-                src={room.image} 
-                alt={room.name}
-                className="w-full h-48 object-cover rounded-lg mb-4"
-              />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">{room.name}</h3>
-              <p className="text-gray-600 text-sm mb-4">{room.description}</p>
-              <div className="flex justify-between items-center">
-                <span className="text-amber-600 font-bold text-xl">{room.priceRange}/night</span>
-                <span className="text-gray-500 text-sm">Up to {room.maxGuests} guests</span>
-              </div>
-            </div>
-          )}
-          
-          <div className="space-y-4">
-            <p className="text-gray-600">
-              Ready to experience wellness and tranquility at Ghaliet Ecolodge & Spa?
-            </p>
-            <Button 
-              onClick={handleBookingRequest}
-              className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3"
-            >
-              Continue to Booking Form
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}

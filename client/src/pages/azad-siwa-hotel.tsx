@@ -344,13 +344,12 @@ function BookingModal({ room, isOpen, onClose }: { room: any; isOpen: boolean; o
 
 export default function AzadSiwaHotel() {
   const { toast } = useToast();
-  const [selectedRoom, setSelectedRoom] = useState<any>(null);
-  const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [selectedRoomForBooking, setSelectedRoomForBooking] = useState<string | null>(null);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   const handleBookRoom = (room: any) => {
-    setSelectedRoom(room);
-    setBookingModalOpen(true);
+    setSelectedRoomForBooking(room.name);
+    setIsRequestModalOpen(true);
   };
 
   const handleBookExperience = (experienceTitle: string) => {
@@ -673,17 +672,14 @@ export default function AzadSiwaHotel() {
           </div>
         </section>
 
-        {/* Booking Modal */}
-        <BookingModal 
-          room={selectedRoom}
-          isOpen={bookingModalOpen}
-          onClose={() => setBookingModalOpen(false)}
-        />
       </div>
       <RequestModal
         isOpen={isRequestModalOpen}
-        onClose={() => setIsRequestModalOpen(false)}
-        hotelName="Azad Siwa Hotel"
+        onClose={() => {
+          setIsRequestModalOpen(false);
+          setSelectedRoomForBooking(null);
+        }}
+        hotelName={`Azad Siwa Hotel${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
       />
     </Layout>
   );

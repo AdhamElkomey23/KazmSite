@@ -662,9 +662,7 @@ function SignatureFacilitiesSection() {
 }
 
 // Rooms Grid Component
-function RoomsGrid() {
-  const [selectedRoom, setSelectedRoom] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+function RoomsGrid({ onRoomBooking }: { onRoomBooking: (roomName: string) => void }) {
 
   const rooms = [
     {
@@ -706,14 +704,9 @@ function RoomsGrid() {
   ];
 
   const handleRoomClick = (room: any) => {
-    setSelectedRoom(room);
-    setIsModalOpen(true);
+    onRoomBooking(room.name);
   };
 
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setSelectedRoom(null);
-  };
 
   return (
     <div className="mx-4 md:mx-8 mt-8 md:mt-12">
@@ -730,25 +723,24 @@ function RoomsGrid() {
         ))}
       </div>
       
-      {selectedRoom && (
-        <RoomModal 
-          room={selectedRoom}
-          isOpen={isModalOpen}
-          onClose={closeModal}
-        />
-      )}
     </div>
   );
 }
 
 export default function AdrereAmellal() {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
+  const [selectedRoomForBooking, setSelectedRoomForBooking] = useState<string | null>(null);
   
   const handleBookExperience = (experienceTitle: string) => {
     // Handle booking experience - could integrate with booking system
     console.log('Booking experience:', experienceTitle);
     // For now, just show an alert or redirect to booking form
     alert(`Booking request for: ${experienceTitle}`);
+  };
+
+  const handleRoomBooking = (roomName: string) => {
+    setSelectedRoomForBooking(roomName);
+    setIsRequestModalOpen(true);
   };
   return (
     <Layout>
@@ -797,7 +789,7 @@ export default function AdrereAmellal() {
       <StatsStrip />
 
       {/* Rooms Grid */}
-      <RoomsGrid />
+      <RoomsGrid onRoomBooking={handleRoomBooking} />
 
       {/* Wavy Divider */}
       <div className="my-12 px-4 md:px-8">
@@ -881,8 +873,11 @@ export default function AdrereAmellal() {
     </div>
       <RequestModal
         isOpen={isRequestModalOpen}
-        onClose={() => setIsRequestModalOpen(false)}
-        hotelName="Adrère Amellal"
+        onClose={() => {
+          setIsRequestModalOpen(false);
+          setSelectedRoomForBooking(null);
+        }}
+        hotelName={`Adrère Amellal${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
       />
     </Layout>
   );

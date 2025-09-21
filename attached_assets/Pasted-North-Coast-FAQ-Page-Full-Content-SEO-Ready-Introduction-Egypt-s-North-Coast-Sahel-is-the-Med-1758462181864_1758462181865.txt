@@ -1,0 +1,168 @@
+North Coast FAQ Page
+✅ Full Content (SEO-Ready)
+Introduction
+
+Egypt’s North Coast (Sahel) is the Mediterranean at its finest — turquoise waters, endless beaches, luxury resorts, and vibrant nightlife. Whether you’re planning a summer holiday or a family-friendly retreat, here are the most common questions travellers ask, answered in detail.
+
+General Questions
+
+Q: Where is the North Coast in Egypt?
+A: The North Coast stretches along the Mediterranean, from Alexandria in the east to Marsa Matrouh in the west. Popular spots include Al Alamein, Marassi, Sidi Abdel Rahman, Almaza Bay, and Ras El Hekma.
+
+Q: Is the North Coast safe for tourists?
+A: Yes. It’s one of Egypt’s most popular vacation areas, with secure resorts and family-friendly environments. Standard precautions apply when driving long distances.
+
+Q: How do I get to the North Coast?
+A:
+
+From Cairo: 3–4 hours by car via the Cairo–Alexandria Desert Road.
+
+Nearest airports: Borg El Arab (for Alexandria/Al Alamein) and Marsa Matrouh (for western resorts).
+
+Transport: Car hire is recommended; taxis are limited.
+
+Best Time & Weather
+
+Q: When is the best time to visit the North Coast?
+A:
+
+June–September: Peak season with lively nightlife, beach clubs, and crowded resorts.
+
+May & October: Warm weather, fewer crowds, lower prices.
+
+Winter: Some resorts close, but it’s great for peaceful stays.
+
+Q: What should I pack for the North Coast?
+A: Light summer clothes, swimwear, sunblock, hats, and beach sandals. Nights may get breezy near the water, so bring a light jacket.
+
+Accommodation & Resorts
+
+Q: What are the best resorts on the North Coast?
+A:
+
+Luxury: Rixos Al Alamein, Address Beach Resort, Al Alamein Hotel.
+
+Boutique: Casa Cook, Soul Luxury Resort.
+
+Family-Friendly: JAZ Almaza Bay, Vida Marina.
+
+Q: Should I book in advance?
+A: Yes. July and August are peak months and prices often double. Booking early ensures availability and better rates.
+
+Food & Dining
+
+Q: What food is the North Coast famous for?
+A: Fresh Mediterranean seafood such as grilled sea bass, calamari, and shrimp tagines. Resorts also serve international cuisine, but don’t miss local Egyptian dishes like feteer meshaltet (layered pastry) or grilled kofta.
+
+Q: Are there restaurants outside the resorts?
+A: Yes. Marina, Marassi, and Sidi Abdel Rahman have vibrant dining scenes, with everything from fine dining to casual cafés.
+
+Activities & Experiences
+
+Q: What can I do besides the beach?
+A:
+
+Explore Al Alamein WWII Museum and cemeteries.
+
+Enjoy water sports like parasailing, kitesurfing, or sailing.
+
+Shop and dine at Marassi Marina.
+
+Take a day trip to Alexandria or Siwa Oasis.
+
+Q: Is nightlife popular in the North Coast?
+A: Yes. The Sahel is famous for beach clubs, live music, and DJ nights during summer. Marina El Alamein and Marassi are nightlife hubs.
+
+Practical Advice
+
+Q: Is the North Coast expensive?
+A: Prices are highest in July–August, especially for accommodation. Off-season rates (May, September, October) are more affordable.
+
+Q: Are ATMs and credit cards accepted?
+A: Yes. Resorts and restaurants widely accept cards. ATMs are available in most towns and compounds.
+
+Q: Is Wi-Fi available?
+A: Strong Wi-Fi in resorts, patchier coverage in public beaches or remote areas.
+
+Q: How long should I stay at the North Coast?
+A: 4–7 nights is ideal to combine beach relaxation, day trips, and nightlife.
+
+Q: Is it suitable for families?
+A: Absolutely. Many resorts cater specifically to families with kids’ clubs, pools, and family rooms.
+
+Closing Note
+
+The North Coast is Egypt’s Mediterranean playground — where white sandy beaches meet history, luxury, and entertainment. With these FAQs, you’ll know exactly what to expect and how to make your trip unforgettable.
+
+🎨 Design Instructions (North Coast FAQ Page)
+1. Hero Section
+
+Full-width background image: turquoise beach + resort pool.
+
+Title: “North Coast FAQ”.
+
+Subtitle: “Everything you need to know about Egypt’s Mediterranean paradise”.
+
+Overlay gradient: light aqua → transparent.
+
+2. Introduction Block
+
+Clean white section with a wave pattern divider at the bottom.
+
+Short intro paragraph in centered text.
+
+3. FAQ Layout
+
+Accordion/toggle structure grouped into:
+
+General Questions 🗺️
+
+Best Time & Weather 🌤️
+
+Accommodation & Resorts 🏨
+
+Food & Dining 🍴
+
+Activities & Experiences 🌟
+
+Practical Advice 💡
+
+Style: alternating white and pale aqua backgrounds for sections.
+
+4. Callout Highlights
+
+Add tip boxes styled in soft blue with seashell/anchor icon.
+
+Example: 💡 Did You Know? Al Alamein’s WWII battlefields shaped global history.
+
+5. Visual Elements
+
+Right-aligned photo gallery for desktop, stacked for mobile:
+
+Resort poolside shots.
+
+Al Alamein museum.
+
+Nightlife scenes at Marina.
+
+Seafood dishes.
+
+6. CTA Section
+
+Full-width banner with Mediterranean sunset photo.
+
+Overlay text: “Plan your North Coast escape with us”.
+
+Buttons: Explore Resorts | View Tours.
+
+7. UX & SEO Enhancements
+
+Sticky Table of Contents with jump links to FAQ categories.
+
+Implement FAQPage schema (JSON-LD) for rich snippets in Google.
+
+Link internally to:
+
+North Coast destination guide.
+
+Specific resort or package pages.

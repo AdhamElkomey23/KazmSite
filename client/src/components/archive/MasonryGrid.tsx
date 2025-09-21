@@ -30,12 +30,15 @@ export default function MasonryGrid({ experiences, onAddToCart, onMapView, onExp
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Simple fade-in animation for cards
+    // Robust animation with fallback visibility
     if (gridRef.current) {
       const cards = gridRef.current.querySelectorAll('.experience-card');
       cards.forEach((card, index) => {
-        (card as HTMLElement).style.animationDelay = `${index * 0.1}s`;
-        card.classList.add('animate-fade-in');
+        const element = card as HTMLElement;
+        // Ensure card is visible first, then add animation
+        element.style.opacity = '1';
+        element.style.animationDelay = `${index * 0.1}s`;
+        element.classList.add('animate-fade-in');
       });
     }
   }, [experiences]);
@@ -60,8 +63,8 @@ export default function MasonryGrid({ experiences, onAddToCart, onMapView, onExp
       {gridExperiences.map((experience, index) => (
         <div 
           key={experience.id} 
-          className="experience-card opacity-0"
-          style={{ animationFillMode: 'forwards' }}
+          className="experience-card"
+          style={{ opacity: 1, animationFillMode: 'forwards' }}
         >
           <ExperienceCard
             experience={experience}

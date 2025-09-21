@@ -69,10 +69,8 @@ export default function NewExperiencesArchive() {
   };
 
   const handleExperienceClick = (experience: Experience) => {
-    if (experience.destination === 'north-coast') {
-      setSelectedExperience(experience);
-    }
-    // For Siwa experiences, let the Link component handle navigation
+    // Open modal for all experiences
+    setSelectedExperience(experience);
   };
 
   const handleBookNow = (experience: Experience) => {

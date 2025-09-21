@@ -45,6 +45,13 @@ export default function ToursListing() {
 
   const tours: Tour[] = toursData as Tour[];
 
+  // Cleanup body scroll lock on component unmount
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, []);
+
   const filters = [
     { id: "all", label: "All" },
     { id: "Culture", label: "Culture" },
@@ -82,12 +89,16 @@ export default function ToursListing() {
       phone: "",
       notes: ""
     });
+    // Prevent body scroll when modal is open
+    document.body.style.overflow = 'hidden';
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
     setSelectedTour(null);
     setShowEnquiryForm(false);
+    // Restore body scroll when modal is closed
+    document.body.style.overflow = 'unset';
   };
 
   const handleEnquirySubmit = (e: React.FormEvent) => {
@@ -272,7 +283,7 @@ export default function ToursListing() {
             <div className="absolute inset-0 bg-black/35" onClick={closeModal} />
             
             <div 
-              className="relative z-10 w-full max-w-5xl bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-5 min-h-[500px] max-h-[90vh]"
+              className="relative z-10 w-full max-w-5xl bg-white grid grid-cols-1 lg:grid-cols-5 max-h-[90vh] overflow-hidden"
               style={{ borderRadius: '16px', boxShadow: '0 6px 30px rgba(0,0,0,.12)' }}
             >
               {/* Close Button - More Prominent */}
@@ -311,7 +322,15 @@ export default function ToursListing() {
               </div>
               
               {/* Content */}
-              <div className="lg:col-span-2 p-4 sm:p-6 overflow-y-auto max-h-full flex flex-col">
+              <div 
+                className="lg:col-span-2 h-full overflow-y-scroll scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100" 
+                style={{
+                  scrollbarWidth: 'thin', /* Firefox */
+                  msOverflowStyle: 'auto', /* IE and Edge */
+                  WebkitOverflowScrolling: 'touch' /* iOS smooth scrolling */
+                }}
+              >
+                <div className="p-4 sm:p-6 space-y-4">
                 <div className="text-orange-500 text-xs font-bold tracking-wider uppercase mb-1.5">
                   Tailor‑Made Egypt
                 </div>
@@ -361,19 +380,22 @@ export default function ToursListing() {
                   All experiences are private and fully customisable. Ask for upgrades or family options.
                 </div>
                 
-                <div className="flex gap-2.5 flex-wrap mb-3">
-                  <Button 
-                    className="bg-orange-500 hover:bg-orange-600 text-white px-3.5 py-2.5 rounded-xl text-sm font-medium shadow-lg shadow-orange-500/25 w-full sm:w-auto"
-                    onClick={() => setShowEnquiryForm(!showEnquiryForm)}
-                    data-testid="send-enquiry-btn"
-                  >
-                    Send Enquiry
-                  </Button>
+                {/* Bottom CTA Section - Always Visible */}
+                <div className="mt-auto pt-4 border-t border-gray-100 bg-white sticky bottom-0">
+                  <div className="flex gap-2.5 flex-wrap mb-3">
+                    <Button 
+                      className="bg-orange-500 hover:bg-orange-600 text-white px-3.5 py-2.5 rounded-xl text-sm font-medium shadow-lg shadow-orange-500/25 w-full sm:w-auto"
+                      onClick={() => setShowEnquiryForm(!showEnquiryForm)}
+                      data-testid="send-enquiry-btn"
+                    >
+                      {showEnquiryForm ? 'Hide Form' : 'Send Enquiry'}
+                    </Button>
+                  </div>
                 </div>
                 
                 {/* Enquiry Form */}
                 {showEnquiryForm && (
-                  <div className="border-t border-dashed border-gray-200 pt-4 mt-3.5 flex-shrink-0">
+                  <div className="border-t border-dashed border-gray-200 pt-4 mt-2 bg-gray-50 rounded-lg p-4 mb-4">
                     <form onSubmit={handleEnquirySubmit} className="space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
@@ -504,6 +526,7 @@ export default function ToursListing() {
                     </form>
                   </div>
                 )}
+                </div>
               </div>
             </div>
           </div>

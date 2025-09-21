@@ -145,6 +145,12 @@ const visualJourneyImages = [
 export default function TaziryEcolodge() {
   const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
+  
+  // Handle room selection and proceed to booking
+  const handleRoomSelection = (roomId: string) => {
+    setSelectedRoom(roomId);
+    setIsRequestModalOpen(true);
+  };
 
   return (
     <Layout>
@@ -267,10 +273,10 @@ export default function TaziryEcolodge() {
                   
                   <Button 
                     className="w-full" 
-                    variant={selectedRoom === room.id ? "default" : "outline"}
-                    onClick={() => setSelectedRoom(selectedRoom === room.id ? null : room.id)}
+                    onClick={() => handleRoomSelection(room.id)}
+                    data-testid={`select-room-${room.id}`}
                   >
-                    {selectedRoom === room.id ? "Selected" : "Select Room"}
+                    Book This Room
                   </Button>
                 </CardContent>
               </Card>
@@ -371,8 +377,11 @@ export default function TaziryEcolodge() {
       </div>
       <RequestModal
         isOpen={isRequestModalOpen}
-        onClose={() => setIsRequestModalOpen(false)}
-        hotelName="Taziry Ecolodge"
+        onClose={() => {
+          setIsRequestModalOpen(false);
+          setSelectedRoom(null);
+        }}
+        hotelName={`Taziry Ecolodge${selectedRoom ? ` - ${roomTypes.find(room => room.id === selectedRoom)?.name}` : ''}`}
       />
     </Layout>
   );

@@ -6,8 +6,10 @@ import SeasonToggle from "@/components/archive/SeasonToggle";
 import MasonryGrid from "@/components/archive/MasonryGrid";
 import CartBar from "@/components/archive/CartBar";
 import { useExperienceFilter } from "@/hooks/useExperienceFilter";
-import { Anchor, Umbrella, Zap, UtensilsCrossed, Sparkles, Music, Star, Clock } from "lucide-react";
+import { Anchor, Umbrella, Zap, UtensilsCrossed, Sparkles, Music, Star, Clock, X } from "lucide-react";
 import { SimpleVideo } from "@/components/simple-video";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 interface Experience {
   id: string;
@@ -125,76 +127,77 @@ export default function NewExperiencesArchive() {
         />
       </div>
 
-      {/* Experience Detail Modal */}
-      {selectedExperience && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50" onClick={() => setSelectedExperience(null)}>
-          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            {/* Mobile-friendly header with close button */}
-            <div className="sticky top-0 z-10 bg-white rounded-t-xl border-b border-gray-200 px-4 py-3 flex items-center justify-between sm:hidden">
-              <h2 className="text-lg font-serif font-bold text-solei-navy">Experience Details</h2>
-              <button 
-                onClick={() => setSelectedExperience(null)}
-                className="bg-gray-100 hover:bg-gray-200 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center"
-              >
-                ×
-              </button>
-            </div>
-            
-            <div className="relative">
-              {selectedExperience.type === 'video' ? (
-                <SimpleVideo
-                  src={selectedExperience.img}
-                  fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
-                  className="w-full h-48 sm:h-64 object-cover"
-                />
-              ) : (
-                <img src={selectedExperience.img} alt={selectedExperience.title} className="w-full h-48 sm:h-64 object-cover" />
-              )}
+      {/* Experience Detail Modal - Portal-based */}
+      <Dialog open={!!selectedExperience} onOpenChange={(open) => !open && setSelectedExperience(null)}>
+        <DialogContent className="max-w-2xl w-[95vw] max-h-[90vh] p-0 overflow-hidden">
+          {selectedExperience && (
+            <>
+              {/* Explicit Close Button */}
+              <DialogClose asChild>
+                <Button
+                  className="absolute top-3 right-3 z-30 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-gray-800 p-0 shadow-md transition-all duration-200"
+                  aria-label="Close"
+                  data-testid="button-close-experience-modal"
+                >
+                  <X className="w-4 h-4" />
+                </Button>
+              </DialogClose>
               
-              {/* Desktop close button */}
-              <button 
-                onClick={() => setSelectedExperience(null)}
-                className="hidden sm:flex absolute top-4 right-4 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full items-center justify-center"
-              >
-                ×
-              </button>
-            </div>
-            <div className="p-6">
-              <div className="flex items-start gap-3 mb-4">
-                {(() => {
-                  const IconComponent = getExperienceIcon(selectedExperience.category);
-                  return <IconComponent className="w-6 h-6 text-solei-teal mt-1 flex-shrink-0" />;
-                })()}
-                <div className="flex-1">
-                  <h3 className="text-2xl font-serif font-bold text-solei-navy mb-2">{selectedExperience.title}</h3>
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="inline-flex items-center gap-1 bg-solei-teal/10 text-solei-teal px-3 py-1 rounded-full text-sm font-medium capitalize">
-                      {(() => {
-                        const IconComponent = getExperienceIcon(selectedExperience.category);
-                        return <IconComponent className="w-3 h-3" />;
-                      })()}
-                      {selectedExperience.category.replace('-', ' ')}
-                    </span>
+              <div className="relative">
+                {selectedExperience.type === 'video' ? (
+                  <SimpleVideo
+                    src={selectedExperience.img}
+                    fallbackImage="/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp"
+                    className="w-full h-48 sm:h-64 object-cover"
+                  />
+                ) : (
+                  <img src={selectedExperience.img} alt={selectedExperience.title} className="w-full h-48 sm:h-64 object-cover" />
+                )}
+              </div>
+              
+              <div className="p-6">
+                <DialogHeader className="mb-4">
+                  <div className="flex items-start gap-3">
+                    {(() => {
+                      const IconComponent = getExperienceIcon(selectedExperience.category);
+                      return <IconComponent className="w-6 h-6 text-solei-teal mt-1 flex-shrink-0" />;
+                    })()}
+                    <div className="flex-1">
+                      <DialogTitle className="text-2xl font-serif font-bold text-solei-navy mb-2 text-left">
+                        {selectedExperience.title}
+                      </DialogTitle>
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="inline-flex items-center gap-1 bg-solei-teal/10 text-solei-teal px-3 py-1 rounded-full text-sm font-medium capitalize">
+                          {(() => {
+                            const IconComponent = getExperienceIcon(selectedExperience.category);
+                            return <IconComponent className="w-3 h-3" />;
+                          })()}
+                          {selectedExperience.category.replace('-', ' ')}
+                        </span>
+                      </div>
+                    </div>
                   </div>
+                </DialogHeader>
+                
+                <div className="flex items-center gap-4 mb-4 text-sm text-gray-600">
+                  <span>Duration: {selectedExperience.duration}</span>
+                  <span>•</span>
+                  <span className="font-semibold text-solei-coral">${selectedExperience.price} per person</span>
                 </div>
+                <p className="text-gray-600 mb-6">{selectedExperience.description}</p>
+                <button 
+                  onClick={() => handleBookNow(selectedExperience)}
+                  className="w-full flex items-center justify-center gap-2 bg-solei-coral text-white py-3 rounded-lg font-semibold hover:bg-red-500 transition-colors duration-200"
+                  data-testid="button-book-now"
+                >
+                  <Star className="w-4 h-4" />
+                  Book Now
+                </button>
               </div>
-              <div className="flex items-center gap-4 mb-4 text-sm text-gray-600">
-                <span>Duration: {selectedExperience.duration}</span>
-                <span>•</span>
-                <span className="font-semibold text-solei-coral">${selectedExperience.price} per person</span>
-              </div>
-              <p className="text-gray-600 mb-6">{selectedExperience.description}</p>
-              <button 
-                onClick={() => handleBookNow(selectedExperience)}
-                className="w-full flex items-center justify-center gap-2 bg-solei-coral text-white py-3 rounded-lg font-semibold hover:bg-red-500 transition-colors duration-200"
-              >
-                <Star className="w-4 h-4" />
-                Book Now
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Booking Modal */}
       <ExperienceBookingModal 
@@ -279,24 +282,29 @@ function ExperienceBookingModal({ experience, isOpen, onClose }: { experience: a
     setBookingStep(1);
   };
 
-  if (!isOpen || !experience) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50" onClick={onClose}>
-      <div className="bg-white rounded-xl max-w-md w-full max-h-[95vh] sm:max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-        {/* Modal header */}
-        <div className="sticky top-0 z-10 bg-white rounded-t-xl border-b border-gray-200 px-4 py-3 flex items-center justify-between">
-          <h2 className="text-lg font-serif font-bold text-solei-navy">Book Experience</h2>
-          <button 
-            onClick={onClose}
-            className="bg-gray-100 hover:bg-gray-200 text-gray-600 w-8 h-8 rounded-full flex items-center justify-center"
-          >
-            ×
-          </button>
-        </div>
-        
-        <div className="p-6">
-          <h3 className="text-xl font-serif font-bold text-solei-navy mb-4">{experience.title}</h3>
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-md w-[95vw] max-h-[90vh] p-0 overflow-hidden">
+        {experience && (
+          <>
+            {/* Explicit Close Button */}
+            <DialogClose asChild>
+              <Button
+                className="absolute top-3 right-3 z-30 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-gray-800 p-0 shadow-md transition-all duration-200"
+                aria-label="Close"
+                data-testid="button-close-booking-modal"
+              >
+                <X className="w-4 h-4" />
+              </Button>
+            </DialogClose>
+            
+            {/* Modal header */}
+            <DialogHeader className="px-4 py-3 border-b border-gray-200">
+              <DialogTitle className="text-lg font-serif font-bold text-solei-navy text-left">Book Experience</DialogTitle>
+            </DialogHeader>
+            
+            <div className="p-6 overflow-y-auto">
+              <h3 className="text-xl font-serif font-bold text-solei-navy mb-4">{experience.title}</h3>
           
           <form onSubmit={handleBookingSubmit} className="space-y-4">
             {/* Step 1: Date & Guests */}
@@ -471,9 +479,11 @@ function ExperienceBookingModal({ experience, isOpen, onClose }: { experience: a
                 </div>
               </>
             )}
-          </form>
-        </div>
-      </div>
-    </div>
+              </form>
+            </div>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }

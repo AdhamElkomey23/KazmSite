@@ -1,0 +1,198 @@
+Siwa Oasis FAQ Page
+✅ Full Content (SEO-Ready)
+Introduction
+
+Planning a trip to Siwa Oasis? This mystical desert destination in Egypt is unlike anywhere else — serene landscapes, ancient temples, and unique cultural traditions. To help you prepare, we’ve compiled the most frequently asked questions about visiting Siwa, covering everything from transport and safety to food and culture.
+
+General Questions
+
+Q: Where is Siwa Oasis located?
+A: Siwa Oasis is in Egypt’s Western Desert, about 750 km from Cairo and close to the Libyan border.
+
+Q: Is Siwa Oasis safe to visit?
+A: Yes, Siwa is safe for travellers. The community is welcoming, and tourism is a major livelihood. The main challenge is remoteness, so plan transport and health needs in advance.
+
+Q: How do I get to Siwa Oasis?
+A: You can reach Siwa by:
+
+Private car or 4x4 (9–10 hrs from Cairo).
+
+Bus service from Cairo or Alexandria.
+
+Transfer from Marsa Matrouh (6–7 hrs).
+Currently, there are no regular flights.
+
+Best Time & Weather
+
+Q: When is the best time to visit Siwa?
+A: October to April, when temperatures are mild (20–28°C). Avoid July–August, when desert heat is extreme (40°C+).
+
+Q: What should I pack for Siwa?
+A:
+
+Light, breathable clothing for the day.
+
+Warm layers for cool nights.
+
+Swimwear for salt lakes and springs.
+
+Sunscreen, hat, reusable water bottle, and sturdy sandals.
+
+Culture & Local Life
+
+Q: What language is spoken in Siwa?
+A: Siwi (a Berber/Amazigh language) is widely spoken, alongside Arabic. English is understood in hotels and tourist areas.
+
+Q: Are there cultural rules I should know?
+A: Yes:
+
+Dress modestly (cover shoulders and knees).
+
+Ask before photographing locals.
+
+Respect Friday prayers — services may pause midday.
+
+Q: What festivals happen in Siwa?
+A: The Siwa Oasis Festival, usually in October, celebrates peace, unity, and Berber traditions at the Mountain of the Dead.
+
+Accommodation & Food
+
+Q: Where should I stay in Siwa?
+A: Options include:
+
+Eco-lodges (Adrère Amellal, Taziry) for luxury off-grid stays.
+
+Guesthouses for budget-friendly authenticity.
+
+Q: What food is Siwa known for?
+A:
+
+Dates and olives (Siwa exports some of the best in Egypt).
+
+Tagines cooked in sand ovens.
+
+Herbal teas and fresh juices.
+
+Activities & Attractions
+
+Q: What are the top things to do in Siwa?
+A:
+
+Float in the salt lakes.
+
+Swim in Cleopatra’s Spring.
+
+Explore the Shali Fortress.
+
+Visit the Oracle Temple of Amun.
+
+Go on a desert safari for sandboarding and stargazing.
+
+Q: Can I visit Siwa on a short trip?
+A: Due to long travel times, Siwa is best enjoyed with at least 3–4 nights.
+
+Practical Advice
+
+Q: Are credit cards accepted in Siwa?
+A: Mostly no. ATMs are limited and often unreliable. Bring sufficient Egyptian pounds in cash.
+
+Q: Is internet available in Siwa?
+A: Wi-Fi is patchy. Many eco-lodges have no internet — perfect for a digital detox.
+
+Q: What about health facilities?
+A: Siwa has basic clinics, but serious cases require transfer to Marsa Matrouh or Cairo. Carry necessary medicines.
+
+Q: Can I drink the tap water?
+A: No. Always drink bottled or filtered water.
+
+Q: How many days should I spend in Siwa?
+A: Minimum 3 nights, ideally 4–5 to enjoy both cultural and desert experiences.
+
+Closing Note
+
+Siwa Oasis is a destination like no other — peaceful, authentic, and deeply tied to ancient traditions. With this FAQ guide, you’ll be prepared to explore confidently and respectfully.
+
+🎨 Design Instructions (Siwa FAQ Page)
+1. Hero Section
+
+Full-width background image: Salt lakes with palm reflections.
+
+Title: “Siwa Oasis FAQ”
+
+Subtitle: “Your ultimate guide to Egypt’s mystical desert oasis”
+
+Overlay: soft beige gradient for readability.
+
+2. Introduction Block
+
+Wide text block with a faded palm-leaf motif in the background.
+
+Brief intro paragraph.
+
+3. FAQ Layout
+
+Use accordion or toggle sections (expand/collapse) grouped under categories:
+
+General
+
+Best Time & Weather
+
+Culture & Local Life
+
+Accommodation & Food
+
+Activities & Attractions
+
+Practical Advice
+
+Icons for each category:
+
+🗺️ General
+
+🌤️ Weather
+
+🤝 Culture
+
+🏨 Accommodation
+
+🌟 Activities
+
+💡 Practical
+
+4. Callout Highlights
+
+Place highlighted callout boxes throughout:
+
+Example: 🌟 Insider Tip: Float at dawn in the salt lakes when the water is crystal clear.
+
+Styling: soft beige background, orange border accent (#DC834E).
+
+5. Visual Elements
+
+Right-side image gallery (desktop) or inline (mobile). Include:
+
+Shali Fortress
+
+Oracle Temple
+
+Salt Lakes
+
+Desert dunes
+
+Captions with 1–2 lines of context.
+
+6. CTA Section
+
+Full-width banner at the bottom with desert stargazing background.
+
+Overlay text: “Ready to explore Siwa? Let us craft your journey.”
+
+Button: View Siwa Tours.
+
+7. UX / SEO Enhancements
+
+Sticky Table of Contents with jump links to each FAQ category.
+
+Schema markup: implement FAQPage structured data for SEO rich snippets.
+
+Internal links to your Siwa blogs and tour packages.

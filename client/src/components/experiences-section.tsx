@@ -22,7 +22,7 @@ export function ExperiencesSection() {
           >
             <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
               <img 
-                src="/attached_assets/Soléi salt sanctuary_1758407426887.jpeg" 
+                src="/attached_assets/Soléi-salt-sanctuary_1758455440419.jpeg" 
                 alt="Soléi Salt Sanctuary - Luxury ecolodge with healing salt waters" 
                 className="w-full h-full object-cover"
                 loading="lazy"

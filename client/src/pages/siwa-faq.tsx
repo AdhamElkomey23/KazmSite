@@ -220,24 +220,46 @@ export default function SiwaFAQ() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center">
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div 
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bg-center scale-105"
           style={{
-            backgroundImage: `url('/attached_assets/Salt Lake Float Therapy_1751926016176.mp4')`,
+            backgroundImage: `url('/attached_assets/siwa-desert_1754736103389.jpg')`,
             backgroundPosition: 'center',
           }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-solei-beige/30 to-solei-beige/50"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-solei-navy/60"></div>
         </div>
         
-        <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-          <h1 className="text-6xl md:text-7xl font-light mb-6 tracking-wide">
-            Siwa Oasis FAQ
-          </h1>
-          <p className="text-xl md:text-2xl mb-8 font-light opacity-90">
-            Your ultimate guide to Egypt's mystical desert oasis
-          </p>
+        {/* Floating salt lake overlay image */}
+        <div 
+          className="absolute top-20 right-10 w-96 h-64 bg-cover bg-center rounded-2xl shadow-2xl opacity-80 hidden lg:block"
+          style={{
+            backgroundImage: `url('/attached_assets/salt-lake_1752975614632.jpg')`,
+            transform: 'rotate(3deg)',
+          }}
+        />
+        
+        <div className="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
+          <div className="bg-black/20 backdrop-blur-sm rounded-3xl p-8 md:p-12 border border-white/20">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight text-white drop-shadow-lg">
+              Siwa Oasis FAQ
+            </h1>
+            <div className="w-24 h-1 bg-solei-gold mx-auto mb-6 rounded-full"></div>
+            <p className="text-xl md:text-2xl lg:text-3xl mb-8 font-medium text-white/95 leading-relaxed">
+              Your ultimate guide to Egypt's mystical desert oasis
+            </p>
+            <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
+              Everything you need to know for an unforgettable journey to the Western Desert's hidden gem
+            </p>
+          </div>
+        </div>
+        
+        {/* Animated scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+          <div className="w-8 h-12 border-2 border-white/50 rounded-full flex justify-center">
+            <div className="w-1 h-3 bg-white/70 rounded-full mt-2 animate-pulse"></div>
+          </div>
         </div>
       </section>
 
@@ -391,9 +413,9 @@ export default function SiwaFAQ() {
       {/* CTA Section */}
       <section className="relative py-16 bg-gradient-to-b from-solei-navy to-black text-white">
         <div 
-          className="absolute inset-0 bg-cover bg-center opacity-20"
+          className="absolute inset-0 bg-cover bg-center opacity-30"
           style={{
-            backgroundImage: `url('/attached_assets/siwa_1751042722081.mp4')`
+            backgroundImage: `url('/attached_assets/siwa-desert-at-night_1752963245791.jpg')`
           }}
         />
         <div className="relative z-10 max-w-6xl mx-auto px-4 text-center">

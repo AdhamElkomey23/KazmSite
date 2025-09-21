@@ -272,16 +272,23 @@ export default function ToursListing() {
             <div className="absolute inset-0 bg-black/35" onClick={closeModal} />
             
             <div 
-              className="relative z-10 w-full max-w-5xl bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-5 min-h-[500px] max-h-[95vh] sm:max-h-[90vh]"
+              className="relative z-10 w-full max-w-5xl bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-5 min-h-[500px] max-h-[90vh]"
               style={{ borderRadius: '16px', boxShadow: '0 6px 30px rgba(0,0,0,.12)' }}
             >
+              {/* Close Button - More Prominent */}
               <Button
                 onClick={closeModal}
-                className="absolute top-2.5 right-2.5 z-20 w-9 h-9 rounded-full bg-white border border-gray-200 hover:bg-gray-50 p-0"
+                className="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-white/95 border-2 border-gray-300 hover:bg-gray-100 hover:border-gray-400 p-0 shadow-lg transition-all duration-200"
                 aria-label="Close"
+                data-testid="modal-close-btn"
               >
-                <X className="w-4.5 h-4.5" />
+                <X className="w-5 h-5 text-gray-700" />
               </Button>
+              
+              {/* Alternative Close Option - Click outside */}
+              <div className="absolute top-3 left-3 z-20 text-xs text-gray-500 bg-black/10 backdrop-blur-sm px-2 py-1 rounded-full lg:hidden">
+                Tap outside to close
+              </div>
               
               {/* Media */}
               <div className="lg:col-span-3 min-h-48 sm:min-h-64 lg:min-h-80 relative overflow-hidden">
@@ -304,7 +311,7 @@ export default function ToursListing() {
               </div>
               
               {/* Content */}
-              <div className="lg:col-span-2 p-4 sm:p-6 overflow-y-auto">
+              <div className="lg:col-span-2 p-4 sm:p-6 overflow-y-auto max-h-full flex flex-col">
                 <div className="text-orange-500 text-xs font-bold tracking-wider uppercase mb-1.5">
                   Tailor‑Made Egypt
                 </div>
@@ -366,7 +373,7 @@ export default function ToursListing() {
                 
                 {/* Enquiry Form */}
                 {showEnquiryForm && (
-                  <div className="border-t border-dashed border-gray-200 pt-4 mt-3.5 max-h-80 sm:max-h-60 overflow-y-auto">
+                  <div className="border-t border-dashed border-gray-200 pt-4 mt-3.5 flex-shrink-0">
                     <form onSubmit={handleEnquirySubmit} className="space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>

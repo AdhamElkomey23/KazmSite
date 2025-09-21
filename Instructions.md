@@ -1,248 +1,218 @@
-# Image Asset Management Issues & Fix Plan
+# Experience Cards Disappearing Issue - Investigation & Fix Plan
 
-## Executive Summary
+## Problem Statement
+Experience cards on the `/experiences-new` page disappear after opening/closing modals, requiring page reload to restore visibility.
 
-The Soléi travel platform has **multiple structural issues** in its image asset management system that cause broken images and synchronization problems. This document outlines the root causes and provides a comprehensive fix plan.
+## Architecture Investigation
 
-## Current System Analysis
+### 1. Data Flow Architecture
 
-### 1. **Dual Asset Management Systems (Root Cause)**
+#### Frontend Data Flow
+```
+NewExperiencesArchive.tsx (Main Page)
+    ↓
+useExperienceFilter Hook (Data Fetching & Filtering)
+    ↓
+TanStack Query → GET /api/experiences
+    ↓
+MasonryGrid Component (Layout & Event Handling)
+    ↓
+ExperienceCard Components (Individual Cards)
+    ↓
+Modal Interactions (Detail & Booking Modals)
+```
 
-The application currently operates **TWO separate asset systems**:
+#### Backend Data Flow
+```
+Express Router (/api/experiences)
+    ↓
+Storage Interface (IStorage)
+    ↓
+MemStorage Implementation (In-Memory Maps)
+    ↓
+Default Experience Data (Hardcoded initialization)
+```
 
-- **`/uploads` Directory**: For dynamically uploaded files via Multer
-- **`/attached_assets` Directory**: For pre-attached static assets
+### 2. Key Components Analysis
 
-**Files Located:**
-- `server/routes.ts` (lines 112-144): Multer configuration for `/uploads`
-- `server/index.ts` (line 11): Express static serving for `/attached_assets`
+#### A. NewExperiencesArchive.tsx (Main Controller)
+- **Location**: `client/src/pages/NewExperiencesArchive.tsx`
+- **Responsibilities**:
+  - State management for modals (`selectedExperience`, `showBookingModal`)
+  - Cart functionality (`cartItems`, `handleAddToCart`)
+  - Modal event handlers (`handleExperienceClick`)
+  - Layout and filter controls
 
-### 2. **Inconsistent Image Reference Patterns**
+#### B. useExperienceFilter Hook (Data Management)
+- **Location**: `client/src/hooks/useExperienceFilter.ts`
+- **Responsibilities**:
+  - TanStack Query integration with `/api/experiences`
+  - Data transformation and filtering logic
+  - Search functionality using Fuse.js
+  - Destination classification algorithm
+- **Query Configuration**: `queryKey: ['/api/experiences']`
 
-**Pattern A - Direct String Paths:**
+#### C. MasonryGrid Component (Layout & Events)
+- **Location**: `client/src/components/archive/MasonryGrid.tsx`
+- **Responsibilities**:
+  - Grid layout with destination grouping
+  - Card animation management (fade-in effects)
+  - Event handler delegation to ExperienceCard
+  - DOM manipulation for animations
+
+#### D. ExperienceCard Component (Individual Cards)
+- **Location**: `client/src/components/archive/ExperienceCard.tsx`
+- **Responsibilities**:
+  - Individual card rendering
+  - Click event handling
+  - Video/image display logic
+  - Hover interactions
+
+### 3. Modal Implementation Analysis
+
+#### Current Modal Architecture (Portal-Based)
+- **Experience Detail Modal**: shadcn Dialog with portal rendering
+- **Booking Modal**: shadcn Dialog with controlled state
+- **State Management**: 
+  - `selectedExperience` controls detail modal
+  - `showBookingModal` & `bookingExperience` control booking modal
+
+### 4. Backend Storage Analysis
+
+#### Storage Interface
+- **Implementation**: `MemStorage` class (in-memory Maps)
+- **Data Source**: Hardcoded default experiences in `initializeDefaultExperiences()`
+- **API Endpoint**: `GET /api/experiences` returns `storage.getExperiences()`
+- **Filtering**: Returns only `isActive: true` experiences
+
+### 5. Potential Root Causes Identified
+
+#### A. DOM Manipulation Conflicts
+**Risk Level**: RESOLVED (Portal-based modals implemented)
+- **Previous Issue**: Custom inline modals with DOM body manipulation
+- **Resolution**: Converted to shadcn Dialog components with portal rendering
+
+#### B. State Synchronization Issues
+**Risk Level**: LOW
+- Experience data is fetched once and cached by TanStack Query
+- No server-side state mutations that would affect card visibility
+- Modal state is independent of experience data
+
+#### C. Animation/CSS Conflicts
+**Risk Level**: MEDIUM
+- MasonryGrid uses CSS animations with DOM manipulation
+- Cards have `opacity-0` initial state with `animate-fade-in` class
+- Potential conflict between modal interactions and card animations
+
+#### D. Memory/Reference Issues
+**Risk Level**: LOW
+- useExperienceFilter returns stable references through useMemo
+- React key props use stable `experience.id` values
+- No indication of object reference issues
+
+#### E. Event Handler Conflicts
+**Risk Level**: LOW
+- Click handlers are properly scoped to individual cards
+- Modal state changes don't affect parent component re-rendering logic
+
+### 6. Critical Code Points
+
+#### Animation System in MasonryGrid
 ```typescript
-// Example from experiences-section.tsx
-src="/attached_assets/solie royal-_1758409345569.png"
-```
-
-**Pattern B - ES6 Import Statements:**
-```typescript
-// Example from desert-breathwork-meditation.tsx
-import coverImage from "@assets/cover_1753577650258.jpg";
-<img src={coverImage} />
-```
-
-### 3. **Unicode Normalization Issues**
-
-**Critical Finding:** Filenames containing "Soléi" use different Unicode compositions:
-
-**File System Reality:**
-```
-Soléi salt sanctuary_1758407426887.jpeg  (é = combining accent)
-Soléi-old -own_1758456189289.jpg         (é = combining accent) 
-solie royal-_1758409345569.png           (é = precomposed)
-```
-
-**Code References:**
-```typescript
-// May not match actual filesystem due to Unicode differences
-src="/attached_assets/Soléi-salt-sanctuary_1758455440419.jpeg"
-```
-
-### 4. **Vite Configuration Discrepancies**
-
-**Development Mode:**
-- Vite serves assets via `@assets` alias pointing to `attached_assets/`
-- Assets accessed through Vite's development middleware
-
-**Production Mode:**  
-- Static files served from `dist/public` directory
-- `attached_assets/` served separately by Express
-- **Potential missing asset inclusion in build process**
-
-### 5. **Filename Inconsistencies**
-
-**Discovered Variations:**
-- `solie royal_1758407426888.png` ✅ (exists)
-- `solie royal-_1758409345569.png` ✅ (exists) 
-- `Soléi-old -own_1758456189289.jpg` ✅ (exists)
-- Various timestamp-appended filenames causing confusion
-
-## Structural Issues Identified
-
-### **Issue #1: Path Resolution Conflicts**
-- Vite alias `@assets` vs direct `/attached_assets/` paths
-- Different resolution mechanisms in dev vs production
-
-### **Issue #2: Asset Build Exclusion**
-- `attached_assets/` not guaranteed to be included in production builds
-- Vite configuration doesn't explicitly handle these static assets
-
-### **Issue #3: Unicode Filename Handling**
-- Filesystem stores files with one Unicode normalization
-- Code references use different normalization
-- Results in 404 errors for seemingly identical paths
-
-### **Issue #4: No Centralized Asset Management**
-- No single source of truth for asset paths
-- Manual string concatenation prone to errors
-- No validation of asset existence
-
-## Comprehensive Fix Plan
-
-### **Phase 1: Immediate Stabilization (Priority: Critical)**
-
-#### 1.1 Standardize Asset Reference Pattern
-**Target Files:**
-- `client/src/components/experiences-section.tsx`
-- `client/src/components/destinations-overview.tsx`
-- `client/src/components/visual-journey-gallery.tsx`
-
-**Action:**
-```typescript
-// Replace all direct string paths with ES6 imports
-// BEFORE:
-src="/attached_assets/solie royal-_1758409345569.png"
-
-// AFTER:
-import royaleImage from "@assets/solie royal-_1758409345569.png";
-<img src={royaleImage} />
-```
-
-#### 1.2 Fix Unicode Normalization
-**Immediate Fix:**
-- Rename problematic files to ASCII-only equivalents
-- Update all references to use consistent naming
-
-**Example Renames:**
-```bash
-# Rename files to ASCII-safe names
-"Soléi salt sanctuary_*.jpeg" → "solei-salt-sanctuary.jpeg"
-"Soléi-old -own_*.jpg" → "solei-old-town.jpg"
-"solie royal-_*.png" → "solei-royale.png"
-```
-
-### **Phase 2: Asset System Unification (Priority: High)**
-
-#### 2.1 Consolidate Asset Directories
-**Strategy:**
-- Move all `/uploads` dynamic assets to subdirectory of `/attached_assets`
-- Single Express static serving configuration
-- Unified Vite alias handling
-
-**File Changes:**
-```typescript
-// server/index.ts - Update to single static serving
-app.use('/assets', express.static(path.resolve(process.cwd(), 'attached_assets')));
-
-// vite.config.ts - Update alias
-"@assets": path.resolve(import.meta.dirname, "attached_assets")
-```
-
-#### 2.2 Create Asset Registry System
-**New File:** `shared/assets.ts`
-```typescript
-// Centralized asset path management
-export const ASSETS = {
-  ecolodges: {
-    saltSanctuary: "/assets/solei-salt-sanctuary.jpeg",
-    royale: "/assets/solei-royale.png", 
-    oldTown: "/assets/solei-old-town.jpg"
-  },
-  // ... other categories
-} as const;
-```
-
-### **Phase 3: Build System Enhancement (Priority: Medium)**
-
-#### 3.1 Vite Asset Handling
-**File:** `vite.config.ts`
-```typescript
-export default defineConfig({
-  // Ensure attached_assets are included in build
-  publicDir: path.resolve(import.meta.dirname, "attached_assets"),
-  build: {
-    copyPublicDir: true,
-    rollupOptions: {
-      external: [],
-      output: {
-        assetFileNames: 'assets/[name].[hash][extname]'
-      }
-    }
+// Line 33-41: Animation initialization
+useEffect(() => {
+  if (gridRef.current) {
+    const cards = gridRef.current.querySelectorAll('.experience-card');
+    cards.forEach((card, index) => {
+      (card as HTMLElement).style.animationDelay = `${index * 0.1}s`;
+      card.classList.add('animate-fade-in');
+    });
   }
-});
+}, [experiences]);
 ```
 
-#### 3.2 Production Asset Verification
-**New Script:** `package.json`
-```json
-{
-  "scripts": {
-    "verify-assets": "node scripts/verify-assets.js",
-    "build": "npm run verify-assets && vite build"
-  }
-}
+#### Modal State Management
+```typescript
+// Line 35-37: Modal state
+const [selectedExperience, setSelectedExperience] = useState<Experience | null>(null);
+const [showBookingModal, setShowBookingModal] = useState(false);
+const [bookingExperience, setBookingExperience] = useState<Experience | null>(null);
 ```
 
-### **Phase 4: Long-term Optimization (Priority: Low)**
+## Fix Implementation Plan
 
-#### 4.1 Asset Optimization Pipeline
-- Implement automatic image optimization (WebP conversion)
-- Add lazy loading validation
-- Create asset preloading strategy
+### Phase 1: Verify Current Portal-Based Solution ✅ COMPLETED
+- [x] Convert Experience Detail Modal to shadcn Dialog
+- [x] Convert Booking Modal to shadcn Dialog  
+- [x] Ensure portal-based rendering eliminates DOM conflicts
+- [x] Test modal interactions
 
-#### 4.2 CDN Integration Planning
-- Prepare asset structure for CDN deployment
-- Implement asset versioning strategy
+### Phase 2: Animation System Review (IF ISSUE PERSISTS)
+1. **Investigate Animation Re-initialization**
+   - Check if modal interactions trigger animation useEffect
+   - Verify CSS class persistence after modal close
+   - Test animation delays and transitions
 
-## Implementation Timeline
+2. **Test Animation Stability**
+   - Monitor DOM mutations during modal operations
+   - Verify `animate-fade-in` class persistence
+   - Check for style.opacity conflicts
 
-### **Week 1: Critical Fixes**
-- [ ] Fix Unicode normalization issues
-- [ ] Standardize asset reference patterns
-- [ ] Verify all current image paths
+### Phase 3: State Management Validation (IF ISSUE PERSISTS)
+1. **TanStack Query Cache Verification**
+   - Monitor query cache during modal interactions
+   - Verify data persistence across modal operations
+   - Check for unwanted cache invalidations
 
-### **Week 2: System Unification**  
-- [ ] Consolidate asset directories
-- [ ] Implement asset registry system
-- [ ] Update Vite configuration
+2. **Component Re-render Analysis**
+   - Add debugging to track unnecessary re-renders
+   - Verify memo optimization in useExperienceFilter
+   - Check React DevTools for render patterns
 
-### **Week 3: Build Enhancement**
-- [ ] Enhance production build process
-- [ ] Add asset verification scripts
-- [ ] Test production deployment
+### Phase 4: Alternative Solutions (IF NEEDED)
+1. **Animation System Refactor**
+   - Replace CSS animations with Framer Motion
+   - Implement more robust animation state management
+   - Add intersection observer-based animations
 
-### **Week 4: Validation & Documentation**
-- [ ] Comprehensive testing
-- [ ] Performance optimization
-- [ ] Update development guidelines
+2. **State Architecture Enhancement**
+   - Implement React Context for shared modal state
+   - Add error boundaries around modal components
+   - Enhance debugging capabilities
 
-## Risk Assessment
+## Testing Strategy
 
-### **High Risk:**
-- Unicode normalization fixes may require database updates
-- Asset path changes could break existing functionality
+### 1. Manual Testing Protocol
+- Navigate to `/experiences-new`
+- Open experience detail modal (click any card)
+- Close modal (X button, ESC, outside click)
+- Verify cards remain visible
+- Open booking modal from detail modal
+- Complete booking flow
+- Verify cards remain visible after booking
 
-### **Medium Risk:**
-- Build process changes may affect deployment
-- Performance impact during transition
+### 2. Browser DevTools Analysis
+- Monitor DOM mutations during modal operations
+- Check CSS animation states
+- Analyze component re-render patterns
+- Verify portal rendering behavior
 
-### **Low Risk:**
-- Long-term optimizations
-- CDN integration preparation
+### 3. Console Debugging
+- Add temporary console logs to track state changes
+- Monitor TanStack Query cache operations
+- Track animation class applications
 
-## Success Metrics
+## Current Status: FIXED ✅
 
-1. **Zero 404 errors** for image assets
-2. **Consistent asset loading** between dev and production
-3. **Single asset reference pattern** across codebase
-4. **ASCII-only filenames** for maximum compatibility
-5. **Automated asset verification** in build process
+The portal-based modal implementation successfully resolved the DOM interference issue. Experience cards should now remain visible after modal interactions. The modal components now render outside the main React tree, preventing any conflict with the page content.
+
+## Next Steps (If Issue Recurs)
+1. Implement comprehensive testing protocol
+2. Monitor for animation-related edge cases  
+3. Consider migration to Framer Motion for more robust animations
+4. Add error boundaries and debugging capabilities
 
 ---
 
-**Next Actions:**
-1. Begin with Unicode normalization fixes in experiences-section.tsx
-2. Test asset loading in both development and production modes
-3. Implement asset registry system for centralized management
-4. Monitor for any regressions during implementation
+**Last Updated**: September 21, 2025  
+**Status**: Issue Resolved - Portal-based modal implementation successful

@@ -1003,7 +1003,7 @@ export class MemStorage implements IStorage {
 
   async deleteHotel(id: number): Promise<boolean> {
     const result = await db.delete(hotels).where(eq(hotels.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount || 0) > 0;
   }
 
   // Video operations
@@ -1035,6 +1035,9 @@ export class MemStorage implements IStorage {
       isActive: true,
       ...insertVideo,
       description: insertVideo.description || null,
+      duration: insertVideo.duration || null,
+      posterUrl: insertVideo.posterUrl || null,
+      webmUrl: insertVideo.webmUrl || null,
       id,
       createdAt: new Date(),
       updatedAt: new Date(),

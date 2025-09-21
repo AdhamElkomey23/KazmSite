@@ -45,6 +45,7 @@ import PremiumExperienceSingle from "@/pages/premium-experience-single";
 import GetQuote from "@/pages/get-quote";
 import SiwaTravelTips from "@/pages/siwa-travel-tips";
 import NorthCoastTravelTips from "@/pages/north-coast-travel-tips";
+import SiwaFAQ from "@/pages/siwa-faq";
 import NotFound from "@/pages/not-found";
 
 // Scroll Restoration Component
@@ -108,6 +109,7 @@ function Router() {
         <Route path="/tours" component={ToursListing} />
         <Route path="/siwa-travel-tips" component={SiwaTravelTips} />
         <Route path="/north-coast-travel-tips" component={NorthCoastTravelTips} />
+        <Route path="/siwa-faq" component={SiwaFAQ} />
         <Route path="/get-quote" component={GetQuote} />
         <Route path="/experience/premium/cleopatra-sacred-soak" component={PremiumExperienceSingle} />
         <Route path="/admin/login" component={AdminLogin} />

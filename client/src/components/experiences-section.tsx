@@ -17,10 +17,19 @@ export function ExperiencesSection() {
           {/* Left Block - Soléi Salt Sanctuary */}
           <button 
             type="button" 
-            className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full bg-white" 
+            className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full" 
             data-testid="card-salt-sanctuary"
           >
-            <div className="absolute inset-0 flex flex-col justify-center items-center p-6 text-center">
+            <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
+              <img 
+                src="/attached_assets/solei-salt-sanctuary.jpg" 
+                alt="Soléi Salt Sanctuary - Healing waters meet sustainable luxury" 
+                className="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
               <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Soléi Salt Sanctuary</h3>
               <p className="text-gray-700 leading-relaxed">Where healing waters meet sustainable luxury in the heart of ancient lands.</p>
             </div>

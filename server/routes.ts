@@ -896,6 +896,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Initialize Salt Sanctuary image
+  try {
+    const saltSanctuaryImage = {
+      filename: 'solei-salt-sanctuary.jpg',
+      originalName: 'Soléi-old -own_1758458592075.jpg',
+      path: '/attached_assets/solei-salt-sanctuary.jpg',
+      size: 170844,
+      mimeType: 'image/jpeg',
+      category: 'experience',
+      pageId: 'homepage',
+      sectionId: 'salt-sanctuary',
+      description: 'Salt Sanctuary hero image showing luxury interior with traditional design',
+      uploadedBy: null,
+    };
+    await storage.uploadImage(saltSanctuaryImage);
+  } catch (error) {
+    console.log('Salt Sanctuary image already exists or error adding:', error.message);
+  }
+
   const httpServer = createServer(app);
   return httpServer;
 }

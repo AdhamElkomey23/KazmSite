@@ -11,13 +11,13 @@ export default function SiwaFAQ() {
 
   const galleryImages = [
     {
-      src: "/attached_assets/shali-fortress-ruins.jpg",
+      src: "/attached_assets/siwa-shali-resort-_1751832607933.jpg",
       alt: "Shali Fortress - Ancient mud-brick citadel",
       title: "Shali Fortress",
       type: "image"
     },
     {
-      src: "/attached_assets/oracle-temple-ruins.jpg",
+      src: "/attached_assets/oracle-temple_1754746042801.jpg",
       alt: "Oracle Temple of Amun - Sacred ancient site",
       title: "Oracle Temple",
       type: "image"

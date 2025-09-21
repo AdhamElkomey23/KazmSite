@@ -265,15 +265,15 @@ export default function ToursListing() {
         {/* Modal */}
         {isModalOpen && selectedTour && (
           <div 
-            className="fixed inset-0 flex items-center justify-center p-5 z-50"
+            className="fixed inset-0 flex items-center justify-center p-2 sm:p-5 z-50"
             style={{ backdropFilter: 'blur(6px)' }}
             onClick={(e) => e.target === e.currentTarget && closeModal()}
           >
             <div className="absolute inset-0 bg-black/35" onClick={closeModal} />
             
             <div 
-              className="relative z-10 w-full max-w-5xl bg-white overflow-hidden grid grid-cols-1 md:grid-cols-5 min-h-[500px] max-h-[90vh]"
-              style={{ borderRadius: '28px', boxShadow: '0 6px 30px rgba(0,0,0,.12)' }}
+              className="relative z-10 w-full max-w-5xl bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-5 min-h-[500px] max-h-[95vh] sm:max-h-[90vh]"
+              style={{ borderRadius: '16px', boxShadow: '0 6px 30px rgba(0,0,0,.12)' }}
             >
               <Button
                 onClick={closeModal}
@@ -284,7 +284,7 @@ export default function ToursListing() {
               </Button>
               
               {/* Media */}
-              <div className="md:col-span-3 min-h-80 relative overflow-hidden">
+              <div className="lg:col-span-3 min-h-48 sm:min-h-64 lg:min-h-80 relative overflow-hidden">
                 {(selectedTour.image.endsWith('.mp4') || selectedTour.image.endsWith('.mov')) ? (
                   <video
                     className="w-full h-full object-cover"
@@ -304,7 +304,7 @@ export default function ToursListing() {
               </div>
               
               {/* Content */}
-              <div className="md:col-span-2 p-6 overflow-y-auto">
+              <div className="lg:col-span-2 p-4 sm:p-6 overflow-y-auto">
                 <div className="text-orange-500 text-xs font-bold tracking-wider uppercase mb-1.5">
                   Tailor‑Made Egypt
                 </div>
@@ -335,7 +335,7 @@ export default function ToursListing() {
                   </div>
                 )}
                 
-                <div className="grid grid-cols-3 gap-2 my-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 my-3.5">
                   <div className="bg-gray-50 rounded-xl p-2 text-center text-xs">
                     {selectedTour.duration}
                   </div>
@@ -347,7 +347,7 @@ export default function ToursListing() {
                   </div>
                 </div>
                 
-                <div className="font-bold text-xl mb-1 text-slate-800">
+                <div className="font-bold text-lg sm:text-xl mb-1 text-slate-800">
                   From {formatPrice(selectedTour.priceFrom, selectedTour.currency)} per person
                 </div>
                 <div className="text-xs text-gray-500 mb-3.5">
@@ -356,8 +356,9 @@ export default function ToursListing() {
                 
                 <div className="flex gap-2.5 flex-wrap mb-3">
                   <Button 
-                    className="bg-orange-500 hover:bg-orange-600 text-white px-3.5 py-2.5 rounded-xl text-sm font-medium shadow-lg shadow-orange-500/25"
+                    className="bg-orange-500 hover:bg-orange-600 text-white px-3.5 py-2.5 rounded-xl text-sm font-medium shadow-lg shadow-orange-500/25 w-full sm:w-auto"
                     onClick={() => setShowEnquiryForm(!showEnquiryForm)}
+                    data-testid="send-enquiry-btn"
                   >
                     Send Enquiry
                   </Button>
@@ -365,9 +366,9 @@ export default function ToursListing() {
                 
                 {/* Enquiry Form */}
                 {showEnquiryForm && (
-                  <div className="border-t border-dashed border-gray-200 pt-4 mt-3.5 max-h-60 overflow-y-auto">
+                  <div className="border-t border-dashed border-gray-200 pt-4 mt-3.5 max-h-80 sm:max-h-60 overflow-y-auto">
                     <form onSubmit={handleEnquirySubmit} className="space-y-3">
-                      <div className="grid grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
                           <Label htmlFor="tour" className="text-xs text-gray-600 mb-1.5 block">Tour</Label>
                           <Input 
@@ -375,6 +376,7 @@ export default function ToursListing() {
                             value={enquiryForm.tour}
                             readOnly
                             className="text-sm bg-gray-50"
+                            data-testid="enquiry-tour"
                           />
                         </div>
                         <div>
@@ -385,11 +387,12 @@ export default function ToursListing() {
                             value={enquiryForm.date}
                             onChange={(e) => setEnquiryForm({...enquiryForm, date: e.target.value})}
                             className="text-sm"
+                            data-testid="enquiry-date"
                           />
                         </div>
                       </div>
                       
-                      <div className="grid grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
                           <Label htmlFor="adults" className="text-xs text-gray-600 mb-1.5 block">Adults</Label>
                           <select 
@@ -397,6 +400,7 @@ export default function ToursListing() {
                             value={enquiryForm.adults}
                             onChange={(e) => setEnquiryForm({...enquiryForm, adults: e.target.value})}
                             className="w-full p-2.5 border border-gray-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                            data-testid="enquiry-adults"
                           >
                             {[1,2,3,4,5,6,7,8,9,10].map(n => (
                               <option key={n} value={n}>{n}</option>
@@ -410,6 +414,7 @@ export default function ToursListing() {
                             value={enquiryForm.children}
                             onChange={(e) => setEnquiryForm({...enquiryForm, children: e.target.value})}
                             className="w-full p-2.5 border border-gray-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20"
+                            data-testid="enquiry-children"
                           >
                             {[0,1,2,3,4,5,6].map(n => (
                               <option key={n} value={n}>{n}</option>
@@ -418,7 +423,7 @@ export default function ToursListing() {
                         </div>
                       </div>
                       
-                      <div className="grid grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
                           <Label htmlFor="name" className="text-xs text-gray-600 mb-1.5 block">Your Name</Label>
                           <Input 
@@ -428,6 +433,7 @@ export default function ToursListing() {
                             placeholder="Full name"
                             required
                             className="text-sm"
+                            data-testid="enquiry-name"
                           />
                         </div>
                         <div>
@@ -440,6 +446,7 @@ export default function ToursListing() {
                             placeholder="you@example.com"
                             required
                             className="text-sm"
+                            data-testid="enquiry-email"
                           />
                         </div>
                       </div>
@@ -452,6 +459,7 @@ export default function ToursListing() {
                           onChange={(e) => setEnquiryForm({...enquiryForm, phone: e.target.value})}
                           placeholder="+1 555 123 4567"
                           className="text-sm"
+                          data-testid="enquiry-phone"
                         />
                       </div>
                       
@@ -464,21 +472,24 @@ export default function ToursListing() {
                           placeholder="Tell us about special interests, hotel class, dietary needs..."
                           rows={3}
                           className="w-full p-3 border border-gray-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20 resize-none"
+                          data-testid="enquiry-notes"
                         />
                       </div>
                       
-                      <div className="flex gap-3 pt-2">
+                      <div className="flex flex-col sm:flex-row gap-3 pt-2">
                         <Button 
                           type="button"
                           variant="outline"
                           onClick={() => setShowEnquiryForm(false)}
                           className="flex-1 rounded-xl"
+                          data-testid="enquiry-cancel"
                         >
                           Cancel
                         </Button>
                         <Button 
                           type="submit"
                           className="flex-1 bg-orange-500 hover:bg-orange-600 text-white rounded-xl"
+                          data-testid="enquiry-submit"
                         >
                           Send Enquiry
                         </Button>

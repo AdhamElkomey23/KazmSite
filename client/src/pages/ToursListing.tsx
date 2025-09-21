@@ -509,7 +509,7 @@ export default function ToursListing() {
                     </form>
                   </div>
                 )}
-                  </div>
+                </div>
                   <ScrollBar orientation="vertical" />
                 </ScrollArea>
                 

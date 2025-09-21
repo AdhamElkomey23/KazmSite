@@ -11,13 +11,13 @@ export default function NorthCoastTravelTips() {
 
   const galleryImages = [
     {
-      src: "/attached_assets/Address Beach Resort Marassi_1751040688729.jpg",
+      src: "/attached_assets/Address beach Resort _1758144493080.jpg",
       alt: "Luxury resort pools with Mediterranean views",
       title: "Luxury Resort Pools",
       type: "image"
     },
     {
-      src: "/attached_assets/al-alamein-museum.jpg", 
+      src: "/attached_assets/ El Alamein's WWII _1758262774770.jpg", 
       alt: "Al-Alamein WWII Museum - Historic battle site",
       title: "Al-Alamein Museum",
       type: "image"
@@ -29,10 +29,10 @@ export default function NorthCoastTravelTips() {
       type: "video"
     },
     {
-      src: "/attached_assets/seafood-platter.jpg",
-      alt: "Fresh seafood dishes and Mediterranean cuisine",
-      title: "Mediterranean Seafood",
-      type: "image"
+      src: "/attached_assets/beach_1754271424219.mp4",
+      alt: "Beautiful North Coast beaches and Mediterranean views",
+      title: "Mediterranean Beaches",
+      type: "video"
     }
   ];
 

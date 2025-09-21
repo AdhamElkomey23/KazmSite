@@ -144,8 +144,9 @@ export default function ToursListing() {
       }}>
         <div className="max-w-7xl mx-auto px-5 pt-24 pb-20">
           {/* Header */}
-          <header className="flex items-center justify-between gap-4 mb-6 flex-wrap">
-            <div className="flex items-center gap-3">
+          <header className="mb-6 space-y-4">
+            {/* Title Row */}
+            <div className="flex items-center justify-center sm:justify-start gap-3">
               <div 
                 className="w-9 h-9 rounded-xl flex-shrink-0"
                 style={{ 
@@ -153,40 +154,45 @@ export default function ToursListing() {
                   boxShadow: 'inset 0 0 0 6px #fff'
                 }}
               />
-              <div className="font-bold text-lg tracking-wide" style={{ color: '#202F59' }}>
+              <div className="font-bold text-lg sm:text-xl tracking-wide text-center sm:text-left" style={{ color: '#202F59' }}>
                 Soléi • Hand‑crafted Tours
               </div>
             </div>
             
-            <div className="flex gap-3 flex-wrap items-center">
+            {/* Search and Filters Row */}
+            <div className="flex flex-col sm:flex-row gap-3 items-center">
               {/* Search */}
-              <div className="relative flex items-center">
+              <div className="relative flex items-center w-full sm:w-auto">
                 <Search className="absolute left-3 w-4 h-4 opacity-60" />
                 <Input
                   type="search"
                   placeholder="Search tours, cities, themes…"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 pr-4 py-2.5 w-60 rounded-full border-gray-200 focus:border-orange-400 focus:ring-orange-400/20"
+                  className="pl-10 pr-4 py-2.5 w-full sm:w-60 rounded-full border-gray-200 focus:border-orange-400 focus:ring-orange-400/20"
+                  data-testid="search-tours"
                 />
               </div>
               
               {/* Filter Chips */}
-              {filters.map((filter) => (
-                <Button
-                  key={filter.id}
-                  variant="outline"
-                  size="sm"
-                  className={`rounded-full px-3 py-2 text-sm transition-all duration-200 ${
-                    activeFilter === filter.id
-                      ? 'bg-orange-500 text-white border-transparent shadow-lg shadow-orange-500/25'
-                      : 'bg-white border-gray-200 text-gray-700 hover:border-orange-400 hover:shadow-lg hover:shadow-orange-500/15'
-                  }`}
-                  onClick={() => setActiveFilter(filter.id)}
-                >
-                  {filter.label}
-                </Button>
-              ))}
+              <div className="flex gap-2 flex-wrap justify-center sm:justify-start">
+                {filters.map((filter) => (
+                  <Button
+                    key={filter.id}
+                    variant="outline"
+                    size="sm"
+                    className={`rounded-full px-3 py-2 text-xs sm:text-sm transition-all duration-200 ${
+                      activeFilter === filter.id
+                        ? 'bg-orange-500 text-white border-transparent shadow-lg shadow-orange-500/25'
+                        : 'bg-white border-gray-200 text-gray-700 hover:border-orange-400 hover:shadow-lg hover:shadow-orange-500/15'
+                    }`}
+                    onClick={() => setActiveFilter(filter.id)}
+                    data-testid={`filter-${filter.id}`}
+                  >
+                    {filter.label}
+                  </Button>
+                ))}
+              </div>
             </div>
           </header>
 

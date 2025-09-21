@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import Layout from "@/components/layout/layout";
 import toursData from "@/data/tours.json";
@@ -271,6 +271,16 @@ export default function ToursListing() {
         {/* Portal-based Modal using shadcn Dialog */}
         <Dialog open={isModalOpen} onOpenChange={(open) => !open && closeModal()}>
           <DialogContent className="max-w-7xl w-[95vw] h-[90vh] p-0 overflow-hidden">
+            {/* Explicit Close Button */}
+            <DialogClose asChild>
+              <Button
+                className="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-white/95 border-2 border-gray-300 hover:bg-gray-100 hover:border-gray-400 p-0 shadow-lg transition-all duration-200"
+                aria-label="Close"
+                data-testid="button-close-modal"
+              >
+                <X className="w-5 h-5 text-gray-700" />
+              </Button>
+            </DialogClose>
             <div className="h-full lg:grid lg:grid-cols-5 flex flex-col">
               {/* Media */}
               <div className="h-56 sm:h-64 lg:h-auto flex-shrink-0 overflow-hidden lg:col-span-3 relative">

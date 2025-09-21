@@ -197,27 +197,29 @@ export default function ToursListing() {
           </header>
 
           {/* Tours Grid */}
-          <section className="grid grid-cols-12 gap-3.5 mt-4">
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 mt-4">
             {filteredTours.map((tour) => (
               <button
                 key={tour.id}
                 onClick={() => openModal(tour)}
                 className={`group relative overflow-hidden cursor-pointer outline-none border-0 text-left block ${
-                  tour.size === 'small' ? 'col-span-4' :
-                  tour.size === 'medium' ? 'col-span-6' :
-                  tour.size === 'large' ? 'col-span-12' :
-                  'col-span-6'
+                  // Mobile: all tours span full width, SM: 2 columns, LG+: original layout
+                  tour.size === 'small' ? 'col-span-1 sm:col-span-1 lg:col-span-4' :
+                  tour.size === 'medium' ? 'col-span-1 sm:col-span-2 lg:col-span-6' :
+                  tour.size === 'large' ? 'col-span-1 sm:col-span-2 lg:col-span-12' :
+                  'col-span-1 sm:col-span-1 lg:col-span-6'
                 } ${
-                  tour.size === 'small' ? 'min-h-64' :
-                  tour.size === 'medium' ? 'min-h-80' :
-                  tour.size === 'large' ? 'min-h-96' :
-                  'min-h-80'
+                  tour.size === 'small' ? 'min-h-48 sm:min-h-56 lg:min-h-64' :
+                  tour.size === 'medium' ? 'min-h-52 sm:min-h-64 lg:min-h-80' :
+                  tour.size === 'large' ? 'min-h-56 sm:min-h-72 lg:min-h-96' :
+                  'min-h-52 sm:min-h-64 lg:min-h-80'
                 }`}
                 style={{ 
                   borderRadius: '24px',
                   background: 'linear-gradient(135deg, rgba(0,0,0,0.15), rgba(0,0,0,0.25))',
                   boxShadow: '0 4px 20px rgba(0,0,0,0.08)'
                 }}
+                data-testid={`tour-card-${tour.id}`}
               >
                 <TileMedia tour={tour} />
                 
@@ -225,26 +227,28 @@ export default function ToursListing() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 
                 {/* Category Badge */}
-                <div className="absolute top-4 left-4 z-10">
-                  <Badge variant="secondary" className="bg-white/90 text-gray-800 text-xs px-2 py-1">
-                    {tour.category}
-                  </Badge>
-                  <Badge variant="secondary" className="bg-white/90 text-gray-800 text-xs px-2 py-1 ml-2">
-                    {tour.location}
-                  </Badge>
+                <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10">
+                  <div className="flex flex-col sm:flex-row gap-1 sm:gap-2">
+                    <Badge variant="secondary" className="bg-white/90 text-gray-800 text-xs px-2 py-1">
+                      {tour.category}
+                    </Badge>
+                    <Badge variant="secondary" className="bg-white/90 text-gray-800 text-xs px-2 py-1">
+                      {tour.location}
+                    </Badge>
+                  </div>
                 </div>
                 
                 {/* Content */}
-                <div className="absolute left-6 right-6 bottom-6 z-10 text-white">
-                  <h3 className="text-xl md:text-2xl lg:text-3xl font-bold leading-tight mb-1 text-shadow-lg">
+                <div className="absolute left-3 right-3 bottom-3 sm:left-4 sm:right-4 sm:bottom-4 lg:left-6 lg:right-6 lg:bottom-6 z-10 text-white">
+                  <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold leading-tight mb-1 text-shadow-lg">
                     {tour.title}
                   </h3>
                   {tour.subtitle && (
-                    <h4 className="text-sm md:text-base lg:text-lg opacity-90 mb-2 text-shadow-lg">
+                    <h4 className="text-xs sm:text-sm md:text-base lg:text-lg opacity-90 mb-2 text-shadow-lg">
                       {tour.subtitle}
                     </h4>
                   )}
-                  <div className="flex gap-3 opacity-90 text-sm">
+                  <div className="flex flex-col sm:flex-row gap-1 sm:gap-3 opacity-90 text-xs sm:text-sm">
                     <span>{tour.duration}</span>
                     <span>From {formatPrice(tour.priceFrom, tour.currency)}</span>
                   </div>

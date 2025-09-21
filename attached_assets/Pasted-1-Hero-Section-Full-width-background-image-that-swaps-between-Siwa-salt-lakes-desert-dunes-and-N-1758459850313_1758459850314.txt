@@ -1,0 +1,94 @@
+1. Hero Section
+
+Full-width background image that swaps between Siwa (salt lakes/desert dunes) and North Coast (turquoise beaches).
+
+Overlay title:
+
+Main title: Egypt Travel Tips
+
+Subtitle: Practical advice & insider secrets for your journey to Siwa Oasis & the North Coast
+
+Add a scroll-down arrow for a smooth transition to tips.
+
+2. Split Introduction Block
+
+Two side-by-side intro cards with background textures:
+
+Siwa Oasis: earthy, sandy tone with palm motif.
+
+North Coast: soft blue/teal gradient with wave motif.
+
+Each card includes a short teaser paragraph + “Jump to Tips” button that anchors to each section.
+
+3. Tips Section (Core Content)
+
+Organise with accordion-style cards or grid blocks for scannability:
+
+Layout:
+
+Left Column: Text blocks grouped by theme (Getting There, Best Time, Culture, Accommodation, Must-Try, Food, Practical).
+
+Right Column: Vertical image gallery / carousel with captions (salt lakes, Cleopatra’s Spring, Al-Alamein beaches, seafood platter).
+
+Each tip set has an icon for visual scanning:
+
+✈️ Transport
+
+🌤️ Best Time
+
+🤝 Culture
+
+🏨 Stay
+
+🌟 Experiences
+
+🍴 Food
+
+💡 Practical
+
+4. Callout Boxes
+
+Highlight boxes for quick wins:
+
+“🌟 Insider Tip: Float at Siwa’s salt lakes — it’s like the Dead Sea but quieter.”
+
+“💡 Did You Know? Al-Alamein was one of WWII’s most decisive battlefields.”
+
+Style: rounded corners, soft shadows, your brand orange (#DC834E) accent.
+
+5. Interactive Map
+
+Embed a map with pins for both regions:
+
+Siwa (Oracle Temple, Salt Lakes, Cleopatra’s Spring).
+
+North Coast (Marassi, Al Alamein, Almaza Bay).
+
+Hover-over pins show quick info + “View tours” CTA.
+
+6. Comparison Strip
+
+A horizontal comparison slider (Siwa vs North Coast) with images + captions:
+
+“Siwa: Timeless desert, traditions, and oases”
+
+“North Coast: Beaches, nightlife, and Mediterranean vibes”
+
+This adds contrast and helps users decide which vibe suits them.
+
+7. CTA Section
+
+Full-width banner at the bottom with blended Siwa desert + North Coast beach imagery.
+
+Text:
+“Ready to explore? Let us craft your journey to Egypt’s hidden gems.”
+
+Buttons: Explore Siwa Tours | Explore North Coast Stays
+
+8. SEO & UX Enhancements
+
+Sticky Table of Contents on the left (anchors to each tip section).
+
+“Save this page” button (PDF download or print-friendly).
+
+Internal links to your Siwa + North Coast tours.

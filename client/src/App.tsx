@@ -43,6 +43,7 @@ import AdminDashboard from "@/pages/admin-dashboard";
 import PageBuilderPage from "@/pages/page-builder";
 import PremiumExperienceSingle from "@/pages/premium-experience-single";
 import GetQuote from "@/pages/get-quote";
+import SiwaTravelTips from "@/pages/siwa-travel-tips";
 import NotFound from "@/pages/not-found";
 
 // Scroll Restoration Component
@@ -104,6 +105,7 @@ function Router() {
         <Route path="/experience/oracle-temple-pilgrimage" component={OracleTemplePilgrimage} />
         <Route path="/oracle-temple-pilgrimage" component={OracleTemplePilgrimage} />
         <Route path="/tours" component={ToursListing} />
+        <Route path="/siwa-travel-tips" component={SiwaTravelTips} />
         <Route path="/get-quote" component={GetQuote} />
         <Route path="/experience/premium/cleopatra-sacred-soak" component={PremiumExperienceSingle} />
         <Route path="/admin/login" component={AdminLogin} />

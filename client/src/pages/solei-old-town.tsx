@@ -196,8 +196,13 @@ const visualJourneyImages = [
 ];
 
 export default function SoleiOldTown() {
-  const [selectedRoom, setSelectedRoom] = useState<string | null>(null);
+  const [selectedRoomForBooking, setSelectedRoomForBooking] = useState<string | null>(null);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
+
+  const handleRoomBooking = (roomName: string) => {
+    setSelectedRoomForBooking(roomName);
+    setIsRequestModalOpen(true);
+  };
 
   return (
     <Layout>
@@ -337,10 +342,10 @@ export default function SoleiOldTown() {
                   
                   <Button 
                     className="w-full" 
-                    variant={selectedRoom === room.id ? "default" : "outline"}
-                    onClick={() => setSelectedRoom(selectedRoom === room.id ? null : room.id)}
+                    onClick={() => handleRoomBooking(room.name)}
+                    data-testid={`button-book-${room.id}`}
                   >
-                    {selectedRoom === room.id ? "Selected" : "Select Room"}
+                    Book This Room
                   </Button>
                 </CardContent>
               </Card>
@@ -456,8 +461,11 @@ export default function SoleiOldTown() {
       </div>
       <RequestModal
         isOpen={isRequestModalOpen}
-        onClose={() => setIsRequestModalOpen(false)}
-        hotelName="Soléi Old Town Heritage"
+        onClose={() => {
+          setIsRequestModalOpen(false);
+          setSelectedRoomForBooking(null);
+        }}
+        hotelName={`Soléi Old Town Heritage${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
       />
     </Layout>
   );

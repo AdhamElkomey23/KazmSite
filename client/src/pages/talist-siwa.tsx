@@ -344,6 +344,8 @@ export default function TalistSiwa() {
         <VisualJourneyGallery 
           images={visualJourneyImages}
           onBookExperience={(title) => console.log('Booking:', title)}
+          hotelName="Talist Siwa"
+          hotelDescription="Sunset over solar-powered luxury, handcrafted bungalows in tranquil gardens, family-made warmth in the desert—explore Talist Siwa through images that capture its soul. Tap any photo to learn more or add to your stay."
         />
       </section>
 

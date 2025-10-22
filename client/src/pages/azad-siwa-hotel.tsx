@@ -440,6 +440,8 @@ export default function AzadSiwaHotel() {
             <VisualJourneyGallery 
               images={visualJourneyImages} 
               onBookExperience={handleBookExperience}
+              hotelName="Azad Siwa Hotel"
+              hotelDescription="Spotless comfort meets warm hospitality, desert sunsets over traditional pergolas, serene garden dining under the stars—explore Azad Siwa Hotel through images that capture its soul. Tap any photo to learn more or add to your stay."
             />
           </div>
         </section>

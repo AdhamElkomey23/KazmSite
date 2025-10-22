@@ -368,6 +368,8 @@ export default function SoleiOldTown() {
         <VisualJourneyGallery 
           images={visualJourneyImages}
           onBookExperience={(title) => console.log('Booking:', title)}
+          hotelName="Soléi Old Town"
+          hotelDescription="Peaceful moments in authentic Siwan spaces, handcrafted details under starlight—explore Soléi Old Town through images that capture its soul. Tap any photo to learn more or add to your stay."
         />
       </section>
 

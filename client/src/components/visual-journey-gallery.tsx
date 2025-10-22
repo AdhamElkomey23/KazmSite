@@ -20,6 +20,8 @@ interface GalleryImage {
 interface VisualJourneyGalleryProps {
   images: GalleryImage[];
   onBookExperience?: (experienceTitle: string) => void;
+  hotelName: string;
+  hotelDescription: string;
 }
 
 const MOOD_CONFIGS = {
@@ -60,7 +62,7 @@ const MOOD_CONFIGS = {
   }
 };
 
-export function VisualJourneyGallery({ images, onBookExperience }: VisualJourneyGalleryProps) {
+export function VisualJourneyGallery({ images, onBookExperience, hotelName, hotelDescription }: VisualJourneyGalleryProps) {
   const [selectedMood, setSelectedMood] = useState<string>('all');
   const [lightboxImage, setLightboxImage] = useState<GalleryImage | null>(null);
   const [savedImages, setSavedImages] = useState<string[]>([]);
@@ -223,10 +225,10 @@ export function VisualJourneyGallery({ images, onBookExperience }: VisualJourney
       {/* Section Header */}
       <div className="text-center mb-8">
         <h2 className="text-3xl md:text-4xl font-bold text-travel-navy mb-4">
-          Visual Journey: Life at Adrère Amellal
+          Visual Journey: Life at {hotelName}
         </h2>
         <p className="text-lg text-travel-navy/80 max-w-3xl mx-auto leading-relaxed">
-          Sunrise over the salt lake, candlelit courtyards, star-drenched nights—explore Adrère Amellal through images that capture its soul. Tap any photo to learn more or add to your stay.
+          {hotelDescription}
         </p>
       </div>
 
@@ -362,7 +364,7 @@ export function VisualJourneyGallery({ images, onBookExperience }: VisualJourney
         <div className="fixed inset-0 z-50 bg-black/95 flex flex-col">
           {/* Header */}
           <div className="flex items-center justify-between p-6 bg-black/50 backdrop-blur-sm">
-            <h2 className="text-2xl font-bold text-white">Full Gallery - Adrère Amellal</h2>
+            <h2 className="text-2xl font-bold text-white">Full Gallery - {hotelName}</h2>
             <button
               onClick={() => setShowFullGallery(false)}
               className="text-white hover:text-gray-300 transition-colors text-3xl"

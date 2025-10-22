@@ -298,6 +298,8 @@ export default function SiwaShaliResort() {
         <VisualJourneyGallery 
           images={visualJourneyImages}
           onBookExperience={(title) => console.log('Booking:', title)}
+          hotelName="Siwa Shali Resort"
+          hotelDescription="Traditional architecture meets family entertainment, desert nights under the stars, authentic Siwan hospitality since 2004—explore Siwa Shali Resort through images that capture its soul. Tap any photo to learn more or add to your stay."
         />
       </section>
 

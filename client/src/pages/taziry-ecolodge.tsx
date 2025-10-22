@@ -298,6 +298,8 @@ export default function TaziryEcolodge() {
         <VisualJourneyGallery 
           images={visualJourneyImages}
           onBookExperience={(title) => console.log('Booking:', title)}
+          hotelName="Taziry Ecolodge"
+          hotelDescription="Sustainable luxury beneath the Red and White Mountains, stargazing domes under pristine skies, eco-conscious comfort in the desert—explore Taziry Ecolodge through images that capture its soul. Tap any photo to learn more or add to your stay."
         />
       </section>
 

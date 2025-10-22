@@ -278,6 +278,8 @@ export default function SoleiRoyal() {
         <VisualJourneyGallery 
           images={visualJourneyImages}
           onBookExperience={(title) => console.log('Booking:', title)}
+          hotelName="Soléi Royal"
+          hotelDescription="Natural springs beneath endless skies, royal heritage in the sand dunes, private moments of desert luxury—explore Soléi Royal through images that capture its soul. Tap any photo to learn more or add to your stay."
         />
       </section>
 

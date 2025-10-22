@@ -825,6 +825,8 @@ export default function AdrereAmellal() {
       <VisualJourneyGallery 
         images={galleryImages} 
         onBookExperience={handleBookExperience}
+        hotelName="Adrère Amellal"
+        hotelDescription="Sunrise over the salt lake, candlelit courtyards, star-drenched nights—explore Adrère Amellal through images that capture its soul. Tap any photo to learn more or add to your stay."
       />
 
       {/* Hotel Description */}

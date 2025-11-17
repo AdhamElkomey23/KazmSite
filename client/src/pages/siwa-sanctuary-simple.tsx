@@ -222,7 +222,7 @@ function SiwaSanctuarySimple() {
   const handleCheckInChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const checkInDate = e.target.value;
     const nextDay = getNextDay(checkInDate);
-    
+
     setFormData(prev => ({
       ...prev,
       checkIn: checkInDate,
@@ -233,7 +233,7 @@ function SiwaSanctuarySimple() {
   // Handle form submission
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!formData.name || !formData.email || !formData.checkIn || !formData.checkOut) {
       toast({
         title: "Missing Information",
@@ -268,7 +268,7 @@ function SiwaSanctuarySimple() {
           title: "Retreat Request Sent!",
           description: "We'll contact you within 24 hours to plan your perfect desert retreat.",
         });
-        
+
         // Reset form
         setFormData({
           name: '',
@@ -303,7 +303,7 @@ function SiwaSanctuarySimple() {
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-black/50" />
-        
+
         <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
           <h1 className="font-heading text-datesand text-4xl md:text-6xl lg:text-7xl mb-4">
             Siwa Sanctuary
@@ -418,7 +418,7 @@ function SiwaSanctuarySimple() {
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-palmgreen/60 via-transparent to-transparent" />
-                          
+
                           {/* Category Icon Badge */}
                           <div className="absolute top-4 left-4">
                             <div className="flex items-center gap-2 bg-white/90 text-palmgreen px-3 py-1.5 rounded-full text-xs font-medium">
@@ -426,14 +426,14 @@ function SiwaSanctuarySimple() {
                               <span className="capitalize">{hotel.category.replace('-', ' ')}</span>
                             </div>
                           </div>
-                          
+
                           {/* Price Badge */}
                           <div className="absolute top-4 right-4 z-10">
                             <span className="bg-saltlake text-white px-2.5 py-1.5 rounded-full text-xs font-bold shadow-lg whitespace-nowrap">
                               {hotel.price}
                             </span>
                           </div>
-                          
+
                           {/* Content Overlay */}
                           <div className="absolute bottom-4 md:bottom-6 left-4 md:left-6 right-4 md:right-6 text-white">
                             <div className="flex items-start gap-2 md:gap-3 mb-2">
@@ -447,7 +447,7 @@ function SiwaSanctuarySimple() {
                             </div>
                           </div>
                         </div>
-                        
+
                         {/* Hotel Details */}
                         <div className="p-4 md:p-6">
                           <div className="flex flex-wrap gap-1.5 md:gap-2 mb-3 md:mb-4">
@@ -522,15 +522,15 @@ function SiwaSanctuarySimple() {
               From floating in mineral-rich salt lakes to stargazing under the clearest skies on Earth, discover transformative experiences.
             </p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {siwaExperiencesData.slice(0, 6).map((experience) => {
               // Generate URL slug and proper links for experience pages
               const experienceSlug = experience.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-              
+
               // Map experiences to their actual page routes
               let experienceLink = `#${experienceSlug}`;
-              
+
               if (experience.title === 'Salt Lake Float Therapy') {
                 experienceLink = `/experience/salt-lake-float-therapy`;
               } else if (experience.title === 'Sunset Sand-Surfing') {
@@ -542,7 +542,7 @@ function SiwaSanctuarySimple() {
               } else if (experience.title === 'Traditional Sand Bath Healing') {
                 experienceLink = `/experience/traditional-sand-bath-healing`;
               }
-              
+
               return (
                 <Link 
                   key={experience.title} 
@@ -716,7 +716,7 @@ function SiwaSanctuarySimple() {
                   <p className="text-sm text-gray-600">Local Families Supported</p>
                 </div>
               </div>
-              
+
               <div className="bg-gradient-to-r from-palmgreen/5 to-saltlake/5 rounded-xl p-6">
                 <h4 className="font-heading text-lg text-palmgreen mb-3">Community Programs</h4>
                 <ul className="space-y-2 text-sm text-gray-600">

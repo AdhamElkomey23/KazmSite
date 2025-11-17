@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Star, Wifi, Car, TreePine, Dumbbell, Users, Utensils, MapPin, Phone, Mail, Globe, Clock, CheckCircle, Heart, Leaf, Sparkles, X } from "lucide-react";
@@ -25,98 +26,98 @@ interface Room {
 
 const rooms: Room[] = [
   {
-    id: "deluxe-double",
-    name: "Deluxe Double Room",
-    type: "Deluxe",
-    description: "Spacious eco-luxe room with traditional Siwan architecture, featuring extra-long beds, garden views, and private patio surrounded by date palms.",
-    features: [
-      "King-size bed with premium linens",
-      "Private garden patio",
-      "Traditional salt brick construction", 
-      "Air conditioning & ceiling fan",
-      "Garden views",
-      "Private bathroom with natural spring water",
-      "Handcrafted local furnishings",
-      "Eco-friendly amenities"
-    ],
-    image: deluxeDoubleRoom,
-    priceRange: "$180-220",
-    maxGuests: 2
-  },
-  {
-    id: "standard-twin",
-    name: "Standard Twin Room", 
+    id: "garden-view",
+    name: "Garden View Room",
     type: "Standard",
-    description: "Comfortable twin accommodation with authentic Siwan design, perfect for friends or family sharing, featuring garden access and traditional décor.",
+    description: "Serene accommodation overlooking lush desert gardens and palm groves, featuring traditional Siwan design with modern comfort and private bathroom.",
     features: [
-      "Two comfortable single beds",
-      "Garden access",
-      "Traditional palm wood furniture",
-      "Air conditioning",
-      "Shared terrace areas",
+      "Garden view with palm groves",
       "Private bathroom",
-      "Local textile décor",
-      "Peaceful garden setting"
+      "Traditional Siwan décor",
+      "Air conditioning & ceiling fan",
+      "Premium linens",
+      "Handcrafted local furnishings",
+      "Eco-friendly amenities",
+      "Desert tranquility"
     ],
     image: standardTwinRoom,
-    priceRange: "$120-160",
+    priceRange: "$200-250",
     maxGuests: 2
   },
   {
-    id: "triple-room",
-    name: "Standard Triple Room",
-    type: "Family",
-    description: "Spacious family room accommodating three guests, featuring traditional architecture with modern comfort and direct garden access.",
+    id: "pool-view",
+    name: "Pool View Room", 
+    type: "Deluxe",
+    description: "Elegant room with direct views of our panoramic pools, offering the perfect blend of luxury and relaxation with stunning sunset vistas.",
     features: [
-      "Three comfortable beds",
-      "Family-friendly layout",
-      "Direct garden access",
-      "Air conditioning & natural ventilation",
-      "Traditional salt brick walls",
+      "Panoramic pool views",
+      "Private terrace access",
+      "Sunset viewing spot",
+      "King-size bed with premium linens",
       "Private bathroom",
-      "Local handicraft décor",
-      "Palm grove views"
+      "Air conditioning",
+      "Modern amenities",
+      "Desert oasis atmosphere"
     ],
-    image: tripleRoom,
-    priceRange: "$160-200",
-    maxGuests: 3
+    image: poolViewBuilding,
+    priceRange: "$280-330",
+    maxGuests: 2
+  },
+  {
+    id: "desert-view",
+    name: "Desert View Room",
+    type: "Premium",
+    description: "Luxurious accommodation with breathtaking panoramic views of the Great Sand Sea and desert lakes, perfect for experiencing the majesty of Siwa.",
+    features: [
+      "Great Sand Sea panoramic views",
+      "Desert lake vistas",
+      "Private balcony",
+      "King-size bed",
+      "Premium bathroom amenities",
+      "Air conditioning & natural ventilation",
+      "Handcrafted furnishings",
+      "Ultimate desert immersion"
+    ],
+    image: deluxeDoubleRoom,
+    priceRange: "$350-400",
+    maxGuests: 2
   }
 ];
 
 const galleryImages = [
   {
     id: "pool-view",
-    title: "Peaceful Gardens",
-    description: "Swimming pool surrounded by lush palm groves",
+    title: "Panoramic Pools",
+    description: "Twin pools with stunning sunset views over the desert",
     image: poolViewBuilding
   },
   {
     id: "lodge-exterior",
     title: "Desert Architecture", 
-    description: "Traditional Siwan design with modern comfort",
+    description: "Traditional design meeting modern luxury",
     image: lodgeExteriors
   },
   {
-    id: "deluxe-room",
-    title: "Authentic Interiors",
-    description: "Handcrafted furnishings and local textiles",
+    id: "desert-view-room",
+    title: "Great Sand Sea Views",
+    description: "Panoramic desert and lake vistas from every room",
     image: deluxeDoubleRoom
   },
   {
-    id: "twin-room",
-    title: "Comfortable Accommodation",
-    description: "Traditional décor with garden access",
+    id: "garden-room",
+    title: "Garden Serenity",
+    description: "Peaceful palm grove settings",
     image: standardTwinRoom
   },
   {
-    id: "triple-room", 
-    title: "Family-Friendly Spaces",
-    description: "Spacious rooms for group travelers",
+    id: "pool-room", 
+    title: "Pool View Luxury",
+    description: "Elegant rooms overlooking our pools",
     image: tripleRoom
   }
 ];
 
-export default function GhalietEcolodgeSpa() {
+export default function SoleiDesertRetreat() {
   const [selectedRoomForBooking, setSelectedRoomForBooking] = useState<string | null>(null);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
@@ -142,18 +143,18 @@ export default function GhalietEcolodgeSpa() {
           <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-6">
             <div className="mb-6">
               <div className="flex items-center justify-center gap-1 mb-4">
-                {[1, 2, 3, 4].map((star) => (
+                {[1, 2, 3, 4, 5].map((star) => (
                   <Star key={star} className="w-6 h-6 fill-yellow-400 text-yellow-400" />
                 ))}
-                <span className="ml-2 text-lg font-medium">4-Star Ecolodge & Spa</span>
+                <span className="ml-2 text-lg font-medium">5-Star Desert Retreat</span>
               </div>
               
               <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-                Ghaliet Ecolodge & Spa
+                Solei Desert Retreat
               </h1>
               
               <p className="text-xl md:text-2xl mb-8 opacity-90 max-w-3xl mx-auto leading-relaxed">
-                A holistic wellness retreat nestled in the heart of Siwa Oasis, where ancient healing traditions meet modern spa luxury
+                Where the desert meets the sky
               </p>
             </div>
 
@@ -185,28 +186,28 @@ export default function GhalietEcolodgeSpa() {
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div>
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                  Wellness Sanctuary in the Desert
+                  A Secluded Desert Haven
                 </h2>
                 <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
                   <p>
-                    Nestled just 3 km from Siwa town, Ghaliet Ecolodge & Spa offers an immersive wellness experience surrounded by date palms, natural springs, and the tranquil beauty of the desert oasis.
+                    Where golden sands whisper stories of peace — Solei Desert Retreat invites you to reconnect with nature. Nestled in the heart of Siwa Oasis, our exclusive 6-room retreat offers an intimate escape into the desert's timeless beauty.
                   </p>
                   <p>
-                    Our 4-star ecolodge combines sustainable luxury with holistic healing, featuring approximately 12 cozy rooms, each with garden views and private patios, designed for ultimate rejuvenation and cultural connection.
+                    Enjoy breathtaking sunsets over the Great Sand Sea, serene pools with panoramic views, and authentic Siwan hospitality that makes every moment unforgettable. Each of our three unique room types offers private bathrooms and stunning vistas of desert landscapes and shimmering lakes.
                   </p>
                   <p>
-                    Experience the perfect blend of traditional Siwan hospitality and modern spa treatments, all while being within walking distance of iconic sites like the Temple of Umm Ubeydah and the Oracle of Alexander.
+                    Experience the perfect balance of luxury and nature, where modern comfort meets the ancient spirit of the Sahara, creating a sanctuary for those seeking tranquility and authentic connection.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-6 mt-8">
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-amber-600">9.0</div>
-                    <div className="text-gray-600">Guest Rating</div>
+                    <div className="text-3xl font-bold text-amber-600">5★</div>
+                    <div className="text-gray-600">Luxury Rating</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-amber-600">12</div>
-                    <div className="text-gray-600">Garden Rooms</div>
+                    <div className="text-3xl font-bold text-amber-600">6</div>
+                    <div className="text-gray-600">Exclusive Rooms</div>
                   </div>
                 </div>
               </div>
@@ -214,15 +215,15 @@ export default function GhalietEcolodgeSpa() {
               <div className="relative">
                 <img 
                   src={poolViewBuilding} 
-                  alt="Ghaliet Ecolodge pool and gardens" 
+                  alt="Solei Desert Retreat pools and desert views" 
                   className="rounded-2xl shadow-2xl w-full h-96 object-cover"
                 />
                 <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-lg">
                   <div className="flex items-center gap-3">
                     <Leaf className="w-8 h-8 text-green-600" />
                     <div>
-                      <div className="font-semibold text-gray-900">Eco-Certified</div>
-                      <div className="text-gray-600 text-sm">Sustainable Tourism</div>
+                      <div className="font-semibold text-gray-900">Eco-Luxury</div>
+                      <div className="text-gray-600 text-sm">Sustainable Design</div>
                     </div>
                   </div>
                 </div>
@@ -231,55 +232,57 @@ export default function GhalietEcolodgeSpa() {
           </div>
         </section>
 
-        {/* Wellness & Amenities */}
+        {/* Signature Facilities & Amenities */}
         <section className="py-20 bg-white">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Wellness & Amenities
+                Signature Facilities & Amenities
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Experience holistic healing with our comprehensive spa treatments and recreational facilities
+                Experience luxury in the desert with our carefully curated facilities designed for ultimate relaxation
               </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 hover:shadow-lg transition-shadow">
-                <Sparkles className="w-12 h-12 text-amber-600 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold mb-3">Spa Treatments</h3>
-                <p className="text-gray-600">Aromatherapy, oxygen therapy, and traditional healing treatments in peaceful settings</p>
-              </div>
-
               <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-blue-50 to-cyan-50 hover:shadow-lg transition-shadow">
                 <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-xl">🏊</span>
                 </div>
-                <h3 className="text-xl font-semibold mb-3">Outdoor Pool</h3>
-                <p className="text-gray-600">Refreshing swimming pool surrounded by palm groves and gardens</p>
+                <h3 className="text-xl font-semibold mb-3">Panoramic Pools</h3>
+                <p className="text-gray-600">Two stunning pools including a panoramic pool with breathtaking sunset views over the desert</p>
+              </div>
+
+              <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-white font-bold text-xl">🔥</span>
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Desert Lounge & Fire Pit</h3>
+                <p className="text-gray-600">Gather under the stars at our desert lounge with traditional fire pit for evening conversations</p>
               </div>
 
               <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-green-50 to-emerald-50 hover:shadow-lg transition-shadow">
-                <Utensils className="w-12 h-12 text-green-600 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold mb-3">Fusion Dining</h3>
-                <p className="text-gray-600">Fresh, fusion-style meals with vegetarian and local options in outdoor settings</p>
+                <TreePine className="w-12 h-12 text-green-600 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold mb-3">Private Terraces</h3>
+                <p className="text-gray-600">Each room features a private terrace with panoramic desert and lake views</p>
               </div>
 
               <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-purple-50 to-violet-50 hover:shadow-lg transition-shadow">
-                <Dumbbell className="w-12 h-12 text-purple-600 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold mb-3">Fitness Center</h3>
-                <p className="text-gray-600">Small fitness facility for maintaining wellness routines</p>
+                <Utensils className="w-12 h-12 text-purple-600 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold mb-3">Authentic Dining</h3>
+                <p className="text-gray-600">Savor traditional Siwan cuisine and international dishes with locally-sourced ingredients</p>
               </div>
 
               <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-pink-50 to-rose-50 hover:shadow-lg transition-shadow">
-                <TreePine className="w-12 h-12 text-pink-600 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold mb-3">Garden Lounges</h3>
-                <p className="text-gray-600">Shared lounges and picnic areas under palms for reading and reflection</p>
+                <Wifi className="w-12 h-12 text-pink-600 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold mb-3">Modern Comfort</h3>
+                <p className="text-gray-600">Free WiFi, air conditioning, and premium amenities throughout the retreat</p>
               </div>
 
               <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-teal-50 to-cyan-50 hover:shadow-lg transition-shadow">
                 <Car className="w-12 h-12 text-teal-600 mx-auto mb-4" />
                 <h3 className="text-xl font-semibold mb-3">Concierge Services</h3>
-                <p className="text-gray-600">Free parking, bicycle rental, and multilingual staff assistance</p>
+                <p className="text-gray-600">Free parking, desert excursion planning, and personalized service</p>
               </div>
             </div>
           </div>
@@ -293,7 +296,7 @@ export default function GhalietEcolodgeSpa() {
                 Experience Gallery
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Discover the tranquil beauty and wellness atmosphere of Ghaliet Ecolodge & Spa
+                Where golden sands whisper stories of peace — discover the beauty of Solei Desert Retreat
               </p>
             </div>
             
@@ -321,10 +324,10 @@ export default function GhalietEcolodgeSpa() {
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Wellness Accommodations
+                Desert View Accommodations
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Choose from our thoughtfully designed rooms, each offering garden views and traditional comfort
+                Three unique room types, each offering stunning panoramic views of the Great Sand Sea and desert lakes
               </p>
             </div>
 
@@ -385,20 +388,20 @@ export default function GhalietEcolodgeSpa() {
             <div className="grid md:grid-cols-2 gap-12">
               <div>
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                  Perfect Location for Wellness & Exploration
+                  Your Desert Sanctuary in Siwa Oasis
                 </h2>
                 <div className="space-y-4 text-gray-700 mb-8">
                   <div className="flex items-start gap-3">
                     <MapPin className="w-5 h-5 text-amber-600 mt-1 flex-shrink-0" />
-                    <span>Just 3 km from Siwa town center, surrounded by date palms and natural springs</span>
+                    <span>Located in the peaceful heart of Siwa Oasis, surrounded by palm groves and desert landscapes</span>
                   </div>
                   <div className="flex items-start gap-3">
                     <Clock className="w-5 h-5 text-amber-600 mt-1 flex-shrink-0" />
-                    <span>Walking distance to Temple of Umm Ubeydah, Hill of the Dead, and Oracle of Alexander</span>
+                    <span>Easy access to Siwa's ancient sites, natural springs, and the Great Sand Sea</span>
                   </div>
                   <div className="flex items-start gap-3">
                     <Heart className="w-5 h-5 text-amber-600 mt-1 flex-shrink-0" />
-                    <span>Peaceful garden setting ideal for relaxation and cultural connection</span>
+                    <span>Secluded location perfect for ultimate relaxation and desert immersion</span>
                   </div>
                 </div>
 
@@ -407,7 +410,7 @@ export default function GhalietEcolodgeSpa() {
                   <div className="space-y-2 text-sm text-gray-600">
                     <div>Check-in: After 2:00 PM</div>
                     <div>Check-out: By 12:00 PM</div>
-                    <div>Payment: EGP cash accepted at property</div>
+                    <div>Payment: Major credit cards and cash accepted</div>
                     <div>Languages: Multilingual staff available</div>
                   </div>
                 </div>
@@ -422,15 +425,15 @@ export default function GhalietEcolodgeSpa() {
                   <div className="space-y-3 text-gray-600">
                     <div className="flex items-center gap-3">
                       <Mail className="w-4 h-4 text-gray-400" />
-                      <span>reservations@ghaliet-ecolodge.com</span>
+                      <span>reservations@soleidesertretreat.com</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Phone className="w-4 h-4 text-gray-400" />
-                      <span>+20 46 460 1299</span>
+                      <span>+20 46 XXX XXXX</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Globe className="w-4 h-4 text-gray-400" />
-                      <span>www.ghaliet-ecolodge.com</span>
+                      <span>www.soleidesertretreat.com</span>
                     </div>
                   </div>
                 </div>
@@ -448,7 +451,7 @@ export default function GhalietEcolodgeSpa() {
                     </div>
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4 text-gray-400" />
-                      <span>24h Reception</span>
+                      <span>24h Service</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Users className="w-4 h-4 text-gray-400" />
@@ -477,9 +480,8 @@ export default function GhalietEcolodgeSpa() {
           setIsRequestModalOpen(false);
           setSelectedRoomForBooking(null);
         }}
-        hotelName={`Ghaliet Ecolodge & Spa${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
+        hotelName={`Solei Desert Retreat${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
       />
     </Layout>
   );
 }
-

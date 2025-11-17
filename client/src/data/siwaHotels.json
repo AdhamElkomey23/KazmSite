@@ -70,5 +70,14 @@
     "category": "eco-luxury",
     "price": "$340/night",
     "amenities": ["Modern Amenities", "Traditional Hospitality", "Oasis Views", "Local Experiences"]
+  },
+  {
+    "name": "Solei Desert Retreat",
+    "img": "/attached_assets/Cover_1763399616165.png",
+    "blurb": "Where the desert meets the sky",
+    "coords": [29.200, 25.520],
+    "category": "glamping",
+    "price": "$90/night",
+    "amenities": ["Eco-Spa", "Natural Healing", "Meditation Gardens"]
   }
 ]

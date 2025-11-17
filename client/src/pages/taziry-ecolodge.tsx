@@ -14,43 +14,13 @@ import placeholderImage from "@assets/desert-room_1752964588962.png";
 
 const roomTypes = [
   {
-    id: "salt-cave-suite-1",
+    id: "salt-cave-suite",
     name: "Salt Cave Room",
     description: "Therapeutic room built entirely from natural salt blocks",
     size: "40 sqm",
     guests: "2 guests",
     features: ["Natural salt walls", "Therapeutic microclimate", "King bed", "Wellness amenities"],
-    coverImage: placeholderImage,
-    price: "From $320/night"
-  },
-  {
-    id: "salt-cave-suite-2",
-    name: "Salt Cave Room",
-    description: "Therapeutic room built entirely from natural salt blocks",
-    size: "40 sqm",
-    guests: "2 guests", 
-    features: ["Natural salt walls", "Therapeutic microclimate", "King bed", "Wellness amenities"],
-    coverImage: placeholderImage,
-    price: "From $320/night"
-  },
-  {
-    id: "salt-cave-suite-3",
-    name: "Salt Cave Room",
-    description: "Therapeutic room built entirely from natural salt blocks",
-    size: "40 sqm",
-    guests: "2 guests",
-    features: ["Natural salt walls", "Therapeutic microclimate", "King bed", "Wellness amenities"],
-    coverImage: placeholderImage,
-    price: "From $320/night"
-  },
-  {
-    id: "salt-cave-suite-4",
-    name: "Salt Cave Room",
-    description: "Therapeutic room built entirely from natural salt blocks",
-    size: "40 sqm",
-    guests: "2 guests",
-    features: ["Natural salt walls", "Therapeutic microclimate", "King bed", "Wellness amenities"],
-    coverImage: placeholderImage,
+    coverImage: "/attached_assets/salt-cave-therapy_1763412632598.jpg",
     price: "From $320/night"
   }
 ];
@@ -219,7 +189,7 @@ export default function TaziryEcolodge() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="max-w-2xl mx-auto">
             {roomTypes.map((room) => (
               <Card key={room.id} className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
                 <div className="relative h-64">

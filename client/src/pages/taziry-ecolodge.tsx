@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -13,64 +14,44 @@ import placeholderImage from "@assets/desert-room_1752964588962.png";
 
 const roomTypes = [
   {
-    id: "desert-suite",
-    name: "Desert Suite",
-    description: "Spacious suite with panoramic desert views and private terrace",
-    size: "45 sqm",
-    guests: "2 guests",
-    features: ["Private terrace", "Desert view", "King bed", "Sitting area"],
-    coverImage: placeholderImage,
-    price: "From $280/night"
-  },
-  {
-    id: "garden-room",
-    name: "Garden Room",
-    description: "Cozy room overlooking the ecolodge's organic gardens",
-    size: "35 sqm",
-    guests: "2 guests", 
-    features: ["Garden view", "Queen bed", "Eco-friendly amenities", "Reading nook"],
-    coverImage: placeholderImage,
-    price: "From $220/night"
-  },
-  {
-    id: "stargazing-dome",
-    name: "Stargazing Dome",
-    description: "Unique dome structure with transparent ceiling for stargazing",
+    id: "salt-cave-suite-1",
+    name: "Salt Cave Room",
+    description: "Therapeutic room built entirely from natural salt blocks",
     size: "40 sqm",
     guests: "2 guests",
-    features: ["Glass ceiling", "Star views", "Circular design", "Romantic setting"],
-    coverImage: placeholderImage,
-    price: "From $350/night"
-  },
-  {
-    id: "family-villa",
-    name: "Family Villa",
-    description: "Spacious villa perfect for families with connecting rooms",
-    size: "65 sqm",
-    guests: "4-6 guests",
-    features: ["Two bedrooms", "Family-friendly", "Private courtyard", "Kitchenette"],
-    coverImage: placeholderImage,
-    price: "From $420/night"
-  },
-  {
-    id: "wellness-suite",
-    name: "Wellness Suite",
-    description: "Tranquil suite with meditation space and spa amenities",
-    size: "50 sqm",
-    guests: "2 guests",
-    features: ["Meditation corner", "Spa amenities", "Wellness focus", "Quiet location"],
+    features: ["Natural salt walls", "Therapeutic microclimate", "King bed", "Wellness amenities"],
     coverImage: placeholderImage,
     price: "From $320/night"
   },
   {
-    id: "eco-cabin",
-    name: "Eco Cabin",
-    description: "Sustainable cabin built with local materials and solar power",
-    size: "30 sqm",
-    guests: "2 guests",
-    features: ["Solar powered", "Local materials", "Compact design", "Eco-certified"],
+    id: "salt-cave-suite-2",
+    name: "Salt Cave Room",
+    description: "Therapeutic room built entirely from natural salt blocks",
+    size: "40 sqm",
+    guests: "2 guests", 
+    features: ["Natural salt walls", "Therapeutic microclimate", "King bed", "Wellness amenities"],
     coverImage: placeholderImage,
-    price: "From $180/night"
+    price: "From $320/night"
+  },
+  {
+    id: "salt-cave-suite-3",
+    name: "Salt Cave Room",
+    description: "Therapeutic room built entirely from natural salt blocks",
+    size: "40 sqm",
+    guests: "2 guests",
+    features: ["Natural salt walls", "Therapeutic microclimate", "King bed", "Wellness amenities"],
+    coverImage: placeholderImage,
+    price: "From $320/night"
+  },
+  {
+    id: "salt-cave-suite-4",
+    name: "Salt Cave Room",
+    description: "Therapeutic room built entirely from natural salt blocks",
+    size: "40 sqm",
+    guests: "2 guests",
+    features: ["Natural salt walls", "Therapeutic microclimate", "King bed", "Wellness amenities"],
+    coverImage: placeholderImage,
+    price: "From $320/night"
   }
 ];
 
@@ -78,22 +59,22 @@ const amenities = [
   { icon: <Wifi className="h-5 w-5" />, name: "Free WiFi" },
   { icon: <Car className="h-5 w-5" />, name: "Airport Transfer" },
   { icon: <Users className="h-5 w-5" />, name: "Group Activities" },
-  { icon: <Coffee className="h-5 w-5" />, name: "Organic Restaurant" },
+  { icon: <Coffee className="h-5 w-5" />, name: "Wellness Café" },
   { icon: <Waves className="h-5 w-5" />, name: "Salt Lake Access" },
   { icon: <MapPin className="h-5 w-5" />, name: "Desert Tours" }
 ];
 
 const visualJourneyImages = [
   {
-    id: "sustainability-1",
+    id: "salt-cave-1",
     src: placeholderImage,
-    alt: "Solar panels and sustainable architecture",
+    alt: "Natural salt cave interior",
     mood: "day" as const,
-    location: "Taziry Ecolodge",
-    caption: "Sustainable architecture powered by solar energy",
+    location: "Solei Salt Caves",
+    caption: "Therapeutic salt walls creating a healing microclimate",
     size: "large" as const,
     experience: {
-      title: "Eco Tour",
+      title: "Salt Cave Tour",
       price: "$45",
       action: "Book Now"
     }
@@ -101,42 +82,42 @@ const visualJourneyImages = [
   {
     id: "wellness-1",
     src: placeholderImage,
-    alt: "Meditation space with desert views",
+    alt: "Meditation space in salt cave",
     mood: "dawn" as const,
-    location: "Meditation Garden",
-    caption: "Start your day with mindful meditation",
+    location: "Salt Meditation Room",
+    caption: "Breathe deeply in the salt-infused air",
     size: "medium" as const,
     experience: {
-      title: "Sunrise Meditation",
-      price: "$25",
+      title: "Salt Therapy Session",
+      price: "$65",
       action: "Book Now"
     }
   },
   {
-    id: "community-1",
+    id: "relaxation-1",
     src: placeholderImage,
-    alt: "Local artisan workshop",
+    alt: "Salt cave relaxation area",
     mood: "firelight" as const,
-    location: "Village Workshop",
-    caption: "Learn traditional crafts from local artisans",
+    location: "Wellness Suite",
+    caption: "Experience natural healing in every breath",
     size: "medium" as const,
     experience: {
-      title: "Artisan Workshop",
-      price: "$35",
+      title: "Halotherapy Treatment",
+      price: "$75",
       action: "Book Now"
     }
   },
   {
-    id: "stargazing-1",
+    id: "desert-view-1",
     src: placeholderImage,
-    alt: "Stargazing session at night",
+    alt: "Desert view from salt caves",
     mood: "stars" as const,
-    location: "Desert Camp",
-    caption: "Experience the clearest night sky in Egypt",
+    location: "Desert Terrace",
+    caption: "Where salt meets sand under the stars",
     size: "large" as const,
     experience: {
-      title: "Stargazing Experience",
-      price: "$65",
+      title: "Desert Stargazing",
+      price: "$55",
       action: "Book Now"
     }
   }
@@ -160,7 +141,7 @@ export default function TaziryEcolodge() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10" />
         <img
           src={placeholderImage}
-          alt="Taziry Ecolodge in Siwa Desert"
+          alt="Solei Salt Caves in Siwa Oasis"
           className="absolute inset-0 w-full h-full object-cover"
         />
         
@@ -171,10 +152,10 @@ export default function TaziryEcolodge() {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-5xl md:text-7xl font-light mb-6 tracking-wide">
-              Taziry Ecolodge
+              Solei Salt Caves
             </h1>
             <p className="text-xl md:text-2xl mb-8 font-light opacity-90">
-              A serene sustainable retreat tucked at the foot of the iconic Red and White Mountains
+              A unique wellness escape crafted entirely from natural Siwan salt
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
@@ -203,13 +184,13 @@ export default function TaziryEcolodge() {
       <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-light mb-8 text-gray-900">
-            Sustainable Luxury in Siwa
+            Healing Through Natural Salt
           </h2>
           <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-12">
-            Taziry Ecolodge offers an authentic desert experience while maintaining the highest 
-            standards of environmental responsibility. Our eco-conscious retreat seamlessly blends 
-            luxury with sustainability, providing guests with an unforgettable journey into the 
-            heart of Siwa's pristine wilderness.
+            Step into a world sculpted from salt and serenity — where healing energy meets desert 
+            tranquility. The Solei Salt Caves offer an immersive retreat for body and soul, surrounded 
+            by the timeless beauty of Siwa's landscape. Each room is built entirely from natural salt 
+            blocks, offering a therapeutic microclimate that promotes relaxation and well-being.
           </p>
           
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
@@ -230,15 +211,15 @@ export default function TaziryEcolodge() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-light mb-6 text-gray-900">
-              Sustainable Accommodations
+              Natural Salt Cave Suites
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Choose from our thoughtfully designed rooms and suites, each built with local materials 
-              and powered by renewable energy while offering modern comfort.
+              Experience the therapeutic benefits of natural salt in our unique cave rooms, each 
+              crafted from authentic Siwan salt blocks to create a healing microclimate.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {roomTypes.map((room) => (
               <Card key={room.id} className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
                 <div className="relative h-64">
@@ -292,14 +273,14 @@ export default function TaziryEcolodge() {
             Visual Journey
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Experience the diverse moods and moments that make Taziry Ecolodge special
+            Experience the unique atmosphere and healing energy of Solei Salt Caves
           </p>
         </div>
         <VisualJourneyGallery 
           images={visualJourneyImages}
           onBookExperience={(title) => console.log('Booking:', title)}
-          hotelName="Taziry Ecolodge"
-          hotelDescription="Sustainable luxury beneath the Red and White Mountains, stargazing domes under pristine skies, eco-conscious comfort in the desert—explore Taziry Ecolodge through images that capture its soul. Tap any photo to learn more or add to your stay."
+          hotelName="Solei Salt Caves"
+          hotelDescription="Natural salt therapy meets desert serenity — discover healing in every breath at Solei Salt Caves. Tap any photo to learn more or add to your stay."
         />
       </section>
 
@@ -309,27 +290,27 @@ export default function TaziryEcolodge() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-4xl md:text-5xl font-light mb-6">
-                Where Desert Meets Sustainability
+                Where Salt Meets Serenity
               </h2>
               <p className="text-lg text-gray-300 mb-8 leading-relaxed">
-                Nestled at the base of Siwa's famous Red and White Mountains, Taziry Ecolodge 
-                offers unparalleled access to ancient temples, crystal-clear springs, and the 
-                vast expanse of the Great Sand Sea, all while maintaining our commitment to 
-                environmental stewardship.
+                Located in the heart of Siwa Oasis, Solei Salt Caves offers a one-of-a-kind wellness 
+                experience. Our natural salt cave suites provide therapeutic benefits while maintaining 
+                access to Siwa's ancient temples, crystal-clear springs, and the vast expanse of the 
+                Great Sand Sea.
               </p>
               
               <div className="space-y-4">
                 <div className="flex items-center">
                   <MapPin className="h-5 w-5 mr-3 text-gray-400" />
-                  <span>15 minutes from Siwa town center</span>
+                  <span>Siwa Oasis, Egypt</span>
                 </div>
                 <div className="flex items-center">
                   <MapPin className="h-5 w-5 mr-3 text-gray-400" />
-                  <span>Walking distance to Oracle Temple</span>
+                  <span>5-Star Wellness Retreat</span>
                 </div>
                 <div className="flex items-center">
                   <MapPin className="h-5 w-5 mr-3 text-gray-400" />
-                  <span>Direct access to salt lakes</span>
+                  <span>Natural salt therapy available</span>
                 </div>
               </div>
             </div>
@@ -337,7 +318,7 @@ export default function TaziryEcolodge() {
             <div className="relative h-96">
               <img
                 src={placeholderImage}
-                alt="Taziry Ecolodge location with Red and White Mountains"
+                alt="Solei Salt Caves location in Siwa Oasis"
                 className="w-full h-full object-cover rounded-lg"
               />
             </div>
@@ -346,19 +327,19 @@ export default function TaziryEcolodge() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 px-4 bg-gradient-to-r from-green-600 to-green-700 text-white">
+      <section className="py-20 px-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-light mb-6">
-            Experience Sustainable Luxury
+            Experience Natural Salt Therapy
           </h2>
           <p className="text-xl mb-8 opacity-90">
-            Book your eco-conscious desert retreat and discover Siwa's wonders while supporting 
-            local communities and environmental conservation.
+            Book your unique wellness retreat and discover the healing power of natural salt in 
+            the serene beauty of Siwa Oasis.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg" 
-              className="bg-white text-green-700 hover:bg-gray-100 px-8 py-3"
+              className="bg-white text-blue-700 hover:bg-gray-100 px-8 py-3"
               onClick={() => setIsRequestModalOpen(true)}
               data-testid="button-submit-request"
             >
@@ -367,11 +348,11 @@ export default function TaziryEcolodge() {
             <Button 
               size="lg" 
               variant="outline" 
-              className="border-white text-white bg-white/10 hover:bg-white hover:text-green-700 px-8 py-3"
-              onClick={() => window.open('https://taziry.com/', '_blank')}
-              data-testid="button-visit-website"
+              className="border-white text-white bg-white/10 hover:bg-white hover:text-blue-700 px-8 py-3"
+              onClick={() => window.location.href = '/siwa-sanctuary-simple'}
+              data-testid="button-explore-siwa"
             >
-              Visit Website
+              Explore Siwa Oasis
             </Button>
           </div>
         </div>
@@ -383,7 +364,7 @@ export default function TaziryEcolodge() {
           setIsRequestModalOpen(false);
           setSelectedRoom(null);
         }}
-        hotelName={`Taziry Ecolodge${selectedRoom ? ` - ${roomTypes.find(room => room.id === selectedRoom)?.name}` : ''}`}
+        hotelName={`Solei Salt Caves${selectedRoom ? ` - ${roomTypes.find(room => room.id === selectedRoom)?.name}` : ''}`}
       />
     </Layout>
   );

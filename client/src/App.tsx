@@ -83,6 +83,7 @@ function Router() {
         <Route path="/hotel/talist-siwa" component={TalistSiwa} />
         <Route path="/hotel/azad-siwa-hotel" component={AzadSiwaHotel} />
         <Route path="/hotel/solei-desert-retreat" component={GhalietEcolodgeSpa} />
+        <Route path="/hotel/solei-salt-caves" component={TaziryEcolodge} />
         <Route path="/hotel/the-g-hotel-seashell" component={TheGHotelSeashell} />
         <Route path="/hotel/vida-marina-resort-marassi" component={VidaMarinaResortMarassi} />
         <Route path="/hotel/al-alamein-hotel" component={AlAlameinHotel} />

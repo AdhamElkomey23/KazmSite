@@ -9,9 +9,6 @@ import { motion } from "framer-motion";
 import Layout from "@/components/layout/layout";
 import { RequestModal } from "@/components/request-modal";
 
-// Placeholder images - to be replaced with actual room images
-import placeholderImage from "@assets/desert-room_1752964588962.png";
-
 const roomTypes = [
   {
     id: "salt-cave-suite",
@@ -37,7 +34,7 @@ const amenities = [
 const visualJourneyImages = [
   {
     id: "salt-cave-1",
-    src: placeholderImage,
+    src: "/attached_assets/salt-cave-therapy_1763412632598.jpg",
     alt: "Natural salt cave interior",
     mood: "day" as const,
     location: "Solei Salt Caves",
@@ -51,7 +48,7 @@ const visualJourneyImages = [
   },
   {
     id: "wellness-1",
-    src: placeholderImage,
+    src: "/attached_assets/salt-cave-therapy_1763412632598.jpg",
     alt: "Meditation space in salt cave",
     mood: "dawn" as const,
     location: "Salt Meditation Room",
@@ -65,7 +62,7 @@ const visualJourneyImages = [
   },
   {
     id: "relaxation-1",
-    src: placeholderImage,
+    src: "/attached_assets/salt-cave-therapy_1763412632598.jpg",
     alt: "Salt cave relaxation area",
     mood: "firelight" as const,
     location: "Wellness Suite",
@@ -79,7 +76,7 @@ const visualJourneyImages = [
   },
   {
     id: "desert-view-1",
-    src: placeholderImage,
+    src: "/attached_assets/salt-cave-therapy_1763412632598.jpg",
     alt: "Desert view from salt caves",
     mood: "stars" as const,
     location: "Desert Terrace",
@@ -110,7 +107,7 @@ export default function TaziryEcolodge() {
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10" />
         <img
-          src={placeholderImage}
+          src="/attached_assets/salt-cave-therapy_1763412632598.jpg"
           alt="Solei Salt Caves in Siwa Oasis"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -287,7 +284,7 @@ export default function TaziryEcolodge() {
             
             <div className="relative h-96">
               <img
-                src={placeholderImage}
+                src="/attached_assets/salt-cave-therapy_1763412632598.jpg"
                 alt="Solei Salt Caves location in Siwa Oasis"
                 className="w-full h-full object-cover rounded-lg"
               />

@@ -398,7 +398,8 @@ function SiwaSanctuarySimple() {
               >
                 {filteredHotels.map((hotel) => {
                   const IconComponent = getHotelCategoryIcon(hotel.category);
-                  const hotelSlug = hotelNameToSlug(hotel.name);
+                  // Use the correct slug for Solei Desert Retreat
+                  const hotelSlug = hotel.name === "Solei Desert Retreat" ? "solei-desert-retreat" : hotelNameToSlug(hotel.name);
                   return (
                     <Link 
                       key={hotel.name} 

@@ -17,7 +17,7 @@ const roomTypes = [
     size: "40 sqm",
     guests: "2 guests",
     features: ["Natural salt walls", "Therapeutic microclimate", "King bed", "Wellness amenities"],
-    coverImage: "/attached_assets/salt-cave-therapy_1763412632598.jpg",
+    coverImage: "/attached_assets/37F6BA06-4DA0-4B60-8C0F-54A373A4B8B3_1763403667914.png",
     price: "From $320/night"
   }
 ];
@@ -34,9 +34,9 @@ const amenities = [
 const visualJourneyImages = [
   {
     id: "salt-cave-1",
-    src: "/attached_assets/salt-cave-therapy_1763412632598.jpg",
-    alt: "Natural salt cave interior",
-    mood: "day" as const,
+    src: "/attached_assets/8F172554-4074-4ADB-901C-176A1326DDF2_1763403667912.png",
+    alt: "Natural salt cave interior with meditation area",
+    mood: "firelight" as const,
     location: "Solei Salt Caves",
     caption: "Therapeutic salt walls creating a healing microclimate",
     size: "large" as const,
@@ -48,25 +48,25 @@ const visualJourneyImages = [
   },
   {
     id: "wellness-1",
-    src: "/attached_assets/salt-cave-therapy_1763412632598.jpg",
-    alt: "Meditation space in salt cave",
-    mood: "dawn" as const,
-    location: "Salt Meditation Room",
-    caption: "Breathe deeply in the salt-infused air",
+    src: "/attached_assets/54035FC4-9963-43C3-9512-8E46B3D6CE94_1763403667915.png",
+    alt: "Traditional desert courtyard with fire pit",
+    mood: "firelight" as const,
+    location: "Desert Lounge",
+    caption: "Evening gatherings under the desert sky",
     size: "medium" as const,
     experience: {
-      title: "Salt Therapy Session",
+      title: "Desert Evening Experience",
       price: "$65",
       action: "Book Now"
     }
   },
   {
     id: "relaxation-1",
-    src: "/attached_assets/salt-cave-therapy_1763412632598.jpg",
-    alt: "Salt cave relaxation area",
+    src: "/attached_assets/280A4295-8CC1-40C7-B4C6-0045C59090A8_1763403667914.png",
+    alt: "Entrance to salt cave suite with traditional lantern",
     mood: "firelight" as const,
-    location: "Wellness Suite",
-    caption: "Experience natural healing in every breath",
+    location: "Suite Entrance",
+    caption: "Step into your healing sanctuary",
     size: "medium" as const,
     experience: {
       title: "Halotherapy Treatment",
@@ -76,14 +76,14 @@ const visualJourneyImages = [
   },
   {
     id: "desert-view-1",
-    src: "/attached_assets/salt-cave-therapy_1763412632598.jpg",
-    alt: "Desert view from salt caves",
-    mood: "stars" as const,
-    location: "Desert Terrace",
-    caption: "Where salt meets sand under the stars",
+    src: "/attached_assets/3B2908B6-6AEA-4D3B-94FE-BB97716DBB15_1763403667912.png",
+    alt: "Traditional dining with authentic Siwan cuisine",
+    mood: "day" as const,
+    location: "Desert Dining",
+    caption: "Savor traditional flavors in natural surroundings",
     size: "large" as const,
     experience: {
-      title: "Desert Stargazing",
+      title: "Traditional Dining Experience",
       price: "$55",
       action: "Book Now"
     }
@@ -107,7 +107,7 @@ export default function TaziryEcolodge() {
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10" />
         <img
-          src="/attached_assets/salt-cave-therapy_1763412632598.jpg"
+          src="/attached_assets/2F983684-E115-4825-99BE-16F57FE8B2D2_1763403667911.png"
           alt="Solei Salt Caves in Siwa Oasis"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -284,7 +284,7 @@ export default function TaziryEcolodge() {
             
             <div className="relative h-96">
               <img
-                src="/attached_assets/salt-cave-therapy_1763412632598.jpg"
+                src="/attached_assets/27E12E89-17BD-4466-8AD4-735527EE5B35_1763403667913.png"
                 alt="Solei Salt Caves location in Siwa Oasis"
                 className="w-full h-full object-cover rounded-lg"
               />

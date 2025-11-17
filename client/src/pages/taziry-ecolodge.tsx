@@ -17,7 +17,7 @@ const roomTypes = [
     size: "40 sqm",
     guests: "2 guests",
     features: ["Natural salt walls", "Therapeutic microclimate", "King bed", "Wellness amenities"],
-    coverImage: "/attached_assets/37F6BA06-4DA0-4B60-8C0F-54A373A4B8B3_1763403667914.png",
+    coverImage: "/attached_assets/salt-cave-room_1763414086932.jpg",
     price: "From $320/night"
   }
 ];

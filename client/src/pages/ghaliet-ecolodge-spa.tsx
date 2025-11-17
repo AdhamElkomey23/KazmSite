@@ -7,6 +7,9 @@ import { useToast } from "@/hooks/use-toast";
 import { RequestModal } from '@/components/request-modal';
 
 // Import room images
+import coverImage from "@assets/Cover_1763399616165.png";
+import poolViewImage from "@assets/Pool View _1763399632056.png";
+import gardenViewImage from "@assets/Garden View _1763399700870.png";
 import deluxeDoubleRoom from "@assets/deluxe-double-room_1753549987539.jpg";
 import standardTwinRoom from "@assets/standard-twin-room_1753549987553.jpg";
 import tripleRoom from "@assets/triple-room_1753549987554.jpg";
@@ -40,7 +43,7 @@ const rooms: Room[] = [
       "Eco-friendly amenities",
       "Desert tranquility"
     ],
-    image: standardTwinRoom,
+    image: gardenViewImage,
     priceRange: "$200-250",
     maxGuests: 2
   },
@@ -59,7 +62,7 @@ const rooms: Room[] = [
       "Modern amenities",
       "Desert oasis atmosphere"
     ],
-    image: poolViewBuilding,
+    image: poolViewImage,
     priceRange: "$280-330",
     maxGuests: 2
   },
@@ -78,7 +81,7 @@ const rooms: Room[] = [
       "Handcrafted furnishings",
       "Ultimate desert immersion"
     ],
-    image: deluxeDoubleRoom,
+    image: poolViewImage,
     priceRange: "$350-400",
     maxGuests: 2
   }
@@ -135,7 +138,7 @@ export default function SoleiDesertRetreat() {
         <section className="relative h-screen flex items-center justify-center overflow-hidden">
           <div 
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url(${lodgeExteriors})` }}
+            style={{ backgroundImage: `url(${coverImage})` }}
           >
             <div className="absolute inset-0 bg-black/30"></div>
           </div>

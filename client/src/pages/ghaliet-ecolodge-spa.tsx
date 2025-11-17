@@ -10,11 +10,10 @@ import { RequestModal } from '@/components/request-modal';
 import coverImage from "@assets/Cover_1763399616165.png";
 import poolViewImage from "@assets/Pool View _1763399632056.png";
 import gardenViewImage from "@assets/Garden View _1763399700870.png";
-import deluxeDoubleRoom from "@assets/deluxe-double-room_1753549987539.jpg";
-import standardTwinRoom from "@assets/standard-twin-room_1753549987553.jpg";
-import tripleRoom from "@assets/triple-room_1753549987554.jpg";
-import lodgeExteriors from "@assets/lodge-exteriors_1753549987552.jpg";
-import poolViewBuilding from "@assets/pool-view-building_1753549987553.jpg";
+import desertViewImage from "@assets/8E1F50A1-E1C2-445E-9CD1-6F9053BBA101_1763400051577.png";
+import poolFirePitImage from "@assets/33428E2F-7C8D-47D4-97EB-88623646A697_1763400051580.png";
+import archViewImage from "@assets/C96391FE-A736-4126-A58B-7B65BF05FE83_1763400051581.png";
+import exteriorImage from "@assets/33428E2F-7C8D-47D4-97EB-88623646A697_1763400051580.png";
 
 interface Room {
   id: string;
@@ -44,7 +43,7 @@ const rooms: Room[] = [
       "Desert tranquility"
     ],
     image: gardenViewImage,
-    priceRange: "$200-250",
+    priceRange: "$50+",
     maxGuests: 2
   },
   {
@@ -63,7 +62,7 @@ const rooms: Room[] = [
       "Desert oasis atmosphere"
     ],
     image: poolViewImage,
-    priceRange: "$280-330",
+    priceRange: "$70+",
     maxGuests: 2
   },
   {
@@ -81,42 +80,42 @@ const rooms: Room[] = [
       "Handcrafted furnishings",
       "Ultimate desert immersion"
     ],
-    image: poolViewImage,
-    priceRange: "$350-400",
+    image: desertViewImage,
+    priceRange: "$60+",
     maxGuests: 2
   }
 ];
 
 const galleryImages = [
   {
-    id: "pool-view",
-    title: "Panoramic Pools",
-    description: "Twin pools with stunning sunset views over the desert",
-    image: poolViewBuilding
+    id: "pool-firepit",
+    title: "Panoramic Pool & Fire Pit",
+    description: "Twin pools with traditional fire pit and sunset desert views",
+    image: poolFirePitImage
   },
   {
-    id: "lodge-exterior",
-    title: "Desert Architecture", 
-    description: "Traditional design meeting modern luxury",
-    image: lodgeExteriors
+    id: "arch-view",
+    title: "Desert Terrace", 
+    description: "Traditional architecture with breathtaking desert vistas",
+    image: archViewImage
   },
   {
-    id: "desert-view-room",
-    title: "Great Sand Sea Views",
-    description: "Panoramic desert and lake vistas from every room",
-    image: deluxeDoubleRoom
+    id: "pool-sunset",
+    title: "Sunset Poolside",
+    description: "Evening ambiance with traditional Siwan seating",
+    image: poolFirePitImage
   },
   {
-    id: "garden-room",
+    id: "desert-exterior",
+    title: "Desert Sanctuary",
+    description: "Peaceful retreat in the heart of Siwa",
+    image: exteriorImage
+  },
+  {
+    id: "garden-view",
     title: "Garden Serenity",
-    description: "Peaceful palm grove settings",
-    image: standardTwinRoom
-  },
-  {
-    id: "pool-room", 
-    title: "Pool View Luxury",
-    description: "Elegant rooms overlooking our pools",
-    image: tripleRoom
+    description: "Lush palm groves surrounding the retreat",
+    image: gardenViewImage
   }
 ];
 
@@ -217,7 +216,7 @@ export default function SoleiDesertRetreat() {
 
               <div className="relative">
                 <img 
-                  src={poolViewBuilding} 
+                  src={poolFirePitImage} 
                   alt="Solei Desert Retreat pools and desert views" 
                   className="rounded-2xl shadow-2xl w-full h-96 object-cover"
                 />

@@ -14,7 +14,7 @@ import desertViewImage from "@assets/2A1FE634-A478-4ADC-ACAC-A9FFA5675062_176349
 import poolFirePitImage from "@assets/Panoramic Pool & Fire Pit_1763498746341.png";
 import archViewImage from "@assets/Desert Terrace_1763498937716.png";
 import sunsetPoolsideImage from "@assets/Sunset Poolside_1763498887334.png";
-import exteriorImage from "@assets/33428E2F-7C8D-47D4-97EB-88623646A697_1763400051580.png";
+import exteriorImage from "@assets/IMG_7526_1763500164670.jpg";
 
 interface Room {
   id: string;

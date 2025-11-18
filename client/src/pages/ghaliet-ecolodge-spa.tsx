@@ -12,7 +12,8 @@ import poolViewImage from "@assets/Pool View _1763399632056.png";
 import gardenViewImage from "@assets/Garden View _1763399700870.png";
 import desertViewImage from "@assets/8E1F50A1-E1C2-445E-9CD1-6F9053BBA101_1763400051577.png";
 import poolFirePitImage from "@assets/Panoramic Pool & Fire Pit_1763498746341.png";
-import archViewImage from "@assets/C96391FE-A736-4126-A58B-7B65BF05FE83_1763400051581.png";
+import archViewImage from "@assets/Desert Terrace_1763498937716.png";
+import sunsetPoolsideImage from "@assets/Sunset Poolside_1763498887334.png";
 import exteriorImage from "@assets/33428E2F-7C8D-47D4-97EB-88623646A697_1763400051580.png";
 
 interface Room {
@@ -103,7 +104,7 @@ const galleryImages = [
     id: "pool-sunset",
     title: "Sunset Poolside",
     description: "Evening ambiance with traditional Siwan seating",
-    image: poolFirePitImage
+    image: sunsetPoolsideImage
   },
   {
     id: "desert-exterior",

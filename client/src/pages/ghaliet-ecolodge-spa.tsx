@@ -10,7 +10,7 @@ import { RequestModal } from '@/components/request-modal';
 import coverImage from "@assets/Cover_1763399616165.png";
 import poolViewImage from "@assets/Pool View _1763399632056.png";
 import gardenViewImage from "@assets/Garden View _1763399700870.png";
-import desertViewImage from "@assets/8E1F50A1-E1C2-445E-9CD1-6F9053BBA101_1763400051577.png";
+import desertViewImage from "@assets/2A1FE634-A478-4ADC-ACAC-A9FFA5675062_1763499569893.png";
 import poolFirePitImage from "@assets/Panoramic Pool & Fire Pit_1763498746341.png";
 import archViewImage from "@assets/Desert Terrace_1763498937716.png";
 import sunsetPoolsideImage from "@assets/Sunset Poolside_1763498887334.png";

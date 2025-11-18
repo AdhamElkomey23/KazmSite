@@ -51,9 +51,9 @@ const rooms: Room[] = [
     id: "pool-view",
     name: "Pool View Room", 
     type: "Deluxe",
-    description: "Elegant room with direct views of our panoramic pools, offering the perfect blend of luxury and relaxation with stunning sunset vistas.",
+    description: "Elegant room with direct views of our panoramic pool, offering the perfect blend of luxury and relaxation with stunning sunset vistas.",
     features: [
-      "Panoramic pool views",
+      "Panoramic pool view",
       "Private terrace access",
       "Sunset viewing spot",
       "King-size bed with premium linens",
@@ -91,7 +91,7 @@ const galleryImages = [
   {
     id: "pool-firepit",
     title: "Panoramic Pool & Fire Pit",
-    description: "Twin pools with traditional fire pit and sunset desert views",
+    description: "Panoramic pool with traditional fire pit and sunset desert views",
     image: poolFirePitImage
   },
   {
@@ -196,7 +196,7 @@ export default function SoleiDesertRetreat() {
                     Where golden sands whisper stories of peace — Solei Desert Retreat invites you to reconnect with nature. Nestled in the heart of Siwa Oasis, our exclusive 6-room retreat offers an intimate escape into the desert's timeless beauty.
                   </p>
                   <p>
-                    Enjoy breathtaking sunsets over the Great Sand Sea, serene pools with panoramic views, and authentic Siwan hospitality that makes every moment unforgettable. Each of our three unique room types offers private bathrooms and stunning vistas of desert landscapes and shimmering lakes.
+                    Enjoy breathtaking sunsets over the Great Sand Sea, a serene pool with panoramic views, and authentic Siwan hospitality that makes every moment unforgettable. Each of our three unique room types offers private bathrooms and stunning vistas of desert landscapes and shimmering lakes.
                   </p>
                   <p>
                     Experience the perfect balance of luxury and nature, where modern comfort meets the ancient spirit of the Sahara, creating a sanctuary for those seeking tranquility and authentic connection.
@@ -218,7 +218,7 @@ export default function SoleiDesertRetreat() {
               <div className="relative">
                 <img 
                   src={poolFirePitImage} 
-                  alt="Solei Desert Retreat pools and desert views" 
+                  alt="Solei Desert Retreat pool and desert views" 
                   className="rounded-2xl shadow-2xl w-full h-96 object-cover"
                 />
                 <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-lg">
@@ -252,8 +252,8 @@ export default function SoleiDesertRetreat() {
                 <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-xl">🏊</span>
                 </div>
-                <h3 className="text-xl font-semibold mb-3">Panoramic Pools</h3>
-                <p className="text-gray-600">Two stunning pools including a panoramic pool with breathtaking sunset views over the desert</p>
+                <h3 className="text-xl font-semibold mb-3">Panoramic Pool</h3>
+                <p className="text-gray-600">A stunning panoramic pool with breathtaking sunset views over the desert</p>
               </div>
 
               <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 hover:shadow-lg transition-shadow">

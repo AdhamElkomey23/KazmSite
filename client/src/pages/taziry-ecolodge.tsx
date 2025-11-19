@@ -17,8 +17,8 @@ const roomTypes = [
     size: "40 sqm",
     guests: "2 guests",
     features: ["Natural salt walls", "Therapeutic microclimate", "King bed", "Wellness amenities"],
-    coverImage: "/attached_assets/salt-cave-room_1763414086932.jpg",
-    price: "From $320/night"
+    coverImage: "/attached_assets/DB34579C-74A1-4EEB-9DB7-room_1763584836969.png",
+    price: "From $50/night"
   }
 ];
 
@@ -229,6 +229,12 @@ export default function TaziryEcolodge() {
                 </CardContent>
               </Card>
             ))}
+            
+            <div className="mt-6 text-center">
+              <p className="text-sm text-gray-600 italic">
+                Rooms can be upgraded with bespoke services and tailored arrangements to elevate your stay, offered at an additional cost.
+              </p>
+            </div>
           </div>
         </div>
       </section>

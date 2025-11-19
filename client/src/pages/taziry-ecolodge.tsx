@@ -149,7 +149,7 @@ export default function TaziryEcolodge() {
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10" />
         <img
-          src="/attached_assets/2F983684-E115-4825-99BE-16F57FE8B2D2_1763403667911.png"
+          src="/attached_assets/37F6BA06-4DA0-4B60-8C0F-cover_1763501746973.png"
           alt="Solei Salt Caves in Siwa Oasis"
           className="absolute inset-0 w-full h-full object-cover"
         />

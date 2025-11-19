@@ -11,7 +11,7 @@ import { RequestModal } from "@/components/request-modal";
 // Authentic room images
 import standardRoomImage from "@assets/Standard Room_1753494119676.png";
 import deluxeRoomImage from "@assets/Deluxe Room._1753494119676.png";
-import deluxeKingRoomImage from "@assets/Deluxe King Room_1753494119676.png";
+
 import superiorRoomImage from "@assets/Superior Room_1753494119678.png";
 import suiteImage from "@assets/Suite_1753494119677.png";
 import deluxeFamilySuiteImage from "@assets/Deluxe Family Suite_1753494119664.png";
@@ -37,7 +37,7 @@ const roomTypes = [
       "Daily turndown service"
     ],
     coverImage: standardRoomImage,
-    price: "From $85/night",
+    price: "From $50/night",
     personalizedService: "Your dedicated host ensures every detail reflects your preferences"
   },
   {
@@ -54,25 +54,8 @@ const roomTypes = [
       "Personal consultation service"
     ],
     coverImage: deluxeRoomImage,
-    price: "From $120/night",
+    price: "From $70/night",
     personalizedService: "Room arranged to your exact specifications before arrival"
-  },
-  {
-    id: "deluxe-king-room",
-    name: "Deluxe King Room", 
-    description: "A spacious retreat featuring a handcrafted king bed, natural textures, and warm Siwan details",
-    guests: "2 guests",
-    features: [
-      "Handcrafted king bed",
-      "Spacious layout",
-      "Traditional dining area",
-      "Natural stone elements",
-      "Private consultation space",
-      "Bespoke room experience"
-    ],
-    coverImage: deluxeKingRoomImage,
-    price: "From $150/night",
-    personalizedService: "Private concierge creates a tailored daily itinerary just for you"
   },
   {
     id: "superior-room",
@@ -88,7 +71,7 @@ const roomTypes = [
       "Private sunrise consultation"
     ],
     coverImage: superiorRoomImage,
-    price: "From $180/night",
+    price: "From $60/night",
     personalizedService: "Astronomy guide arranges private stargazing sessions on your rooftop"
   },
   {
@@ -105,7 +88,7 @@ const roomTypes = [
       "Customized activity planning"
     ],
     coverImage: suiteImage,
-    price: "From $280/night",
+    price: "From $150/night",
     personalizedService: "Family coordinator crafts activities perfectly suited to your group's interests"
   },
   {
@@ -122,7 +105,7 @@ const roomTypes = [
       "Personalized meal planning"
     ],
     coverImage: deluxeFamilySuiteImage,
-    price: "From $420/night",
+    price: "From $220/night",
     personalizedService: "Your family butler anticipates every need and creates memorable moments daily"
   }
 ];

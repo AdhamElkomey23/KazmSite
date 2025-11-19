@@ -197,7 +197,7 @@ function StatsStrip() {
 
   const stats = [
     { 
-      number: "12", 
+      number: "45", 
       label: "Rooms", 
       subtext: "Salt Lake Views" 
     },
@@ -666,40 +666,31 @@ function RoomsGrid({ onRoomBooking }: { onRoomBooking: (roomName: string) => voi
 
   const rooms = [
     {
-      name: "Single Desert Rooms",
-      type: "Desert View",
-      size: "30 m²",
-      occupancy: "1 Adult",
-      price: "$640",
-      description: "A quiet 30 m² sanctuary for 1 adult",
-      image: "/attached_assets/single-suite_1752960996143.JPG"
-    },
-    {
-      name: "Double Desert Rooms",
-      type: "Desert View", 
-      size: "60 m²",
-      occupancy: "2 Adults",
-      price: "$840",
-      description: "A 60 m² handcrafted retreat for 2 adults",
-      image: "/attached_assets/Double Desert Rooms_1752964271502.png"
-    },
-    {
-      name: "Special Desert Rooms",
+      name: "Special Desert",
       type: "Desert View",
       size: "150 m²",
       occupancy: "2 Adults, 2 Children",
       price: "$1045",
-      description: "Spacious at 150 m²",
+      description: "Spacious at 150 m². This room welcomes two adults and two children, with open space to breathe and unwind under the desert sky.",
       image: "/attached_assets/desert-room_1752964588962.png"
     },
     {
-      name: "Salt Suites",
+      name: "Natural Lake Access",
       type: "Lake View",
       size: "100 m²",
       occupancy: "4 Adults & 2 Children",
       price: "$1845",
-      description: "A 100 m² suite",
+      description: "A 100 m² suite with direct access to the shimmering salt lake",
       image: "/attached_assets/eco-lodge-egypt-adrere-amellal-salt-suite_1752961654512.png"
+    },
+    {
+      name: "Sunrise Meditation",
+      type: "Desert View", 
+      size: "60 m²",
+      occupancy: "2 Adults",
+      price: "$840",
+      description: "A 60 m² handcrafted retreat for 2 adults, perfectly positioned for sunrise meditation sessions",
+      image: "/attached_assets/Double Desert Rooms_1752964271502.png"
     }
   ];
 

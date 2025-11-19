@@ -33,7 +33,7 @@ const accommodations = [
       "Available in single, double, triple, or quadruple beds"
     ],
     coverImage: bungalowImage,
-    price: "From $85/night",
+    price: "From $65/night",
     highlight: "Perfect for solo travelers, couples, or small groups"
   },
   {
@@ -52,7 +52,7 @@ const accommodations = [
       "More spacious than bungalows"
     ],
     coverImage: chaletImage,
-    price: "From $110/night",
+    price: "From $85/night",
     highlight: "Ideal for those seeking extra serenity and privacy"
   },
   {
@@ -71,7 +71,7 @@ const accommodations = [
       "Traditional Siwan decor and textiles"
     ],
     coverImage: familySuiteImage,
-    price: "From $180/night",
+    price: "From $125/night",
     highlight: "Perfect for families and friend groups"
   }
 ];

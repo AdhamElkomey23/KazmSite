@@ -16,43 +16,31 @@ import suiteEntryImage from "@assets/suite entry_1753497426917.png";
 
 const accommodations = [
   {
-    id: "master-bedroom",
-    name: "Master Bedroom Suite",
-    description: "Royal quarters with handcrafted furnishings and private terrace overlooking the Great Sand Sea",
-    guests: "2 guests",
+    id: "private-villa",
+    name: "Private Villa",
+    description: "Exclusive royal retreat with handcrafted furnishings and private terraces overlooking the Great Sand Sea",
+    guests: "5 guests",
     features: [
+      "Complete villa privacy",
+      "Multiple bedrooms for 5 guests",
+      "4 private pools",
+      "2 natural springs",
       "Private terrace with sand dune views",
       "Handcrafted royal furniture",
-      "Natural spring water access",
       "Personal butler service",
-      "Sunset viewing area",
-      "Traditional Egyptian textiles"
+      "Traditional Egyptian textiles",
+      "Desert garden views",
+      "Royal heritage decor"
     ],
     coverImage: suiteEntryImage,
-    price: "Included in villa rental"
-  },
-  {
-    id: "guest-bedroom",
-    name: "Guest Bedroom Suite", 
-    description: "Elegant accommodations with traditional Siwan architecture and modern royal comforts",
-    guests: "2 guests",
-    features: [
-      "Traditional carved doorways",
-      "Desert garden views",
-      "Private bathroom facilities",
-      "Royal heritage decor",
-      "Natural cooling systems",
-      "Personal concierge service"
-    ],
-    coverImage: roomDoorsImage,
-    price: "Included in villa rental"
+    price: "From $500/night"
   }
 ];
 
 const luxuryFeatures = [
   { icon: <Crown className="h-5 w-5" />, name: "Royal Heritage", description: "Owned by Prince Abbas Helmy" },
-  { icon: <Waves className="h-5 w-5" />, name: "Private Natural Spring", description: "Fed by ancient underground waters" },
-  { icon: <Users className="h-5 w-5" />, name: "Two Pools", description: "Freshwater & saltwater options" },
+  { icon: <Waves className="h-5 w-5" />, name: "2 Natural Springs", description: "Fed by ancient underground waters" },
+  { icon: <Users className="h-5 w-5" />, name: "4 Private Pools", description: "Freshwater & saltwater options" },
   { icon: <Mountain className="h-5 w-5" />, name: "Private Horse Stable", description: "Desert rides at sunrise" },
   { icon: <ChefHat className="h-5 w-5" />, name: "Private Chef", description: "Royal Egyptian cuisine" },
   { icon: <Star className="h-5 w-5" />, name: "Complete Privacy", description: "Exclusive villa rental only" }
@@ -215,15 +203,15 @@ export default function SoleiRoyal() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-light mb-6 text-gray-900">
-              Royal Accommodations
+              Private Villa
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Two serene bedrooms designed with royal heritage in mind, featuring handcrafted 
-              furnishings and authentic Egyptian textiles throughout the private villa.
+              Exclusive royal villa accommodating up to 5 guests with complete privacy, 
+              4 pools, 2 natural springs, and royal Egyptian heritage throughout.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid md:grid-cols-1 gap-12">
             {accommodations.map((room) => (
               <Card key={room.id} className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
                 <div className="relative h-80">
@@ -297,16 +285,16 @@ export default function SoleiRoyal() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="text-4xl font-light mb-2">2</div>
-              <div className="text-sm opacity-80">Serene Bedrooms</div>
+              <div className="text-4xl font-light mb-2">5</div>
+              <div className="text-sm opacity-80">Guest Capacity</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-light mb-2">2</div>
+              <div className="text-4xl font-light mb-2">4</div>
               <div className="text-sm opacity-80">Private Pools</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-light mb-2">1</div>
-              <div className="text-sm opacity-80">Natural Spring</div>
+              <div className="text-4xl font-light mb-2">2</div>
+              <div className="text-sm opacity-80">Natural Springs</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-light mb-2">∞</div>
@@ -316,11 +304,11 @@ export default function SoleiRoyal() {
 
           <div className="mt-16 grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h3 className="text-3xl font-light mb-6">Natural Spring & Twin Pools</h3>
+              <h3 className="text-3xl font-light mb-6">Natural Springs & Four Pools</h3>
               <p className="text-lg opacity-90 mb-6 leading-relaxed">
-                Your private natural spring feeds both a refreshing freshwater pool and a 
-                therapeutic saltwater pool. These ancient waters have nourished the desert 
-                for centuries, now exclusively yours to enjoy.
+                Your two private natural springs feed four exclusive pools - offering both 
+                refreshing freshwater and therapeutic saltwater options. These ancient waters 
+                have nourished the desert for centuries, now exclusively yours to enjoy.
               </p>
               <p className="text-lg opacity-90 leading-relaxed">
                 Your dedicated chef crafts meals using traditional recipes passed down through 

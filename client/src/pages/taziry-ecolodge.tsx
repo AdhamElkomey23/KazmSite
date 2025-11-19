@@ -308,18 +308,19 @@ export default function TaziryEcolodge() {
                 Where Salt Meets Serenity
               </h2>
               <p className="text-lg text-gray-300 mb-6 leading-relaxed">
-                Located in the heart of Siwa Oasis, Solei Salt Caves offers a unique wellness 
-                experience from within its natural salt cave suites, situated at the top of Dakrour 
-                Mountain, also known as "The Healing Mountain". Guests enjoy elevated views, fresh air, 
-                and the calming therapeutic atmosphere enriched by Siwa's pure salt, while remaining 
-                close to the ancient temples, crystal-clear natural springs, and the vast stretch of the 
-                Great Sand Sea that surrounds the oasis.
+                Soléi Salt Caves sits atop Dakrour Mountain — the famous Healing Mountain — inside a 
+                natural salt cave that offers elevated views, fresh air, and a serene, therapeutic 
+                atmosphere enriched by Siwa's pure salt minerals.
+              </p>
+              <p className="text-lg text-gray-300 mb-6 leading-relaxed">
+                Because the cave is made entirely of natural salt formations, bathrooms are intentionally 
+                placed outside the cave rooms. Water and humidity inside the cave would damage the salt 
+                structure and reduce its health benefits.
               </p>
               <p className="text-lg text-gray-300 mb-8 leading-relaxed">
-                Due to the natural composition of the cave and the sensitivity of salt to moisture, 
-                bathrooms are thoughtfully located outside the cave suites. This ensures that the natural 
-                salt formations remain preserved and the environment inside the cave stays clean, dry, and 
-                health-enhancing, while guests still enjoy full modern comfort and services nearby.
+                This thoughtful design ensures that guests enjoy a clean, dry, and truly healing 
+                salt-cave environment, while still having easy access to full modern comfort and services 
+                just a few steps away.
               </p>
               
               <div className="space-y-4">

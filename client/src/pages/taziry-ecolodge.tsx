@@ -307,25 +307,33 @@ export default function TaziryEcolodge() {
               <h2 className="text-4xl md:text-5xl font-light mb-6">
                 Where Salt Meets Serenity
               </h2>
+              <p className="text-lg text-gray-300 mb-6 leading-relaxed">
+                Located in the heart of Siwa Oasis, Solei Salt Caves offers a unique wellness 
+                experience from within its natural salt cave suites, situated at the top of Dakrour 
+                Mountain, also known as "The Healing Mountain". Guests enjoy elevated views, fresh air, 
+                and the calming therapeutic atmosphere enriched by Siwa's pure salt, while remaining 
+                close to the ancient temples, crystal-clear natural springs, and the vast stretch of the 
+                Great Sand Sea that surrounds the oasis.
+              </p>
               <p className="text-lg text-gray-300 mb-8 leading-relaxed">
-                Located in the heart of Siwa Oasis, Solei Salt Caves offers a one-of-a-kind wellness 
-                experience. Our natural salt cave suites provide therapeutic benefits while maintaining 
-                access to Siwa's ancient temples, crystal-clear springs, and the vast expanse of the 
-                Great Sand Sea.
+                Due to the natural composition of the cave and the sensitivity of salt to moisture, 
+                bathrooms are thoughtfully located outside the cave suites. This ensures that the natural 
+                salt formations remain preserved and the environment inside the cave stays clean, dry, and 
+                health-enhancing, while guests still enjoy full modern comfort and services nearby.
               </p>
               
               <div className="space-y-4">
                 <div className="flex items-center">
                   <MapPin className="h-5 w-5 mr-3 text-gray-400" />
-                  <span>Siwa Oasis, Egypt</span>
+                  <span>Dakrour Mountain, Siwa Oasis, Egypt</span>
                 </div>
                 <div className="flex items-center">
                   <MapPin className="h-5 w-5 mr-3 text-gray-400" />
-                  <span>5-Star Wellness Retreat</span>
+                  <span>Elevated mountain-top wellness retreat</span>
                 </div>
                 <div className="flex items-center">
                   <MapPin className="h-5 w-5 mr-3 text-gray-400" />
-                  <span>Natural salt therapy available</span>
+                  <span>Natural salt therapy in preserved caves</span>
                 </div>
               </div>
             </div>

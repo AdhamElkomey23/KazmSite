@@ -17,7 +17,7 @@ const roomTypes = [
     size: "40 sqm",
     guests: "2 guests",
     features: ["Natural salt walls", "Therapeutic microclimate", "King bed", "Wellness amenities"],
-    coverImage: "/attached_assets/DB34579C-74A1-4EEB-9DB7-room_1763584836969.png",
+    coverImage: "/attached_assets/8F172554-4074-salt caves room_1763502683240.png",
     price: "From $50/night"
   }
 ];
@@ -34,24 +34,24 @@ const amenities = [
 const visualJourneyImages = [
   {
     id: "firelight-lounge",
-    src: "/attached_assets/GrBP0qpGa8Ax9RAgZP6_pS0sSPTYJrcN1iBD1j1HdIo_1763579163613.jpg",
-    alt: "Evening firelight lounge with woven lanterns and fire pit",
+    src: "/attached_assets/633769B1-EBD5- solei salt cave_1763502704393.png",
+    alt: "Serene salt cave interior with natural lighting",
     mood: "firelight" as const,
-    location: "Firelight Lounge",
-    caption: "Gather under traditional lanterns as the desert night unfolds",
+    location: "Salt Cave Interior",
+    caption: "Experience the healing power of natural salt in our unique cave rooms",
     size: "large" as const,
     experience: {
-      title: "Desert Evening Experience",
+      title: "Salt Cave Experience",
       price: "$65",
       action: "Book Now"
     }
   },
   {
     id: "salt-therapy-room",
-    src: "/attached_assets/c8BgQB0gC5G9zLwEq38_AHkdwgUw4SmwOTBu-6hV-bY_1763579163613.jpg",
-    alt: "Peaceful salt therapy room with healing salt walls",
+    src: "/attached_assets/Meditation in the natural salt cave_1763562588372.png",
+    alt: "Meditation in the natural salt cave sanctuary",
     mood: "firelight" as const,
-    location: "Salt Therapy Room",
+    location: "Salt Meditation Room",
     caption: "Experience deep relaxation in our therapeutic salt cave sanctuary",
     size: "large" as const,
     experience: {
@@ -62,28 +62,28 @@ const visualJourneyImages = [
   },
   {
     id: "evening-courtyard",
-    src: "/attached_assets/kZlOj-RQE_pJlBSp6Yo_OV3K19bYJ2YUTD_SyVhHNuo_1763579163613.jpg",
-    alt: "Traditional courtyard with fire bowl at twilight",
+    src: "/attached_assets/Soléi salt sanctuary_1758407426887.jpeg",
+    alt: "Solei salt sanctuary wellness area",
     mood: "firelight" as const,
-    location: "Desert Courtyard",
-    caption: "Authentic Siwan architecture meets desert evening magic",
+    location: "Salt Sanctuary",
+    caption: "Natural salt wellness meets desert evening magic",
     size: "medium" as const,
     experience: {
-      title: "Evening Gathering",
+      title: "Evening Wellness",
       price: "Included",
       action: "Book Now"
     }
   },
   {
     id: "daylight-courtyard",
-    src: "/attached_assets/q0Cn7OdnIv93XFHFUaE_gWoX_5UKVrh5hDz6G1LoLCg_1763579163613.jpg",
-    alt: "Sunlit traditional courtyard with handcrafted seating",
+    src: "/attached_assets/Soléi-salt-sanctuary_1758455440419.jpeg",
+    alt: "Solei salt sanctuary daytime view",
     mood: "day" as const,
-    location: "Traditional Courtyard",
-    caption: "Handcrafted details and authentic desert living spaces",
+    location: "Salt Sanctuary Courtyard",
+    caption: "Handcrafted salt details and authentic healing spaces",
     size: "medium" as const,
     experience: {
-      title: "Courtyard Relaxation",
+      title: "Salt Sanctuary Relaxation",
       price: "Included",
       action: "Book Now"
     }

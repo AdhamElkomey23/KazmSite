@@ -24,7 +24,7 @@ localPort = 36731
 externalPort = 3000
 
 [[ports]]
-localPort = 36747
+localPort = 39225
 externalPort = 3002
 
 [workflows]

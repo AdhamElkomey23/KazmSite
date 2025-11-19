@@ -118,7 +118,7 @@ const visualJourneyImages = [
   },
   {
     id: "daylight-courtyard",
-    src: "/attached_assets/eco-lodge-egypt-adrere-amellal-salt-suite_1752961654512.png",
+    src: "/attached_assets/salt caves_1763565252747.png",
     alt: "Elegant salt suite with natural ambiance",
     mood: "day" as const,
     location: "Salt Suite",

@@ -62,7 +62,7 @@ const visualJourneyImages = [
   },
   {
     id: "evening-courtyard",
-    src: "/attached_assets/Soléi salt sanctuary_1758407426887.jpeg",
+    src: "/attached_assets/solei-salt-sanctuary.jpg",
     alt: "Solei salt sanctuary wellness area",
     mood: "firelight" as const,
     location: "Salt Sanctuary",
@@ -76,14 +76,14 @@ const visualJourneyImages = [
   },
   {
     id: "daylight-courtyard",
-    src: "/attached_assets/Soléi-salt-sanctuary_1758455440419.jpeg",
-    alt: "Solei salt sanctuary daytime view",
+    src: "/attached_assets/eco-lodge-egypt-adrere-amellal-salt-suite_1752961654512.png",
+    alt: "Elegant salt suite with natural ambiance",
     mood: "day" as const,
-    location: "Salt Sanctuary Courtyard",
+    location: "Salt Suite",
     caption: "Handcrafted salt details and authentic healing spaces",
     size: "medium" as const,
     experience: {
-      title: "Salt Sanctuary Relaxation",
+      title: "Salt Suite Experience",
       price: "Included",
       action: "Book Now"
     }

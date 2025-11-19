@@ -62,6 +62,48 @@ const visualJourneyImages = [
   },
   {
     id: "evening-courtyard",
+    src: "/attached_assets/Evening courtyard_1763563503042.png",
+    alt: "Traditional evening courtyard with lanterns and seating",
+    mood: "firelight" as const,
+    location: "Evening Courtyard",
+    caption: "Gather under string lights in our authentic Siwan courtyard",
+    size: "large" as const,
+    experience: {
+      title: "Evening Gathering",
+      price: "Included",
+      action: "Book Now"
+    }
+  },
+  {
+    id: "firelight-terrace",
+    src: "/attached_assets/firelight_1763563503043.png",
+    alt: "Firelight terrace with traditional seating and fire pit",
+    mood: "firelight" as const,
+    location: "Firelight Terrace",
+    caption: "Experience magical evenings around the fire under woven lanterns",
+    size: "large" as const,
+    experience: {
+      title: "Firelight Experience",
+      price: "$45",
+      action: "Book Now"
+    }
+  },
+  {
+    id: "sunset-courtyard",
+    src: "/attached_assets/2F983684-E115-4825-99BE-sunset_1763563539321.png",
+    alt: "Sunset courtyard with traditional Siwan architecture",
+    mood: "day" as const,
+    location: "Sunset Courtyard",
+    caption: "Daytime tranquility in our beautiful desert courtyard",
+    size: "medium" as const,
+    experience: {
+      title: "Courtyard Relaxation",
+      price: "Included",
+      action: "Book Now"
+    }
+  },
+  {
+    id: "salt-sanctuary",
     src: "/attached_assets/solei-salt-sanctuary.jpg",
     alt: "Solei salt sanctuary wellness area",
     mood: "firelight" as const,

@@ -33,27 +33,13 @@ const amenities = [
 
 const visualJourneyImages = [
   {
-    id: "salt-cave-1",
-    src: "/attached_assets/8F172554-4074-4ADB-901C-176A1326DDF2_1763403667912.png",
-    alt: "Natural salt cave interior with meditation area",
+    id: "firelight-lounge",
+    src: "/attached_assets/C96391FE-A736-4126-A58B-7B65BF05FE83_1763400051581.png",
+    alt: "Evening firelight dining lounge with traditional lanterns and fire pit",
     mood: "firelight" as const,
-    location: "Solei Salt Caves",
-    caption: "Therapeutic salt walls creating a healing microclimate",
+    location: "Firelight Lounge",
+    caption: "Evening gatherings under woven lanterns and desert stars",
     size: "large" as const,
-    experience: {
-      title: "Salt Cave Tour",
-      price: "$45",
-      action: "Book Now"
-    }
-  },
-  {
-    id: "wellness-1",
-    src: "/attached_assets/54035FC4-9963-43C3-9512-8E46B3D6CE94_1763403667915.png",
-    alt: "Traditional desert courtyard with fire pit",
-    mood: "firelight" as const,
-    location: "Desert Lounge",
-    caption: "Evening gatherings under the desert sky",
-    size: "medium" as const,
     experience: {
       title: "Desert Evening Experience",
       price: "$65",
@@ -61,30 +47,86 @@ const visualJourneyImages = [
     }
   },
   {
-    id: "relaxation-1",
-    src: "/attached_assets/280A4295-8CC1-40C7-B4C6-0045C59090A8_1763403667914.png",
-    alt: "Entrance to salt cave suite with traditional lantern",
-    mood: "firelight" as const,
-    location: "Suite Entrance",
-    caption: "Step into your healing sanctuary",
+    id: "traditional-courtyard",
+    src: "/attached_assets/8E1F50A1-E1C2-445E-9CD1-6F9053BBA101_1763469248871.png",
+    alt: "Traditional Siwan courtyard with handcrafted pillows and fire bowl",
+    mood: "day" as const,
+    location: "Traditional Courtyard",
+    caption: "Authentic Siwan architecture with handcrafted details",
     size: "medium" as const,
     experience: {
-      title: "Halotherapy Treatment",
-      price: "$75",
+      title: "Courtyard Relaxation",
+      price: "Included",
       action: "Book Now"
     }
   },
   {
-    id: "desert-view-1",
-    src: "/attached_assets/3B2908B6-6AEA-4D3B-94FE-BB97716DBB15_1763403667912.png",
-    alt: "Traditional dining with authentic Siwan cuisine",
-    mood: "day" as const,
-    location: "Desert Dining",
-    caption: "Savor traditional flavors in natural surroundings",
+    id: "evening-courtyard",
+    src: "/attached_assets/33428E2F-7C8D-47D4-97EB-88623646A697_1763469545189.png",
+    alt: "Evening courtyard with string lights and traditional seating",
+    mood: "firelight" as const,
+    location: "Evening Courtyard",
+    caption: "Magical evenings under string lights and desert sky",
+    size: "medium" as const,
+    experience: {
+      title: "Evening Gathering",
+      price: "$45",
+      action: "Book Now"
+    }
+  },
+  {
+    id: "salt-cave-room",
+    src: "/attached_assets/2A1FE634-A478-4ADC-ACAC-A9FFA5675062_1763499569893.png",
+    alt: "Serene salt cave bedroom with natural salt walls",
+    mood: "firelight" as const,
+    location: "Salt Cave Room",
+    caption: "Rest in healing salt walls that breathe wellness",
     size: "large" as const,
     experience: {
-      title: "Traditional Dining Experience",
-      price: "$55",
+      title: "Salt Cave Stay",
+      price: "From $50",
+      action: "Book Now"
+    }
+  },
+  {
+    id: "traditional-breakfast",
+    src: "/attached_assets/37F6BA06-4DA0-4B60-8C0F-cover_1763501746973.png",
+    alt: "Traditional Siwan breakfast spread on terrace",
+    mood: "day" as const,
+    location: "Breakfast Terrace",
+    caption: "Authentic Siwan breakfast with desert views",
+    size: "medium" as const,
+    experience: {
+      title: "Traditional Breakfast",
+      price: "Included",
+      action: "Book Now"
+    }
+  },
+  {
+    id: "salt-meditation",
+    src: "/attached_assets/2F983684-E115-desert lounge_1763502683239.png",
+    alt: "Meditation in the natural salt cave with candlelight",
+    mood: "firelight" as const,
+    location: "Salt Meditation Cave",
+    caption: "Find inner peace in the therapeutic salt sanctuary",
+    size: "medium" as const,
+    experience: {
+      title: "Salt Cave Meditation",
+      price: "$45",
+      action: "Book Now"
+    }
+  },
+  {
+    id: "halotherapy-session",
+    src: "/attached_assets/633769B1-EBD5- solei salt cave_1763502704393.png",
+    alt: "Relaxing halotherapy session in salt cave",
+    mood: "firelight" as const,
+    location: "Halotherapy Room",
+    caption: "Breathe deeply in our natural salt therapy space",
+    size: "large" as const,
+    experience: {
+      title: "Halotherapy Treatment",
+      price: "$75",
       action: "Book Now"
     }
   }

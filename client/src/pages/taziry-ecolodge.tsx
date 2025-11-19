@@ -104,7 +104,7 @@ const visualJourneyImages = [
   },
   {
     id: "salt-sanctuary",
-    src: "/attached_assets/solei-salt-sanctuary.jpg",
+    src: "/attached_assets/Evening courtyard_1763564734274.png",
     alt: "Solei salt sanctuary wellness area",
     mood: "firelight" as const,
     location: "Salt Sanctuary",

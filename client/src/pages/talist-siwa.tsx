@@ -465,7 +465,7 @@ export default function TalistSiwa() {
           setSelectedRoom("");
         }}
         hotelName={`Talist Siwa${selectedRoom ? ` - ${selectedRoom}` : ''}`}
-        hotelEmail="info@talistsiwa.com"
+        hotelEmail="hello@lasolei.com"
       />
     </Layout>
   );

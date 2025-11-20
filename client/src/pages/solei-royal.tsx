@@ -376,7 +376,7 @@ export default function SoleiRoyal() {
         isOpen={isRequestModalOpen}
         onClose={() => setIsRequestModalOpen(false)}
         hotelName="Soléi Royal"
-        hotelEmail="reservations@soleiroyal.com"
+        hotelEmail="hello@lasolei.com"
       />
     </Layout>
   );

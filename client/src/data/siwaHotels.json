@@ -8,7 +8,7 @@
     "category": "eco-luxury",
     "price": "$840/night",
     "amenities": ["Salt Lake Access", "Organic Cuisine", "Stargazing Deck", "Desert Spa"],
-    "email": "reservations@adrereamellal.com"
+    "email": "hello@lasolei.com"
   },
   {
     "name": "Solei Salt Caves",
@@ -18,7 +18,7 @@
     "category": "wellness",
     "price": "$50/night",
     "amenities": ["Natural Pools", "Yoga Studio", "Organic Garden", "Sand Bath Therapy"],
-    "email": "info@soleisaltcaves.com"
+    "email": "hello@lasolei.com"
   },
   {
     "name": "Soléi Old Town Heritage",
@@ -28,7 +28,7 @@
     "category": "heritage",
     "price": "$50/night",
     "amenities": ["Historic Location", "Cultural Tours", "Rooftop Views", "Traditional Crafts"],
-    "email": "reservations@soleioldtown.com"
+    "email": "hello@lasolei.com"
   },
   {
     "name": "Siwa Shali Resort",
@@ -38,7 +38,7 @@
     "category": "glamping",
     "price": "From $75/night",
     "amenities": ["Luxury Tents", "Campfire Dining", "Desert Excursions", "Astronomy Tours"],
-    "email": "info@siwashaliresort.com"
+    "email": "hello@lasolei.com"
   },
   {
     "name": "Soléi Royal",
@@ -48,7 +48,7 @@
     "category": "wellness",
     "price": "$500/night",
     "amenities": ["Mineral Spa", "Float Therapy", "Wellness Programs", "Meditation Gardens"],
-    "email": "reservations@soleiroyal.com"
+    "email": "hello@lasolei.com"
   },
   {
     "name": "Talist Siwa",
@@ -58,7 +58,7 @@
     "category": "eco-luxury",
     "price": "$65/night",
     "amenities": ["Private Gardens", "Date Palm Groves", "Eco-Friendly Design", "Wellness Treatments"],
-    "email": "info@talistsiwa.com"
+    "email": "hello@lasolei.com"
   },
   {
     "name": "Azad Siwa Hotel",
@@ -68,7 +68,7 @@
     "category": "eco-luxury",
     "price": "$60/night",
     "amenities": ["Modern Amenities", "Traditional Hospitality", "Oasis Views", "Local Experiences"],
-    "email": "reservations@azadsiwahotel.com"
+    "email": "hello@lasolei.com"
   },
   {
     "name": "Solei Desert Retreat",
@@ -78,6 +78,6 @@
     "category": "glamping",
     "price": "From $50/night",
     "amenities": ["Eco-Spa", "Natural Healing", "Meditation Gardens"],
-    "email": "info@soleidesertretreat.com"
+    "email": "hello@lasolei.com"
   }
 ]

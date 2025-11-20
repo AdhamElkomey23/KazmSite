@@ -389,6 +389,7 @@ export default function TaziryEcolodge() {
           setSelectedRoom(null);
         }}
         hotelName={`Solei Salt Caves${selectedRoom ? ` - ${roomTypes.find(room => room.id === selectedRoom)?.name}` : ''}`}
+        hotelEmail="hello@lasolei.com"
       />
     </Layout>
   );

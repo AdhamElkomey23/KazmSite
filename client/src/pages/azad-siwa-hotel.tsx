@@ -682,7 +682,7 @@ export default function AzadSiwaHotel() {
           setSelectedRoomForBooking(null);
         }}
         hotelName={`Azad Siwa Hotel${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
-        hotelEmail="reservations@azadsiwahotel.com"
+        hotelEmail="hello@lasolei.com"
       />
     </Layout>
   );

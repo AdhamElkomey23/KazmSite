@@ -394,7 +394,7 @@ export default function SiwaShaliResort() {
           setSelectedRoomForBooking(null);
         }}
         hotelName={`Siwa Shali Resort${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
-        hotelEmail="info@siwashaliresort.com"
+        hotelEmail="hello@lasolei.com"
       />
     </Layout>
   );

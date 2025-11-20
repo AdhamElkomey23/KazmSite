@@ -451,7 +451,7 @@ export default function SoleiOldTown() {
           setSelectedRoomForBooking(null);
         }}
         hotelName={`Soléi Old Town Heritage${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
-        hotelEmail="reservations@soleioldtown.com"
+        hotelEmail="hello@lasolei.com"
       />
     </Layout>
   );

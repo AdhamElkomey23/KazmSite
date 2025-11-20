@@ -54,15 +54,6 @@
     "amenities": ["Private Gardens", "Date Palm Groves", "Eco-Friendly Design", "Wellness Treatments"]
   },
   {
-    "name": "Ghaliet Ecolodge & Spa",
-    "img": "/attached_assets/galit-lodge-siwa_1751833109925.jpg",
-    "blurb": "Sustainable wellness sanctuary with natural healing",
-    "coords": [29.196, 25.512],
-    "category": "wellness",
-    "price": "$360/night",
-    "amenities": ["Eco-Spa", "Natural Healing", "Meditation Gardens", "Organic Treatments"]
-  },
-  {
     "name": "Azad Siwa Hotel",
     "img": "/attached_assets/azad-siwa-hotel_1751832908544.jpg",
     "blurb": "Modern comfort blended with traditional Siwan hospitality",

@@ -666,31 +666,31 @@ function RoomsGrid({ onRoomBooking }: { onRoomBooking: (roomName: string) => voi
 
   const rooms = [
     {
-      name: "Special Desert",
+      name: "Single Desert Rooms",
       type: "Desert View",
-      size: "150 m²",
-      occupancy: "2 Adults, 2 Children",
-      price: "$1045",
-      description: "Spacious at 150 m². This room welcomes two adults and two children, with open space to breathe and unwind under the desert sky.",
-      image: "/attached_assets/adrerre-amelal_1751755031600.jpg"
-    },
-    {
-      name: "Natural Lake Access",
-      type: "Lake View",
-      size: "100 m²",
-      occupancy: "4 Adults & 2 Children",
-      price: "$1845",
-      description: "A 100 m² suite with direct access to the shimmering salt lake",
-      image: "/attached_assets/salt-lake_1752975614632.jpg"
-    },
-    {
-      name: "Sunrise Meditation",
-      type: "Desert View", 
       size: "60 m²",
       occupancy: "2 Adults",
       price: "$840",
       description: "A 60 m² handcrafted retreat for 2 adults, perfectly positioned for sunrise meditation sessions",
-      image: "/attached_assets/exteriors-of-the-lodge_1752958525748.jpeg"
+      image: "/attached_assets/Single Desert Rooms_1763573848444.jpg"
+    },
+    {
+      name: "Double Desert Rooms",
+      type: "Desert View",
+      size: "100 m²",
+      occupancy: "4 Adults & 2 Children",
+      price: "$1045",
+      description: "A 100 m² suite with traditional earth-brick design and authentic Siwan atmosphere",
+      image: "/attached_assets/Double Desert Rooms_1763573848445.jpg"
+    },
+    {
+      name: "Special Desert Rooms",
+      type: "Desert View",
+      size: "150 m²",
+      occupancy: "2 Adults, 2 Children",
+      price: "$1845",
+      description: "Spacious at 150 m². This room welcomes two adults and two children, with open space to breathe and unwind under the desert sky.",
+      image: "/attached_assets/Special Desert Rooms_1763573848446.jpg"
     }
   ];
 

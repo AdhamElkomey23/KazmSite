@@ -492,7 +492,7 @@ export default function TraditionalSandBathHealing() {
                           <Phone className="w-3 h-3" />
                           Call Us
                         </a>
-                        <a href="mailto:hello@soléi.com" className="flex items-center gap-1 text-solei-teal hover:underline">
+                        <a href="mailto:hello@lasolei.com" className="flex items-center gap-1 text-solei-teal hover:underline">
                           <Mail className="w-3 h-3" />
                           Email
                         </a>

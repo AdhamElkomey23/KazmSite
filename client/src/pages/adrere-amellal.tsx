@@ -48,11 +48,11 @@ const galleryImages = [
   },
   {
     id: '4',
-    src: '/attached_assets/siwa-shali-resort-_1751832607933.jpg',
-    alt: 'Dawn meditation',
+    src: '/attached_assets/sunrise-meditation.jpg',
+    alt: 'Sunrise Meditation',
     mood: 'dawn' as const,
-    location: 'Salt Lake',
-    caption: 'Sunrise meditation sessions by the healing waters',
+    location: 'Desert Dunes',
+    caption: 'Sunrise meditation sessions in the tranquil desert at dawn',
     experience: {
       title: 'Sunrise Meditation',
       action: 'Book sunrise meditation add-on'
@@ -613,8 +613,8 @@ function NaturalPoolSection() {
           </div>
           <div className="md:w-1/2 h-48 md:h-64 lg:h-auto">
             <img 
-              src="/attached_assets/soliel-royal_1751757316304.png" 
-              alt="Salt Lake" 
+              src="/attached_assets/IMG_1949.JPG" 
+              alt="Natural Salt Lake" 
               className="w-full h-full object-cover"
             />
           </div>

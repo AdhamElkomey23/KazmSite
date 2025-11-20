@@ -672,7 +672,7 @@ function RoomsGrid({ onRoomBooking }: { onRoomBooking: (roomName: string) => voi
       occupancy: "2 Adults",
       price: "$840",
       description: "A 60 m² handcrafted retreat for 2 adults, perfectly positioned for sunrise meditation sessions",
-      image: "/attached_assets/Single Desert Rooms_1763573848444.jpg"
+      image: "/attached_assets/single-desert-room.jpg"
     },
     {
       name: "Double Desert Rooms",
@@ -681,7 +681,7 @@ function RoomsGrid({ onRoomBooking }: { onRoomBooking: (roomName: string) => voi
       occupancy: "4 Adults & 2 Children",
       price: "$1045",
       description: "A 100 m² suite with traditional earth-brick design and authentic Siwan atmosphere",
-      image: "/attached_assets/Double Desert Rooms_1763573848445.jpg"
+      image: "/attached_assets/Double Desert Rooms_1752964271502.png"
     },
     {
       name: "Special Desert Rooms",
@@ -690,7 +690,7 @@ function RoomsGrid({ onRoomBooking }: { onRoomBooking: (roomName: string) => voi
       occupancy: "2 Adults, 2 Children",
       price: "$1845",
       description: "Spacious at 150 m². This room welcomes two adults and two children, with open space to breathe and unwind under the desert sky.",
-      image: "/attached_assets/Special Desert Rooms_1763573848446.jpg"
+      image: "/attached_assets/IMG_3390 Special Desert Rooms_1763598486563.jpeg"
     }
   ];
 

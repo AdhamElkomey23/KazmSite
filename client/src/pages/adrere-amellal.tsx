@@ -613,7 +613,7 @@ function NaturalPoolSection() {
           </div>
           <div className="md:w-1/2 h-48 md:h-64 lg:h-auto">
             <img 
-              src="/attached_assets/IMG_1949.JPG" 
+              src="/attached_assets/salt-lake_1752975614632.jpg" 
               alt="Natural Salt Lake" 
               className="w-full h-full object-cover"
             />

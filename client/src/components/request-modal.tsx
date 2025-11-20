@@ -10,7 +10,7 @@ interface RequestModalProps {
   hotelEmail?: string;
 }
 
-export function RequestModal({ isOpen, onClose, hotelName, hotelEmail = "hello@solei.com" }: RequestModalProps) {
+export function RequestModal({ isOpen, onClose, hotelName, hotelEmail = "info@siwahotels.com" }: RequestModalProps) {
   const { toast } = useToast();
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -40,7 +40,7 @@ export function RequestModal({ isOpen, onClose, hotelName, hotelEmail = "hello@s
   const handleCheckInChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const checkInDate = e.target.value;
     const nextDay = getNextDay(checkInDate);
-    
+
     setFormData(prev => ({
       ...prev,
       checkIn: checkInDate,
@@ -68,7 +68,7 @@ export function RequestModal({ isOpen, onClose, hotelName, hotelEmail = "hello@s
   // Handle form submission
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!formData.name || !formData.email) {
       toast({
         title: "Missing Information",
@@ -108,7 +108,7 @@ export function RequestModal({ isOpen, onClose, hotelName, hotelEmail = "hello@s
           title: "Request Sent!",
           description: result.message || "Your hotel request has been sent successfully.",
         });
-        
+
         setTimeout(() => {
           setIsSubmitted(false);
           onClose();

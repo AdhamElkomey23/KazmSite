@@ -871,6 +871,7 @@ export default function AdrereAmellal() {
           setSelectedRoomForBooking(null);
         }}
         hotelName={`Adrère Amellal${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
+        hotelEmail="reservations@adrereamellal.com"
       />
     </Layout>
   );

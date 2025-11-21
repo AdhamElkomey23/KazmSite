@@ -67,7 +67,7 @@ export function ContactSection() {
               </div>
               <div className="flex items-center">
                 <i className="fas fa-envelope text-solei-gold mr-4"></i>
-                <a href="mailto:hello@soléi.com" className="hover:text-solei-gold transition-colors duration-300">hello@soléi.com</a>
+                <a href="mailto:hello@lasolei.com" className="hover:text-solei-gold transition-colors duration-300">hello@lasolei.com</a>
               </div>
               <div className="flex items-center">
                 <i className="fas fa-map-marker-alt text-solei-gold mr-4"></i>

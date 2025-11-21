@@ -89,8 +89,8 @@ export default function Footer() {
               </div>
               <div className="flex items-center space-x-3">
                 <Mail size={16} className="text-travel-teal flex-shrink-0" />
-                <a href="mailto:hello@soléi.com" className="text-gray-300 hover:text-travel-teal transition-colors text-sm">
-                  hello@soléi.com
+                <a href="mailto:hello@lasolei.com" className="text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                  hello@lasolei.com
                 </a>
               </div>
             </div>

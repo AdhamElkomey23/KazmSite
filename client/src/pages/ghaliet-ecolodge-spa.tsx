@@ -15,7 +15,6 @@ import poolFirePitImage from "@assets/Panoramic Pool & Fire Pit_1763498746341.pn
 import archViewImage from "@assets/Desert Terrace_1763498937716.png";
 import sunsetPoolsideImage from "@assets/Sunset Poolside_1763498887334.png";
 import exteriorImage from "@assets/IMG_7526_1763500164670.jpg";
-import candlelitVillageImage from "@assets/solei-desert-retreat-candlelit.png";
 
 interface Room {
   id: string;
@@ -123,7 +122,7 @@ const galleryImages = [
     id: "candlelit-village",
     title: "Candlelit Village at Night",
     description: "Experience the magic of Siwa after dark with enchanting evening ambiance",
-    image: candlelitVillageImage
+    image: "/attached_assets/solei-desert-retreat-candlelit.png"
   }
 ];
 

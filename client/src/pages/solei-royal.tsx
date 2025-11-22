@@ -13,7 +13,6 @@ import naturalSpringImage from "@assets/natural-spring_1753497426905.png";
 import roomDoorsImage from "@assets/room-doors_1753497426915.png";
 import stableHorseImage from "@assets/stable-for-horse-riding_1753497426916.png";
 import suiteEntryImage from "@assets/suite entry_1753497426917.png";
-import candlelitVillageImage from "@assets/solei-royal-candlelit.png";
 
 const accommodations = [
   {
@@ -106,7 +105,7 @@ const visualJourneyImages = [
   },
   {
     id: "candlelit-village",
-    src: candlelitVillageImage,
+    src: "/attached_assets/solei-royal-candlelit.png",
     alt: "Candlelit village at night with traditional architecture",
     mood: "firelight" as const,
     location: "Desert Night",

@@ -11,7 +11,6 @@ import coverImage from "@assets/Cover_1753546805078.jpg";
 import diningAreaImage from "@assets/IMG_3040_1753546805081.jpg";
 import pergolaDiningImage from "@assets/IMG_3044_1753546805088.jpg";
 import roomInteriorImage from "@assets/IMG_3046_1753546805088.jpg";
-import candlelitVillageImage from "@assets/azad-siwa-candlelit.jpg";
 
 const hotelFeatures = [
   { icon: <Star className="h-5 w-5" />, name: "9.4/10 Rating", description: "Superb rating from 98+ guest reviews" },
@@ -83,7 +82,7 @@ const visualJourneyImages = [
   },
   {
     id: "candlelit-village",
-    src: candlelitVillageImage,
+    src: "/attached_assets/azad-siwa-candlelit.jpg",
     alt: "Candlelit village at night with modern architecture",
     mood: "firelight" as const,
     location: "Evening View",

@@ -133,7 +133,7 @@ const visualJourneyImages = [
   {
     id: "candlelit-village",
     src: "/attached_assets/solei-salt-caves-candlelit.png",
-    alt: "Candlelit village at night with firelight ambiance",
+    alt: "Candlelit village at night with warm firelight",
     mood: "firelight" as const,
     location: "Evening Magic",
     caption: "Candlelit Village at Night - Experience the enchantment of Siwa after dark",

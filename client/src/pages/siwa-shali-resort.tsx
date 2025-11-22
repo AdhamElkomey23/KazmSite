@@ -10,7 +10,6 @@ import { RequestModal } from "@/components/request-modal";
 
 // Resort images
 import placeholderImage from "@assets/siwa-shali-resort-_1751832607933.jpg";
-import candlelitVillageImage from "@assets/siwa-shali-candlelit.jpg";
 
 const roomTypes = [
   {
@@ -107,7 +106,7 @@ const visualJourneyImages = [
   },
   {
     id: "candlelit-village",
-    src: candlelitVillageImage,
+    src: "/attached_assets/siwa-shali-candlelit.jpg",
     alt: "Candlelit village at night with lush gardens",
     mood: "firelight" as const,
     location: "Desert Night",

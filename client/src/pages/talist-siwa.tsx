@@ -15,7 +15,6 @@ import familySuiteImage from "@assets/family-suit_1753545430991.jpg";
 import lodgePoolImage from "@assets/lodge-pool_1753545430992.jpg";
 import sunsetPoolImage from "@assets/sunset-pool_1753545430992.jpg";
 import viewFromLodgeImage from "@assets/the-view-from-the-lodge_1753545430992.jpg";
-import candlelitVillageImage from "@assets/talist-siwa-candlelit.jpg";
 
 const accommodations = [
   {
@@ -159,7 +158,7 @@ const visualJourneyImages = [
   },
   {
     id: "candlelit-village",
-    src: candlelitVillageImage,
+    src: "/attached_assets/talist-siwa-candlelit.jpg",
     alt: "Candlelit village at night under golden sunset",
     mood: "firelight" as const,
     location: "Desert Night",

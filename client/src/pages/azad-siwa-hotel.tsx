@@ -11,6 +11,7 @@ import coverImage from "@assets/Cover_1753546805078.jpg";
 import diningAreaImage from "@assets/IMG_3040_1753546805081.jpg";
 import pergolaDiningImage from "@assets/IMG_3044_1753546805088.jpg";
 import roomInteriorImage from "@assets/IMG_3046_1753546805088.jpg";
+import candlelitVillageImage from "@assets/azad-siwa-candlelit.jpg";
 
 const hotelFeatures = [
   { icon: <Star className="h-5 w-5" />, name: "9.4/10 Rating", description: "Superb rating from 98+ guest reviews" },
@@ -78,6 +79,20 @@ const visualJourneyImages = [
       title: "Comfortable Stay",
       price: "From $45",
       action: "Select Room"
+    }
+  },
+  {
+    id: "candlelit-village",
+    src: candlelitVillageImage,
+    alt: "Candlelit village at night with modern architecture",
+    mood: "firelight" as const,
+    location: "Evening View",
+    caption: "Candlelit Village at Night - Discover Siwa's nighttime charm",
+    size: "large" as const,
+    experience: {
+      title: "Night Experience",
+      price: "Complimentary",
+      action: "Enjoy"
     }
   }
 ];

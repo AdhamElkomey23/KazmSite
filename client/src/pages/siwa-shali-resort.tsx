@@ -8,8 +8,9 @@ import { motion } from "framer-motion";
 import Layout from "@/components/layout/layout";
 import { RequestModal } from "@/components/request-modal";
 
-// Placeholder images - to be replaced with actual resort images
+// Resort images
 import placeholderImage from "@assets/siwa-shali-resort-_1751832607933.jpg";
+import candlelitVillageImage from "@assets/siwa-shali-candlelit.jpg";
 
 const roomTypes = [
   {
@@ -105,17 +106,17 @@ const visualJourneyImages = [
     }
   },
   {
-    id: "desert-night-1",
-    src: placeholderImage,
-    alt: "Resort under starlit desert sky",
-    mood: "stars" as const,
-    location: "Desert View",
-    caption: "Magical desert nights at Gabal El Dakror",
+    id: "candlelit-village",
+    src: candlelitVillageImage,
+    alt: "Candlelit village at night with lush gardens",
+    mood: "firelight" as const,
+    location: "Desert Night",
+    caption: "Candlelit Village at Night - Experience Siwa's enchanting evenings",
     size: "large" as const,
     experience: {
-      title: "Desert Stargazing",
-      price: "$35",
-      action: "Book Experience"
+      title: "Night Experience",
+      price: "Included",
+      action: "Experience"
     }
   }
 ];

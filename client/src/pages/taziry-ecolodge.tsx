@@ -129,6 +129,20 @@ const visualJourneyImages = [
       price: "Included",
       action: "Book Now"
     }
+  },
+  {
+    id: "candlelit-village",
+    src: "/attached_assets/solei-salt-caves-candlelit.png",
+    alt: "Candlelit village at night with firelight ambiance",
+    mood: "firelight" as const,
+    location: "Evening Magic",
+    caption: "Candlelit Village at Night - Experience the enchantment of Siwa after dark",
+    size: "large" as const,
+    experience: {
+      title: "Night Experience",
+      price: "Included",
+      action: "Experience"
+    }
   }
 ];
 

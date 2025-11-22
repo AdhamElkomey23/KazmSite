@@ -20,7 +20,7 @@ import deluxeFamilySuiteImage from "@assets/Deluxe Family Suite_1753494119664.pn
 import quietSleepImage from "@assets/quite-sleep_1753494007140.jpg";
 import stairsImage from "@assets/stairs_1753494007141.jpg";
 import womanInDarkImage from "@assets/woman-in-dark-_1753494119678.png";
-import candleLightImage from "@assets/candle-light-_1753494119679.png";
+import candleLightImage from "@assets/solei-old-town-candlelit.png";
 
 const roomTypes = [
   {

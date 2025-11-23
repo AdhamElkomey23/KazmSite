@@ -293,32 +293,40 @@ export function VisualJourneyGallery({ images, onBookExperience, hotelName, hote
         </div>
 
         {/* Wide Scroll Panorama: Candlelit Village at Night */}
-        <div className="relative w-full overflow-hidden rounded-2xl h-48 md:h-64">
-          <div className="absolute inset-0">
-            <img 
-              src="/attached_assets/adrerre-amelal_1751755031600.jpg" 
-              alt="Candlelit Village at Night"
-              className="w-full h-full object-cover object-center"
-            />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center text-white">
-                <h3 className="text-2xl md:text-3xl font-bold mb-2">Candlelit Village at Night</h3>
-                <p className="text-lg">Earth-brick walls glowing under starlight</p>
+        {(() => {
+          const candlelitImage = images.find(img => 
+            img.mood === 'firelight' && 
+            (img.id.includes('candlelight') || img.id.includes('candlelit') || img.caption?.includes('Candlelit'))
+          );
+          return (
+            <div className="relative w-full overflow-hidden rounded-2xl h-48 md:h-64">
+              <div className="absolute inset-0">
+                <img 
+                  src={candlelitImage?.src || "/attached_assets/adrerre-amelal_1751755031600.jpg"} 
+                  alt={candlelitImage?.alt || "Candlelit Village at Night"}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60">
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <h3 className="text-2xl md:text-3xl font-bold mb-2">Candlelit Village at Night</h3>
+                    <p className="text-lg">Earth-brick walls glowing under starlight</p>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Subtle scroll indicator */}
+              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2">
+                <div className="flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full">
+                  <div className="w-1 h-1 bg-white rounded-full animate-pulse"></div>
+                  <span className="text-white text-xs">Scroll to explore</span>
+                  <div className="w-1 h-1 bg-white rounded-full animate-pulse delay-500"></div>
+                </div>
               </div>
             </div>
-          </div>
-          
-          {/* Subtle scroll indicator */}
-          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2">
-            <div className="flex items-center gap-2 bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full">
-              <div className="w-1 h-1 bg-white rounded-full animate-pulse"></div>
-              <span className="text-white text-xs">Scroll to explore</span>
-              <div className="w-1 h-1 bg-white rounded-full animate-pulse delay-500"></div>
-            </div>
-          </div>
-        </div>
+          );
+        })()}
       </div>
 
       {/* Saved Images Summary */}

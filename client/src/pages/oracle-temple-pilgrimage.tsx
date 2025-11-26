@@ -62,42 +62,38 @@ function calculatePrice(experience: any, guestCount: number): number {
 const experienceData = {
   title: "Oracle Temple Pilgrimage",
   category: "Culture & History",
-  basePrice: 75,
-  pricePerPerson: 75,
-  duration: "3 hrs",
+  basePrice: 20,
+  pricePerPerson: 20,
+  duration: "1–1.5 hrs",
   maxGuests: 12,
   minAge: 8,
   difficulty: "Easy",
   summary: "Visit the legendary Temple of Amun, one of the most revered oracles in the ancient Mediterranean world where Alexander the Great sought divine status.",
+  mainDescription: "Embark on a spiritual journey to Siwa's ancient Temple of the Oracle, one of Egypt's most mystical and historically significant landmarks. This pilgrimage follows sacred pathways once traveled by pharaohs, pilgrims, and even Alexander the Great—offering a powerful blend of history, spirituality, and desert beauty.",
   description: "Explore the magnificent Temple of the Oracle at Aghurmi, built during Egypt's 26th Dynasty (664-525 BCE) and dedicated to the god Amun—known to the Greeks as Zeus-Ammon. This ancient sanctuary was one of the most important spiritual destinations in the Mediterranean world, rivaling the Oracle of Delphi in Greece. In February 331 BCE, Alexander the Great undertook a legendary 300+ kilometer desert journey to reach this remote oasis, seeking confirmation from the Oracle that he was the divine son of Amun and a legitimate Pharaoh of Egypt. The Oracle's priests delivered a favorable message, declaring Alexander's divine status—though the exact words remain one of history's great mysteries. Our expert local guides will share fascinating stories about the famous visitors who came to consult the Oracle, including Persian kings and Greek generals. Walk through the ancient chambers of this remarkably preserved temple, view inscriptions dating back to the 4th century BCE, and experience the profound spiritual atmosphere that has drawn seekers of divine wisdom for millennia.",
+  history: "The Temple of the Oracle dates back to the 26th Dynasty and was famous for its prophetic ceremonies. Its reputation spread across the ancient world, attracting rulers and seekers of divine guidance. Alexander the Great famously traveled across the Western Desert to consult the oracle, seeking validation of his divine rule.",
   highlights: [
-    "Walk where Alexander the Great sought divine confirmation",
-    "Explore the Temple of Amun built in 26th Dynasty (664-525 BCE)",
-    "View inscriptions and reliefs from 4th century BCE",
-    "Learn about Zeus-Ammon and ancient Mediterranean oracle traditions",
-    "Experience the temple's panoramic views over palm groves and salt lakes",
-    "Discover stories of famous historical visitors including Persian kings and Greek generals"
+    "Guided exploration of the Oracle Temple of Amun",
+    "Insights into ancient rituals and the temple's prophetic legacy",
+    "Walk through sacred chambers and historical ruins",
+    "Learn the story of Alexander the Great's legendary visit",
+    "Stunning desert landscapes surrounding the site",
+    "Culturally immersive experience with local guidance"
   ],
   included: [
-    "Expert local guide with historical knowledge",
-    "Temple entrance fees and access permissions",
-    "Fascinating stories about Alexander the Great's visit",
-    "Historical context about ancient Egypt and the Mediterranean",
-    "Insights into Amun worship and oracle traditions",
-    "Panoramic views over the Siwa Oasis from temple grounds",
-    "Visits to nearby sacred sites and ancient inscriptions"
+    "Guided tour",
+    "Temple entrance",
+    "Historical storytelling"
   ],
   whatToBring: [
     "Comfortable walking shoes",
-    "Hat and sunglasses for desert sun",
-    "Modest clothing (covering shoulders and knees)",
-    "Camera for historical documentation",
-    "Water bottle for hydration",
-    "Open mind for spiritual experience"
+    "Sun protection (hat, sunscreen)",
+    "Water",
+    "Light clothes suitable for warm weather",
+    "Camera"
   ],
   bestTimes: [
-    { time: "Early Morning Visit", period: "6:00 AM - 10:00 AM", description: "Cooler temperatures and beautiful light for exploring the temple ruins" },
-    { time: "Golden Hour", period: "4:00 PM - 7:00 PM", description: "Stunning sunset views over the oasis with excellent photography lighting" }
+    { time: "Best Time to Visit", period: "October to April", description: "Cooler temperatures ideal for exploring the temple ruins" }
   ],
   spiritualAspects: [
     "Ancient oracle traditions and prophecy practices",
@@ -317,17 +313,46 @@ export default function OracleTemplePilgrimage() {
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Left Column - Main Content */}
             <div className="lg:col-span-2 space-y-12">
-              {/* About Section */}
+              {/* Main Description Section */}
               <section>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">Historical Significance</h2>
+                <p className="text-xl text-gray-700 mb-8 leading-relaxed">
+                  {experienceData.mainDescription}
+                </p>
+              </section>
+
+              {/* History Section */}
+              <section>
+                <h2 className="text-3xl font-bold text-gray-900 mb-6">History</h2>
                 <div className="prose prose-lg text-gray-600 space-y-6">
-                  <p>{experienceData.description}</p>
-                  <p>
-                    The Oracle at Siwa was one of the most famed oracles in the entire Eastern Mediterranean, rivaling the Oracle of Delphi in Greece. For centuries, rulers, generals, and seekers traveled across desert and sea to consult with the priests of Amun. The Greeks equated Amun with Zeus and called him Zeus-Ammon. Famous visitors included Persian kings, Spartan generals, and Athenian commanders, all seeking divine guidance and legitimacy. The oracle's influence extended across Egypt, the Mediterranean, and beyond, shaping the decisions of empires and the course of history.
+                  <p className="text-lg text-gray-700">
+                    {experienceData.history}
                   </p>
-                  <p>
-                    When Alexander the Great arrived in February 331 BCE after his conquest of Egypt, he sought not just political legitimacy but divine confirmation of his status as a pharaoh. The oracle's cryptic pronouncement—that he was the son of Amun and blessed with victory—became legend. Though Alexander took the Oracle's exact words to his grave, historians record that this encounter profoundly affected him, contributing to the mystical reputation that would follow him throughout his campaigns. Today, the Temple of the Oracle stands as one of the most remarkably preserved ancient sanctuaries, its inscriptions and chambers still bearing witness to millennia of spiritual seekers.
+                  <p className="text-lg text-gray-700">
+                    {experienceData.description}
                   </p>
+                  <p className="text-lg text-gray-700">
+                    The Oracle at Siwa was one of the most famed oracles in the entire Eastern Mediterranean, rivaling the Oracle of Delphi in Greece. For centuries, rulers, generals, and seekers traveled across desert and sea to consult with the priests of Amun. The Greeks equated Amun with Zeus and called him Zeus-Ammon. Famous visitors included Persian kings, Spartan generals, and Athenian commanders, all seeking divine guidance and legitimacy.
+                  </p>
+                  <p className="text-lg text-gray-700">
+                    When Alexander the Great arrived in February 331 BCE after his conquest of Egypt, he sought not just political legitimacy but divine confirmation of his status as a pharaoh. The oracle's cryptic pronouncement—that he was the son of Amun and blessed with victory—became legend. Today, the Temple of the Oracle stands as one of the most remarkably preserved ancient sanctuaries, its inscriptions and chambers still bearing witness to millennia of spiritual seekers.
+                  </p>
+                </div>
+              </section>
+
+              {/* What to Expect / Highlights Section */}
+              <section>
+                <h2 className="text-3xl font-bold text-gray-900 mb-6">What to Expect</h2>
+                <div className="grid md:grid-cols-2 gap-4">
+                  {experienceData.highlights.map((highlight, index) => (
+                    <Card key={index} className="border-amber-200">
+                      <CardContent className="p-4">
+                        <div className="flex items-start gap-3">
+                          <Check className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                          <p className="text-gray-700">{highlight}</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
                 </div>
               </section>
 
@@ -353,7 +378,32 @@ export default function OracleTemplePilgrimage() {
                 </div>
               </section>
 
-              {/* Spiritual Significance */}
+              {/* Practical Information Section */}
+              <section>
+                <h2 className="text-3xl font-bold text-gray-900 mb-6">Practical Information</h2>
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-4">What to Bring</h3>
+                    <ul className="space-y-2">
+                      {experienceData.whatToBring.map((item, index) => (
+                        <li key={index} className="flex items-start gap-3">
+                          <Check className="w-4 h-4 text-amber-600 mt-1 flex-shrink-0" />
+                          <span className="text-gray-700">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-4">Duration</h3>
+                    <p className="text-lg text-gray-700 mb-6">Approximately {experienceData.duration}</p>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-4">Best Time to Visit</h3>
+                    <p className="text-gray-700">{experienceData.bestTimes[0].period}</p>
+                    <p className="text-gray-600 text-sm mt-2">{experienceData.bestTimes[0].description}</p>
+                  </div>
+                </div>
+              </section>
+
+              {/* Spiritual & Cultural Significance */}
               <section>
                 <h2 className="text-3xl font-bold text-gray-900 mb-6">Spiritual & Cultural Significance</h2>
                 <div className="grid md:grid-cols-2 gap-6">

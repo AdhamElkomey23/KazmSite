@@ -552,7 +552,7 @@ export class MemStorage implements IStorage {
         difficulty: "Easy",
         summary: "Explore the ancient Oracle Temple where Alexander the Great sought divine guidance.",
         description: "Visit the legendary Temple of the Oracle, one of the most important religious sites in ancient Egypt. Walk in the footsteps of Alexander the Great and learn about the sacred rituals that took place here. Our expert guides share the fascinating history and mythology of this UNESCO World Heritage site.",
-        imageUrl: "/attached_assets/Oracale Temple Pilgrimage_1764124217509.JPG",
+        imageUrl: "/attached_assets/Oracle Temple Pilgrimage_1764124217509.JPG",
         videoUrl: null,
         mediaType: "image",
         eco: true,

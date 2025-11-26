@@ -2,12 +2,12 @@
   {
     "title": "Sunset Sand-Surfing",
     "category": "Desert & Dunes",
-    "img": "/attached_assets/siwa_1751042722081.mp4",
-    "type": "video",
+    "img": "/attached_assets/Sunset Sand-Surfing_1764121434251.JPG",
+    "type": "image",
     "summary": "Ride down golden dunes on custom boards as the sun dips behind the Great Sand Sea.",
     "description": "Experience the thrill of sand surfing down the massive dunes of the Great Sand Sea. Our expert guides provide custom sand boards and safety equipment for an unforgettable desert adventure. Watch the sunset paint the dunes in golden hues while you glide down the soft sand slopes.",
     "duration": "2 hrs",
-    "price": "$85",
+    "price": "$39",
     "eco": false,
     "luxury": true,
     "wellness": false
@@ -15,12 +15,12 @@
   {
     "title": "Salt Lake Float Therapy",
     "category": "Salt Lakes",
-    "img": "/attached_assets/Salt Lake Float Therapy_1751926016176.mp4",
+    "img": "/attached_assets/Salt Lake Float Therapy_1764121600762.mp4",
     "type": "video",
     "summary": "Float effortlessly in mineral-rich salt lakes with therapeutic properties.",
     "description": "Immerse yourself in the healing waters of Siwa's famous salt lakes. The high mineral content allows you to float effortlessly while absorbing beneficial salts and minerals through your skin. This natural therapy has been used for centuries to treat skin conditions and promote relaxation.",
     "duration": "90 mins",
-    "price": "$65",
+    "price": "$29",
     "eco": true,
     "luxury": false,
     "wellness": true
@@ -39,12 +39,12 @@
     "wellness": false
   },
   {
-    "title": "Desert Stargazing Experience",
+    "title": "Desert Breathwork Meditation",
     "category": "Wellbeing",
-    "img": "/attached_assets/siwa_1751042722081.mp4",
-    "type": "video",
-    "summary": "Marvel at the clearest night skies in one of the world's darkest locations.",
-    "description": "Siwa Oasis is recognized as one of the world's best stargazing destinations due to minimal light pollution. Join our astronomy guides for an evening under the stars, complete with high-powered telescopes, constellation storytelling, and meditation under the Milky Way.",
+    "img": "/attached_assets/Desert Breathwork Meditation_1764121642405.JPG",
+    "type": "image",
+    "summary": "A calming guided breathwork session in the quiet Siwa desert to relax the mind and restore balance.",
+    "description": "A calming guided breathwork session in the quiet Siwa desert to relax the mind and restore balance.",
     "duration": "4 hrs",
     "price": "$95",
     "eco": true,
@@ -52,9 +52,22 @@
     "wellness": true
   },
   {
+    "title": "Salt Lakes",
+    "category": "Salt Lakes",
+    "img": "/attached_assets/Salt Lakes_1764121675936.JPG",
+    "type": "image",
+    "summary": "Explore the stunning natural salt lakes of Siwa with breathtaking views.",
+    "description": "Discover the mesmerizing salt lakes of Siwa Oasis, where ancient waters create a unique ecosystem. Float effortlessly in the mineral-rich waters while enjoying panoramic desert views. This natural wonder offers both therapeutic benefits and unforgettable photo opportunities.",
+    "duration": "2 hrs",
+    "price": "$10",
+    "eco": true,
+    "luxury": false,
+    "wellness": true
+  },
+  {
     "title": "Traditional Sand Bath Healing",
     "category": "Wellbeing",
-    "img": "/attached_assets/card-and-on-page_1758254792611.jpg",
+    "img": "/attached_assets/Traditional Sand Bath Healing_1764121689995.JPG",
     "type": "image",
     "summary": "Ancient therapeutic practice using naturally heated desert sand.",
     "description": "Experience this traditional healing method where you're buried in naturally heated sand that has absorbed the sun's energy. The therapy improves circulation, relieves joint pain, and detoxifies the body. This ancient practice has been used by desert peoples for centuries.",

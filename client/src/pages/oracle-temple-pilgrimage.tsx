@@ -70,7 +70,7 @@ const experienceData = {
   difficulty: "Easy",
   summary: "Visit the legendary Temple of Amun, one of the most revered oracles in the ancient Mediterranean world where Alexander the Great sought divine status.",
   mainDescription: "Embark on a spiritual journey to Siwa's ancient Temple of the Oracle, one of Egypt's most mystical and historically significant landmarks. This pilgrimage follows sacred pathways once traveled by pharaohs, pilgrims, and even Alexander the Great—offering a powerful blend of history, spirituality, and desert beauty.",
-  description: "Explore the magnificent Temple of the Oracle at Aghurmi, built during Egypt's 26th Dynasty (664-525 BCE) and dedicated to the god Amun—known to the Greeks as Zeus-Ammon. This ancient sanctuary was one of the most important spiritual destinations in the Mediterranean world, rivaling the Oracle of Delphi in Greece. In February 331 BCE, Alexander the Great undertook a legendary 300+ kilometer desert journey to reach this remote oasis, seeking confirmation from the Oracle that he was the divine son of Amun and a legitimate Pharaoh of Egypt. The Oracle's priests delivered a favorable message, declaring Alexander's divine status—though the exact words remain one of history's great mysteries. Our expert local guides will share fascinating stories about the famous visitors who came to consult the Oracle, including Persian kings and Greek generals. Walk through the ancient chambers of this remarkably preserved temple, view inscriptions dating back to the 4th century BCE, and experience the profound spiritual atmosphere that has drawn seekers of divine wisdom for millennia.",
+  description: "Explore the magnificent Temple of the Oracle at Aghurmi, built during Egypt's 26th Dynasty (664-525 BCE) and dedicated to the god Amun—known to the Greeks as Zeus-Ammon. This ancient sanctuary was one of the most important spiritual destinations in the Mediterranean world, rivaling the Oracle of Delphi in Greece.\n\nIn February 331 BCE, Alexander the Great undertook a legendary 300+ kilometer desert journey to reach this remote oasis, seeking confirmation from the Oracle that he was the divine son of Amun and a legitimate Pharaoh of Egypt. The Oracle's priests delivered a favorable message, declaring Alexander's divine status—though the exact words remain one of history's great mysteries.\n\nOur expert local guides will share fascinating stories about the famous visitors who came to consult the Oracle, including Persian kings and Greek generals. Walk through the ancient chambers of this remarkably preserved temple, view inscriptions dating back to the 4th century BCE, and experience the profound spiritual atmosphere that has drawn seekers of divine wisdom for millennia.",
   history: "The Temple of the Oracle dates back to the 26th Dynasty and was famous for its prophetic ceremonies. Its reputation spread across the ancient world, attracting rulers and seekers of divine guidance. Alexander the Great famously traveled across the Western Desert to consult the oracle, seeking validation of his divine rule.",
   highlights: [
     "Guided exploration of the Oracle Temple of Amun",
@@ -265,7 +265,7 @@ export default function OracleTemplePilgrimage() {
                 onClick={() => setBookingOpen(true)}
                 data-testid="button-book-pilgrimage"
               >
-                Book Pilgrimage - ${calculateTotalPrice(guests)}
+                Book Pilgrimage - ${experienceData.pricePerPerson} per person
               </Button>
               <Button 
                 size="lg"
@@ -324,18 +324,14 @@ export default function OracleTemplePilgrimage() {
               <section>
                 <h2 className="text-3xl font-bold text-gray-900 mb-6">History</h2>
                 <div className="prose prose-lg text-gray-600 space-y-6">
-                  <p className="text-lg text-gray-700">
+                  <p className="text-lg text-gray-700 leading-relaxed">
                     {experienceData.history}
                   </p>
-                  <p className="text-lg text-gray-700">
-                    {experienceData.description}
-                  </p>
-                  <p className="text-lg text-gray-700">
-                    The Oracle at Siwa was one of the most famed oracles in the entire Eastern Mediterranean, rivaling the Oracle of Delphi in Greece. For centuries, rulers, generals, and seekers traveled across desert and sea to consult with the priests of Amun. The Greeks equated Amun with Zeus and called him Zeus-Ammon. Famous visitors included Persian kings, Spartan generals, and Athenian commanders, all seeking divine guidance and legitimacy.
-                  </p>
-                  <p className="text-lg text-gray-700">
-                    When Alexander the Great arrived in February 331 BCE after his conquest of Egypt, he sought not just political legitimacy but divine confirmation of his status as a pharaoh. The oracle's cryptic pronouncement—that he was the son of Amun and blessed with victory—became legend. Today, the Temple of the Oracle stands as one of the most remarkably preserved ancient sanctuaries, its inscriptions and chambers still bearing witness to millennia of spiritual seekers.
-                  </p>
+                  {experienceData.description.split('\n\n').map((paragraph, index) => (
+                    <p key={index} className="text-lg text-gray-700 leading-relaxed">
+                      {paragraph}
+                    </p>
+                  ))}
                 </div>
               </section>
 

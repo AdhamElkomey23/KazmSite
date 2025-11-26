@@ -61,31 +61,31 @@ function calculatePrice(experience: any, guestCount: number): number {
 // Experience data
 const experienceData = {
   title: "Oracle Temple Pilgrimage",
-  category: "Cultural Heritage",
-  basePrice: 120,
-  pricePerPerson: 120,
-  duration: "3-4 hours",
+  category: "Culture & History",
+  basePrice: 75,
+  pricePerPerson: 75,
+  duration: "3 hrs",
   maxGuests: 12,
   minAge: 8,
-  difficulty: "Easy Walk",
-  summary: "Follow in Alexander the Great's footsteps on a spiritual journey to the legendary Oracle of Amun.",
-  description: "Embark on a profound pilgrimage to the ancient Oracle Temple of Amun, where Alexander the Great sought divine confirmation of his destiny. This sacred site, nestled in the heart of Siwa Oasis, has been a beacon of spiritual guidance for over 2,500 years. Your journey begins with the haunting call to prayer echoing across the desert, as you trace the same path that countless pilgrims have walked before you.",
+  difficulty: "Easy",
+  summary: "Visit the legendary Temple of Amun, one of the most revered oracles in the ancient Mediterranean world where Alexander the Great sought divine status.",
+  description: "Explore the magnificent Temple of the Oracle at Aghurmi, built during Egypt's 26th Dynasty (664-525 BCE) and dedicated to the god Amun—known to the Greeks as Zeus-Ammon. This ancient sanctuary was one of the most important spiritual destinations in the Mediterranean world, rivaling the Oracle of Delphi in Greece. In February 331 BCE, Alexander the Great undertook a legendary 300+ kilometer desert journey to reach this remote oasis, seeking confirmation from the Oracle that he was the divine son of Amun and a legitimate Pharaoh of Egypt. The Oracle's priests delivered a favorable message, declaring Alexander's divine status—though the exact words remain one of history's great mysteries. Our expert local guides will share fascinating stories about the famous visitors who came to consult the Oracle, including Persian kings and Greek generals. Walk through the ancient chambers of this remarkably preserved temple, view inscriptions dating back to the 4th century BCE, and experience the profound spiritual atmosphere that has drawn seekers of divine wisdom for millennia.",
   highlights: [
-    "Walk in Alexander the Great's historic footsteps",
-    "Explore the legendary Oracle Temple of Amun",
-    "Learn ancient prophecy and divination traditions",
-    "Experience the sacred spring of Ain Qurayshat",
-    "Witness continuing Berber spiritual practices",
-    "Connect with 2,500 years of spiritual heritage"
+    "Walk where Alexander the Great sought divine confirmation",
+    "Explore the Temple of Amun built in 26th Dynasty (664-525 BCE)",
+    "View inscriptions and reliefs from 4th century BCE",
+    "Learn about Zeus-Ammon and ancient Mediterranean oracle traditions",
+    "Experience the temple's panoramic views over palm groves and salt lakes",
+    "Discover stories of famous historical visitors including Persian kings and Greek generals"
   ],
   included: [
-    "Expert guide with archaeological knowledge",
-    "Temple entrance fees and permissions",
-    "Traditional blessing ceremony",
-    "Sacred spring visit and ritual cleansing",
-    "Historical context and storytelling",
-    "Traditional Siwi refreshments",
-    "Round-trip transportation from Siwa town"
+    "Expert local guide with historical knowledge",
+    "Temple entrance fees and access permissions",
+    "Fascinating stories about Alexander the Great's visit",
+    "Historical context about ancient Egypt and the Mediterranean",
+    "Insights into Amun worship and oracle traditions",
+    "Panoramic views over the Siwa Oasis from temple grounds",
+    "Visits to nearby sacred sites and ancient inscriptions"
   ],
   whatToBring: [
     "Comfortable walking shoes",
@@ -96,16 +96,16 @@ const experienceData = {
     "Open mind for spiritual experience"
   ],
   bestTimes: [
-    { time: "Dawn Pilgrimage", period: "6:00 AM - 10:00 AM", description: "Experience the temple at sunrise, following ancient traditions" },
-    { time: "Golden Hour Visit", period: "4:00 PM - 8:00 PM", description: "Perfect lighting for photography and contemplation" }
+    { time: "Early Morning Visit", period: "6:00 AM - 10:00 AM", description: "Cooler temperatures and beautiful light for exploring the temple ruins" },
+    { time: "Golden Hour", period: "4:00 PM - 7:00 PM", description: "Stunning sunset views over the oasis with excellent photography lighting" }
   ],
   spiritualAspects: [
-    "Sacred Oracle prophecy interpretations",
-    "Ancient Egyptian and Greek religious fusion",
-    "Continuing Berber spiritual traditions",
-    "Desert meditation and reflection time",
-    "Connection to divine guidance practices",
-    "Historical pilgrimage route experience"
+    "Ancient oracle traditions and prophecy practices",
+    "Amun worship and Egyptian religious heritage",
+    "Alexander the Great's quest for divine legitimacy",
+    "Greek and Egyptian cultural fusion at Siwa",
+    "Centuries of pilgrimage and spiritual seeking",
+    "Historical significance as a Mediterranean oracle center"
   ]
 };
 
@@ -319,14 +319,14 @@ export default function OracleTemplePilgrimage() {
             <div className="lg:col-span-2 space-y-12">
               {/* About Section */}
               <section>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">Sacred Journey</h2>
+                <h2 className="text-3xl font-bold text-gray-900 mb-6">Historical Significance</h2>
                 <div className="prose prose-lg text-gray-600 space-y-6">
                   <p>{experienceData.description}</p>
                   <p>
-                    The pilgrimage to Siwa was not merely a political maneuver but also a deeply spiritual journey. The oasis, with its lush palm groves and sacred springs, offered a serene backdrop for reflection and communion with the divine. The oracle's cryptic prophecies, often delivered through the priests' interpretations of natural signs, were central to the religious practices of the time.
+                    The Oracle at Siwa was one of the most famed oracles in the entire Eastern Mediterranean, rivaling the Oracle of Delphi in Greece. For centuries, rulers, generals, and seekers traveled across desert and sea to consult with the priests of Amun. The Greeks equated Amun with Zeus and called him Zeus-Ammon. Famous visitors included Persian kings, Spartan generals, and Athenian commanders, all seeking divine guidance and legitimacy. The oracle's influence extended across Egypt, the Mediterranean, and beyond, shaping the decisions of empires and the course of history.
                   </p>
                   <p>
-                    Today, Siwa continues to be a site of cultural and spiritual importance. The Siyaha Festival, dedicated to the town's patron saint Sidi Sulayman, exemplifies the community's enduring religious traditions. During this festival, Siwi men gather at Gabal al-Dakrour, sharing meals and engaging in chants that promote unity and reconciliation. Such practices highlight the oasis's role as a living testament to its rich spiritual heritage.
+                    When Alexander the Great arrived in February 331 BCE after his conquest of Egypt, he sought not just political legitimacy but divine confirmation of his status as a pharaoh. The oracle's cryptic pronouncement—that he was the son of Amun and blessed with victory—became legend. Though Alexander took the Oracle's exact words to his grave, historians record that this encounter profoundly affected him, contributing to the mystical reputation that would follow him throughout his campaigns. Today, the Temple of the Oracle stands as one of the most remarkably preserved ancient sanctuaries, its inscriptions and chambers still bearing witness to millennia of spiritual seekers.
                   </p>
                 </div>
               </section>

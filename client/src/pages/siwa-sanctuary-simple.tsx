@@ -348,7 +348,7 @@ function SiwaSanctuarySimple() {
               { id: 'eco-luxury', name: 'Eco-Luxury', count: siwaHotelsData.filter(h => h.category === 'eco-luxury').length },
               { id: 'wellness', name: 'Wellness', count: siwaHotelsData.filter(h => h.category === 'wellness').length },
               { id: 'heritage', name: 'Heritage', count: siwaHotelsData.filter(h => h.category === 'heritage').length },
-              { id: 'glamping', name: 'Desert Camps', count: siwaHotelsData.filter(h => h.category === 'glamping').length },
+              { id: 'glamping', name: 'Desert Resort', count: siwaHotelsData.filter(h => h.category === 'glamping').length },
             ].map((category) => {
               const IconComponent = category.id !== 'all' ? getHotelCategoryIcon(category.id) : HomeIcon;
               return (

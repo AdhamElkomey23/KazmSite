@@ -26,17 +26,17 @@
     "wellness": true
   },
   {
-    "title": "Oracle Temple Pilgrimage",
-    "category": "Culture & History",
-    "img": "/attached_assets/Siwa Oracle Temple_1751926882739.jpg",
+    "title": "Cleopatra Spring Soak",
+    "category": "Salt Lakes",
+    "img": "/attached_assets/Cleopatra Spring Soak_1764123896008.JPG",
     "type": "image",
-    "summary": "Explore the ancient Oracle Temple where Alexander the Great sought divine guidance.",
-    "description": "Visit the legendary Temple of the Oracle, one of the most important religious sites in ancient Egypt. Walk in the footsteps of Alexander the Great and learn about the sacred rituals that took place here. Our expert guides share the fascinating history and mythology of this UNESCO World Heritage site.",
-    "duration": "3 hrs",
-    "price": "$75",
+    "summary": "A refreshing dip in Siwa's natural spring, known for its crystal-clear water and relaxing atmosphere.",
+    "description": "A refreshing dip in Siwa's natural spring, known for its crystal-clear water and relaxing atmosphere.",
+    "duration": "1 hr",
+    "price": "$10",
     "eco": true,
     "luxury": false,
-    "wellness": false
+    "wellness": true
   },
   {
     "title": "Desert Breathwork Meditation",
@@ -52,17 +52,17 @@
     "wellness": true
   },
   {
-    "title": "Salt Lakes",
-    "category": "Salt Lakes",
-    "img": "/attached_assets/Salt Lakes_1764121675936.JPG",
+    "title": "Oracle Temple Pilgrimage",
+    "category": "Culture & History",
+    "img": "/attached_assets/Oracale Temple Pilgrimage_1764124217509.JPG",
     "type": "image",
-    "summary": "Explore the stunning natural salt lakes of Siwa with breathtaking views.",
-    "description": "Discover the mesmerizing salt lakes of Siwa Oasis, where ancient waters create a unique ecosystem. Float effortlessly in the mineral-rich waters while enjoying panoramic desert views. This natural wonder offers both therapeutic benefits and unforgettable photo opportunities.",
-    "duration": "2 hrs",
-    "price": "$10",
+    "summary": "Explore the ancient Oracle Temple where Alexander the Great sought divine guidance.",
+    "description": "Visit the legendary Temple of the Oracle, one of the most important religious sites in ancient Egypt. Walk in the footsteps of Alexander the Great and learn about the sacred rituals that took place here. Our expert guides share the fascinating history and mythology of this UNESCO World Heritage site.",
+    "duration": "3 hrs",
+    "price": "$75",
     "eco": true,
     "luxury": false,
-    "wellness": true
+    "wellness": false
   },
   {
     "title": "Traditional Sand Bath Healing",

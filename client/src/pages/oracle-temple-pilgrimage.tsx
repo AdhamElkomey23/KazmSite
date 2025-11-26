@@ -35,11 +35,11 @@ import {
   Eye
 } from 'lucide-react';
 
-// Import images
-import heroImage from "@assets/Oracale Temple Pilgrimage  cover_1764131441571.JPG";
-import insideTempleImage from "@assets/Oracale Temple Pilgrimage 1_1764131441571.JPG";
-import templeAlexanderImage from "@assets/Oracale Temple Pilgrimage  cover_1764131441571.JPG";
-import viewFromTempleImage from "@assets/Oracale Temple Pilgrimage 1_1764131441571.JPG";
+// Image URLs - using direct asset paths
+const heroImage = "/attached_assets/Oracale Temple Pilgrimage  cover_1764131441571.JPG";
+const insideTempleImage = "/attached_assets/Oracale Temple Pilgrimage 1_1764131441571.JPG";
+const templeAlexanderImage = "/attached_assets/Oracale Temple Pilgrimage  cover_1764131441571.JPG";
+const viewFromTempleImage = "/attached_assets/Oracale Temple Pilgrimage 1_1764131441571.JPG";
 
 // Helper function to calculate pricing based on guest count
 function calculatePrice(experience: any, guestCount: number): number {
@@ -108,9 +108,7 @@ const experienceData = {
 // Gallery images
 const galleryMedia = [
   { type: 'image', src: heroImage, title: 'Ancient Oracle Temple Ruins' },
-  { type: 'image', src: insideTempleImage, title: 'Inside the Sacred Temple' },
-  { type: 'image', src: templeAlexanderImage, title: 'Temple Complex Overview' },
-  { type: 'image', src: viewFromTempleImage, title: 'View from Temple Grounds' }
+  { type: 'image', src: insideTempleImage, title: 'Inside the Sacred Temple' }
 ];
 
 interface BookingData {

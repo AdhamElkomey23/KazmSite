@@ -30,8 +30,8 @@
     "category": "Salt Lakes",
     "img": "/attached_assets/Cleopatra Spring Soak_1764123896008.JPG",
     "type": "image",
-    "summary": "A refreshing dip in Siwa's natural spring, known for its crystal-clear water and relaxing atmosphere.",
-    "description": "A refreshing dip in Siwa's natural spring, known for its crystal-clear water and relaxing atmosphere.",
+    "summary": "Soak in the legendary crystal-clear spring where Queen Cleopatra once bathed, surrounded by fragrant date palms.",
+    "description": "Soak in the legendary crystal-clear spring where Queen Cleopatra once bathed, surrounded by fragrant date palms.",
     "duration": "1 hr",
     "price": "$10",
     "eco": true,
@@ -50,19 +50,6 @@
     "eco": true,
     "luxury": true,
     "wellness": true
-  },
-  {
-    "title": "Oracle Temple Pilgrimage",
-    "category": "Culture & History",
-    "img": "/attached_assets/Oracale Temple Pilgrimage  cover_1764131441571.JPG",
-    "type": "image",
-    "summary": "Visit the legendary Temple of Amun, one of the most revered oracles in the ancient Mediterranean world where Alexander the Great sought divine status.",
-    "description": "Embark on a spiritual journey to Siwa's ancient Temple of the Oracle, one of Egypt's most mystical and historically significant landmarks. This pilgrimage follows sacred pathways once traveled by pharaohs, pilgrims, and even Alexander the Great—offering a powerful blend of history, spirituality, and desert beauty. The Temple of the Oracle dates back to the 26th Dynasty and was famous for its prophetic ceremonies. Its reputation spread across the ancient world, attracting rulers and seekers of divine guidance. Walk through sacred chambers and historical ruins, and learn the story of Alexander the Great's legendary visit. Experience stunning desert landscapes surrounding the site in this culturally immersive experience with local guidance.",
-    "duration": "1–1.5 hrs",
-    "price": "$20",
-    "eco": true,
-    "luxury": false,
-    "wellness": false
   },
   {
     "title": "Traditional Sand Bath Healing",
@@ -89,5 +76,18 @@
     "eco": true,
     "luxury": true,
     "wellness": true
+  },
+  {
+    "title": "Oracle Temple Pilgrimage",
+    "category": "Culture & History",
+    "img": "/attached_assets/Oracale Temple Pilgrimage  cover_1764131441571.JPG",
+    "type": "image",
+    "summary": "Visit the legendary Temple of Amun, one of the most revered oracles in the ancient Mediterranean world where Alexander the Great sought divine status.",
+    "description": "Embark on a spiritual journey to Siwa's ancient Temple of the Oracle, one of Egypt's most mystical and historically significant landmarks. This pilgrimage follows sacred pathways once traveled by pharaohs, pilgrims, and even Alexander the Great—offering a powerful blend of history, spirituality, and desert beauty. The Temple of the Oracle dates back to the 26th Dynasty and was famous for its prophetic ceremonies. Its reputation spread across the ancient world, attracting rulers and seekers of divine guidance. Walk through sacred chambers and historical ruins, and learn the story of Alexander the Great's legendary visit. Experience stunning desert landscapes surrounding the site in this culturally immersive experience with local guidance.",
+    "duration": "1–1.5 hrs",
+    "price": "$20",
+    "eco": true,
+    "luxury": false,
+    "wellness": false
   }
 ]

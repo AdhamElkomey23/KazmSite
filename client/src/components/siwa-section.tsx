@@ -77,7 +77,7 @@ export function SiwaSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-mountain-dead">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="/attached_assets/Mountain of the Dead _1758263739553.jpg" 
+                  src="/attached_assets/Mountain_of_the_Dead_1764706599726.JPG" 
                   alt="Ancient tombs carved into rocky hillside - Mountain of the Dead" 
                   className="w-full h-full object-cover"
                 />
@@ -95,7 +95,7 @@ export function SiwaSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-sand-sea-adventures">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="/attached_assets/Great Sand Sea Adventures _1758263739553.jpg" 
+                  src="/attached_assets/Great_Sand_Sea_Adventures_1764706599725.PNG" 
                   alt="Golden sand dunes and desert adventures with oryx" 
                   className="w-full h-full object-cover"
                 />
@@ -113,7 +113,7 @@ export function SiwaSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-traditional-homes">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="/attached_assets/Traditional Siwan Homes _1758263739547.jpg" 
+                  src="/attached_assets/Traditional_Siwan_Homes_1764706599729.jpg" 
                   alt="Traditional mud-brick Siwan architecture and village life" 
                   className="w-full h-full object-cover"
                 />
@@ -131,7 +131,7 @@ export function SiwaSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-crafts-markets">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="/attached_assets/Local Crafts & Markets_1758263739553.jpg" 
+                  src="/attached_assets/Local_Crafts_&_Markets_1764706599726.JPG" 
                   alt="Local crafts and markets with handwoven textiles and silver jewelry" 
                   className="w-full h-full object-cover"
                 />
@@ -149,7 +149,7 @@ export function SiwaSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-palm-groves">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="/attached_assets/Palm Groves & Olive Fields_1758263739552.jpg" 
+                  src="/attached_assets/Palm_Groves_&_Olive_Fields_1764706599727.JPG" 
                   alt="Lush palm groves and olive fields in Siwa oasis" 
                   className="w-full h-full object-cover"
                 />
@@ -167,7 +167,7 @@ export function SiwaSection() {
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-festivals-siwa">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
-                  src="/attached_assets/Festivals of Siwa_1758263739553.jpeg" 
+                  src="/attached_assets/Festivals_of_Siwa_1764706599724.JPG" 
                   alt="Traditional Siwan festivals with music and dance celebrations" 
                   className="w-full h-full object-cover"
                 />

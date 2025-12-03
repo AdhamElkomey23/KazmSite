@@ -1,3 +1,5 @@
+import { Link } from "wouter";
+
 export function ExperiencesSection() {
   return (
     <section id="experiences" className="py-12 sm:py-16 lg:py-20 bg-white">
@@ -7,17 +9,17 @@ export function ExperiencesSection() {
             The Soléi Signature
           </h2>
           <p className="text-lg sm:text-xl text-gray-600 max-w-4xl mx-auto px-4">
-            Three ecolodges. One philosophy of timeless luxury, sustainability, and place-rooted beauty.
+            Four ecolodges. One philosophy of timeless luxury, sustainability, and place-rooted beauty.
           </p>
         </div>
 
-        {/* Grid layout: left (normal), middle (2x width), right (normal) */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8">
+        {/* 2x2 Grid layout for 4 cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           
-          {/* Left Block - Sunset Oasis Retreat */}
-          <button 
-            type="button" 
-            className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full" 
+          {/* Card 1 - Sunset Oasis Retreat */}
+          <Link 
+            href="/hotel/solei-desert-retreat"
+            className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full block" 
             data-testid="card-sunset-oasis"
           >
             <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
@@ -33,38 +35,38 @@ export function ExperiencesSection() {
               <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Sunset Oasis Retreat by the Desert Pool</h3>
               <p className="text-gray-700 leading-relaxed">A peaceful desert oasis at sunset, featuring a reflective pool, cozy lantern-lit seating, and a traditional domed retreat surrounded by palm trees.</p>
             </div>
-          </button>
+          </Link>
 
-          {/* Middle Block (Hero) - Soléi Royale - spans 2 columns */}
-          <button 
-            type="button" 
-            className="md:col-span-2 group relative overflow-hidden rounded-xl aspect-[4/3] md:aspect-[8/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full" 
+          {/* Card 2 - Soléi Royale */}
+          <Link 
+            href="/hotel/solei-old-town-heritage"
+            className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full block" 
             data-testid="card-solei-royale"
           >
             <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
               <img 
-                src="/attached_assets/Card_2_(Center_-_Double-wide)_1764755094914.png" 
+                src="/attached_assets/Card_2_(Center_-_Double-wide)_1764795277085.PNG" 
                 alt="Soléi Royale - Premier luxury ecolodge with traditional architecture" 
                 className="w-full h-full object-cover"
                 loading="lazy"
                 decoding="async"
               />
             </div>
-            <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-8 text-center">
-              <h3 className="text-3xl md:text-4xl font-serif font-bold text-solei-navy mb-6">Soléi Royale</h3>
-              <p className="text-gray-700 leading-relaxed text-lg max-w-md">The crown jewel of our collection. Where timeless elegance meets modern consciousness in an oasis of tranquility.</p>
+            <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
+              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Soléi Royale</h3>
+              <p className="text-gray-700 leading-relaxed">The crown jewel of our collection. Where timeless elegance meets modern consciousness in an oasis of tranquility.</p>
             </div>
-          </button>
+          </Link>
 
-          {/* Right Block - Soléi Old Town */}
-          <button 
-            type="button" 
-            className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full" 
+          {/* Card 3 - Soléi Old Town */}
+          <Link 
+            href="/hotel/solei-royal"
+            className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full block" 
             data-testid="card-old-town"
           >
             <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
               <img 
-                src="/attached_assets/Card_3_(Right_-_Small)_1764755207126.png" 
+                src="/attached_assets/Card_3_(Right_-_Small)_1764795297403.PNG" 
                 alt="Soléi Old Town - Boutique ecolodge in historic setting" 
                 className="w-full h-full object-cover"
                 loading="lazy"
@@ -75,7 +77,28 @@ export function ExperiencesSection() {
               <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Soléi Old Town</h3>
               <p className="text-gray-700 leading-relaxed">Intimate luxury woven into the fabric of history, where past and present dance together.</p>
             </div>
-          </button>
+          </Link>
+
+          {/* Card 4 - Desert Candlelit Retreat */}
+          <Link 
+            href="/hotel/solei-salt-caves"
+            className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full block" 
+            data-testid="card-desert-candlelit"
+          >
+            <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
+              <img 
+                src="/attached_assets/card_4_Image_1764794603934.PNG" 
+                alt="Desert Candlelit Retreat" 
+                className="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
+              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Desert Candlelit Retreat</h3>
+              <p className="text-gray-700 leading-relaxed">A serene traditional Siwan space illuminated by warm candlelight, offering a peaceful and authentic desert ambiance.</p>
+            </div>
+          </Link>
 
         </div>
       </div>

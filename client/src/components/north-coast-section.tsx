@@ -69,111 +69,111 @@ export function NorthCoastSection() {
           </div>
           
           <div className="grid md:grid-cols-3 lg:grid-cols-3 gap-8 mb-16">
-            {/* Card 1 - Pristine Beaches */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-pristine-beaches">
+            {/* Card 1 - Beachside Campfire Moments */}
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-beachside-campfire">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Pristine Beaches_1764585387661.jpg" 
-                  alt="Pristine beaches with white sand and turquoise waters" 
+                  alt="Beachside campfire moments with waves" 
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
-                  Dip Your Toes In
+                  Warmth by the Waves
                 </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Pristine Beaches</h4>
-                <p className="text-gray-700 leading-relaxed">White sands and turquoise waters stretching for miles.</p>
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Beachside Campfire Moments</h4>
+                <p className="text-gray-700 leading-relaxed">Share sweet treats and laughter beside a crackling fire, with the gentle sound of the sea setting the perfect nighttime mood.</p>
               </div>
             </div>
 
-            {/* Card 2 - Golf & Leisure */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-golf-leisure">
+            {/* Card 2 - Nightlife at the Shore */}
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-nightlife-shore">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Golf & Leisure_1764585477736.jpg" 
-                  alt="Golf course overlooking the Mediterranean sea" 
+                  alt="Nightlife at the shore with live DJs" 
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
-                  Swing Into Relaxation
+                  Rhythms After Dark
                 </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Golf & Leisure</h4>
-                <p className="text-gray-700 leading-relaxed">Championship courses overlooking the sea.</p>
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Nightlife at the Shore</h4>
+                <p className="text-gray-700 leading-relaxed">Immerse yourself in a vibrant beachside party where live DJs, warm lights, and palm-framed stages create unforgettable nights under the open sky.</p>
               </div>
             </div>
 
-            {/* Card 3 - Family-Friendly Escapes */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-family-friendly">
+            {/* Card 3 - Spa Tranquility Session */}
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-spa-tranquility">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Family-Friendly Escapes_1764585566821.jpg" 
-                  alt="Family-friendly beach experience with children" 
+                  alt="Spa tranquility session with massage therapy" 
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
-                  Make Memories Together
+                  Unwind Your Senses
                 </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Family-Friendly Escapes</h4>
-                <p className="text-gray-700 leading-relaxed">Resorts with kids' clubs, pools, and safe beaches.</p>
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Spa Tranquility Session</h4>
+                <p className="text-gray-700 leading-relaxed">Experience deep relaxation with expert massage therapy, soothing aromas, and a calming ambiance designed to restore balance and well-being.</p>
               </div>
             </div>
 
-            {/* Card 4 - Shopping & Boutiques */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-shopping-boutiques">
+            {/* Card 4 - Marassi Marina Yacht Experience */}
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-marina-yacht">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Shopping & Boutiques_1764585666709.jpg" 
-                  alt="Luxury shopping boutiques and designer stores" 
+                  alt="Marassi Marina yacht experience" 
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
-                  Shop the Local Way
+                  Sail in Style
                 </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Shopping & Boutiques</h4>
-                <p className="text-gray-700 leading-relaxed">Designer stores and curated local brands.</p>
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Marassi Marina Yacht Experience</h4>
+                <p className="text-gray-700 leading-relaxed">Set off from the chic marina aboard a luxury yacht, where crystal-blue waters, modern architecture, and refined seaside elegance define the perfect coastal escape.</p>
               </div>
             </div>
 
-            {/* Card 5 - Cultural Heritage */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-cultural-heritage">
+            {/* Card 5 - Seaside Suite Indulgence */}
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-seaside-suite">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Cultural Heritage_1764585740366.jpg" 
-                  alt="El Alamein WWII memorial and museum" 
+                  alt="Seaside suite with ocean view" 
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
-                  Walk Through Time
+                  Luxury with a View
                 </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Cultural Heritage</h4>
-                <p className="text-gray-700 leading-relaxed">Explore El Alamein's WWII history and museums.</p>
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Seaside Suite Indulgence</h4>
+                <p className="text-gray-700 leading-relaxed">Savor handcrafted treats from the comfort of your plush suite, framed by sweeping vistas of turquoise waters and sun-kissed shores.</p>
               </div>
             </div>
 
-            {/* Card 6 - Water Sports */}
-            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-water-sports">
+            {/* Card 6 - Poolside Leisure Escape */}
+            <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-poolside-leisure">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
                   src="/attached_assets/Water Sports_1764585780831.jpg" 
-                  alt="Water sports activities - kitesurfing and sailing" 
+                  alt="Poolside leisure with floating relaxation" 
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
-                  Ride the Waves
+                  Float Into Bliss
                 </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Water Sports</h4>
-                <p className="text-gray-700 leading-relaxed">Kitesurfing, jet skiing, and sailing adventures.</p>
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Poolside Leisure Escape</h4>
+                <p className="text-gray-700 leading-relaxed">Unwind on a playful float as serene pool waters mirror the lush greenery beyond, creating the perfect setting for carefree relaxation.</p>
               </div>
             </div>
           </div>

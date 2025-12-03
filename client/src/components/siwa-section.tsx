@@ -82,16 +82,16 @@ export function SiwaSection() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
-                  Secrets in Stone
+                  Where Silence Glows
                 </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Mountain of the Dead</h4>
-                <p className="text-gray-700 leading-relaxed">Explore ancient tombs carved into a rocky hillside.</p>
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Sunset Dune Walk</h4>
+                <p className="text-gray-700 leading-relaxed">Wander across golden sands as the sun melts into the horizon, bathing the desert in warm, ethereal light.</p>
               </div>
             </div>
 
-            {/* Card 2 - Great Sand Sea Adventures */}
+            {/* Card 2 - Ancient Shali Fortress */}
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-sand-sea-adventures">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
@@ -100,16 +100,16 @@ export function SiwaSection() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
-                  "Nature Untamed
+                  Echoes of Siwa
                 </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Great Sand Sea Adventures</h4>
-                <p className="text-gray-700 leading-relaxed">Ride over golden dunes with 4x4s or try sandboarding.</p>
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Ancient Shali Fortress</h4>
+                <p className="text-gray-700 leading-relaxed">Step inside a centuries-old mud-brick citadel where crumbling towers, narrow alleys, and golden walls preserve the timeless spirit of Siwa's desert heritage.</p>
               </div>
             </div>
 
-            {/* Card 3 - Traditional Siwan Homes */}
+            {/* Card 3 - Crystal Salt Pools */}
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-traditional-homes">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
@@ -118,16 +118,16 @@ export function SiwaSection() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
-                  Streets of History
+                  Float in Serenity
                 </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Traditional Siwan Homes</h4>
-                <p className="text-gray-700 leading-relaxed">Experience mud-brick architecture and timeless village life.</p>
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Crystal Salt Pools</h4>
+                <p className="text-gray-700 leading-relaxed">Relax effortlessly in natural saltwater basins where buoyancy comes naturally and the world feels weightless.</p>
               </div>
             </div>
 
-            {/* Card 4 - Local Crafts & Markets */}
+            {/* Card 4 - Fortress Over the Oasis */}
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-crafts-markets">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
@@ -136,16 +136,16 @@ export function SiwaSection() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
-                  Treasures to Take
+                  Guardians of the Palm Sea
                 </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Local Crafts & Markets</h4>
-                <p className="text-gray-700 leading-relaxed">Handwoven textiles, silver jewellery, and olive products.</p>
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Fortress Over the Oasis</h4>
+                <p className="text-gray-700 leading-relaxed">Take in sweeping views from ancient desert walls, where towering ruins overlook a vast oasis wrapped in golden mountains.</p>
               </div>
             </div>
 
-            {/* Card 5 - Palm Groves & Olive Fields */}
+            {/* Card 5 - Milky Way Desert Nights */}
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-palm-groves">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
@@ -154,16 +154,16 @@ export function SiwaSection() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
-                  Into the Green
+                  Under Infinite Skies
                 </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Palm Groves & Olive Fields</h4>
-                <p className="text-gray-700 leading-relaxed">Walk through lush gardens that sustain Siwan life.</p>
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Milky Way Desert Nights</h4>
+                <p className="text-gray-700 leading-relaxed">Unwind beneath a star-studded horizon where the Milky Way stretches overhead and the desert glows softly in the candlelight.</p>
               </div>
             </div>
 
-            {/* Card 6 - Festivals of Siwa */}
+            {/* Card 6 - Hidden Desert Oasis */}
             <div className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300" data-testid="card-festivals-siwa">
               <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full">
                 <img 
@@ -172,12 +172,12 @@ export function SiwaSection() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/30 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium">
-                  Colours of Culture
+                  Retreat to Stillness
                 </div>
               </div>
               <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Festivals of Siwa</h4>
-                <p className="text-gray-700 leading-relaxed">Celebrate the Date Harvest Festival with music and dance.</p>
+                <h4 className="text-2xl font-serif font-bold text-solei-navy mb-4">Hidden Desert Oasis</h4>
+                <p className="text-gray-700 leading-relaxed">Float beneath swaying palms in a secluded spring cherished for its calm waters and timeless desert charm.</p>
               </div>
             </div>
           </div>

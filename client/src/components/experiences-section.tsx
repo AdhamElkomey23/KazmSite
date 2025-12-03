@@ -14,24 +14,24 @@ export function ExperiencesSection() {
         {/* Grid layout: left (normal), middle (2x width), right (normal) */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8">
           
-          {/* Left Block - Soléi Salt Sanctuary */}
+          {/* Left Block - Sunset Oasis Retreat */}
           <button 
             type="button" 
             className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full" 
-            data-testid="card-salt-sanctuary"
+            data-testid="card-sunset-oasis"
           >
             <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
               <img 
-                src="/attached_assets/solei-salt-sanctuary.jpg" 
-                alt="Soléi Salt Sanctuary - Healing waters meet sustainable luxury" 
+                src="/attached_assets/Card_1_(Left_-_Small_1764754993303.png" 
+                alt="Sunset Oasis Retreat by the Desert Pool" 
                 className="w-full h-full object-cover"
                 loading="lazy"
                 decoding="async"
               />
             </div>
             <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Soléi Salt Sanctuary</h3>
-              <p className="text-gray-700 leading-relaxed">Where healing waters meet sustainable luxury in the heart of ancient lands.</p>
+              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Sunset Oasis Retreat by the Desert Pool</h3>
+              <p className="text-gray-700 leading-relaxed">A peaceful desert oasis at sunset, featuring a reflective pool, cozy lantern-lit seating, and a traditional domed retreat surrounded by palm trees.</p>
             </div>
           </button>
 
@@ -43,7 +43,7 @@ export function ExperiencesSection() {
           >
             <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
               <img 
-                src="/attached_assets/solie royal-_1758409345569.png" 
+                src="/attached_assets/Card_2_(Center_-_Double-wide)_1764755094914.png" 
                 alt="Soléi Royale - Premier luxury ecolodge with traditional architecture" 
                 className="w-full h-full object-cover"
                 loading="lazy"
@@ -64,7 +64,7 @@ export function ExperiencesSection() {
           >
             <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
               <img 
-                src="/attached_assets/solei-old-town-heritage.png" 
+                src="/attached_assets/Card_3_(Right_-_Small)_1764755207126.png" 
                 alt="Soléi Old Town - Boutique ecolodge in historic setting" 
                 className="w-full h-full object-cover"
                 loading="lazy"

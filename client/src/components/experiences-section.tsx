@@ -37,44 +37,44 @@ export function ExperiencesSection() {
             </div>
           </Link>
 
-          {/* Card 2 - Soléi Royale */}
+          {/* Card 2 - Soléi Royal */}
           <Link 
             href="/hotel/solei-royal"
             className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full block" 
-            data-testid="card-solei-royale"
+            data-testid="card-solei-royal"
           >
             <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
               <img 
                 src="/attached_assets/Card_2_(Center_-_Double-wide)_1764795277085.PNG" 
-                alt="Soléi Royale - Premier luxury ecolodge with traditional architecture" 
+                alt="Soléi Royal - Premier luxury ecolodge with traditional architecture" 
                 className="w-full h-full object-cover"
                 loading="lazy"
                 decoding="async"
               />
             </div>
             <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Soléi Royale</h3>
+              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Soléi Royal</h3>
               <p className="text-gray-700 leading-relaxed">The crown jewel of our collection. Where timeless elegance meets modern consciousness in an oasis of tranquility.</p>
             </div>
           </Link>
 
-          {/* Card 3 - Soléi Old Town */}
+          {/* Card 3 - Solei Old Town */}
           <Link 
-            href="/hotel/solei-old-town-heritage"
+            href="/hotel/solei-old-town"
             className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full block" 
             data-testid="card-old-town"
           >
             <div className="absolute inset-0 transition-transform duration-700 ease-in-out group-hover:-translate-x-full group-focus:-translate-x-full">
               <img 
                 src="/attached_assets/Card_3_(Right_-_Small)_1764795297403.PNG" 
-                alt="Soléi Old Town - Boutique ecolodge in historic setting" 
+                alt="Solei Old Town - Boutique ecolodge in historic setting" 
                 className="w-full h-full object-cover"
                 loading="lazy"
                 decoding="async"
               />
             </div>
             <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Soléi Old Town</h3>
+              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Solei Old Town</h3>
               <p className="text-gray-700 leading-relaxed">Intimate luxury woven into the fabric of history, where past and present dance together.</p>
             </div>
           </Link>

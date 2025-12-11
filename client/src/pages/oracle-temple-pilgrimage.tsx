@@ -59,8 +59,8 @@ function calculatePrice(experience: any, guestCount: number): number {
 const experienceData = {
   title: "Oracle Temple Pilgrimage",
   category: "Culture & History",
-  basePrice: 20,
-  pricePerPerson: 20,
+  basePrice: 10,
+  pricePerPerson: 10,
   duration: "Approximately 1–1.5 hours",
   maxGuests: 12,
   minAge: 8,

@@ -536,8 +536,10 @@ function SiwaSanctuarySimple() {
                 experienceLink = `/experience/salt-lake-float-therapy`;
               } else if (experience.title === 'Sunset Sand-Surfing') {
                 experienceLink = `/experience/sunset-sand-surfing`;
-              } else if (experience.title.includes('Cleopatra') || experience.title.includes('Oracle')) {
+              } else if (experience.title.includes('Cleopatra')) {
                 experienceLink = `/experience/cleopatra-spring-soak`;
+              } else if (experience.title.includes('Oracle')) {
+                experienceLink = `/experience/oracle-temple-pilgrimage`;
               } else if (experience.title.includes('Desert') && (experience.title.includes('Meditation') || experience.title.includes('Stargazing'))) {
                 experienceLink = `/experience/desert-breathwork-meditation`;
               } else if (experience.title === 'Traditional Sand Bath Healing') {

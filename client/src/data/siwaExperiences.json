@@ -65,17 +65,17 @@
     "wellness": true
   },
   {
-    "title": "Cleopatra's Pool Experience",
-    "category": "Salt Lakes",
-    "img": "/attached_assets/Hotel-Beach.jpeg (1)_1751327157755.webp",
+    "title": "Oracle Temple Pilgrimage",
+    "category": "Culture & History",
+    "img": "/attached_assets/Oracale_Temple_Pilgrimage_cover_1765482517097.JPG",
     "type": "image",
-    "summary": "Bathe in the legendary natural spring pool of ancient royalty.",
-    "description": "Relax in the famous natural spring pool where legend says Cleopatra once bathed. The crystal-clear water bubbles up from underground springs and maintains a constant temperature year-round. Surrounded by palm trees and ancient stones, it's a truly magical experience.",
-    "duration": "1 hr",
-    "price": "$45",
+    "summary": "Visit the legendary temple where Alexander the Great sought divine guidance.",
+    "description": "Embark on a spiritual journey to Siwa's ancient Temple of the Oracle, one of Egypt's most mystical and historically significant landmarks. This pilgrimage follows sacred pathways once traveled by pharaohs, pilgrims, and even Alexander the Great.",
+    "duration": "1-1.5 hrs",
+    "price": "$10",
     "eco": true,
-    "luxury": true,
-    "wellness": true
+    "luxury": false,
+    "wellness": false
   },
   {
     "title": "Oracle Temple Pilgrimage",

@@ -379,31 +379,38 @@ function HotelsCarousel() {
                         ))}
                       </div>
                     </div>
-                    {(selectedHotel.location || selectedHotel.phone || selectedHotel.email) && (
-                      <div className="mb-6 p-4 bg-datesand/10 rounded-lg">
-                        <h4 className="font-semibold text-palmgreen mb-3">Contact Information</h4>
-                        <div className="space-y-2 text-sm text-gray-600">
-                          {selectedHotel.location && (
-                            <div className="flex items-center gap-2">
-                              <MapPinIcon className="w-4 h-4 text-saltlake" />
-                              <span>{selectedHotel.location}</span>
-                            </div>
-                          )}
-                          {selectedHotel.phone && (
-                            <div className="flex items-center gap-2">
-                              <span className="text-saltlake">📞</span>
-                              <span>{selectedHotel.phone}</span>
-                            </div>
-                          )}
-                          {selectedHotel.email && (
-                            <div className="flex items-center gap-2">
-                              <span className="text-saltlake">✉️</span>
-                              <span>{selectedHotel.email}</span>
-                            </div>
-                          )}
+                    <div className="mb-6 p-4 bg-datesand/20 rounded-lg border border-palmgreen/20">
+                      <h4 className="font-semibold text-palmgreen mb-3 text-lg">Contact Information</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-start gap-3">
+                          <MapPinIcon className="w-5 h-5 text-saltlake flex-shrink-0 mt-0.5" />
+                          <div>
+                            <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Location</p>
+                            <p className="text-sm font-medium text-gray-800">
+                              {selectedHotel.location || 'Siwa Oasis, Egypt'}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                          <span className="text-saltlake text-xl flex-shrink-0">📞</span>
+                          <div>
+                            <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Phone</p>
+                            <a href={`tel:${selectedHotel.phone || '+20 120 688 7575'}`} className="text-sm font-medium text-palmgreen hover:text-saltlake">
+                              {selectedHotel.phone || '+20 120 688 7575'}
+                            </a>
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                          <span className="text-saltlake text-xl flex-shrink-0">✉️</span>
+                          <div>
+                            <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Email</p>
+                            <a href={`mailto:${selectedHotel.email || 'hello@lasolei.com'}`} className="text-sm font-medium text-palmgreen hover:text-saltlake">
+                              {selectedHotel.email || 'hello@lasolei.com'}
+                            </a>
+                          </div>
                         </div>
                       </div>
-                    )}
+                    </div>
                     <button className="w-full bg-palmgreen text-datesand py-3 rounded-lg font-semibold hover:bg-palmgreen/90 transition-colors duration-200">
                       Reserve This Sanctuary
                     </button>

@@ -108,7 +108,10 @@ const experienceData = {
 // Gallery images
 const galleryMedia = [
   { type: 'image', src: heroImage, title: 'Ancient Oracle Temple Ruins' },
-  { type: 'image', src: insideTempleImage, title: 'Inside the Sacred Temple' }
+  { type: 'image', src: insideTempleImage, title: 'Inside the Sacred Temple' },
+  { type: 'image', src: '/attached_assets/Oracale_Temple_Pilgrimage_1_1765482915685.JPG', title: 'Temple Overlooking the Oasis' },
+  { type: 'image', src: '/attached_assets/orical_temple_1_1765483502533.jpg', title: 'Local Guide Sharing Temple History' },
+  { type: 'image', src: '/attached_assets/orical_temple_2_1765483514626.jpg', title: 'Panoramic View from Temple Ruins' }
 ];
 
 interface BookingData {

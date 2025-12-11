@@ -433,16 +433,16 @@ export default function SoleiDesertRetreat() {
                   </h3>
                   <div className="space-y-3 text-gray-600">
                     <div className="flex items-center gap-3">
-                      <Mail className="w-4 h-4 text-gray-400" />
-                      <span>reservations@soleidesertretreat.com</span>
+                      <MapPin className="w-4 h-4 text-gray-400" />
+                      <span>Cairo, Egypt</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Phone className="w-4 h-4 text-gray-400" />
-                      <span>+20 46 XXX XXXX</span>
+                      <span>+20 120 688 7575</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Globe className="w-4 h-4 text-gray-400" />
-                      <span>www.soleidesertretreat.com</span>
+                      <Mail className="w-4 h-4 text-gray-400" />
+                      <span>hello@lasolei.com</span>
                     </div>
                   </div>
                 </div>

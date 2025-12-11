@@ -7,9 +7,9 @@ import jwt from "jsonwebtoken";
 import path from "path";
 import fs from "fs";
 import { storage } from "./storage";
-import { 
-  insertExperienceSchema, 
-  updateExperienceSchema, 
+import {
+  insertExperienceSchema,
+  updateExperienceSchema,
   insertImageSchema,
   insertPageSchema,
   insertPageBlockSchema,
@@ -34,9 +34,9 @@ const RATE_LIMIT_MAX_REQUESTS = 3; // Max 3 requests per IP per window
 function rateLimitMiddleware(req: any, res: any, next: any) {
   const clientIP = req.ip || req.connection.remoteAddress || 'unknown';
   const now = Date.now();
-  
+
   let rateLimit = rateLimitStore.get(clientIP);
-  
+
   // Reset counter if window has passed
   if (!rateLimit || (now - rateLimit.lastReset) > RATE_LIMIT_WINDOW) {
     rateLimit = {
@@ -44,10 +44,10 @@ function rateLimitMiddleware(req: any, res: any, next: any) {
       lastReset: now
     };
   }
-  
+
   rateLimit.count++;
   rateLimitStore.set(clientIP, rateLimit);
-  
+
   if (rateLimit.count > RATE_LIMIT_MAX_REQUESTS) {
     return res.status(429).json({
       success: false,
@@ -55,14 +55,14 @@ function rateLimitMiddleware(req: any, res: any, next: any) {
       retryAfter: Math.ceil((rateLimit.lastReset + RATE_LIMIT_WINDOW - now) / 1000)
     });
   }
-  
+
   next();
 }
 
 // Additional validation for hotel requests
 function validateHotelRequest(req: any, res: any, next: any) {
   const { name, email, message } = req.body;
-  
+
   // Check for suspicious patterns (basic spam detection)
   const spamKeywords = ['viagra', 'casino', 'lottery', 'winner', 'congratulations', 'click here', 'free money'];
   const suspiciousPatterns = [
@@ -70,24 +70,24 @@ function validateHotelRequest(req: any, res: any, next: any) {
     /[A-Z]{10,}/, // Too many consecutive capitals
     /(.)\1{5,}/, // Repeated characters (aaaaaa)
   ];
-  
+
   const textToCheck = `${name || ''} ${message || ''}`.toLowerCase();
-  
+
   // Check for spam keywords
   const hasSpamKeywords = spamKeywords.some(keyword => textToCheck.includes(keyword));
-  
+
   // Check for suspicious patterns
-  const hasSuspiciousPatterns = suspiciousPatterns.some(pattern => 
+  const hasSuspiciousPatterns = suspiciousPatterns.some(pattern =>
     pattern.test(name || '') || pattern.test(message || '')
   );
-  
+
   if (hasSpamKeywords || hasSuspiciousPatterns) {
     return res.status(400).json({
       success: false,
       message: 'Your request contains invalid content. Please review and try again.'
     });
   }
-  
+
   // Additional validation
   if (name && name.length > 100) {
     return res.status(400).json({
@@ -95,14 +95,14 @@ function validateHotelRequest(req: any, res: any, next: any) {
       message: 'Name is too long. Please use less than 100 characters.'
     });
   }
-  
+
   if (message && message.length > 2000) {
     return res.status(400).json({
       success: false,
       message: 'Message is too long. Please use less than 2000 characters.'
     });
   }
-  
+
   next();
 }
 
@@ -125,7 +125,7 @@ const multerStorage = multer.diskStorage({
   }
 });
 
-const upload = multer({ 
+const upload = multer({
   storage: multerStorage,
   limits: {
     fileSize: 50 * 1024 * 1024, // 50MB limit
@@ -134,7 +134,7 @@ const upload = multer({
     const allowedTypes = /jpeg|jpg|png|gif|mp4|webm|mov/;
     const extname = allowedTypes.test(path.extname(file.originalname).toLowerCase());
     const mimetype = allowedTypes.test(file.mimetype);
-    
+
     if (mimetype && extname) {
       return cb(null, true);
     } else {
@@ -153,7 +153,7 @@ const authenticateAdmin = async (req: any, res: any, next: any) => {
 
     const decoded = jwt.verify(token, JWT_SECRET) as any;
     const admin = await storage.getAdmin(decoded.adminId);
-    
+
     if (!admin) {
       return res.status(401).json({ message: 'Invalid token' });
     }
@@ -190,26 +190,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const urlTitle = req.params.title;
       let experience;
-      
+
       // First try exact match with URL format
       const titleFromUrl = urlTitle.replace(/-/g, ' ');
       console.log('Looking for experience with title:', titleFromUrl);
-      
+
       experience = await storage.getExperienceByTitle(titleFromUrl);
-      
+
       // If not found, try case-insensitive search
       if (!experience) {
         const experiences = await storage.getExperiences();
         console.log('Available experiences:', experiences.map(exp => exp.title));
-        experience = experiences.find(exp => 
+        experience = experiences.find(exp =>
           exp.title.toLowerCase() === titleFromUrl.toLowerCase()
         );
       }
-      
+
       if (!experience) {
         return res.status(404).json({ message: 'Experience not found' });
       }
-      
+
       res.json(experience);
     } catch (error) {
       console.error('Error fetching experience:', error);
@@ -222,13 +222,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const destination = req.query.destination as string;
       let hotels;
-      
+
+      // Load hotels data from JSON files
+      const siwaHotels = JSON.parse(
+        fs.readFileSync(path.join(__dirname, "../client/src/data/siwa-hotels.json"), "utf-8")
+      );
+      const luxorHotels = JSON.parse(
+        fs.readFileSync(path.join(__dirname, "../client/src/data/luxor-hotels.json"), "utf-8")
+      );
+      const alexandriaHotels = JSON.parse(
+        fs.readFileSync(path.join(__dirname, "../client/src/data/alexandria-hotels.json"), "utf-8")
+      );
+      const cairoHotels = JSON.parse(
+        fs.readFileSync(path.join(__dirname, "../client/src/data/cairo-hotels.json"), "utf-8")
+      );
+      const aswanHotels = JSON.parse(
+        fs.readFileSync(path.join(__dirname, "../client/src/data/aswan-hotels.json"), "utf-8")
+      );
+
+      let allHotels = [
+        ...siwaHotels,
+        ...luxorHotels,
+        ...alexandriaHotels,
+        ...cairoHotels,
+        ...aswanHotels
+      ];
+
       if (destination) {
-        hotels = await storage.getHotelsByDestination(destination);
+        const lowerCaseDestination = destination.toLowerCase();
+        hotels = allHotels.filter(hotel =>
+          hotel.destination.toLowerCase().includes(lowerCaseDestination)
+        );
       } else {
-        hotels = await storage.getHotels();
+        hotels = allHotels;
       }
-      
+
       res.json(hotels);
     } catch (error) {
       console.error('Error fetching hotels:', error);
@@ -241,13 +269,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const slug = req.params.slug;
       console.log('Looking for hotel with slug:', slug);
-      
+
       const hotel = await storage.getHotelBySlug(slug);
-      
+
       if (!hotel) {
         return res.status(404).json({ message: 'Hotel not found' });
       }
-      
+
       res.json(hotel);
     } catch (error) {
       console.error('Error fetching hotel:', error);
@@ -259,7 +287,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/admin/login', async (req, res) => {
     try {
       const { username, password } = req.body;
-      
+
       const admin = await storage.getAdminByUsername(username);
       if (!admin) {
         return res.status(401).json({ message: 'Invalid credentials' });
@@ -271,14 +299,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const token = jwt.sign({ adminId: admin.id }, JWT_SECRET, { expiresIn: '24h' });
-      
-      res.json({ 
-        token, 
-        admin: { 
-          id: admin.id, 
-          username: admin.username, 
-          email: admin.email 
-        } 
+
+      res.json({
+        token,
+        admin: {
+          id: admin.id,
+          username: admin.username,
+          email: admin.email
+        }
       });
     } catch (error) {
       console.error('Login error:', error);
@@ -291,13 +319,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const category = req.query.category as string;
       let videos;
-      
+
       if (category) {
         videos = await storage.getVideosByCategory(category);
       } else {
         videos = await storage.getVideos();
       }
-      
+
       res.json(videos);
     } catch (error) {
       console.error('Error fetching videos:', error);
@@ -310,13 +338,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const slug = req.params.slug;
       console.log('Looking for video with slug:', slug);
-      
+
       const video = await storage.getVideoBySlug(slug);
-      
+
       if (!video) {
         return res.status(404).json({ message: 'Video not found' });
       }
-      
+
       res.json(video);
     } catch (error) {
       console.error('Error fetching video:', error);
@@ -328,27 +356,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/hotel-requests', rateLimitMiddleware, validateHotelRequest, async (req, res) => {
     try {
       console.log('Received hotel request:', req.body);
-      
+
       // Validate request data with Zod schema
       const validatedData = hotelRequestSchema.parse(req.body);
-      
+
       // Generate email content
       const emailParams = generateHotelRequestEmail(validatedData);
-      
+
       // Send email
       const emailSent = await sendEmail(emailParams);
-      
+
       if (emailSent) {
         console.log('Hotel request email sent successfully');
-        res.json({ 
-          success: true, 
-          message: 'Your hotel request has been sent successfully. We will contact you within 24 hours.' 
+        res.json({
+          success: true,
+          message: 'Your hotel request has been sent successfully. We will contact you within 24 hours.'
         });
       } else {
         console.error('Failed to send hotel request email');
-        res.status(500).json({ 
-          success: false, 
-          message: 'Failed to send your request. Please try again or contact us directly.' 
+        res.status(500).json({
+          success: false,
+          message: 'Failed to send your request. Please try again or contact us directly.'
         });
       }
     } catch (error) {
@@ -356,25 +384,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (error instanceof Error) {
         if (error.name === 'ZodError') {
           console.error('Hotel request validation error:', error.message);
-          return res.status(400).json({ 
-            success: false, 
-            message: 'Please check your information and ensure all required fields are filled correctly.' 
+          return res.status(400).json({
+            success: false,
+            message: 'Please check your information and ensure all required fields are filled correctly.'
           });
         }
-        
+
         if (error.message.includes('email')) {
           console.error('Email service error:', error.message);
-          return res.status(503).json({ 
-            success: false, 
-            message: 'Email service is temporarily unavailable. Please try again in a few minutes or contact us directly.' 
+          return res.status(503).json({
+            success: false,
+            message: 'Email service is temporarily unavailable. Please try again in a few minutes or contact us directly.'
           });
         }
       }
-      
+
       console.error('Hotel request error:', error);
-      res.status(500).json({ 
-        success: false, 
-        message: 'An unexpected error occurred. Please try again or contact us directly if the problem persists.' 
+      res.status(500).json({
+        success: false,
+        message: 'An unexpected error occurred. Please try again or contact us directly if the problem persists.'
       });
     }
   });
@@ -394,16 +422,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put('/api/admin/experiences/:id', authenticateAdmin, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
-      
+
       // Remove updatedAt from the request body as it will be set automatically
       const { updatedAt, ...updateData } = req.body;
       const validatedData = updateExperienceSchema.parse(updateData);
-      
+
       const updatedExperience = await storage.updateExperience(id, validatedData);
       if (!updatedExperience) {
         return res.status(404).json({ message: 'Experience not found' });
       }
-      
+
       res.json(updatedExperience);
     } catch (error) {
       console.error('Error updating experience:', error);
@@ -412,7 +440,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // === ADMIN HOTEL MANAGEMENT ROUTES ===
-  
+
   // Get all hotels (admin)
   app.get('/api/admin/hotels', authenticateAdmin, async (req, res) => {
     try {
@@ -442,12 +470,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const id = parseInt(req.params.id);
       const { updatedAt, ...updateData } = req.body;
       const validatedData = updateHotelSchema.parse(updateData);
-      
+
       const updatedHotel = await storage.updateHotel(id, validatedData);
       if (!updatedHotel) {
         return res.status(404).json({ message: 'Hotel not found' });
       }
-      
+
       res.json(updatedHotel);
     } catch (error) {
       console.error('Error updating hotel:', error);
@@ -460,11 +488,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       const deleted = await storage.deleteHotel(id);
-      
+
       if (!deleted) {
         return res.status(404).json({ message: 'Hotel not found' });
       }
-      
+
       res.json({ message: 'Hotel deleted successfully' });
     } catch (error) {
       console.error('Error deleting hotel:', error);
@@ -477,7 +505,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { category, pageId } = req.query;
       const images = await storage.getImages(
-        category as string, 
+        category as string,
         pageId as string
       );
       res.json(images);
@@ -527,7 +555,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       const image = await storage.getImage(id);
-      
+
       if (!image) {
         return res.status(404).json({ message: 'Image not found' });
       }
@@ -566,11 +594,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       const experience = await storage.getExperience(id);
-      
+
       if (!experience) {
         return res.status(404).json({ message: 'Experience not found' });
       }
-      
+
       res.json(experience);
     } catch (error) {
       console.error('Error fetching experience:', error);
@@ -595,11 +623,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       const page = await storage.getPage(id);
-      
+
       if (!page) {
         return res.status(404).json({ message: 'Page not found' });
       }
-      
+
       res.json(page);
     } catch (error) {
       console.error('Error fetching page:', error);
@@ -622,11 +650,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       const page = await storage.updatePage(id, req.body);
-      
+
       if (!page) {
         return res.status(404).json({ message: 'Page not found' });
       }
-      
+
       res.json(page);
     } catch (error) {
       console.error('Error updating page:', error);
@@ -638,11 +666,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       const deleted = await storage.deletePage(id);
-      
+
       if (!deleted) {
         return res.status(404).json({ message: 'Page not found' });
       }
-      
+
       res.json({ message: 'Page deleted successfully' });
     } catch (error) {
       console.error('Error deleting page:', error);
@@ -677,11 +705,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       const block = await storage.updatePageBlock(id, req.body);
-      
+
       if (!block) {
         return res.status(404).json({ message: 'Page block not found' });
       }
-      
+
       res.json(block);
     } catch (error) {
       console.error('Error updating page block:', error);
@@ -693,11 +721,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       const deleted = await storage.deletePageBlock(id);
-      
+
       if (!deleted) {
         return res.status(404).json({ message: 'Page block not found' });
       }
-      
+
       res.json({ message: 'Page block deleted successfully' });
     } catch (error) {
       console.error('Error deleting page block:', error);
@@ -742,11 +770,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       const template = await storage.updateBlockTemplate(id, req.body);
-      
+
       if (!template) {
         return res.status(404).json({ message: 'Block template not found' });
       }
-      
+
       res.json(template);
     } catch (error) {
       console.error('Error updating block template:', error);
@@ -758,11 +786,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       const deleted = await storage.deleteBlockTemplate(id);
-      
+
       if (!deleted) {
         return res.status(404).json({ message: 'Block template not found' });
       }
-      
+
       res.json({ message: 'Block template deleted successfully' });
     } catch (error) {
       console.error('Error deleting block template:', error);
@@ -786,14 +814,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const slug = req.params.slug;
       const page = await storage.getPageBySlug(slug);
-      
+
       if (!page || !page.isPublished) {
         return res.status(404).json({ message: 'Page not found' });
       }
-      
+
       const blocks = await storage.getPageBlocks(page.id);
       const visibleBlocks = blocks.filter(block => block.isVisible);
-      
+
       res.json({ page, blocks: visibleBlocks });
     } catch (error) {
       console.error('Error fetching published page:', error);
@@ -832,7 +860,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           <h2 style="color: #2c5530; border-bottom: 2px solid #2c5530; padding-bottom: 10px;">
             New Quote Request from ${fullName}
           </h2>
-          
+
           <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <h3 style="color: #2c5530; margin-top: 0;">Contact Information</h3>
             <p><strong>Name:</strong> ${fullName}</p>

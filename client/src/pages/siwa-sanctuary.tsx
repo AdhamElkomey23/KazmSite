@@ -16,6 +16,24 @@ import { SimpleVideo } from '../components/simple-video';
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger);
 
+// Hotel interface with contact information
+interface Hotel {
+  name: string;
+  img: string;
+  blurb: string;
+  coords?: [number, number];
+  category: string;
+  price: string;
+  description: string;
+  amenities: string[];
+  eco: boolean;
+  luxury: boolean;
+  slug?: string;
+  location?: string;
+  phone?: string;
+  email?: string;
+}
+
 // Decorative Palm Edge Component
 function PalmEdge({ side = 'left', children }: { side?: 'left' | 'right'; children: React.ReactNode }) {
   return (

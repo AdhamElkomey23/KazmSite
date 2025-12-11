@@ -27,6 +27,8 @@
     "category": "glamping",
     "price": "From $50/night",
     "amenities": ["Eco-Spa", "Natural Healing", "Meditation Gardens"],
+    "location": "Cairo, Egypt",
+    "phone": "+20 120 688 7575",
     "email": "hello@lasolei.com"
   },
   {

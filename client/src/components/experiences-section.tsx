@@ -32,14 +32,14 @@ export function ExperiencesSection() {
               />
             </div>
             <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Sunset Oasis Retreat by the Desert Pool</h3>
+              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Solei Desert Retreat</h3>
               <p className="text-gray-700 leading-relaxed">A peaceful desert oasis at sunset, featuring a reflective pool, cozy lantern-lit seating, and a traditional domed retreat surrounded by palm trees.</p>
             </div>
           </Link>
 
           {/* Card 2 - Soléi Royale */}
           <Link 
-            href="/hotel/solei-old-town-heritage"
+            href="/hotel/solei-royal"
             className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full block" 
             data-testid="card-solei-royale"
           >
@@ -60,7 +60,7 @@ export function ExperiencesSection() {
 
           {/* Card 3 - Soléi Old Town */}
           <Link 
-            href="/hotel/solei-royal"
+            href="/hotel/solei-old-town-heritage"
             className="group relative overflow-hidden rounded-xl aspect-[4/3] cursor-pointer shadow-lg hover:shadow-2xl focus-visible:ring-4 focus-visible:ring-solei-gold focus:outline-none transition-all duration-300 w-full block" 
             data-testid="card-old-town"
           >
@@ -95,7 +95,7 @@ export function ExperiencesSection() {
               />
             </div>
             <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
-              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Desert Candlelit Retreat</h3>
+              <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Solei Salt Caves</h3>
               <p className="text-gray-700 leading-relaxed">A serene traditional Siwan space illuminated by warm candlelight, offering a peaceful and authentic desert ambiance.</p>
             </div>
           </Link>

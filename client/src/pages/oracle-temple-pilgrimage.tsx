@@ -36,10 +36,7 @@ import {
 } from 'lucide-react';
 
 // Image URLs - using direct asset paths
-const heroImage = "/attached_assets/Oracale Temple Pilgrimage  cover_1764131441571.JPG";
-const insideTempleImage = "/attached_assets/Oracale Temple Pilgrimage 1_1764131441571.JPG";
-const templeAlexanderImage = "/attached_assets/Oracale Temple Pilgrimage  cover_1764131441571.JPG";
-const viewFromTempleImage = "/attached_assets/Oracale Temple Pilgrimage 1_1764131441571.JPG";
+const heroImage = "/attached_assets/Oracale_Temple_Pilgrimage_cover_1765484196571.JPG";
 
 // Helper function to calculate pricing based on guest count
 function calculatePrice(experience: any, guestCount: number): number {
@@ -107,8 +104,6 @@ const experienceData = {
 
 // Gallery images
 const galleryMedia = [
-  { type: 'image', src: heroImage, title: 'Ancient Oracle Temple Ruins' },
-  { type: 'image', src: insideTempleImage, title: 'Inside the Sacred Temple' },
   { type: 'image', src: '/attached_assets/Oracale_Temple_Pilgrimage_1_1765482915685.JPG', title: 'Temple Overlooking the Oasis' },
   { type: 'image', src: '/attached_assets/orical_temple_1_1765483502533.jpg', title: 'Local Guide Sharing Temple History' },
   { type: 'image', src: '/attached_assets/orical_temple_2_1765483514626.jpg', title: 'Panoramic View from Temple Ruins' }

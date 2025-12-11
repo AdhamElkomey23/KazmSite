@@ -361,6 +361,31 @@ function HotelsCarousel() {
                         ))}
                       </div>
                     </div>
+                    {(selectedHotel.location || selectedHotel.phone || selectedHotel.email) && (
+                      <div className="mb-6 p-4 bg-datesand/10 rounded-lg">
+                        <h4 className="font-semibold text-palmgreen mb-3">Contact Information</h4>
+                        <div className="space-y-2 text-sm text-gray-600">
+                          {selectedHotel.location && (
+                            <div className="flex items-center gap-2">
+                              <MapPinIcon className="w-4 h-4 text-saltlake" />
+                              <span>{selectedHotel.location}</span>
+                            </div>
+                          )}
+                          {selectedHotel.phone && (
+                            <div className="flex items-center gap-2">
+                              <span className="text-saltlake">📞</span>
+                              <span>{selectedHotel.phone}</span>
+                            </div>
+                          )}
+                          {selectedHotel.email && (
+                            <div className="flex items-center gap-2">
+                              <span className="text-saltlake">✉️</span>
+                              <span>{selectedHotel.email}</span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
                     <button className="w-full bg-palmgreen text-datesand py-3 rounded-lg font-semibold hover:bg-palmgreen/90 transition-colors duration-200">
                       Reserve This Sanctuary
                     </button>

@@ -11,7 +11,10 @@
     "amenities": ["Panoramic Pool", "Desert Lounge", "Fire Pit", "Private Terraces", "Great Sand Sea Views", "Desert Lake Vistas"],
     "eco": true,
     "luxury": true,
-    "slug": "solei-desert-retreat"
+    "slug": "solei-desert-retreat",
+    "location": "Cairo, Egypt",
+    "phone": "+20 120 688 7575",
+    "email": "hello@lasolei.com"
   },
   {
     "name": "Adrère Amellal",

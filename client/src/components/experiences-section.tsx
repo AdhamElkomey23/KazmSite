@@ -30,6 +30,10 @@ export function ExperiencesSection() {
                 loading="lazy"
                 decoding="async"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div className="absolute bottom-4 left-4 right-4">
+                <h3 className="text-xl sm:text-2xl font-serif font-bold text-white drop-shadow-lg">Solei Desert Retreat</h3>
+              </div>
             </div>
             <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
               <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Solei Desert Retreat</h3>
@@ -51,6 +55,10 @@ export function ExperiencesSection() {
                 loading="lazy"
                 decoding="async"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div className="absolute bottom-4 left-4 right-4">
+                <h3 className="text-xl sm:text-2xl font-serif font-bold text-white drop-shadow-lg">Soléi Royal</h3>
+              </div>
             </div>
             <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
               <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Soléi Royal</h3>
@@ -72,6 +80,10 @@ export function ExperiencesSection() {
                 loading="lazy"
                 decoding="async"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div className="absolute bottom-4 left-4 right-4">
+                <h3 className="text-xl sm:text-2xl font-serif font-bold text-white drop-shadow-lg">Solei Old Town</h3>
+              </div>
             </div>
             <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
               <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Solei Old Town</h3>
@@ -93,6 +105,10 @@ export function ExperiencesSection() {
                 loading="lazy"
                 decoding="async"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div className="absolute bottom-4 left-4 right-4">
+                <h3 className="text-xl sm:text-2xl font-serif font-bold text-white drop-shadow-lg">Solei Salt Caves</h3>
+              </div>
             </div>
             <div className="absolute inset-0 bg-white translate-x-full transition-transform duration-700 ease-in-out group-hover:translate-x-0 group-focus:translate-x-0 flex flex-col justify-center items-center p-6 text-center">
               <h3 className="text-2xl font-serif font-bold text-solei-navy mb-4">Solei Salt Caves</h3>

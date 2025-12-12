@@ -1,13 +1,13 @@
 
 [
   {
-    "name": "Solei Desert Retreat",
+    "name": "Soléi Desert Retreat",
     "img": "/attached_assets/Cover_1763399616165.png",
     "blurb": "Where the desert meets the sky - intimate 6-room retreat with panoramic pool",
     "coords": [29.206, 25.520],
     "category": "eco-luxury",
-    "price": "$50+",
-    "description": "Where golden sands whisper stories of peace — Solei Desert Retreat invites you to reconnect with nature. Enjoy breathtaking sunsets, a serene pool, and authentic Siwan hospitality in a secluded desert haven.",
+    "price": "$60+",
+    "description": "Where golden sands whisper stories of peace — Soléi Desert Retreat invites you to reconnect with nature. Enjoy breathtaking sunsets, a serene pool, and authentic Siwan hospitality in a secluded desert haven.",
     "amenities": ["Panoramic Pool", "Desert Lounge", "Fire Pit", "Private Terraces", "Great Sand Sea Views", "Desert Lake Vistas"],
     "eco": true,
     "luxury": true,

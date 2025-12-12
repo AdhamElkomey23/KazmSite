@@ -44,7 +44,7 @@ const rooms: Room[] = [
       "Desert tranquility"
     ],
     image: gardenViewImage,
-    priceRange: "$50+",
+    priceRange: "$60+",
     maxGuests: 2
   },
   {
@@ -82,7 +82,7 @@ const rooms: Room[] = [
       "Ultimate desert immersion"
     ],
     image: desertViewImage,
-    priceRange: "$60+",
+    priceRange: "$80+",
     maxGuests: 2
   }
 ];
@@ -159,7 +159,7 @@ export default function SoleiDesertRetreat() {
               </div>
               
               <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-                Solei Desert Retreat
+                Soléi Desert Retreat
               </h1>
               
               <p className="text-xl md:text-2xl mb-8 opacity-90 max-w-3xl mx-auto leading-relaxed">
@@ -199,7 +199,7 @@ export default function SoleiDesertRetreat() {
                 </h2>
                 <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
                   <p>
-                    Where golden sands whisper stories of peace — Solei Desert Retreat invites you to reconnect with nature. Nestled in the heart of Siwa Oasis, our exclusive 6-room retreat offers an intimate escape into the desert's timeless beauty.
+                    Where golden sands whisper stories of peace — Soléi Desert Retreat invites you to reconnect with nature. Nestled in the heart of Siwa Oasis, our exclusive 6-room retreat offers an intimate escape into the desert's timeless beauty.
                   </p>
                   <p>
                     Enjoy breathtaking sunsets over the Great Sand Sea, a serene pool with panoramic views, and authentic Siwan hospitality that makes every moment unforgettable. Each of our three unique room types offers private bathrooms and stunning vistas of desert landscapes and shimmering lakes.
@@ -224,7 +224,7 @@ export default function SoleiDesertRetreat() {
               <div className="relative">
                 <img 
                   src={poolFirePitImage} 
-                  alt="Solei Desert Retreat pool and desert views" 
+                  alt="Soléi Desert Retreat pool and desert views" 
                   className="rounded-2xl shadow-2xl w-full h-96 object-cover"
                 />
                 <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-lg">
@@ -305,7 +305,7 @@ export default function SoleiDesertRetreat() {
                 Experience Gallery
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Where golden sands whisper stories of peace — discover the beauty of Solei Desert Retreat
+                Where golden sands whisper stories of peace — discover the beauty of Soléi Desert Retreat
               </p>
             </div>
             
@@ -489,7 +489,7 @@ export default function SoleiDesertRetreat() {
           setIsRequestModalOpen(false);
           setSelectedRoomForBooking(null);
         }}
-        hotelName={`Solei Desert Retreat${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
+        hotelName={`Soléi Desert Retreat${selectedRoomForBooking ? ` - ${selectedRoomForBooking}` : ''}`}
       />
     </Layout>
   );

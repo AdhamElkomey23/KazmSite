@@ -20,19 +20,19 @@
     "email": "hello@lasolei.com"
   },
   {
-    "name": "Solei Desert Retreat",
+    "name": "Soléi Desert Retreat",
     "img": "/attached_assets/Cover_1763399616165.png",
     "blurb": "Where the desert meets the sky",
     "coords": [29.200, 25.520],
     "category": "glamping",
-    "price": "From $50/night",
+    "price": "From $60/night",
     "amenities": ["Eco-Spa", "Natural Healing", "Meditation Gardens"],
     "location": "Cairo, Egypt",
     "phone": "+20 120 688 7575",
     "email": "hello@lasolei.com"
   },
   {
-    "name": "Solei Salt Caves",
+    "name": "Soléi Salt Caves",
     "img": "/attached_assets/37F6BA06-4DA0-4B60-8C0F-cover_1763674997927.png",
     "blurb": "Sustainable palm grove retreat with natural pools",
     "coords": [29.201, 25.515],

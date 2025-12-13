@@ -13,7 +13,7 @@ import standardRoomImage from "@assets/Standard Room_1753494119676.png";
 import deluxeRoomImage from "@assets/Deluxe Room._1753494119676.png";
 
 import superiorRoomImage from "@assets/Superior Room_1753494119678.png";
-import suiteImage from "@assets/Suite_1753494119677.png";
+const suiteImage = "/attached_assets/suite_room_solei_old_town_1765625251761.JPEG";
 import deluxeFamilySuiteImage from "@assets/Deluxe Family Suite_1753494119664.png";
 
 // Atmosphere images
@@ -113,7 +113,7 @@ const amenities = [
   { icon: <Home className="h-5 w-5" />, name: "Authentic Siwan Architecture" },
   { icon: <Star className="h-5 w-5" />, name: "Rooftop Terraces" },
   { icon: <MapPin className="h-5 w-5" />, name: "Walking Distance to Shali Fortress" },
-  { icon: <BookOpen className="h-5 w-5" />, name: "Near Black Books Library" },
+  { icon: <BookOpen className="h-5 w-5" />, name: "Near Black Lions Library" },
   { icon: <Heart className="h-5 w-5" />, name: "Conscious Quiet Luxury" },
   { icon: <Users className="h-5 w-5" />, name: "Personalized Service" }
 ];
@@ -167,12 +167,40 @@ const visualJourneyImages = [
     alt: "Traditional candle lighting ceremony",
     mood: "firelight" as const,
     location: "Ceremonial Space",
-    caption: "Candlelit Village at Night - Ancient rituals honor the sacred rhythm of desert life",
+    caption: "Candlelit Village at Night - A luxurious Siwan-inspired façade where authenticity meets serenity and healing.",
     size: "large" as const,
     experience: {
       title: "Candle Ceremony",
       price: "$25",
       action: "Join Ritual"
+    }
+  },
+  {
+    id: "dawn-lantern",
+    src: "/attached_assets/solei_old_town_Dawn_1765626099643.JPG",
+    alt: "Traditional oil lantern illuminating ancient walls at dawn",
+    mood: "firelight" as const,
+    location: "Courtyard",
+    caption: "Ancient lanterns guide the way through timeless passages",
+    size: "medium" as const,
+    experience: {
+      title: "Dawn Walk",
+      price: "Complimentary",
+      action: "Schedule Now"
+    }
+  },
+  {
+    id: "twilight-village",
+    src: "/attached_assets/solei_old_town_stars_1765626160112.PNG",
+    alt: "Village courtyard under twilight sky with moon",
+    mood: "sunset" as const,
+    location: "Village Center",
+    caption: "Where earth meets sky in perfect harmony",
+    size: "large" as const,
+    experience: {
+      title: "Evening Stroll",
+      price: "Complimentary",
+      action: "Join Walk"
     }
   }
 ];

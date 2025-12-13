@@ -239,7 +239,7 @@ export default function SoleiOldTown() {
               A serene boutique ecolodge in the heart of Siwa
             </p>
             <p className="text-lg mb-8 opacity-80">
-              Steps from the Shali Fortress and the Black Books Library
+              Steps from the Shali Fortress and the Black Lions Library
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 

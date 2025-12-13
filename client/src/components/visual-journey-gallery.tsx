@@ -311,7 +311,7 @@ export function VisualJourneyGallery({ images, onBookExperience, hotelName, hote
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center text-white">
                     <h3 className="text-2xl md:text-3xl font-bold mb-2">Candlelit Village at Night</h3>
-                    <p className="text-lg">Earth-brick walls glowing under starlight</p>
+                    <p className="text-lg">A luxurious Siwan-inspired façade where authenticity meets serenity and healing.</p>
                   </div>
                 </div>
               </div>

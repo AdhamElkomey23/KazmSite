@@ -27,8 +27,8 @@ const amenities = [
   { icon: <Car className="h-5 w-5" />, name: "Airport Transfer" },
   { icon: <Users className="h-5 w-5" />, name: "Group Activities" },
   { icon: <Coffee className="h-5 w-5" />, name: "Wellness Café" },
-  { icon: <Waves className="h-5 w-5" />, name: "Salt Lake Access" },
-  { icon: <MapPin className="h-5 w-5" />, name: "Desert Tours" }
+  { icon: <Waves className="h-5 w-5" />, name: "Mountain Hiking" },
+  { icon: <MapPin className="h-5 w-5" />, name: "Salt Caves Access" }
 ];
 
 const visualJourneyImages = [
@@ -105,7 +105,7 @@ const visualJourneyImages = [
   {
     id: "salt-sanctuary",
     src: "/attached_assets/Evening courtyard_1763564734274.png",
-    alt: "Solei salt sanctuary wellness area",
+    alt: "Soléi salt sanctuary wellness area",
     mood: "firelight" as const,
     location: "Salt Sanctuary",
     caption: "Natural salt wellness meets desert evening magic",
@@ -133,10 +133,10 @@ const visualJourneyImages = [
   {
     id: "candlelit-village",
     src: "/attached_assets/solei-salt-caves-candlelit.png",
-    alt: "Candlelit village at night with warm firelight",
+    alt: "Candlelit Village at Night",
     mood: "firelight" as const,
     location: "Evening Magic",
-    caption: "Candlelit Village at Night - Experience the enchantment of Siwa after dark",
+    caption: "Warm firelight, desert calm, and refined luxury under the stars.",
     size: "large" as const,
     experience: {
       title: "Night Experience",
@@ -164,7 +164,7 @@ export default function TaziryEcolodge() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30 z-10" />
         <img
           src="/attached_assets/37F6BA06-4DA0-4B60-8C0F-cover_1763501746973.png"
-          alt="Solei Salt Caves in Siwa Oasis"
+          alt="Soléi Salt Caves in Siwa Oasis"
           className="absolute inset-0 w-full h-full object-cover"
         />
         
@@ -175,7 +175,7 @@ export default function TaziryEcolodge() {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-5xl md:text-7xl font-light mb-6 tracking-wide">
-              Solei Salt Caves
+              Soléi Salt Caves
             </h1>
             <p className="text-xl md:text-2xl mb-8 font-light opacity-90">
               A unique wellness escape crafted entirely from natural Siwan salt
@@ -211,7 +211,7 @@ export default function TaziryEcolodge() {
           </h2>
           <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-12">
             Step into a world sculpted from salt and serenity — where healing energy meets desert 
-            tranquility. The Solei Salt Caves offer an immersive retreat for body and soul, surrounded 
+            tranquility. The Soléi Salt Caves offer an immersive retreat for body and soul, surrounded 
             by the timeless beauty of Siwa's landscape. Each room is built entirely from natural salt 
             blocks, offering a therapeutic microclimate that promotes relaxation and well-being.
           </p>
@@ -302,14 +302,14 @@ export default function TaziryEcolodge() {
             Visual Journey
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Experience the unique atmosphere and healing energy of Solei Salt Caves
+            Experience the unique atmosphere and healing energy of Soléi Salt Caves
           </p>
         </div>
         <VisualJourneyGallery 
           images={visualJourneyImages}
           onBookExperience={(title) => console.log('Booking:', title)}
-          hotelName="Solei Salt Caves"
-          hotelDescription="Natural salt therapy meets desert serenity — discover healing in every breath at Solei Salt Caves. Tap any photo to learn more or add to your stay."
+          hotelName="Soléi Salt Caves"
+          hotelDescription="Natural salt therapy meets desert serenity — discover healing in every breath at Soléi Salt Caves. Tap any photo to learn more or add to your stay."
         />
       </section>
 
@@ -356,7 +356,7 @@ export default function TaziryEcolodge() {
             <div className="relative h-96">
               <img
                 src="/attached_assets/27E12E89-17BD-4466-8AD4-735527EE5B35_1763403667913.png"
-                alt="Solei Salt Caves location in Siwa Oasis"
+                alt="Soléi Salt Caves location in Siwa Oasis"
                 className="w-full h-full object-cover rounded-lg"
               />
             </div>
@@ -402,7 +402,7 @@ export default function TaziryEcolodge() {
           setIsRequestModalOpen(false);
           setSelectedRoom(null);
         }}
-        hotelName={`Solei Salt Caves${selectedRoom ? ` - ${roomTypes.find(room => room.id === selectedRoom)?.name}` : ''}`}
+        hotelName={`Soléi Salt Caves${selectedRoom ? ` - ${roomTypes.find(room => room.id === selectedRoom)?.name}` : ''}`}
         hotelEmail="hello@lasolei.com"
       />
     </Layout>

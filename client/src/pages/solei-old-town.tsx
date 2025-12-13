@@ -164,10 +164,10 @@ const visualJourneyImages = [
   {
     id: "candlelight-ritual",
     src: "/attached_assets/solei-old-town-candlelit.png",
-    alt: "Traditional candle lighting ceremony",
+    alt: "Candlelit Village at Night",
     mood: "firelight" as const,
     location: "Ceremonial Space",
-    caption: "Candlelit Village at Night - A luxurious Siwan-inspired façade where authenticity meets serenity and healing.",
+    caption: "A luxurious Siwan-inspired façade where authenticity meets serenity and healing.",
     size: "large" as const,
     experience: {
       title: "Candle Ceremony",

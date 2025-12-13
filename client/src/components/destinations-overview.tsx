@@ -26,7 +26,7 @@ export function DestinationsOverview() {
             <div className="relative overflow-hidden rounded-2xl shadow-2xl h-64 sm:h-80 lg:h-96 mb-4 sm:mb-6">
               {/* Use authentic beach image from attachments */}
               <img 
-                src="/attached_assets/Pool-Cabanas.jpg_1758262114631.png"
+                src="/attached_assets/North_Coast_1765652053006.JPG"
                 alt="North Coast luxury beach resort with pool cabanas" 
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />

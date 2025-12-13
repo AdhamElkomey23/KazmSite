@@ -106,10 +106,10 @@ const visualJourneyImages = [
   {
     id: "candlelit-village",
     src: "/attached_assets/solei-royal-candlelit.png",
-    alt: "Candlelit village at night with traditional architecture",
+    alt: "Candlelit Village at Night",
     mood: "firelight" as const,
     location: "Desert Night",
-    caption: "Candlelit Village at Night - Experience the magic of the desert under starlight",
+    caption: "A refined Siwan retreat where timeless architecture meets elevated desert luxury.",
     size: "large" as const,
     experience: {
       title: "Evening Experience",

@@ -91,7 +91,9 @@ export function VisualJourneyGallery({ images, onBookExperience, hotelName, hote
     }
   };
 
-  const moods = Object.keys(MOOD_CONFIGS) as (keyof typeof MOOD_CONFIGS)[];
+  const availableMoods = (Object.keys(MOOD_CONFIGS) as (keyof typeof MOOD_CONFIGS)[]).filter(mood => 
+    images.some(img => img.mood === mood)
+  );
 
 
 
@@ -244,7 +246,7 @@ export function VisualJourneyGallery({ images, onBookExperience, hotelName, hote
         >
           All
         </button>
-        {moods.map((mood) => (
+        {availableMoods.map((mood) => (
           <button
             key={mood}
             onClick={() => setSelectedMood(mood)}

@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Facebook, Instagram, Twitter, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Instagram, Twitter, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -13,14 +13,11 @@ export default function Footer() {
               Discover Egypt's hidden treasures through immersive experiences that blend luxury with authentic cultural heritage.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-300 hover:text-travel-teal transition-colors">
-                <Facebook size={20} />
-              </a>
-              <a href="https://www.instagram.com/soleiluxury" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-travel-teal transition-colors">
+              <a href="https://www.instagram.com/soleiluxury?igsh=YTQ2a2ZqZ2xjemd6&utm_source=qr" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-travel-teal transition-colors">
                 <Instagram size={20} />
               </a>
-              <a href="#" className="text-gray-300 hover:text-travel-teal transition-colors">
-                <Twitter size={20} />
+              <a href="https://wa.me/201206887575" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-travel-teal transition-colors">
+                <MessageCircle size={20} />
               </a>
             </div>
           </div>
@@ -86,6 +83,12 @@ export default function Footer() {
               <div className="flex items-center space-x-3">
                 <Phone size={16} className="text-travel-teal flex-shrink-0" />
                 <span className="text-gray-300 text-sm">+20 120 688 7575</span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <MessageCircle size={16} className="text-travel-teal flex-shrink-0" />
+                <a href="https://wa.me/201206887575" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-travel-teal transition-colors text-sm">
+                  WhatsApp Us
+                </a>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail size={16} className="text-travel-teal flex-shrink-0" />

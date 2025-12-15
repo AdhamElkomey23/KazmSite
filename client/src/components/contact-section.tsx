@@ -66,6 +66,10 @@ export function ContactSection() {
                 <a href="tel:+201206887575" className="hover:text-solei-gold transition-colors duration-300">+20 120 688 7575</a>
               </div>
               <div className="flex items-center">
+                <i className="fab fa-whatsapp text-solei-gold mr-4"></i>
+                <a href="https://wa.me/201206887575" target="_blank" rel="noopener noreferrer" className="hover:text-solei-gold transition-colors duration-300">WhatsApp Us</a>
+              </div>
+              <div className="flex items-center">
                 <i className="fas fa-envelope text-solei-gold mr-4"></i>
                 <a href="mailto:hello@lasolei.com" className="hover:text-solei-gold transition-colors duration-300">hello@lasolei.com</a>
               </div>
@@ -76,17 +80,11 @@ export function ContactSection() {
             </div>
             
             <div className="flex space-x-4">
-              <a href="#" className="bg-white/10 backdrop-blur-sm p-3 rounded-full hover:bg-white/20 transition-colors duration-300">
-                <i className="fab fa-facebook-f"></i>
-              </a>
-              <a href="#" className="bg-white/10 backdrop-blur-sm p-3 rounded-full hover:bg-white/20 transition-colors duration-300">
+              <a href="https://www.instagram.com/soleiluxury?igsh=YTQ2a2ZqZ2xjemd6&utm_source=qr" target="_blank" rel="noopener noreferrer" className="bg-white/10 backdrop-blur-sm p-3 rounded-full hover:bg-white/20 transition-colors duration-300">
                 <i className="fab fa-instagram"></i>
               </a>
-              <a href="#" className="bg-white/10 backdrop-blur-sm p-3 rounded-full hover:bg-white/20 transition-colors duration-300">
-                <i className="fab fa-twitter"></i>
-              </a>
-              <a href="#" className="bg-white/10 backdrop-blur-sm p-3 rounded-full hover:bg-white/20 transition-colors duration-300">
-                <i className="fab fa-youtube"></i>
+              <a href="https://wa.me/201206887575" target="_blank" rel="noopener noreferrer" className="bg-white/10 backdrop-blur-sm p-3 rounded-full hover:bg-white/20 transition-colors duration-300">
+                <i className="fab fa-whatsapp"></i>
               </a>
             </div>
           </div>
